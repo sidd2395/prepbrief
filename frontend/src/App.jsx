@@ -127,7 +127,7 @@ export default function App() {
         setLoadingStage('researching')
         stageTimerRef.current = setTimeout(() => {
           setLoadingStage('generating')
-        }, 9000)
+        }, 15000)
         response = await axios.post(`${API_BASE}/api/v1/generate-brief`, buildForm({
           job_description: formData.jobDescription,
           company_name: formData.companyName,
@@ -150,12 +150,28 @@ export default function App() {
         resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, 100)
     } catch (err) {
-      const msg =
+      const status = err.response?.status
+      const rawMsg = (
         err.response?.data?.error?.message ||
         err.response?.data?.detail?.message ||
         err.response?.data?.detail ||
-        'Something went wrong. Please check your connection and try again.'
-      setError(typeof msg === 'string' ? msg : JSON.stringify(msg))
+        ''
+      ).toString().toLowerCase()
+
+      let msg
+      if (
+        status === 429 ||
+        rawMsg.includes('rate limit') ||
+        rawMsg.includes('too many requests') ||
+        rawMsg.includes('high demand')
+      ) {
+        msg = 'We are experiencing high demand right now. Please wait a minute and try again.'
+      } else if (!err.response || err.code === 'ERR_NETWORK' || err.code === 'ECONNREFUSED') {
+        msg = 'Unable to reach our servers. Please check your connection and try again.'
+      } else {
+        msg = 'Something went wrong. Please try again in a moment.'
+      }
+      setError(msg)
     } finally {
       setLoading(false)
       setLoadingStage('')

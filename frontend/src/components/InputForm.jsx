@@ -117,14 +117,14 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
           ref={fieldRefs.jobDescription}
           value={form.jobDescription}
           onChange={set('jobDescription')}
-          placeholder="Paste the full job description here..."
+          placeholder="Paste the full job description here. Include the role title, responsibilities, requirements, and any other details from the job posting. The more complete, the better."
           rows={9}
           className={`${inputClass} min-h-[180px] ${fieldBorder(!!errors.jobDescription)}`}
         />
-        {errors.jobDescription && (
-          <p className={errorClass}>
-            <span>&#9888;</span> {errors.jobDescription}
-          </p>
+        {errors.jobDescription ? (
+          <p className={errorClass}><span>&#9888;</span> {errors.jobDescription}</p>
+        ) : (
+          <p className="text-xs text-slate-600 mt-1.5">Copy the entire job posting from LinkedIn, JobStreet, or the company website and paste it here.</p>
         )}
       </div>
 
@@ -137,11 +137,13 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
               type="text"
               value={form.companyName}
               onChange={set('companyName')}
-              placeholder="PaySprint"
+              placeholder="e.g. Google, Grab, Shopee"
               className={`${inputClass} ${fieldBorder(!!errors.companyName)}`}
             />
-            {errors.companyName && (
+            {errors.companyName ? (
               <p className={errorClass}><span>&#9888;</span> {errors.companyName}</p>
+            ) : (
+              <p className="text-xs text-slate-600 mt-1.5">Enter the company name exactly as it appears on their website.</p>
             )}
           </div>
           <div>
@@ -151,11 +153,13 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
               type="text"
               value={form.companyLocation}
               onChange={set('companyLocation')}
-              placeholder="Singapore"
+              placeholder="e.g. Singapore, Remote, London"
               className={`${inputClass} ${fieldBorder(!!errors.companyLocation)}`}
             />
-            {errors.companyLocation && (
+            {errors.companyLocation ? (
               <p className={errorClass}><span>&#9888;</span> {errors.companyLocation}</p>
+            ) : (
+              <p className="text-xs text-slate-600 mt-1.5">This helps us find the right company if there are multiple offices worldwide.</p>
             )}
           </div>
           <div>
@@ -165,11 +169,13 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
               type="text"
               value={form.companyUrl}
               onChange={set('companyUrl')}
-              placeholder="https://paysprint.io"
+              placeholder="e.g. https://www.grab.com"
               className={`${inputClass} ${fieldBorder(!!errors.companyUrl)}`}
             />
-            {errors.companyUrl && (
+            {errors.companyUrl ? (
               <p className={errorClass}><span>&#9888;</span> {errors.companyUrl}</p>
+            ) : (
+              <p className="text-xs text-slate-600 mt-1.5">Paste the company homepage or careers page URL. This helps us research them accurately.</p>
             )}
           </div>
         </div>
@@ -186,9 +192,10 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
               type="text"
               value={form.companyName}
               onChange={set('companyName')}
-              placeholder="e.g. PaySprint"
+              placeholder="e.g. Google, Grab, Shopee"
               className={`${inputClass} border-slate-800/70 focus:border-amber-500/50 focus:ring-amber-500/20`}
             />
+            <p className="text-xs text-slate-600 mt-1.5">Enter the company name exactly as it appears on their website.</p>
           </div>
           <div>
             <label className={labelClass}>
@@ -199,9 +206,10 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
               type="text"
               value={form.roleTitle}
               onChange={set('roleTitle')}
-              placeholder="e.g. Senior UX Designer"
+              placeholder="e.g. Senior Product Manager"
               className={`${inputClass} border-slate-800/70 focus:border-amber-500/50 focus:ring-amber-500/20`}
             />
+            <p className="text-xs text-slate-600 mt-1.5">Optional but helps us track this application in your Tracker.</p>
           </div>
         </div>
       )}
@@ -216,9 +224,10 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
             type="text"
             value={form.roleTitle}
             onChange={set('roleTitle')}
-            placeholder="e.g. Senior UX Designer"
+            placeholder="e.g. Senior Product Manager"
             className={`${inputClass} border-slate-800/70 focus:border-amber-500/50 focus:ring-amber-500/20`}
           />
+          <p className="text-xs text-slate-600 mt-1.5">Optional but helps us track this application in your Tracker.</p>
         </div>
       )}
 
@@ -275,13 +284,15 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
           placeholder={
             resumeFile
               ? ''
-              : 'Paste your resume here, or leave blank to use our demo resume (Sarah Tan, Senior UI/UX Designer, Singapore)'
+              : 'Paste your resume text here, or upload a PDF or Word file using the button above. Leave blank to use our demo resume (Sarah Tan, Senior UX Designer).'
           }
           rows={6}
           className={`${inputClass} min-h-[120px] border-slate-800/70 focus:border-amber-500/50 focus:ring-amber-500/20 ${resumeFile ? 'opacity-40 cursor-not-allowed select-none' : ''}`}
         />
-        {resumeFile && (
+        {resumeFile ? (
           <p className="text-xs text-slate-500 mt-1.5">Using uploaded file — clear it above to paste text instead</p>
+        ) : (
+          <p className="text-xs text-slate-600 mt-1.5">Your resume is sent securely to the AI and is never stored by PrepBrief.</p>
         )}
       </div>
 

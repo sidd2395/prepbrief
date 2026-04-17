@@ -58,7 +58,7 @@ export default function TailorOutput({ data }) {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="font-heading font-semibold text-slate-200">Language swaps</h3>
-          <p className="text-xs text-slate-600 mt-1">Only surfaces language gaps for experience you already have, never fabricates</p>
+          <p className="text-xs text-slate-600 mt-1">Language changes that help your resume pass automated screening filters. Each swap only suggests rewording experience you already have.</p>
         </div>
         <span className="text-xs text-slate-500 bg-navy-800/60 px-3 py-1.5 rounded-full border border-slate-800/60 self-start">
           {totalCount} {totalCount === 1 ? 'suggestion' : 'suggestions'}

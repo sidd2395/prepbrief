@@ -93,7 +93,7 @@ function FitPanel({ fitSummary, strengths, gaps }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/15">
           <div className="text-xs text-emerald-500/80 uppercase tracking-wider">Strengths</div>
-          <p className="text-xs text-slate-600 mt-1 mb-3">Where your background directly matches what they are looking for</p>
+          <p className="text-xs text-slate-600 mt-1 mb-3">Where your background directly matches what this role needs. Use these in your cover letter and interviews.</p>
           <ul className="space-y-2">
             {strengths.map((s, i) => (
               <li key={i} className="flex gap-2.5 text-sm text-slate-300 leading-relaxed">
@@ -105,7 +105,7 @@ function FitPanel({ fitSummary, strengths, gaps }) {
         </div>
         <div className="p-4 rounded-xl bg-red-500/5 border border-red-500/15">
           <div className="text-xs text-red-400/70 uppercase tracking-wider">Gaps to address</div>
-          <p className="text-xs text-slate-600 mt-1 mb-3">Skills or experience the role requires that are missing or unclear from your resume</p>
+          <p className="text-xs text-slate-600 mt-1 mb-3">Skills or experience the role requires that are missing or not clearly shown in your resume. Each gap includes a tip on what to do about it.</p>
           <ul className="space-y-3">
             {gaps.map((g, i) => (
               <li key={i} className="flex gap-2.5">
@@ -240,23 +240,25 @@ export default function BriefOutput({ data, companyName, role }) {
       id: 'company',
       heading: 'Company Context',
       accent: 'text-amber-500',
+      subtext: 'What we found about the company to help you speak knowledgeably in your interview.',
       content: <CompanyContextPanel context={company_context} />,
     },
     {
       id: 'fit',
       heading: 'Your Fit',
-      subtext: 'Based on how a recruiter would screen your resume against this role',
+      subtext: 'Based on how a recruiter would screen your resume against this role.',
       content: <FitPanel fitSummary={fit_summary} strengths={strengths} gaps={gaps} />,
     },
     {
       id: 'resume',
       heading: 'Resume Tips for This Role',
+      subtext: 'Specific changes to make to your resume before applying for this exact role.',
       content: <ResumeTipsPanel tips={resume_tips} />,
     },
     {
       id: 'questions',
       heading: 'Likely Interview Questions',
-      subtext: 'Generated from the actual JD and your resume, not generic questions',
+      subtext: 'Likely questions based on this specific role and your background. Click each to see why they might ask it and how to answer using your experience.',
       content: (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-start">
           {interview_questions.map((q, i) => (
@@ -269,7 +271,7 @@ export default function BriefOutput({ data, companyName, role }) {
       id: 'ask',
       heading: 'Questions to Ask Them',
       accent: 'text-amber-500',
-      subtext: 'Based on what we found about the company, these signal genuine research',
+      subtext: 'Smart questions to ask the interviewer based on what we found about the company. These signal genuine research and curiosity.',
       content: <QuestionsToAskPanel questions={questions_to_ask} />,
     },
   ]

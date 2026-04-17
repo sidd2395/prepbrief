@@ -1,41 +1,26 @@
 import { useState, useEffect } from 'react'
 
-const MESSAGES = {
-  fit: [
-    'Comparing your background against the role...',
-    'Weighing skills, experience, and domain match...',
-    'Calculating your fit score...',
-  ],
-  tailor: [
-    'Scanning the job description for key terms...',
-    'Identifying language gaps in your resume...',
-    'Matching phrases to your existing experience...',
-  ],
-  researching: [
-    'Researching the company...',
-    'Scanning news, funding records, and culture signals...',
-    'Building a company profile...',
-  ],
-  generating: [
-    'Generating your brief...',
-    'Crafting interview questions from the JD...',
-    'Preparing talking points from your resume...',
-  ],
-}
-
 export default function LoadingState({ mode, stage }) {
-  const [msgIndex, setMsgIndex] = useState(0)
+  const [overtime, setOvertime] = useState(false)
 
-  const key = mode === 'brief' ? (stage === 'generating' ? 'generating' : 'researching') : mode
-  const msgs = MESSAGES[key] || MESSAGES.fit
-
+  // After 45s of total loading time, show the "taking longer" message
   useEffect(() => {
-    setMsgIndex(0)
-    const timer = setInterval(() => {
-      setMsgIndex((i) => (i + 1) % msgs.length)
-    }, 2400)
-    return () => clearInterval(timer)
-  }, [key, msgs.length])
+    const timer = setTimeout(() => setOvertime(true), 45000)
+    return () => clearTimeout(timer)
+  }, [])
+
+  let message
+  if (mode === 'fit') {
+    message = 'Analysing your fit...'
+  } else if (mode === 'tailor') {
+    message = 'Scanning for keyword gaps...'
+  } else if (overtime) {
+    message = 'This is taking a little longer than usual, please hang tight...'
+  } else if (stage === 'generating') {
+    message = 'Generating your prep brief...'
+  } else {
+    message = 'Researching the company...'
+  }
 
   return (
     <div className="flex flex-col items-center gap-8 py-14 animate-fade-in">
@@ -72,8 +57,8 @@ export default function LoadingState({ mode, stage }) {
         </div>
       )}
 
-      <p key={msgIndex} className="text-slate-400 text-sm text-center animate-fade-in">
-        {msgs[msgIndex]}
+      <p key={message} className="text-slate-400 text-sm text-center animate-fade-in">
+        {message}
       </p>
     </div>
   )

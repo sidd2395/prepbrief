@@ -65,6 +65,7 @@ export default function FitScore({ data }) {
 
   return (
     <div className="space-y-4 animate-fade-in-up">
+      <p className="text-xs text-slate-600">Your overall match for this role based on your resume versus the job requirements.</p>
       <div className={`rounded-2xl border ${cfg.ring} bg-gradient-to-br ${cfg.glow} p-6 sm:p-8`}>
         <div className="flex flex-col sm:flex-row items-center gap-6">
           <CircularProgress score={fit_score} cfg={cfg} />
@@ -80,9 +81,10 @@ export default function FitScore({ data }) {
       </div>
 
       <div>
-        <h3 className="font-heading font-semibold text-slate-300 text-xs uppercase tracking-wider mb-2.5">
+        <h3 className="font-heading font-semibold text-slate-300 text-xs uppercase tracking-wider mb-1">
           Why this score
         </h3>
+        <p className="text-xs text-slate-600 mb-2.5">The specific reasons behind your score, both positive and negative.</p>
         <div className="space-y-2">
           {top_reasons.map((reason, i) => (
             <div
@@ -101,9 +103,10 @@ export default function FitScore({ data }) {
 
       {gaps && gaps.length > 0 && (
         <div>
-          <h3 className="font-heading font-semibold text-slate-300 text-xs uppercase tracking-wider mb-2.5">
+          <h3 className="font-heading font-semibold text-slate-300 text-xs uppercase tracking-wider mb-1">
             Gaps to address
           </h3>
+          <p className="text-xs text-slate-600 mb-2.5">Skills or experience the role requires that are missing or not clearly shown in your resume. Each gap includes a tip on what to do about it.</p>
           <div className="space-y-2">
             {gaps.map((g, i) => (
               <div

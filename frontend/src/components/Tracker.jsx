@@ -72,7 +72,7 @@ export default function Tracker() {
         </div>
         <p className="text-slate-400 text-sm font-medium mb-1">No applications tracked yet</p>
         <p className="text-slate-600 text-xs max-w-xs leading-relaxed">
-          Run a Fit Score or Prep Brief to start tracking your applications
+          Run a Fit Score or Prep Brief and your results will be saved here automatically.
         </p>
       </div>
     )
@@ -129,7 +129,7 @@ export default function Tracker() {
                     type="text"
                     value={app.notes}
                     onChange={(e) => update(app.id, { notes: e.target.value })}
-                    placeholder="Add note..."
+                    placeholder="e.g. recruiter name, interview date, follow up needed"
                     className="w-full bg-transparent text-slate-400 text-xs placeholder-slate-700 focus:outline-none focus:text-slate-300 border-b border-transparent focus:border-slate-700 transition-colors pb-0.5"
                   />
                 </td>
@@ -185,7 +185,7 @@ export default function Tracker() {
               type="text"
               value={app.notes}
               onChange={(e) => update(app.id, { notes: e.target.value })}
-              placeholder="Add note..."
+              placeholder="e.g. recruiter name, interview date, follow up needed"
               className="w-full bg-transparent text-slate-400 text-xs placeholder-slate-700 focus:outline-none focus:text-slate-300 border-b border-transparent focus:border-slate-700 transition-colors pb-0.5"
             />
           </div>
