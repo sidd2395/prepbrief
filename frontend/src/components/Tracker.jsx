@@ -36,6 +36,44 @@ function scoreBadgeClass(score) {
   return 'bg-red-500/10 border-red-500/25 text-red-400'
 }
 
+function groupKey(app) {
+  return `${app.company.toLowerCase().trim()}::${app.role.toLowerCase().trim()}`
+}
+
+function groupByRole(apps) {
+  const map = new Map()
+  apps.forEach(app => {
+    const key = groupKey(app)
+    if (!map.has(key)) {
+      map.set(key, { key, company: app.company, role: app.role, runs: [] })
+    }
+    map.get(key).runs.push(app)
+  })
+
+  return Array.from(map.values()).map(g => {
+    // apps array is newest-first (saveApplication unshifts), so runs are already newest-first
+    const fitRuns = g.runs.filter(r => r.mode === 'fit' && r.fitScore != null)
+    const latestFitScore = fitRuns.length
+      ? fitRuns[0].fitScore
+      : (g.runs[0]?.fitScore ?? null)
+    const firstFitScore = fitRuns.length > 1 ? fitRuns[fitRuns.length - 1].fitScore : null
+    const scoreTrend =
+      latestFitScore != null && firstFitScore != null && latestFitScore !== firstFitScore
+        ? latestFitScore > firstFitScore ? 'up' : 'down'
+        : null
+
+    return {
+      ...g,
+      latestFitScore,
+      scoreTrend,
+      runCount: g.runs.length,
+      lastDate: g.runs[0]?.date || '',
+      status: g.runs[0]?.status || 'Researching',
+      notes: g.runs[0]?.notes || '',
+    }
+  })
+}
+
 function load() {
   try { return JSON.parse(localStorage.getItem('prepbrief_applications') || '[]') }
   catch { return [] }
@@ -60,66 +98,6 @@ function exportCSV(apps) {
   link.download = 'prepbrief-applications.csv'
   link.click()
   URL.revokeObjectURL(url)
-}
-
-// Score badge with optional trend arrow
-function ScoreBadge({ score, previous }) {
-  const trend =
-    previous != null && score != null && previous !== score
-      ? score > previous ? 'up' : 'down'
-      : null
-
-  return (
-    <div className="flex items-center gap-1">
-      {score != null
-        ? <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold border ${scoreBadgeClass(score)}`}>{score}</span>
-        : <span className="text-slate-600 text-xs">—</span>
-      }
-      {trend === 'up'   && <span className="text-emerald-400 text-xs leading-none" title={`Improved from ${previous}`}>↑</span>}
-      {trend === 'down' && <span className="text-red-400 text-xs leading-none"     title={`Dropped from ${previous}`}>↓</span>}
-    </div>
-  )
-}
-
-// Click-to-edit notes cell
-function NotesCell({ notes, onSave }) {
-  const [editing, setEditing] = useState(false)
-  const [value, setValue] = useState(notes || '')
-  const inputRef = useRef(null)
-
-  useEffect(() => {
-    if (editing) inputRef.current?.focus()
-  }, [editing])
-
-  const commit = () => { setEditing(false); onSave(value) }
-
-  if (!editing) {
-    return (
-      <span
-        onClick={() => setEditing(true)}
-        className="block text-xs cursor-text"
-        title="Click to edit"
-      >
-        {value
-          ? <span className="text-slate-400">{value}</span>
-          : <span className="text-slate-700 italic">Add note...</span>
-        }
-      </span>
-    )
-  }
-
-  return (
-    <input
-      ref={inputRef}
-      type="text"
-      value={value}
-      onChange={e => setValue(e.target.value)}
-      onBlur={commit}
-      onKeyDown={e => { if (e.key === 'Enter') commit() }}
-      placeholder="e.g. recruiter name, interview date, follow up needed"
-      className="w-full bg-transparent text-slate-300 text-xs focus:outline-none border-b border-slate-600 pb-0.5"
-    />
-  )
 }
 
 // Slide-out detail panel
@@ -157,18 +135,15 @@ function DetailPanel({ app, onClose }) {
 
   return (
     <>
-      {/* Backdrop */}
       <div
         className="fixed inset-0 z-40 bg-slate-900/70 backdrop-blur-sm transition-opacity duration-300"
         style={{ opacity: visible ? 1 : 0 }}
         onClick={handleClose}
       />
-      {/* Panel */}
       <div
         className="fixed right-0 top-0 bottom-0 z-50 w-full sm:w-[42%] min-w-[320px] overflow-y-auto shadow-2xl border-l border-slate-800/60 transition-transform duration-300 ease-out"
         style={{ background: '#080d1a', transform: visible ? 'translateX(0)' : 'translateX(100%)' }}
       >
-        {/* Sticky header */}
         <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-4 border-b border-slate-800/60 backdrop-blur-sm" style={{ background: 'rgba(8,13,26,0.95)' }}>
           <div className="min-w-0">
             <div className="font-heading font-semibold text-slate-100 truncate">{app.company}</div>
@@ -187,7 +162,6 @@ function DetailPanel({ app, onClose }) {
             </button>
           </div>
         </div>
-        {/* Scrollable content */}
         <div className="px-5 py-6">
           {renderResult()}
         </div>
@@ -196,40 +170,213 @@ function DetailPanel({ app, onClose }) {
   )
 }
 
-const TrashIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 16 16">
-    <path d="M2 4h12M5 4V2.5a.5.5 0 01.5-.5h5a.5.5 0 01.5.5V4M6 7v5M10 7v5M3 4l.8 9.5a.5.5 0 00.5.5h7.4a.5.5 0 00.5-.5L13 4"
-      stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-)
+// Click-to-edit notes cell
+function NotesCell({ notes, onSave }) {
+  const [editing, setEditing] = useState(false)
+  const [value, setValue] = useState(notes || '')
+  const inputRef = useRef(null)
 
-const EyeIcon = () => (
-  <svg className="w-3 h-3" fill="none" viewBox="0 0 12 12">
-    <path d="M1 6s2-4 5-4 5 4 5 4-2 4-5 4-5-4-5-4z" stroke="currentColor" strokeWidth="1.2"/>
-    <circle cx="6" cy="6" r="1.5" stroke="currentColor" strokeWidth="1.2"/>
-  </svg>
-)
+  useEffect(() => { setValue(notes || '') }, [notes])
+  useEffect(() => { if (editing) inputRef.current?.focus() }, [editing])
+
+  const commit = () => { setEditing(false); onSave(value) }
+
+  if (!editing) {
+    return (
+      <span onClick={() => setEditing(true)} className="block text-xs cursor-text" title="Click to edit">
+        {value
+          ? <span className="text-slate-400">{value}</span>
+          : <span className="text-slate-700 italic">Add note...</span>
+        }
+      </span>
+    )
+  }
+
+  return (
+    <input
+      ref={inputRef}
+      type="text"
+      value={value}
+      onChange={e => setValue(e.target.value)}
+      onBlur={commit}
+      onKeyDown={e => { if (e.key === 'Enter') commit() }}
+      placeholder="e.g. recruiter name, follow up needed"
+      className="w-full bg-transparent text-slate-300 text-xs focus:outline-none border-b border-slate-600 pb-0.5"
+    />
+  )
+}
+
+function ScoreBadge({ score }) {
+  if (score == null) return <span className="text-slate-600 text-xs">—</span>
+  return (
+    <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold border ${scoreBadgeClass(score)}`}>
+      {score}
+    </span>
+  )
+}
+
+function TrendArrow({ trend }) {
+  if (!trend) return null
+  return trend === 'up'
+    ? <span className="text-emerald-400 text-xs leading-none" title="Score improved">↑</span>
+    : <span className="text-red-400 text-xs leading-none" title="Score dropped">↓</span>
+}
+
+// Expanded run timeline row
+function RunRow({ run, onView }) {
+  const modeMeta = MODE_META[run.mode] || { label: run.mode, style: 'text-slate-400 bg-slate-800/40 border-slate-700/40' }
+  return (
+    <div className="flex items-center gap-3 py-2.5 px-4 hover:bg-slate-800/30 transition-colors group/run">
+      <div className="w-1.5 h-1.5 rounded-full bg-slate-700 shrink-0" />
+      <span className={`text-xs px-1.5 py-0.5 rounded border shrink-0 ${modeMeta.style}`}>{modeMeta.label}</span>
+      <span className="text-slate-500 text-xs shrink-0">{run.date}</span>
+      {run.fitScore != null && (
+        <span className={`text-xs px-1.5 py-0.5 rounded border font-medium shrink-0 ${scoreBadgeClass(run.fitScore)}`}>
+          {run.fitScore}
+        </span>
+      )}
+      <div className="flex-1" />
+      {run.full_result && (
+        <button
+          onClick={() => onView(run)}
+          className="opacity-0 group-hover/run:opacity-100 flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800/70 border border-slate-700/50 hover:border-slate-600/60 text-slate-400 hover:text-slate-200 text-xs transition-all"
+        >
+          <svg className="w-3 h-3" fill="none" viewBox="0 0 12 12">
+            <path d="M1 6s2-4 5-4 5 4 5 4-2 4-5 4-5-4-5-4z" stroke="currentColor" strokeWidth="1.2"/>
+            <circle cx="6" cy="6" r="1.5" stroke="currentColor" strokeWidth="1.2"/>
+          </svg>
+          View
+        </button>
+      )}
+    </div>
+  )
+}
+
+// Grouped company+role row
+function GroupRow({ group, onUpdateGroup, onDeleteGroup, onViewRun }) {
+  const [expanded, setExpanded] = useState(false)
+
+  return (
+    <div className="rounded-xl border border-slate-800/60 overflow-hidden">
+      {/* Main row */}
+      <div className="flex items-center gap-3 px-4 py-3.5 bg-navy-800/40 hover:bg-navy-800/60 transition-colors group">
+        {/* Expand arrow */}
+        <button
+          onClick={() => setExpanded(v => !v)}
+          className="shrink-0 w-5 h-5 flex items-center justify-center text-slate-600 hover:text-slate-400 transition-colors"
+          aria-label={expanded ? 'Collapse' : 'Expand'}
+        >
+          <svg
+            className={`w-3 h-3 transition-transform duration-200 ${expanded ? 'rotate-90' : ''}`}
+            fill="none" viewBox="0 0 10 10"
+          >
+            <path d="M3 2l4 3-4 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
+
+        {/* Company + role — clickable to expand */}
+        <button
+          onClick={() => setExpanded(v => !v)}
+          className="flex-1 min-w-0 text-left"
+        >
+          <div className="font-medium text-slate-200 text-sm truncate">{group.company}</div>
+          <div className="text-slate-500 text-xs truncate mt-0.5">{group.role}</div>
+        </button>
+
+        {/* Score + trend */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <ScoreBadge score={group.latestFitScore} />
+          <TrendArrow trend={group.scoreTrend} />
+        </div>
+
+        {/* Run count badge */}
+        <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-slate-800/60 border border-slate-700/50 text-slate-500">
+          {group.runCount} {group.runCount === 1 ? 'run' : 'runs'}
+        </span>
+
+        {/* Status dropdown */}
+        <select
+          value={STATUSES.includes(group.status) ? group.status : 'Researching'}
+          onChange={e => onUpdateGroup(group.key, { status: e.target.value })}
+          onClick={e => e.stopPropagation()}
+          className={`hidden sm:block shrink-0 text-xs px-2 py-1 rounded-lg border-0 cursor-pointer focus:outline-none focus:ring-1 focus:ring-slate-700 ${STATUS_STYLES[group.status] || STATUS_STYLES['Researching']}`}
+        >
+          {STATUSES.map(s => <option key={s} value={s} className="bg-slate-900 text-slate-200">{s}</option>)}
+        </select>
+
+        {/* Last date */}
+        <span className="hidden sm:block shrink-0 text-slate-600 text-xs whitespace-nowrap">{group.lastDate}</span>
+
+        {/* Delete group */}
+        <button
+          onClick={e => { e.stopPropagation(); onDeleteGroup(group.key) }}
+          className="shrink-0 text-slate-700 hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100"
+          aria-label="Delete all runs"
+        >
+          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 16 16">
+            <path d="M2 4h12M5 4V2.5a.5.5 0 01.5-.5h5a.5.5 0 01.5.5V4M6 7v5M10 7v5M3 4l.8 9.5a.5.5 0 00.5.5h7.4a.5.5 0 00.5-.5L13 4"
+              stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      {/* Expanded: notes + run timeline */}
+      {expanded && (
+        <div className="border-t border-slate-800/50">
+          {/* Notes row */}
+          <div className="px-4 py-2.5 bg-slate-900/40 border-b border-slate-800/30 flex items-center gap-3">
+            <span className="text-xs text-slate-600 shrink-0">Notes</span>
+            <NotesCell notes={group.notes} onSave={val => onUpdateGroup(group.key, { notes: val })} />
+          </div>
+
+          {/* Mobile status */}
+          <div className="sm:hidden px-4 py-2.5 bg-slate-900/40 border-b border-slate-800/30 flex items-center gap-3">
+            <span className="text-xs text-slate-600 shrink-0">Status</span>
+            <select
+              value={STATUSES.includes(group.status) ? group.status : 'Researching'}
+              onChange={e => onUpdateGroup(group.key, { status: e.target.value })}
+              className={`text-xs px-2 py-1 rounded-lg border-0 cursor-pointer focus:outline-none ${STATUS_STYLES[group.status] || STATUS_STYLES['Researching']}`}
+            >
+              {STATUSES.map(s => <option key={s} value={s} className="bg-slate-900 text-slate-200">{s}</option>)}
+            </select>
+          </div>
+
+          {/* Timeline */}
+          <div className="pl-8 border-l-2 border-slate-800/60 ml-4 my-2 divide-y divide-slate-800/30">
+            {group.runs.map(run => (
+              <RunRow key={run.id} run={run} onView={onViewRun} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
 
 export default function Tracker() {
   const [apps, setApps] = useState(load)
-  const [panelApp, setPanelApp] = useState(null)
+  const [panelRun, setPanelRun] = useState(null)
 
-  const update = useCallback((id, changes) => {
+  const updateGroup = useCallback((key, changes) => {
     setApps(prev => {
-      const next = prev.map(a => a.id === id ? { ...a, ...changes } : a)
+      const next = prev.map(a =>
+        groupKey(a) === key ? { ...a, ...changes } : a
+      )
       persist(next)
       return next
     })
   }, [])
 
-  const remove = useCallback((id) => {
+  const deleteGroup = useCallback((key) => {
     setApps(prev => {
-      const next = prev.filter(a => a.id !== id)
+      const next = prev.filter(a => groupKey(a) !== key)
       persist(next)
       return next
     })
-    if (panelApp?.id === id) setPanelApp(null)
-  }, [panelApp])
+    setPanelRun(r => (r && groupKey(r) === key ? null : r))
+  }, [])
+
+  const groups = groupByRole(apps)
 
   if (apps.length === 0) {
     return (
@@ -255,7 +402,9 @@ export default function Tracker() {
       <div className="flex items-center justify-between">
         <div className="flex items-baseline gap-3">
           <h3 className="font-heading font-semibold text-slate-200">Applications</h3>
-          <span className="text-xs text-slate-600">{apps.length} tracked</span>
+          <span className="text-xs text-slate-600">
+            {groups.length} {groups.length === 1 ? 'role' : 'roles'}, {apps.length} {apps.length === 1 ? 'run' : 'runs'}
+          </span>
         </div>
         <button
           onClick={() => exportCSV(apps)}
@@ -268,126 +417,32 @@ export default function Tracker() {
         </button>
       </div>
 
-      {/* Desktop table */}
-      <div className="hidden sm:block rounded-xl border border-slate-800/60 overflow-hidden">
-        <table className="w-full text-sm table-fixed">
-          <thead>
-            <tr className="border-b border-slate-800/60 bg-navy-800/70">
-              <th className="text-left px-4 py-2.5 text-xs text-slate-500 uppercase tracking-wider font-medium w-[18%]">Company</th>
-              <th className="text-left px-4 py-2.5 text-xs text-slate-500 uppercase tracking-wider font-medium w-[16%]">Role</th>
-              <th className="text-left px-4 py-2.5 text-xs text-slate-500 uppercase tracking-wider font-medium w-[9%]">Mode</th>
-              <th className="text-left px-4 py-2.5 text-xs text-slate-500 uppercase tracking-wider font-medium w-[9%]">Fit</th>
-              <th className="text-left px-4 py-2.5 text-xs text-slate-500 uppercase tracking-wider font-medium w-[9%]">Date</th>
-              <th className="text-left px-4 py-2.5 text-xs text-slate-500 uppercase tracking-wider font-medium w-[16%]">Status</th>
-              <th className="text-left px-4 py-2.5 text-xs text-slate-500 uppercase tracking-wider font-medium">Notes</th>
-              <th className="px-4 py-2.5 w-[12%]" />
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-800/40">
-            {apps.map((app) => {
-              const modeMeta = MODE_META[app.mode] || { label: app.mode, style: 'text-slate-400 bg-slate-800/40 border-slate-700/40' }
-              return (
-                <tr key={app.id} className="bg-navy-800/30 hover:bg-navy-800/50 transition-colors group">
-                  <td className="px-4 py-3 min-w-0">
-                    <div className="font-medium text-slate-200 truncate text-sm" title={app.company}>{app.company}</div>
-                  </td>
-                  <td className="px-4 py-3 min-w-0">
-                    <div className="text-slate-400 text-xs truncate" title={app.role}>{app.role}</div>
-                  </td>
-                  <td className="px-4 py-3">
-                    <span className={`text-xs px-1.5 py-0.5 rounded border whitespace-nowrap ${modeMeta.style}`}>{modeMeta.label}</span>
-                  </td>
-                  <td className="px-4 py-3">
-                    <ScoreBadge score={app.fitScore} previous={app.previousFitScore} />
-                  </td>
-                  <td className="px-4 py-3 text-slate-500 text-xs whitespace-nowrap">{app.date}</td>
-                  <td className="px-4 py-3">
-                    <select
-                      value={STATUSES.includes(app.status) ? app.status : 'Researching'}
-                      onChange={e => update(app.id, { status: e.target.value })}
-                      className={`text-xs px-2 py-1 rounded-lg border-0 cursor-pointer focus:outline-none focus:ring-1 focus:ring-slate-700 ${STATUS_STYLES[app.status] || STATUS_STYLES['Researching']}`}
-                    >
-                      {STATUSES.map(s => <option key={s} value={s} className="bg-slate-900 text-slate-200">{s}</option>)}
-                    </select>
-                  </td>
-                  <td className="px-4 py-3 min-w-0">
-                    <NotesCell notes={app.notes} onSave={val => update(app.id, { notes: val })} />
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-2 justify-end opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button
-                        onClick={() => setPanelApp(app)}
-                        className="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800/70 border border-slate-700/50 hover:border-slate-600/60 text-slate-400 hover:text-slate-200 text-xs transition-colors whitespace-nowrap"
-                      >
-                        <EyeIcon />
-                        View
-                      </button>
-                      <button
-                        onClick={() => remove(app.id)}
-                        className="text-slate-600 hover:text-red-400 transition-colors"
-                        aria-label="Delete"
-                      >
-                        <TrashIcon />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
+      {/* Column headers (desktop) */}
+      <div className="hidden sm:grid grid-cols-[2rem_1fr_5rem_5rem_10rem_6rem_2rem] gap-3 px-4 text-xs text-slate-600 uppercase tracking-wider">
+        <div />
+        <div>Role</div>
+        <div>Fit</div>
+        <div>Runs</div>
+        <div>Status</div>
+        <div>Updated</div>
+        <div />
       </div>
 
-      {/* Mobile cards */}
-      <div className="sm:hidden space-y-2">
-        {apps.map((app) => {
-          const modeMeta = MODE_META[app.mode] || { label: app.mode, style: 'text-slate-400 bg-slate-800/40 border-slate-700/40' }
-          return (
-            <div key={app.id} className="p-4 rounded-xl bg-navy-800/60 border border-slate-800/60 space-y-3">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="text-slate-200 font-medium text-sm truncate">{app.company}</div>
-                  <div className="text-slate-400 text-xs mt-0.5 truncate">{app.role}</div>
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className={`text-xs px-1.5 py-0.5 rounded border ${modeMeta.style}`}>{modeMeta.label}</span>
-                  <ScoreBadge score={app.fitScore} previous={app.previousFitScore} />
-                </div>
-              </div>
-              <div className="flex items-center gap-3 flex-wrap">
-                <select
-                  value={STATUSES.includes(app.status) ? app.status : 'Researching'}
-                  onChange={e => update(app.id, { status: e.target.value })}
-                  className={`text-xs px-2 py-1 rounded-lg border-0 cursor-pointer focus:outline-none ${STATUS_STYLES[app.status] || STATUS_STYLES['Researching']}`}
-                >
-                  {STATUSES.map(s => <option key={s} value={s} className="bg-slate-900 text-slate-200">{s}</option>)}
-                </select>
-                <span className="text-slate-600 text-xs">{app.date}</span>
-              </div>
-              <NotesCell notes={app.notes} onSave={val => update(app.id, { notes: val })} />
-              <div className="flex items-center gap-2 pt-1 border-t border-slate-800/40">
-                <button
-                  onClick={() => setPanelApp(app)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/50 text-slate-400 hover:text-slate-200 text-xs transition-colors"
-                >
-                  <EyeIcon />
-                  View Details
-                </button>
-                <button
-                  onClick={() => remove(app.id)}
-                  className="text-slate-600 hover:text-red-400 transition-colors ml-auto"
-                  aria-label="Delete"
-                >
-                  <TrashIcon />
-                </button>
-              </div>
-            </div>
-          )
-        })}
+      {/* Grouped rows */}
+      <div className="space-y-2">
+        {groups.map(group => (
+          <GroupRow
+            key={group.key}
+            group={group}
+            onUpdateGroup={updateGroup}
+            onDeleteGroup={deleteGroup}
+            onViewRun={setPanelRun}
+          />
+        ))}
       </div>
 
       {/* Detail panel */}
-      {panelApp && <DetailPanel app={panelApp} onClose={() => setPanelApp(null)} />}
+      {panelRun && <DetailPanel app={panelRun} onClose={() => setPanelRun(null)} />}
 
     </div>
   )

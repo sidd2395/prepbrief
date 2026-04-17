@@ -58,6 +58,8 @@ export default function App() {
   const [fitScoreResult, setFitScoreResult] = useState(null)   // { data, timestamp }
   const [tailorResult, setTailorResult] = useState(null)        // { data, timestamp }
   const [briefResult, setBriefResult] = useState(null)          // { data, timestamp, companyName, role }
+  const [sharedContext, setSharedContext] = useState(null)
+  const [formKey, setFormKey] = useState(0)
   const [loading, setLoading] = useState(false)
   const [loadingStage, setLoadingStage] = useState('')
   const [error, setError] = useState(null)
@@ -84,6 +86,11 @@ export default function App() {
     else if (mode === 'tailor') setTailorResult(null)
     else if (mode === 'brief') setBriefResult(null)
     setError(null)
+    // Clear all role-specific persisted fields and remount the form
+    ;['prepbrief_jd', 'prepbrief_jd_input_type', 'prepbrief_company',
+      'prepbrief_job_title', 'prepbrief_company_location', 'prepbrief_company_url',
+    ].forEach(k => localStorage.removeItem(k))
+    setFormKey(n => n + 1)
   }
 
   function saveApplication(currentMode, formData, result) {
@@ -156,6 +163,7 @@ export default function App() {
         response = await axios.post(`${API_BASE}/api/v1/tailor-resume`, buildForm({
           job_description: formData.jobDescription,
           resume_text: formData.resumeText || null,
+          shared_context: sharedContext ? JSON.stringify(sharedContext) : null,
         }))
       } else if (mode === 'brief') {
         setLoadingStage('researching')
@@ -168,6 +176,7 @@ export default function App() {
           company_location: formData.companyLocation,
           company_url: formData.companyUrl,
           resume_text: formData.resumeText || null,
+          shared_context: sharedContext ? JSON.stringify(sharedContext) : null,
         }))
         clearTimeout(stageTimerRef.current)
       }
@@ -175,6 +184,13 @@ export default function App() {
       const timestamp = new Date()
       if (mode === 'fit') {
         setFitScoreResult({ data: response.data, timestamp })
+        setSharedContext({
+          key_strengths: response.data.top_reasons || [],
+          key_gaps: (response.data.gaps || []).map(g => g.gap),
+          years_experience: null,
+          seniority_level: response.data.verdict || '',
+          industry_background: '',
+        })
       } else if (mode === 'tailor') {
         setTailorResult({ data: response.data, timestamp })
       } else if (mode === 'brief') {
@@ -250,7 +266,8 @@ export default function App() {
         </header>
 
         <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-          <div className="mb-12 sm:mb-16 relative">
+          <div className="mb-16 sm:mb-24 relative">
+            <div className="hero-dots absolute inset-0 pointer-events-none" aria-hidden="true" />
             <div
               className="absolute inset-0 pointer-events-none"
               style={{ background: 'radial-gradient(ellipse 55% 60% at 5% 45%, rgba(245,158,11,0.12), transparent)', zIndex: 0 }}
@@ -310,6 +327,7 @@ export default function App() {
             <>
               <div className="mt-8">
                 <InputForm
+                  key={formKey}
                   mode={mode}
                   onSubmit={handleSubmit}
                   loading={loading}

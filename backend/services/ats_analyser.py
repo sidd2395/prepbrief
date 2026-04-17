@@ -105,6 +105,12 @@ Scoring calibration - apply these rules strictly:
 - Hard-penalise missing mandatory qualifications. If the job description lists something as required and the resume lacks it, apply a meaningful score deduction.
 - Scores below 50 should be common for weak matches. Do not cluster scores in the 55-70 range to soften the assessment - use the full scale.
 
+Scoring anchors for calibration:
+- A candidate with 80% of required skills, relevant industry experience, and matching seniority level = 75-85
+- A candidate with 60% of required skills, adjacent industry experience, and one level below seniority = 50-65
+- A candidate with 40% of required skills, unrelated industry, and significant seniority gap = 25-40
+Apply these anchors consistently. Scores for the same resume and JD should not vary by more than 5 points across runs.
+
 gaps: exactly 3 objects, each with gap (specific and honest), gap_type (one of missing_experience, keyword_mismatch, seniority_signal), and coaching_tip (2 sentences max referencing exact resume section and JD requirement — never generic).
 
 Be honest and specific. Generic praise is not useful.
@@ -212,6 +218,7 @@ def analyse_fit(job_description: str, resume_text: Optional[str]) -> dict:
             response = client.messages.create(
                 model="claude-sonnet-4-6",
                 max_tokens=1024,
+                temperature=0.3,
                 messages=[{"role": "user", "content": prompt}],
             )
             data = _extract_json(response.content[0].text)
@@ -234,10 +241,14 @@ def analyse_fit(job_description: str, resume_text: Optional[str]) -> dict:
     raise RuntimeError(f"Fit score failed after 3 attempts: {last_error}")
 
 
-def analyse_ats(job_description: str, resume_text: Optional[str]) -> dict:
+def analyse_ats(job_description: str, resume_text: Optional[str], shared_context: Optional[dict] = None) -> dict:
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
     resume = get_resume(resume_text)
     prompt = ATS_PROMPT.format(job_description=job_description, resume=resume)
+
+    if shared_context and shared_context.get("key_gaps"):
+        gaps_str = ", ".join(shared_context["key_gaps"])
+        prompt += f"\n\nFor consistency, the fit analysis identified these key gaps: {gaps_str}. Prioritise keyword swaps that address these gaps specifically."
 
     logger.info("Starting ATS analysis")
     last_error = None

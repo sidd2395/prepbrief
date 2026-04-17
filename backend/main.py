@@ -1,4 +1,5 @@
 import io
+import json
 import logging
 import os
 from typing import Optional
@@ -185,6 +186,7 @@ def tailor_resume_endpoint(
     resume_file: Optional[UploadFile] = File(None),
     jd_image: Optional[UploadFile] = File(None),
     jd_file: Optional[UploadFile] = File(None),
+    shared_context: Optional[str] = Form(None),
 ):
     logger.info("POST /api/v1/tailor-resume")
     job_description = _resolve_jd(job_description, jd_image, jd_file)
@@ -194,8 +196,14 @@ def tailor_resume_endpoint(
             detail={"code": "VALIDATION_ERROR", "message": "job_description: ensure this value has at least 50 characters"},
         )
     resolved_resume = _extract_file_text(resume_file) if resume_file and resume_file.filename else resume_text
+    parsed_context = None
+    if shared_context:
+        try:
+            parsed_context = json.loads(shared_context)
+        except (json.JSONDecodeError, ValueError):
+            pass
     try:
-        result = analyse_ats(job_description, resolved_resume)
+        result = analyse_ats(job_description, resolved_resume, parsed_context)
         return result
     except RuntimeError as exc:
         logger.error("tailor-resume failed: %s", exc, exc_info=True)
@@ -223,6 +231,7 @@ def generate_brief_endpoint(
     resume_file: Optional[UploadFile] = File(None),
     jd_image: Optional[UploadFile] = File(None),
     jd_file: Optional[UploadFile] = File(None),
+    shared_context: Optional[str] = Form(None),
 ):
     logger.info("POST /api/v1/generate-brief for company: %s", company_name)
     job_description = _resolve_jd(job_description, jd_image, jd_file)
@@ -232,6 +241,12 @@ def generate_brief_endpoint(
             detail={"code": "VALIDATION_ERROR", "message": "job_description: ensure this value has at least 50 characters"},
         )
     resolved_resume = _extract_file_text(resume_file) if resume_file and resume_file.filename else resume_text
+    parsed_context = None
+    if shared_context:
+        try:
+            parsed_context = json.loads(shared_context)
+        except (json.JSONDecodeError, ValueError):
+            pass
     try:
         company_research = research_company(company_name, company_location, company_url)
         result = generate_brief(
@@ -241,6 +256,7 @@ def generate_brief_endpoint(
             company_url,
             resolved_resume,
             company_research,
+            parsed_context,
         )
         return result
     except RuntimeError as exc:

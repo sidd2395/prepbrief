@@ -22,9 +22,18 @@ class FitScoreResponse(BaseModel):
     recommendation: str
 
 
+class SharedContext(BaseModel):
+    key_strengths: List[str] = []
+    key_gaps: List[str] = []
+    years_experience: Optional[float] = None
+    seniority_level: Optional[str] = None
+    industry_background: Optional[str] = None
+
+
 class TailorResumeRequest(BaseModel):
     job_description: str = Field(..., min_length=50, max_length=10000)
     resume_text: Optional[str] = Field(None, max_length=10000)
+    shared_context: Optional[SharedContext] = None
 
 
 class Swap(BaseModel):
@@ -59,6 +68,7 @@ class GenerateBriefRequest(BaseModel):
     company_location: str = Field(..., min_length=1, max_length=200)
     company_url: str = Field(..., min_length=1, max_length=500)
     resume_text: Optional[str] = Field(None, max_length=10000)
+    shared_context: Optional[SharedContext] = None
 
 
 class CompanyContext(BaseModel):

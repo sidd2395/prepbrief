@@ -34,10 +34,10 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
 
   const [form, setForm] = useState({
     jobDescription: localStorage.getItem('prepbrief_jd') || demoJD,
-    companyName: DEMO_COMPANY.companyName,
-    companyLocation: DEMO_COMPANY.companyLocation,
-    companyUrl: DEMO_COMPANY.companyUrl,
-    roleTitle: '',
+    companyName: localStorage.getItem('prepbrief_company') || DEMO_COMPANY.companyName,
+    companyLocation: localStorage.getItem('prepbrief_company_location') || DEMO_COMPANY.companyLocation,
+    companyUrl: localStorage.getItem('prepbrief_company_url') || DEMO_COMPANY.companyUrl,
+    roleTitle: localStorage.getItem('prepbrief_job_title') || '',
   })
   const [errors, setErrors] = useState({})
   const [savedFileName] = useState(() => localStorage.getItem('prepbrief_resume_filename') || null)
@@ -50,19 +50,15 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
     companyUrl:      useRef(null),
   }
 
-  useEffect(() => {
-    if (mode === 'brief') {
-      setForm((prev) => ({
-        ...prev,
-        companyName: prev.companyName || DEMO_COMPANY.companyName,
-        companyLocation: prev.companyLocation || DEMO_COMPANY.companyLocation,
-        companyUrl: prev.companyUrl || DEMO_COMPANY.companyUrl,
-      }))
-    }
-  }, [mode])
-
   const clearFieldError = (key) =>
     setErrors((prev) => { const next = { ...prev }; delete next[key]; return next })
+
+  const LS_FIELD_KEYS = {
+    companyName: 'prepbrief_company',
+    companyLocation: 'prepbrief_company_location',
+    companyUrl: 'prepbrief_company_url',
+    roleTitle: 'prepbrief_job_title',
+  }
 
   const set = (key) => (e) => {
     const value = e.target.value
@@ -73,6 +69,7 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
       localStorage.setItem('prepbrief_jd', value)
       setForm((prev) => ({ ...prev, [key]: value }))
     } else {
+      if (LS_FIELD_KEYS[key]) localStorage.setItem(LS_FIELD_KEYS[key], value)
       setForm((prev) => ({ ...prev, [key]: value }))
     }
     if (errors[key]) clearFieldError(key)

@@ -12,7 +12,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
   return (
     <div className="flex items-stretch gap-2">
       {/* Step tabs */}
-      <div className="flex items-stretch flex-1 p-1.5 bg-navy-800/70 rounded-2xl border border-slate-800/50">
+      <div className="flex items-stretch flex-1 p-2 bg-slate-950/80 rounded-2xl border border-slate-700/50 shadow-xl shadow-black/30">
         {STEPS.map((mode, index) => {
           const isActive = activeMode === mode.id
           const isPast = index < activeIndex
@@ -24,8 +24,8 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                 className={`
                   flex-1 min-w-0 relative px-3 sm:px-5 py-3.5 sm:py-4 rounded-xl text-left transition-all duration-300 group overflow-hidden
                   ${isActive
-                    ? 'bg-slate-900/90 border border-amber-500/25 shadow-lg shadow-amber-500/8'
-                    : 'border border-transparent hover:bg-slate-800/50 hover:border-slate-700/40'}
+                    ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-amber-500/40 shadow-lg shadow-amber-500/15'
+                    : 'border border-transparent hover:bg-slate-800/50 hover:border-slate-700/50'}
                 `}
               >
                 {/* Active amber accent bar at bottom */}
@@ -48,7 +48,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                     <span className="sm:hidden">{mode.shortLabel}</span>
                   </span>
                 </div>
-                <p className={`hidden sm:block text-xs pl-9 transition-colors duration-300 ${isActive ? 'text-slate-500' : 'text-slate-700'}`}>
+                <p className={`hidden sm:block text-xs pl-9 transition-colors duration-300 ${isActive ? 'text-slate-400' : 'text-slate-600'}`}>
                   {mode.description}
                 </p>
               </button>
@@ -57,7 +57,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                 <div className="shrink-0 px-1 flex items-center">
                   <svg
                     width="10" height="10" viewBox="0 0 10 10" fill="none"
-                    className={`transition-colors duration-300 ${index < activeIndex ? 'text-slate-500' : 'text-slate-700'}`}
+                    className={`transition-colors duration-300 ${index < activeIndex ? 'text-slate-500' : 'text-slate-600'}`}
                   >
                     <path d="M2 2l5 3-5 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
@@ -69,14 +69,14 @@ export default function ModeSelector({ activeMode, onModeChange }) {
       </div>
 
       {/* Tracker tab — separated */}
-      <div className="p-1.5 bg-navy-800/70 rounded-2xl border border-slate-800/50">
+      <div className="p-2 bg-slate-950/80 rounded-2xl border border-slate-700/50 shadow-xl shadow-black/30">
         <button
           onClick={() => onModeChange(TRACKER.id)}
           className={`
             h-full px-3 sm:px-5 py-3.5 sm:py-4 rounded-xl text-left transition-all duration-300 group relative overflow-hidden
             ${activeMode === TRACKER.id
-              ? 'bg-slate-900/90 border border-amber-500/25 shadow-lg shadow-amber-500/8'
-              : 'border border-transparent hover:bg-slate-800/50 hover:border-slate-700/40'}
+              ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-amber-500/40 shadow-lg shadow-amber-500/15'
+              : 'border border-transparent hover:bg-slate-800/50 hover:border-slate-700/50'}
           `}
         >
           {activeMode === TRACKER.id && (
@@ -95,7 +95,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
               <span className="sm:hidden">{TRACKER.shortLabel}</span>
             </span>
           </div>
-          <p className={`hidden sm:block text-xs transition-colors duration-300 ${activeMode === TRACKER.id ? 'text-slate-500' : 'text-slate-700'}`}>
+          <p className={`hidden sm:block text-xs transition-colors duration-300 ${activeMode === TRACKER.id ? 'text-slate-400' : 'text-slate-600'}`}>
             {TRACKER.description}
           </p>
         </button>

@@ -6,9 +6,9 @@ function scoreConfig(score) {
       color: 'text-emerald-400',
       stroke: '#34d399',
       ring: 'border-emerald-500/30',
-      glow: 'from-emerald-500/10 to-transparent',
-      badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
-      bar: 'bg-emerald-500',
+      glow: 'from-emerald-500/12 to-transparent',
+      glowRgb: '52,211,153',
+      badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
     }
   }
   if (score >= 40) {
@@ -16,19 +16,25 @@ function scoreConfig(score) {
       color: 'text-amber-400',
       stroke: '#f59e0b',
       ring: 'border-amber-500/30',
-      glow: 'from-amber-500/10 to-transparent',
-      badge: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
-      bar: 'bg-amber-500',
+      glow: 'from-amber-500/12 to-transparent',
+      glowRgb: '245,158,11',
+      badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
     }
   }
   return {
-    color: 'text-red-400',
-    stroke: '#f87171',
-    ring: 'border-red-500/30',
-    glow: 'from-red-500/10 to-transparent',
-    badge: 'bg-red-500/15 text-red-400 border-red-500/30',
-    bar: 'bg-red-500',
+    color: 'text-rose-400',
+    stroke: '#fb7185',
+    ring: 'border-rose-500/30',
+    glow: 'from-rose-500/12 to-transparent',
+    glowRgb: '251,113,133',
+    badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
   }
+}
+
+const GAP_TYPE_PILL = {
+  missing_experience: 'bg-rose-500/15 text-rose-300 border border-rose-500/25',
+  keyword_mismatch:   'bg-sky-500/15 text-sky-300 border border-sky-500/25',
+  seniority_signal:   'bg-violet-500/15 text-violet-300 border border-violet-500/25',
 }
 
 function CircularProgress({ score, cfg }) {
@@ -44,6 +50,15 @@ function CircularProgress({ score, cfg }) {
 
   return (
     <div className="relative flex items-center justify-center shrink-0" style={{ width: 180, height: 180 }}>
+      {/* Memorable visual: ambient pulsing glow behind the circle */}
+      <div
+        className="absolute inset-0 rounded-full animate-pulse-slow pointer-events-none"
+        style={{
+          background: `radial-gradient(circle at center, rgba(${cfg.glowRgb}, 0.18) 0%, transparent 65%)`,
+          filter: 'blur(18px)',
+          transform: 'scale(1.15)',
+        }}
+      />
       <svg width="180" height="180" className="-rotate-90" style={{ position: 'absolute' }}>
         <circle cx="90" cy="90" r={r} fill="none" stroke="#1e293b" strokeWidth="9" />
         <circle
@@ -61,7 +76,7 @@ function CircularProgress({ score, cfg }) {
         <span className={`font-heading font-bold leading-none ${cfg.color}`} style={{ fontSize: '3.2rem' }}>
           {score}
         </span>
-        <span className="text-slate-600 text-xs font-medium mt-0.5">/ 100</span>
+        <span className="text-slate-500 text-xs font-medium mt-0.5">/ 100</span>
       </div>
     </div>
   )
@@ -72,39 +87,42 @@ export default function FitScore({ data }) {
   const cfg = scoreConfig(fit_score)
 
   return (
-    <div className="space-y-4 animate-fade-in-up">
-      <p className="text-xs text-slate-600">Your overall match for this role based on your resume versus the job requirements.</p>
-      <div className={`rounded-2xl border ${cfg.ring} bg-gradient-to-br ${cfg.glow} p-6 sm:p-8`}>
-        <div className="flex flex-col sm:flex-row items-center gap-6">
+    <div className="space-y-6 animate-fade-in-up">
+      <p className="text-xs text-slate-500">Your overall match for this role based on your resume versus the job requirements.</p>
+
+      {/* Score hero card */}
+      <div className={`rounded-2xl border ${cfg.ring} bg-gradient-to-br ${cfg.glow} p-8 sm:p-10`}>
+        <div className="flex flex-col sm:flex-row items-center gap-8">
           <CircularProgress score={fit_score} cfg={cfg} />
-          <div className="flex flex-col items-center sm:items-start gap-2.5 flex-1">
-            <span className={`px-3 py-1 rounded-full text-xs font-semibold border uppercase tracking-widest ${cfg.badge}`}>
+          <div className="flex flex-col items-center sm:items-start gap-3 flex-1">
+            <span className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border uppercase tracking-widest ${cfg.badge}`}>
               {verdict}
             </span>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed text-center sm:text-left">
+            <p className="text-slate-200 text-base leading-relaxed text-center sm:text-left">
               {summary}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* Reasons + Gaps two-col */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div>
-          <h3 className="font-heading font-semibold text-slate-200 text-sm pl-4 border-l-2 border-amber-500/40 mb-1">
+          <h3 className="font-heading font-semibold text-slate-100 text-base pl-4 border-l-[3px] border-amber-500/50 mb-2">
             Why this score
           </h3>
-          <p className="text-xs text-slate-600 mb-3 pl-4">The specific reasons behind your score, both positive and negative.</p>
-          <div className="space-y-2">
+          <p className="text-xs text-slate-500 mb-4 pl-4">The specific reasons behind your score.</p>
+          <div className="space-y-3">
             {top_reasons.map((reason, i) => (
               <div
                 key={i}
-                className="flex gap-3 p-4 rounded-xl bg-navy-800/60 border border-slate-800/60 animate-fade-in-up"
+                className="flex gap-4 p-5 rounded-xl bg-gradient-to-br from-slate-800/50 to-slate-900/60 border border-slate-700/50 animate-fade-in-up"
                 style={{ animationDelay: `${i * 60}ms` }}
               >
-                <span className="text-amber-500 font-heading font-bold text-sm shrink-0 mt-0.5 w-4 text-center">
+                <span className="text-amber-500 font-heading font-bold text-sm shrink-0 mt-0.5 w-5 text-center">
                   {i + 1}
                 </span>
-                <p className="text-slate-300 text-sm leading-relaxed">{reason}</p>
+                <p className="text-slate-200 text-sm leading-relaxed">{reason}</p>
               </div>
             ))}
           </div>
@@ -112,27 +130,27 @@ export default function FitScore({ data }) {
 
         {gaps && gaps.length > 0 && (
           <div>
-            <h3 className="font-heading font-semibold text-slate-200 text-sm pl-4 border-l-2 border-amber-500/40 mb-1">
+            <h3 className="font-heading font-semibold text-slate-100 text-base pl-4 border-l-[3px] border-amber-500/50 mb-2">
               Gaps to address
             </h3>
-            <p className="text-xs text-slate-600 mb-3 pl-4">Skills or experience missing or not clearly shown in your resume. Each gap includes a tip.</p>
-            <div className="space-y-2">
+            <p className="text-xs text-slate-500 mb-4 pl-4">Missing or unclear experience, each with a coaching tip.</p>
+            <div className="space-y-3">
               {gaps.map((g, i) => (
                 <div
                   key={i}
-                  className="flex gap-3 p-4 rounded-xl bg-red-500/5 border border-red-500/15 animate-fade-in-up"
+                  className="p-5 rounded-xl bg-gradient-to-br from-rose-950/30 to-slate-900/60 border border-rose-500/20 animate-fade-in-up"
                   style={{ animationDelay: `${i * 60}ms` }}
                 >
-                  <span className="text-red-400/70 shrink-0 mt-0.5 text-xs">-</span>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap mb-1">
-                      <span className="text-sm text-slate-300 leading-relaxed">{g.gap}</span>
-                      <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800/80 border border-slate-700/50 text-slate-500 whitespace-nowrap">
+                  <div className="flex items-start gap-3 mb-2">
+                    <span className="text-rose-400/60 shrink-0 mt-1 text-xs leading-none">—</span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm text-slate-200 leading-relaxed mb-2">{g.gap}</p>
+                      <span className={`inline-block text-xs px-2 py-0.5 rounded-full font-medium ${GAP_TYPE_PILL[g.gap_type] || 'bg-slate-800 text-slate-400 border border-slate-700'}`}>
                         {g.gap_type.replace(/_/g, ' ')}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 leading-relaxed">{g.coaching_tip}</p>
                   </div>
+                  <p className="text-xs text-slate-400 leading-relaxed pl-4 border-l border-slate-700/60">{g.coaching_tip}</p>
                 </div>
               ))}
             </div>
@@ -140,13 +158,14 @@ export default function FitScore({ data }) {
         )}
       </div>
 
-      <div className="flex gap-3 p-4 rounded-xl bg-navy-800/50 border border-slate-700/50">
-        <svg className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16">
+      {/* Recommendation */}
+      <div className="flex gap-4 p-6 rounded-xl bg-gradient-to-br from-amber-500/8 to-slate-900/60 border border-amber-500/20">
+        <svg className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16">
           <path d="M8 2L8 10M8 13v.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
         </svg>
         <div>
-          <div className="text-xs uppercase tracking-widest text-slate-600 mb-1">Recommendation</div>
-          <p className="text-slate-200 text-sm leading-relaxed">{recommendation}</p>
+          <div className="text-xs uppercase tracking-widest text-amber-600/80 mb-1.5 font-medium">Recommendation</div>
+          <p className="text-slate-100 text-sm leading-relaxed">{recommendation}</p>
         </div>
       </div>
     </div>

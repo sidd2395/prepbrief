@@ -142,6 +142,7 @@ def generate_brief(
     company_url: str,
     resume_text: Optional[str],
     company_research: dict,
+    shared_context: Optional[dict] = None,
 ) -> dict:
     # Space out from the preceding web research API call to avoid per-minute rate limits
     time.sleep(2)
@@ -159,6 +160,11 @@ def generate_brief(
         job_description=job_description,
         resume=resume,
     )
+
+    if shared_context and (shared_context.get("key_strengths") or shared_context.get("key_gaps")):
+        strengths_str = ", ".join(shared_context.get("key_strengths", []))
+        gaps_str = ", ".join(shared_context.get("key_gaps", []))
+        prompt += f"\n\nFor consistency with the fit analysis, the candidate's key strengths are {strengths_str} and key gaps are {gaps_str}. Ensure interview questions and talking points reflect this assessment."
 
     logger.info("Generating brief for: %s", company_name)
     last_error = None
