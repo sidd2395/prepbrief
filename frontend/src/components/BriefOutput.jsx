@@ -32,18 +32,18 @@ const PRINT_STYLES = `
 
 function SectionHeading({ label, accent, subtext }) {
   return (
-    <div className="mb-3">
-      <h3 className={`font-heading font-semibold text-xs uppercase tracking-widest ${accent || 'text-slate-500'}`}>
+    <div className="mb-4">
+      <h3 className={`font-heading font-semibold text-sm pl-4 border-l-2 border-amber-500/40 ${accent || 'text-slate-200'}`}>
         {label}
       </h3>
-      {subtext && <p className="text-xs text-slate-600 mt-1">{subtext}</p>}
+      {subtext && <p className="text-xs text-slate-600 mt-1.5 pl-4">{subtext}</p>}
     </div>
   )
 }
 
 function Card({ children, className = '' }) {
   return (
-    <div className={`p-4 rounded-xl bg-navy-800/60 border border-slate-800/60 ${className}`}>
+    <div className={`p-5 rounded-xl bg-navy-800/60 border border-slate-800/60 ${className}`}>
       {children}
     </div>
   )
@@ -152,7 +152,7 @@ function InterviewQuestionCard({ question, rationale, talking_points, index, for
       {/* Interactive header — hidden during print */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="prepbrief-no-print w-full flex items-start gap-3 p-3.5 text-left hover:bg-slate-800/25 transition-colors group"
+        className="prepbrief-no-print w-full flex items-start gap-3 p-4 text-left hover:bg-slate-800/50 transition-colors group"
         aria-expanded={isOpen}
       >
         <span className="text-amber-500 font-heading font-semibold text-xs shrink-0 mt-0.5 w-6 text-center">
@@ -280,7 +280,7 @@ export default function BriefOutput({ data, companyName, role }) {
     <>
       <style>{PRINT_STYLES}</style>
 
-      <div id="prepbrief-print-root" className="space-y-7 animate-fade-in-up">
+      <div id="prepbrief-print-root" className="space-y-10 animate-fade-in-up">
 
         {/* Print-only header */}
         <div className="prepbrief-print-header hidden mb-6 pb-4" style={{ borderBottom: '2px solid #d1d5db' }}>
@@ -299,7 +299,7 @@ export default function BriefOutput({ data, companyName, role }) {
           <div
             key={section.id}
             className="animate-fade-in-up"
-            style={{ animationDelay: `${i * 80}ms` }}
+            style={{ animationDelay: `${i * 100}ms` }}
           >
             <SectionHeading label={section.heading} accent={section.accent} subtext={section.subtext} />
             {section.content}

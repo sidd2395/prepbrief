@@ -188,6 +188,13 @@ def generate_brief(
                 assert isinstance(q.get("talking_points"), list) and len(q["talking_points"]) >= 2
 
             return data
+        except anthropic.RateLimitError as exc:
+            last_error = exc
+            if attempt < 2:
+                logger.warning("Rate limit hit, waiting 60 seconds before retry")
+                time.sleep(60)
+            else:
+                logger.error("Rate limit hit on final attempt, giving up")
         except Exception as exc:
             last_error = exc
             logger.error("Brief generation attempt %d failed: %s", attempt + 1, exc)

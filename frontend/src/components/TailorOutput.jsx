@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 const CATEGORY_LABELS = {
   skills: 'Skills',
   tools: 'Tools',
@@ -8,7 +10,7 @@ const CATEGORY_LABELS = {
 function SwapCard({ swap, index }) {
   return (
     <div
-      className="rounded-xl bg-navy-800/60 border border-slate-800/60 overflow-hidden animate-fade-in-up"
+      className="rounded-xl bg-navy-800/60 border border-slate-800/60 overflow-hidden animate-fade-in-up transition-colors hover:border-slate-700/60"
       style={{ animationDelay: `${index * 40}ms` }}
     >
       <div className="flex items-stretch">
@@ -44,8 +46,61 @@ function SwapCard({ swap, index }) {
   )
 }
 
+function RewriteCard({ rewrite, index }) {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(rewrite.rewritten_bullet).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    })
+  }
+
+  return (
+    <div
+      className="rounded-xl bg-navy-800/60 border border-slate-800/60 overflow-hidden animate-fade-in-up"
+      style={{ animationDelay: `${index * 40}ms` }}
+    >
+      <div className="px-4 py-3 bg-slate-900/60 border-b border-slate-800/50">
+        <div className="text-xs text-slate-600 uppercase tracking-wider mb-1.5">Original</div>
+        <p className="text-slate-500 text-sm leading-relaxed line-through decoration-red-500/40 decoration-2">
+          {rewrite.original_bullet}
+        </p>
+      </div>
+      <div className="px-4 py-3 bg-amber-500/5 border-b border-amber-500/15">
+        <div className="text-xs text-amber-600/70 uppercase tracking-wider mb-1.5">Rewritten</div>
+        <p className="text-amber-200 text-sm leading-relaxed">{rewrite.rewritten_bullet}</p>
+      </div>
+      <div className="px-4 py-2.5 bg-slate-900/30 flex items-center justify-between gap-3">
+        <p className="text-slate-500 text-xs leading-relaxed">{rewrite.reason}</p>
+        <button
+          onClick={handleCopy}
+          className="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/70 border border-slate-700/50 hover:border-slate-600/60 text-slate-400 hover:text-slate-200 text-xs transition-colors"
+        >
+          {copied ? (
+            <>
+              <svg className="w-3 h-3 text-emerald-400" fill="none" viewBox="0 0 12 12">
+                <path d="M2 6l3 3 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span className="text-emerald-400">Copied</span>
+            </>
+          ) : (
+            <>
+              <svg className="w-3 h-3" fill="none" viewBox="0 0 12 12">
+                <rect x="4" y="4" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.2"/>
+                <path d="M8 4V2.5A.5.5 0 007.5 2h-5a.5.5 0 00-.5.5v5a.5.5 0 00.5.5H4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
+              </svg>
+              Copy
+            </>
+          )}
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export default function TailorOutput({ data }) {
-  const { swaps, important_note } = data
+  const { swaps, resume_rewrites = [], important_note } = data
 
   const categories = Object.entries(CATEGORY_LABELS).filter(
     ([key]) => swaps[key] && swaps[key].length > 0
@@ -57,7 +112,7 @@ export default function TailorOutput({ data }) {
     <div className="space-y-4 animate-fade-in-up">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-heading font-semibold text-slate-200">Language swaps</h3>
+          <h3 className="font-heading font-semibold text-slate-200 text-sm pl-4 border-l-2 border-amber-500/40">Language swaps</h3>
           <p className="text-xs text-slate-600 mt-1">Language changes that help your resume pass automated screening filters. Each swap only suggests rewording experience you already have.</p>
         </div>
         <span className="text-xs text-slate-500 bg-navy-800/60 px-3 py-1.5 rounded-full border border-slate-800/60 self-start">
@@ -77,6 +132,20 @@ export default function TailorOutput({ data }) {
           </div>
         ))}
       </div>
+
+      {resume_rewrites.length > 0 && (
+        <div className="space-y-3">
+          <div>
+            <h3 className="font-heading font-semibold text-slate-200 text-sm pl-4 border-l-2 border-amber-500/40">Suggested Bullet Rewrites</h3>
+            <p className="text-xs text-slate-600 mt-1">These are suggested rewrites for your strongest matching bullets. Review each one before using.</p>
+          </div>
+          <div className="space-y-2">
+            {resume_rewrites.map((rw, i) => (
+              <RewriteCard key={i} rewrite={rw} index={i} />
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="p-3.5 rounded-xl border border-slate-700/40 bg-slate-800/25 flex gap-3">
         <svg className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16">

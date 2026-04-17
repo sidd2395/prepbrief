@@ -17,9 +17,23 @@ function fieldBorder(hasError) {
     : 'border-slate-800/70 focus:border-amber-500/50 focus:ring-amber-500/20'
 }
 
+const JD_INPUT_TYPES = [
+  { id: 'text',  label: 'Paste Text' },
+  { id: 'image', label: 'Upload Image' },
+  { id: 'file',  label: 'Upload File' },
+]
+
 export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText, setResumeText, resumeFile, setResumeFile }) {
+  const [jdInputType, setJdInputType] = useState(
+    () => localStorage.getItem('prepbrief_jd_input_type') || 'text'
+  )
+  const [jdImage, setJdImage] = useState(null)
+  const [jdFile, setJdFile] = useState(null)
+  const jdImageRef = useRef(null)
+  const jdFileRef = useRef(null)
+
   const [form, setForm] = useState({
-    jobDescription: demoJD,
+    jobDescription: localStorage.getItem('prepbrief_jd') || demoJD,
     companyName: DEMO_COMPANY.companyName,
     companyLocation: DEMO_COMPANY.companyLocation,
     companyUrl: DEMO_COMPANY.companyUrl,
@@ -47,15 +61,51 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
     }
   }, [mode])
 
+  const clearFieldError = (key) =>
+    setErrors((prev) => { const next = { ...prev }; delete next[key]; return next })
+
   const set = (key) => (e) => {
     const value = e.target.value
     if (key === 'resumeText') {
       localStorage.setItem('prepbrief_resume', value)
       setResumeText(value)
+    } else if (key === 'jobDescription') {
+      localStorage.setItem('prepbrief_jd', value)
+      setForm((prev) => ({ ...prev, [key]: value }))
     } else {
       setForm((prev) => ({ ...prev, [key]: value }))
     }
-    if (errors[key]) setErrors((prev) => { const next = { ...prev }; delete next[key]; return next })
+    if (errors[key]) clearFieldError(key)
+  }
+
+  const handleJdInputType = (type) => {
+    setJdInputType(type)
+    localStorage.setItem('prepbrief_jd_input_type', type)
+    setJdImage(null)
+    setJdFile(null)
+    if (jdImageRef.current) jdImageRef.current.value = ''
+    if (jdFileRef.current) jdFileRef.current.value = ''
+    clearFieldError('jobDescription')
+  }
+
+  const handleJdImageFile = (file) => {
+    setJdImage(file)
+    clearFieldError('jobDescription')
+  }
+  const handleJdImageChange = (e) => { const f = e.target.files[0]; if (f) handleJdImageFile(f) }
+  const handleJdImageClear = () => {
+    setJdImage(null)
+    if (jdImageRef.current) jdImageRef.current.value = ''
+  }
+
+  const handleJdFileFile = (file) => {
+    setJdFile(file)
+    clearFieldError('jobDescription')
+  }
+  const handleJdFileChange = (e) => { const f = e.target.files[0]; if (f) handleJdFileFile(f) }
+  const handleJdFileClear = () => {
+    setJdFile(null)
+    if (jdFileRef.current) jdFileRef.current.value = ''
   }
 
   const handleFileChange = (e) => {
@@ -74,9 +124,16 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
   const validate = () => {
     const errs = {}
 
-    if (form.jobDescription.trim().length < 50) {
-      errs.jobDescription = 'Please paste a job description (minimum 50 characters)'
+    if (jdInputType === 'text') {
+      if (form.jobDescription.trim().length < 50) {
+        errs.jobDescription = 'Please paste a job description (minimum 50 characters)'
+      }
+    } else if (jdInputType === 'image') {
+      if (!jdImage) errs.jobDescription = 'Please upload an image of the job description'
+    } else if (jdInputType === 'file') {
+      if (!jdFile) errs.jobDescription = 'Please upload a file containing the job description'
     }
+
     if (mode === 'brief') {
       if (!form.companyName.trim()) {
         errs.companyName = 'Please enter the company name'
@@ -103,28 +160,164 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (validate()) onSubmit({ ...form, resumeText, resumeFile })
+    if (validate()) onSubmit({ ...form, resumeText, resumeFile, jdImage, jdFile })
   }
 
   const submitLabel =
     mode === 'fit' ? 'Score My Fit' : mode === 'tailor' ? 'Tailor My Resume' : 'Generate Brief'
 
+  const dropZoneClass = (hasError) =>
+    `w-full flex flex-col items-center justify-center gap-3 px-4 py-10 rounded-xl border-2 border-dashed transition-colors cursor-pointer ${
+      hasError
+        ? 'border-red-500/60 bg-red-500/5'
+        : 'border-slate-700/60 hover:border-amber-500/30 hover:bg-amber-500/5'
+    }`
+
+  const fileChipClass = 'flex items-center gap-3 px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/25'
+
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
         <label className={labelClass}>Job Description</label>
-        <textarea
-          ref={fieldRefs.jobDescription}
-          value={form.jobDescription}
-          onChange={set('jobDescription')}
-          placeholder="Paste the full job description here. Include the role title, responsibilities, requirements, and any other details from the job posting. The more complete, the better."
-          rows={9}
-          className={`${inputClass} min-h-[180px] ${fieldBorder(!!errors.jobDescription)}`}
-        />
+
+        {/* Input type toggle */}
+        <div className="flex items-center gap-0.5 p-1 bg-navy-900/80 rounded-xl border border-slate-800/60 w-fit mb-3">
+          {JD_INPUT_TYPES.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => handleJdInputType(id)}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
+                jdInputType === id
+                  ? 'bg-slate-700/80 text-slate-200 shadow-sm'
+                  : 'text-slate-500 hover:text-slate-300'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {/* Paste Text */}
+        {jdInputType === 'text' && (
+          <textarea
+            ref={fieldRefs.jobDescription}
+            value={form.jobDescription}
+            onChange={set('jobDescription')}
+            placeholder="Paste the full job description here. Include the role title, responsibilities, requirements, and any other details from the job posting. The more complete, the better."
+            rows={9}
+            className={`${inputClass} min-h-[180px] ${fieldBorder(!!errors.jobDescription)}`}
+          />
+        )}
+
+        {/* Upload Image */}
+        {jdInputType === 'image' && (
+          <>
+            <input
+              ref={jdImageRef}
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp"
+              className="hidden"
+              onChange={handleJdImageChange}
+            />
+            {jdImage ? (
+              <div className={fileChipClass}>
+                <svg className="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 16 16">
+                  <rect x="1.5" y="2.5" width="13" height="11" rx="1" stroke="currentColor" strokeWidth="1.3"/>
+                  <path d="M1.5 10l3.5-3.5 3 3 2.5-2.5 4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="5.5" cy="6" r="1" fill="currentColor"/>
+                </svg>
+                <span className="text-amber-300 text-xs flex-1 truncate">{jdImage.name}</span>
+                <button
+                  type="button"
+                  onClick={handleJdImageClear}
+                  className="text-amber-400/60 hover:text-amber-300 transition-colors"
+                  aria-label="Remove image"
+                >
+                  &#x2715;
+                </button>
+              </div>
+            ) : (
+              <button
+                ref={fieldRefs.jobDescription}
+                type="button"
+                onClick={() => jdImageRef.current?.click()}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) handleJdImageFile(f) }}
+                className={dropZoneClass(!!errors.jobDescription)}
+              >
+                <svg className="w-8 h-8 text-slate-600" fill="none" viewBox="0 0 32 32">
+                  <rect x="3" y="5" width="26" height="22" rx="2" stroke="currentColor" strokeWidth="1.5"/>
+                  <path d="M3 22l7-7 6 6 5-5 8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="11" cy="12" r="2" stroke="currentColor" strokeWidth="1.5"/>
+                </svg>
+                <div className="text-center">
+                  <p className="text-slate-400 text-sm">Upload a screenshot of the job posting</p>
+                  <p className="text-slate-600 text-xs mt-1">Drag and drop or click to browse · JPG, PNG, WEBP</p>
+                </div>
+              </button>
+            )}
+          </>
+        )}
+
+        {/* Upload File */}
+        {jdInputType === 'file' && (
+          <>
+            <input
+              ref={jdFileRef}
+              type="file"
+              accept=".pdf,.docx"
+              className="hidden"
+              onChange={handleJdFileChange}
+            />
+            {jdFile ? (
+              <div className={fileChipClass}>
+                <svg className="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 16 16">
+                  <path d="M3 2h7l3 3v9H3V2z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
+                  <path d="M10 2v3h3" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
+                  <path d="M5.5 8h5M5.5 10.5h3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
+                </svg>
+                <span className="text-amber-300 text-xs flex-1 truncate">{jdFile.name}</span>
+                <button
+                  type="button"
+                  onClick={handleJdFileClear}
+                  className="text-amber-400/60 hover:text-amber-300 transition-colors"
+                  aria-label="Remove file"
+                >
+                  &#x2715;
+                </button>
+              </div>
+            ) : (
+              <button
+                ref={fieldRefs.jobDescription}
+                type="button"
+                onClick={() => jdFileRef.current?.click()}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) handleJdFileFile(f) }}
+                className={dropZoneClass(!!errors.jobDescription)}
+              >
+                <svg className="w-8 h-8 text-slate-600" fill="none" viewBox="0 0 32 32">
+                  <path d="M6 4h14l6 6v18H6V4z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <path d="M20 4v6h6" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <path d="M11 16h10M11 20.5h7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                </svg>
+                <div className="text-center">
+                  <p className="text-slate-400 text-sm">Upload a PDF or Word document of the job posting</p>
+                  <p className="text-slate-600 text-xs mt-1">Drag and drop or click to browse · PDF, DOCX</p>
+                </div>
+              </button>
+            )}
+          </>
+        )}
+
         {errors.jobDescription ? (
           <p className={errorClass}><span>&#9888;</span> {errors.jobDescription}</p>
-        ) : (
+        ) : jdInputType === 'text' ? (
           <p className="text-xs text-slate-600 mt-1.5">Copy the entire job posting from LinkedIn, JobStreet, or the company website and paste it here.</p>
+        ) : jdInputType === 'image' ? (
+          <p className="text-xs text-slate-600 mt-1.5">Works with screenshots from LinkedIn, JobStreet, or any job board</p>
+        ) : (
+          <p className="text-xs text-slate-600 mt-1.5">Upload a PDF or Word document saved from a job board or company website.</p>
         )}
       </div>
 

@@ -1,6 +1,7 @@
 import os
 import json
 import logging
+import time
 from datetime import date, datetime
 
 import anthropic
@@ -87,6 +88,7 @@ def research_company(company_name: str, company_location: str, company_url: str)
     logger.info("Starting web research for company: %s", company_name)
 
     messages = [{"role": "user", "content": prompt}]
+    rate_limit_retries = 0
 
     for iteration in range(6):
         try:
@@ -96,6 +98,14 @@ def research_company(company_name: str, company_location: str, company_url: str)
                 tools=[{"type": "web_search_20250305", "name": "web_search"}],
                 messages=messages,
             )
+        except anthropic.RateLimitError as exc:
+            if rate_limit_retries < 3:
+                rate_limit_retries += 1
+                logger.warning("Rate limit hit, waiting 60 seconds before retry")
+                time.sleep(60)
+                continue
+            logger.error("Rate limit exceeded after 3 retries during web research")
+            return _fallback_result(company_name, company_location)
         except anthropic.APIError as exc:
             logger.error("Anthropic API error during web research: %s", exc)
             return _fallback_result(company_name, company_location)

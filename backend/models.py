@@ -41,8 +41,15 @@ class SwapGroups(BaseModel):
     seniority_signals: List[Swap] = []
 
 
+class ResumeRewrite(BaseModel):
+    original_bullet: str
+    rewritten_bullet: str
+    reason: str
+
+
 class TailorResumeResponse(BaseModel):
     swaps: SwapGroups
+    resume_rewrites: List[ResumeRewrite] = []
     important_note: str
 
 

@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import axios from 'axios'
 import ModeSelector from './components/ModeSelector'
 import InputForm from './components/InputForm'
@@ -42,17 +42,49 @@ What We Offer
 - Annual learning budget of SGD 3,000
 - Fast-moving, low-bureaucracy environment`
 
+function relativeTime(date) {
+  const mins = Math.floor((Date.now() - date.getTime()) / 60000)
+  if (mins < 1) return 'just now'
+  if (mins === 1) return '1 minute ago'
+  if (mins < 60) return `${mins} minutes ago`
+  const hrs = Math.floor(mins / 60)
+  if (hrs === 1) return '1 hour ago'
+  if (hrs < 24) return `${hrs} hours ago`
+  return 'today'
+}
+
 export default function App() {
   const [mode, setMode] = useState('fit')
-  const [result, setResult] = useState(null)
+  const [fitScoreResult, setFitScoreResult] = useState(null)   // { data, timestamp }
+  const [tailorResult, setTailorResult] = useState(null)        // { data, timestamp }
+  const [briefResult, setBriefResult] = useState(null)          // { data, timestamp, companyName, role }
   const [loading, setLoading] = useState(false)
   const [loadingStage, setLoadingStage] = useState('')
   const [error, setError] = useState(null)
-  const [briefMeta, setBriefMeta] = useState({ companyName: '', role: '' })
   const [resumeText, setResumeText] = useState(() => localStorage.getItem('prepbrief_resume') || '')
   const [resumeFile, setResumeFile] = useState(null)
+  const [, setTick] = useState(0)
   const stageTimerRef = useRef(null)
   const resultsRef = useRef(null)
+
+  // Tick every 30s so relative timestamps stay current
+  useEffect(() => {
+    const id = setInterval(() => setTick(t => t + 1), 30000)
+    return () => clearInterval(id)
+  }, [])
+
+  const currentResult =
+    mode === 'fit' ? fitScoreResult :
+    mode === 'tailor' ? tailorResult :
+    mode === 'brief' ? briefResult :
+    null
+
+  const clearCurrentResult = () => {
+    if (mode === 'fit') setFitScoreResult(null)
+    else if (mode === 'tailor') setTailorResult(null)
+    else if (mode === 'brief') setBriefResult(null)
+    setError(null)
+  }
 
   function saveApplication(currentMode, formData, result) {
     const company = formData.companyName?.trim() || 'Unknown'
@@ -77,10 +109,12 @@ export default function App() {
       role,
       resumeName,
       fitScore,
+      previousFitScore: idx >= 0 ? existing[idx].fitScore : null,
       date: new Date().toISOString().split('T')[0],
       mode: currentMode,
-      status: idx >= 0 ? existing[idx].status : 'Not Started',
+      status: idx >= 0 ? existing[idx].status : 'Researching',
       notes: idx >= 0 ? existing[idx].notes : '',
+      full_result: result,
     }
     if (idx >= 0) { existing[idx] = entry } else { existing.unshift(entry) }
     localStorage.setItem('prepbrief_applications', JSON.stringify(existing))
@@ -88,13 +122,11 @@ export default function App() {
 
   const handleModeChange = (newMode) => {
     setMode(newMode)
-    setResult(null)
     setError(null)
   }
 
   const handleSubmit = async (formData) => {
     setLoading(true)
-    setResult(null)
     setError(null)
 
     if (stageTimerRef.current) {
@@ -108,6 +140,8 @@ export default function App() {
         const fd = new FormData()
         Object.entries(fields).forEach(([k, v]) => { if (v != null) fd.append(k, v) })
         if (formData.resumeFile) fd.append('resume_file', formData.resumeFile)
+        if (formData.jdImage) fd.append('jd_image', formData.jdImage)
+        if (formData.jdFile) fd.append('jd_file', formData.jdFile)
         return fd
       }
 
@@ -138,14 +172,23 @@ export default function App() {
         clearTimeout(stageTimerRef.current)
       }
 
-      setResult(response.data)
-      if (mode === 'brief') {
+      const timestamp = new Date()
+      if (mode === 'fit') {
+        setFitScoreResult({ data: response.data, timestamp })
+      } else if (mode === 'tailor') {
+        setTailorResult({ data: response.data, timestamp })
+      } else if (mode === 'brief') {
         const jdLines = (formData.jobDescription || '').split('\n').map(l => l.trim()).filter(Boolean)
-        setBriefMeta({ companyName: formData.companyName || '', role: jdLines[0] || '' })
+        setBriefResult({
+          data: response.data,
+          timestamp,
+          companyName: formData.companyName || '',
+          role: jdLines[0] || '',
+        })
       }
-      if ((mode === 'fit' || mode === 'brief') && response.data.fit_score != null) {
-        saveApplication(mode, formData, response.data)
-      }
+
+      saveApplication(mode, formData, response.data)
+
       setTimeout(() => {
         resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, 100)
@@ -166,6 +209,8 @@ export default function App() {
         rawMsg.includes('high demand')
       ) {
         msg = 'We are experiencing high demand right now. Please wait a minute and try again.'
+      } else if (rawMsg.includes('could not read that image')) {
+        msg = 'We could not read that image. Please paste the job description text instead.'
       } else if (!err.response || err.code === 'ERR_NETWORK' || err.code === 'ECONNREFUSED') {
         msg = 'Unable to reach our servers. Please check your connection and try again.'
       } else {
@@ -179,13 +224,15 @@ export default function App() {
     }
   }
 
+  const showOutput = currentResult && !loading
+
   return (
     <div className="min-h-screen app-bg text-slate-100">
       <div className="noise-overlay" aria-hidden="true" />
 
       <div className="relative z-10">
         <header className="sticky top-0 z-20 border-b border-slate-800/50 bg-navy-900/80 backdrop-blur-md">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-7 h-7 rounded-lg bg-amber-500 flex items-center justify-center shrink-0">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -202,12 +249,20 @@ export default function App() {
           </div>
         </header>
 
-        <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-          <div className="mb-10 sm:mb-12">
-            <h1 className="font-heading font-bold text-slate-100 leading-tight mb-3" style={{ fontSize: 'clamp(1.9rem, 5vw, 3rem)' }}>
+        <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+          <div className="mb-12 sm:mb-16 relative">
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{ background: 'radial-gradient(ellipse 55% 60% at 5% 45%, rgba(245,158,11,0.12), transparent)', zIndex: 0 }}
+              aria-hidden="true"
+            />
+            <h1
+              className="relative font-heading font-bold text-slate-100 leading-tight mb-4"
+              style={{ fontSize: 'clamp(2.6rem, 6vw, 4rem)', zIndex: 1 }}
+            >
               Know before you apply.
             </h1>
-            <p className="text-slate-400 text-base sm:text-lg max-w-xl leading-relaxed">
+            <p className="relative text-slate-400 text-lg sm:text-xl max-w-2xl leading-relaxed" style={{ zIndex: 1 }}>
               Score your fit, align your language, and walk into any interview prepared.
             </p>
           </div>
@@ -217,6 +272,39 @@ export default function App() {
           {mode === 'tracker' ? (
             <div className="mt-8">
               <Tracker />
+            </div>
+          ) : showOutput ? (
+            <div ref={resultsRef} className="mt-8">
+              {/* Output header bar */}
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center gap-2 text-xs text-slate-600">
+                  <svg className="w-3.5 h-3.5 text-slate-700 shrink-0" fill="none" viewBox="0 0 14 14">
+                    <circle cx="7" cy="7" r="5.5" stroke="currentColor" strokeWidth="1.2"/>
+                    <path d="M7 4v3.5l2 1.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Last analysed: {relativeTime(currentResult.timestamp)}
+                </div>
+                <button
+                  onClick={clearCurrentResult}
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-800/60 border border-slate-700/60 hover:border-amber-500/30 hover:bg-amber-500/5 text-slate-400 hover:text-slate-200 text-xs font-medium transition-colors"
+                >
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 14 14">
+                    <path d="M7 1v3M7 10v3M1 7h3M10 7h3M3.2 3.2l2.1 2.1M8.7 8.7l2.1 2.1M3.2 10.8l2.1-2.1M8.7 5.3l2.1-2.1" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
+                  </svg>
+                  Analyse a new role
+                </button>
+              </div>
+
+              {/* Output content */}
+              {mode === 'fit' && <FitScore data={currentResult.data} />}
+              {mode === 'tailor' && <TailorOutput data={currentResult.data} />}
+              {mode === 'brief' && (
+                <BriefOutput
+                  data={currentResult.data}
+                  companyName={currentResult.companyName}
+                  role={currentResult.role}
+                />
+              )}
             </div>
           ) : (
             <>
@@ -245,14 +333,6 @@ export default function App() {
                     <path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM8 5v3.5M8 10.5v.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
                   </svg>
                   <p className="text-red-400 text-sm leading-relaxed">{error}</p>
-                </div>
-              )}
-
-              {result && !loading && (
-                <div ref={resultsRef} className="mt-12 pt-4 border-t border-slate-800/40">
-                  {mode === 'fit' && <FitScore data={result} />}
-                  {mode === 'tailor' && <TailorOutput data={result} />}
-                  {mode === 'brief' && <BriefOutput data={result} companyName={briefMeta.companyName} role={briefMeta.role} />}
                 </div>
               )}
             </>

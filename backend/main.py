@@ -22,6 +22,7 @@ from models import (
 from services.ats_analyser import analyse_fit, analyse_ats
 from services.web_researcher import research_company
 from services.brief_generator import generate_brief
+from services.jd_extractor import extract_jd_from_image
 
 load_dotenv()
 
@@ -80,6 +81,48 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     )
 
 
+def _get_image_media_type(upload: UploadFile) -> str:
+    ct = (upload.content_type or "").lower()
+    if ct in ("image/jpeg", "image/png", "image/webp"):
+        return ct
+    name = (upload.filename or "").lower()
+    if name.endswith((".jpg", ".jpeg")):
+        return "image/jpeg"
+    if name.endswith(".png"):
+        return "image/png"
+    if name.endswith(".webp"):
+        return "image/webp"
+    raise HTTPException(
+        status_code=400,
+        detail={"code": "INVALID_FILE", "message": "Only .jpg, .jpeg, .png, and .webp images are supported."},
+    )
+
+
+def _resolve_jd(
+    job_description: str,
+    jd_image: Optional[UploadFile],
+    jd_file: Optional[UploadFile],
+) -> str:
+    if jd_image and jd_image.filename and not job_description.strip():
+        media_type = _get_image_media_type(jd_image)
+        try:
+            return extract_jd_from_image(jd_image.file.read(), media_type)
+        except HTTPException:
+            raise
+        except Exception as exc:
+            logger.error("JD image extraction failed: %s", exc, exc_info=True)
+            raise HTTPException(
+                status_code=422,
+                detail={
+                    "code": "IMAGE_EXTRACTION_FAILED",
+                    "message": "We could not read that image. Please paste the job description text instead.",
+                },
+            )
+    if jd_file and jd_file.filename and not job_description.strip():
+        return _extract_file_text(jd_file)
+    return job_description
+
+
 def _extract_file_text(file: UploadFile) -> str:
     contents = file.file.read()
     name = (file.filename or "").lower()
@@ -104,11 +147,14 @@ def health():
 
 @app.post("/api/v1/fit-score", response_model=FitScoreResponse)
 def fit_score_endpoint(
-    job_description: str = Form(...),
+    job_description: str = Form(""),
     resume_text: Optional[str] = Form(None),
     resume_file: Optional[UploadFile] = File(None),
+    jd_image: Optional[UploadFile] = File(None),
+    jd_file: Optional[UploadFile] = File(None),
 ):
     logger.info("POST /api/v1/fit-score")
+    job_description = _resolve_jd(job_description, jd_image, jd_file)
     if len(job_description.strip()) < 50:
         raise HTTPException(
             status_code=422,
@@ -134,11 +180,14 @@ def fit_score_endpoint(
 
 @app.post("/api/v1/tailor-resume", response_model=TailorResumeResponse)
 def tailor_resume_endpoint(
-    job_description: str = Form(...),
+    job_description: str = Form(""),
     resume_text: Optional[str] = Form(None),
     resume_file: Optional[UploadFile] = File(None),
+    jd_image: Optional[UploadFile] = File(None),
+    jd_file: Optional[UploadFile] = File(None),
 ):
     logger.info("POST /api/v1/tailor-resume")
+    job_description = _resolve_jd(job_description, jd_image, jd_file)
     if len(job_description.strip()) < 50:
         raise HTTPException(
             status_code=422,
@@ -166,14 +215,17 @@ def tailor_resume_endpoint(
 @limiter.limit("3/hour")
 def generate_brief_endpoint(
     request: Request,
-    job_description: str = Form(...),
+    job_description: str = Form(""),
     company_name: str = Form(...),
     company_location: str = Form(...),
     company_url: str = Form(...),
     resume_text: Optional[str] = Form(None),
     resume_file: Optional[UploadFile] = File(None),
+    jd_image: Optional[UploadFile] = File(None),
+    jd_file: Optional[UploadFile] = File(None),
 ):
     logger.info("POST /api/v1/generate-brief for company: %s", company_name)
+    job_description = _resolve_jd(job_description, jd_image, jd_file)
     if len(job_description.strip()) < 50:
         raise HTTPException(
             status_code=422,

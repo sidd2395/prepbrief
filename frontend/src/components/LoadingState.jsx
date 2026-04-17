@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react'
 
 export default function LoadingState({ mode, stage }) {
-  const [overtime, setOvertime] = useState(false)
+  const [seconds, setSeconds] = useState(0)
 
-  // After 45s of total loading time, show the "taking longer" message
   useEffect(() => {
-    const timer = setTimeout(() => setOvertime(true), 45000)
-    return () => clearTimeout(timer)
+    const id = setInterval(() => setSeconds(s => s + 1), 1000)
+    return () => clearInterval(id)
   }, [])
 
   let message
@@ -14,8 +13,12 @@ export default function LoadingState({ mode, stage }) {
     message = 'Analysing your fit...'
   } else if (mode === 'tailor') {
     message = 'Scanning for keyword gaps...'
-  } else if (overtime) {
-    message = 'This is taking a little longer than usual, please hang tight...'
+  } else if (seconds >= 90) {
+    message = 'Still processing. Thank you for your patience, this will complete shortly.'
+  } else if (seconds >= 60) {
+    message = 'This is taking longer than usual. We may be experiencing high demand. Please hang tight.'
+  } else if (seconds >= 30) {
+    message = 'Still working, almost there...'
   } else if (stage === 'generating') {
     message = 'Generating your prep brief...'
   } else {

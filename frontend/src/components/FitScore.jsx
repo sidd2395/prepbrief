@@ -1,3 +1,5 @@
+import { useState, useEffect } from 'react'
+
 function scoreConfig(score) {
   if (score >= 70) {
     return {
@@ -30,27 +32,33 @@ function scoreConfig(score) {
 }
 
 function CircularProgress({ score, cfg }) {
-  const r = 54
+  const [animated, setAnimated] = useState(false)
+  const r = 70
   const circ = 2 * Math.PI * r
-  const offset = circ * (1 - score / 100)
+  const targetOffset = circ * (1 - score / 100)
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setAnimated(true))
+    return () => cancelAnimationFrame(raf)
+  }, [])
 
   return (
-    <div className="relative flex items-center justify-center shrink-0" style={{ width: 140, height: 140 }}>
-      <svg width="140" height="140" className="-rotate-90" style={{ position: 'absolute' }}>
-        <circle cx="70" cy="70" r={r} fill="none" stroke="#1e293b" strokeWidth="7" />
+    <div className="relative flex items-center justify-center shrink-0" style={{ width: 180, height: 180 }}>
+      <svg width="180" height="180" className="-rotate-90" style={{ position: 'absolute' }}>
+        <circle cx="90" cy="90" r={r} fill="none" stroke="#1e293b" strokeWidth="9" />
         <circle
-          cx="70" cy="70" r={r}
+          cx="90" cy="90" r={r}
           fill="none"
           stroke={cfg.stroke}
-          strokeWidth="7"
+          strokeWidth="9"
           strokeLinecap="round"
           strokeDasharray={circ}
-          strokeDashoffset={offset}
-          style={{ transition: 'stroke-dashoffset 0.8s cubic-bezier(0.4,0,0.2,1)', opacity: 0.85 }}
+          strokeDashoffset={animated ? targetOffset : circ}
+          style={{ transition: 'stroke-dashoffset 1s cubic-bezier(0.4,0,0.2,1)', opacity: 0.9 }}
         />
       </svg>
       <div className="relative flex flex-col items-center justify-center">
-        <span className={`font-heading font-bold leading-none ${cfg.color}`} style={{ fontSize: '2.6rem' }}>
+        <span className={`font-heading font-bold leading-none ${cfg.color}`} style={{ fontSize: '3.2rem' }}>
           {score}
         </span>
         <span className="text-slate-600 text-xs font-medium mt-0.5">/ 100</span>
@@ -80,55 +88,57 @@ export default function FitScore({ data }) {
         </div>
       </div>
 
-      <div>
-        <h3 className="font-heading font-semibold text-slate-300 text-xs uppercase tracking-wider mb-1">
-          Why this score
-        </h3>
-        <p className="text-xs text-slate-600 mb-2.5">The specific reasons behind your score, both positive and negative.</p>
-        <div className="space-y-2">
-          {top_reasons.map((reason, i) => (
-            <div
-              key={i}
-              className="flex gap-3 p-3.5 rounded-xl bg-navy-800/60 border border-slate-800/60 animate-fade-in-up"
-              style={{ animationDelay: `${i * 60}ms` }}
-            >
-              <span className="text-amber-500 font-heading font-bold text-sm shrink-0 mt-0.5 w-4 text-center">
-                {i + 1}
-              </span>
-              <p className="text-slate-300 text-sm leading-relaxed">{reason}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {gaps && gaps.length > 0 && (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <h3 className="font-heading font-semibold text-slate-300 text-xs uppercase tracking-wider mb-1">
-            Gaps to address
+          <h3 className="font-heading font-semibold text-slate-200 text-sm pl-4 border-l-2 border-amber-500/40 mb-1">
+            Why this score
           </h3>
-          <p className="text-xs text-slate-600 mb-2.5">Skills or experience the role requires that are missing or not clearly shown in your resume. Each gap includes a tip on what to do about it.</p>
+          <p className="text-xs text-slate-600 mb-3 pl-4">The specific reasons behind your score, both positive and negative.</p>
           <div className="space-y-2">
-            {gaps.map((g, i) => (
+            {top_reasons.map((reason, i) => (
               <div
                 key={i}
-                className="flex gap-3 p-3.5 rounded-xl bg-red-500/5 border border-red-500/15 animate-fade-in-up"
+                className="flex gap-3 p-4 rounded-xl bg-navy-800/60 border border-slate-800/60 animate-fade-in-up"
                 style={{ animationDelay: `${i * 60}ms` }}
               >
-                <span className="text-red-400/70 shrink-0 mt-0.5 text-xs">-</span>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap mb-1">
-                    <span className="text-sm text-slate-300 leading-relaxed">{g.gap}</span>
-                    <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800/80 border border-slate-700/50 text-slate-500 whitespace-nowrap">
-                      {g.gap_type.replace(/_/g, ' ')}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-500 leading-relaxed">{g.coaching_tip}</p>
-                </div>
+                <span className="text-amber-500 font-heading font-bold text-sm shrink-0 mt-0.5 w-4 text-center">
+                  {i + 1}
+                </span>
+                <p className="text-slate-300 text-sm leading-relaxed">{reason}</p>
               </div>
             ))}
           </div>
         </div>
-      )}
+
+        {gaps && gaps.length > 0 && (
+          <div>
+            <h3 className="font-heading font-semibold text-slate-200 text-sm pl-4 border-l-2 border-amber-500/40 mb-1">
+              Gaps to address
+            </h3>
+            <p className="text-xs text-slate-600 mb-3 pl-4">Skills or experience missing or not clearly shown in your resume. Each gap includes a tip.</p>
+            <div className="space-y-2">
+              {gaps.map((g, i) => (
+                <div
+                  key={i}
+                  className="flex gap-3 p-4 rounded-xl bg-red-500/5 border border-red-500/15 animate-fade-in-up"
+                  style={{ animationDelay: `${i * 60}ms` }}
+                >
+                  <span className="text-red-400/70 shrink-0 mt-0.5 text-xs">-</span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap mb-1">
+                      <span className="text-sm text-slate-300 leading-relaxed">{g.gap}</span>
+                      <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800/80 border border-slate-700/50 text-slate-500 whitespace-nowrap">
+                        {g.gap_type.replace(/_/g, ' ')}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-500 leading-relaxed">{g.coaching_tip}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
 
       <div className="flex gap-3 p-4 rounded-xl bg-navy-800/50 border border-slate-700/50">
         <svg className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16">

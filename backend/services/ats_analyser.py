@@ -144,6 +144,12 @@ Group every swap into exactly one of these four categories:
 - responsibilities: duties, ownership areas, or deliverables
 - seniority_signals: language indicating level, leadership, or scope
 
+Also identify up to 4 resume bullets that would benefit from a full rewrite using JD language. A rewrite is valid only when:
+- The original bullet describes genuine experience the candidate has
+- The rewritten version is clearly stronger for this specific JD, not just different
+- The same facts and achievements are preserved — nothing fabricated or added
+- The tone and voice of the original are maintained
+
 Return a JSON object with exactly this structure:
 {{
   "swaps": {{
@@ -159,10 +165,17 @@ Return a JSON object with exactly this structure:
     "responsibilities": [],
     "seniority_signals": []
   }},
+  "resume_rewrites": [
+    {{
+      "original_bullet": "<exact bullet or sentence from the resume>",
+      "rewritten_bullet": "<improved version using JD language, same experience, same tone>",
+      "reason": "<one sentence explaining what changed and why it helps for this JD>"
+    }}
+  ],
   "important_note": "These suggestions only surface language differences for experience you already have. Nothing has been fabricated or added."
 }}
 
-Omit a category key entirely if it has no swaps. Return only valid JSON. No markdown fences, no extra text."""
+Omit a category key entirely if it has no swaps. Omit resume_rewrites entirely if no bullets meet the bar. Return only valid JSON. No markdown fences, no extra text."""
 
 
 def _extract_json(text: str) -> dict:
@@ -248,6 +261,11 @@ def analyse_ats(job_description: str, resume_text: Optional[str]) -> dict:
                 for swap in items:
                     assert "your_phrase" in swap and "jd_phrase" in swap and "reason" in swap and "resume_evidence" in swap, \
                         f"swap in {category} missing required fields"
+            rewrites = data.get("resume_rewrites", [])
+            assert isinstance(rewrites, list), "resume_rewrites must be a list"
+            for rw in rewrites:
+                assert "original_bullet" in rw and "rewritten_bullet" in rw and "reason" in rw, \
+                    "rewrite missing required fields"
 
             return data
         except Exception as exc:
