@@ -111,10 +111,10 @@ export default function FitScore({ data }) {
       {/* Reasons + Gaps two-col */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div>
-          <h3 className="font-heading font-semibold text-slate-100 text-base pl-4 border-l-[3px] border-amber-500/50 mb-2">
+          <h3 className="font-heading font-semibold text-white text-base pl-4 border-l-[3px] border-amber-500/50 mb-2">
             Why this score
           </h3>
-          <p className="text-xs text-slate-500 mb-4 pl-4">The specific reasons behind your score.</p>
+          <p className="text-xs text-slate-400 mb-4 pl-4">The specific reasons behind your score.</p>
           <div className="space-y-3">
             {top_reasons.map((reason, i) => (
               <div
@@ -133,10 +133,10 @@ export default function FitScore({ data }) {
 
         {gaps && gaps.length > 0 && (
           <div>
-            <h3 className="font-heading font-semibold text-slate-100 text-base pl-4 border-l-[3px] border-amber-500/50 mb-2">
+            <h3 className="font-heading font-semibold text-white text-base pl-4 border-l-[3px] border-amber-500/50 mb-2">
               Gaps to address
             </h3>
-            <p className="text-xs text-slate-500 mb-4 pl-4">These are the areas where your resume falls short of what this role requires. Each gap includes a specific tip on whether to address it, how to address it, and what that means for your application decision.</p>
+            <p className="text-xs text-slate-400 mb-4 pl-4">These are the areas where your resume falls short of what this role requires. Each gap includes a specific tip on whether to address it, how to address it, and what that means for your application decision.</p>
             <div className="space-y-3">
               {gaps.map((g, i) => (
                 <div

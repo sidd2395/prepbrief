@@ -10,7 +10,7 @@ const CATEGORY_LABELS = {
 function SwapCard({ swap, index }) {
   return (
     <div
-      className="rounded-xl bg-gradient-to-br from-slate-800/50 to-slate-900/60 border border-slate-700/50 overflow-hidden animate-fade-in-up transition-colors hover:border-slate-600/60"
+      className="rounded-xl bg-slate-900/50 border border-white/8 overflow-hidden animate-fade-in-up transition-colors hover:border-white/15"
       style={{ animationDelay: `${index * 40}ms` }}
     >
       <div className="flex items-stretch">
@@ -58,7 +58,7 @@ function RewriteCard({ rewrite, index }) {
 
   return (
     <div
-      className="rounded-xl bg-gradient-to-br from-slate-800/50 to-slate-900/60 border border-slate-700/50 overflow-hidden animate-fade-in-up"
+      className="rounded-xl bg-slate-900/50 border border-white/8 overflow-hidden animate-fade-in-up"
       style={{ animationDelay: `${index * 40}ms` }}
     >
       <div className="px-5 py-4 bg-slate-900/50 border-b border-slate-700/40">
@@ -112,8 +112,8 @@ export default function TailorOutput({ data }) {
     <div className="space-y-8 animate-fade-in-up">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-heading font-semibold text-slate-100 text-base pl-4 border-l-[3px] border-amber-500/50">Language swaps</h3>
-          <p className="text-xs text-slate-500 mt-2 pl-4">These are the exact language changes that help your resume pass automated screening. Each one shows your current phrasing, the preferred phrasing, and the specific part of your resume it applies to.</p>
+          <h3 className="font-heading font-semibold text-white text-base pl-4 border-l-[3px] border-amber-500/50">Language swaps</h3>
+          <p className="text-xs text-slate-400 mt-2 pl-4">These are the exact language changes that help your resume pass automated screening. Each one shows your current phrasing, the preferred phrasing, and the specific part of your resume it applies to.</p>
         </div>
         <span className="text-xs text-slate-400 bg-slate-800/60 px-3.5 py-1.5 rounded-full border border-slate-700/60 self-start whitespace-nowrap">
           {totalCount} {totalCount === 1 ? 'suggestion' : 'suggestions'}
@@ -136,8 +136,8 @@ export default function TailorOutput({ data }) {
       {resume_rewrites.length > 0 && (
         <div className="space-y-4">
           <div>
-            <h3 className="font-heading font-semibold text-slate-100 text-base pl-4 border-l-[3px] border-amber-500/50">Suggested Bullet Rewrites</h3>
-            <p className="text-xs text-slate-500 mt-2 pl-4">These are suggested full rewrites of your strongest relevant bullets. Review each one carefully. The goal is to keep your voice while using language that resonates with this specific role.</p>
+            <h3 className="font-heading font-semibold text-white text-base pl-4 border-l-[3px] border-amber-500/50">Suggested Bullet Rewrites</h3>
+            <p className="text-xs text-slate-400 mt-2 pl-4">These are suggested full rewrites of your strongest relevant bullets. Review each one carefully. The goal is to keep your voice while using language that resonates with this specific role.</p>
           </div>
           <div className="space-y-3">
             {resume_rewrites.map((rw, i) => (

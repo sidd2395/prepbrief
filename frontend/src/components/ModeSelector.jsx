@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 const STEPS = [
   { id: 'fit',    step: 1, label: 'Fit Score',      shortLabel: 'Fit',    description: 'How well you match' },
   { id: 'tailor', step: 2, label: 'Tailor to Apply', shortLabel: 'Tailor', description: 'Align your language' },
@@ -14,14 +16,11 @@ const MODE_EXPLANATIONS = {
 }
 
 export default function ModeSelector({ activeMode, onModeChange }) {
+  const [infoOpen, setInfoOpen] = useState(false)
   const activeIndex = STEPS.findIndex((m) => m.id === activeMode)
 
   return (
     <div>
-      <div className="mb-5">
-        <h2 className="font-heading font-semibold text-slate-100 text-base">How it works</h2>
-        <p className="text-sm text-slate-500 mt-1">Three tools, one workflow. Use them in order or jump to what you need.</p>
-      </div>
     <div className="flex items-stretch gap-2">
       {/* Step tabs */}
       <div className="flex items-stretch flex-1 p-2 bg-slate-950/80 rounded-2xl border border-slate-700/50 shadow-xl shadow-black/30">
@@ -37,7 +36,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                   flex-1 min-w-0 relative px-3 sm:px-5 py-3.5 sm:py-4 rounded-xl text-left transition-all duration-300 group overflow-hidden
                   ${isActive
                     ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-amber-500/40 shadow-lg shadow-amber-500/15'
-                    : 'border border-transparent hover:bg-slate-800/50 hover:border-slate-700/50'}
+                    : 'border border-transparent hover:bg-slate-800/50 hover:border-white/10'}
                 `}
               >
                 {/* Active amber accent bar at bottom */}
@@ -60,7 +59,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                     <span className="sm:hidden">{mode.shortLabel}</span>
                   </span>
                 </div>
-                <p className={`hidden sm:block text-xs pl-9 transition-colors duration-300 ${isActive ? 'text-slate-400' : 'text-slate-600'}`}>
+                <p className={`hidden sm:block text-xs pl-9 transition-colors duration-300 ${isActive ? 'text-slate-300' : 'text-slate-500'}`}>
                   {mode.description}
                 </p>
               </button>
@@ -88,7 +87,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
             h-full px-3 sm:px-5 py-3.5 sm:py-4 rounded-xl text-left transition-all duration-300 group relative overflow-hidden
             ${activeMode === TRACKER.id
               ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-amber-500/40 shadow-lg shadow-amber-500/15'
-              : 'border border-transparent hover:bg-slate-800/50 hover:border-slate-700/50'}
+              : 'border border-transparent hover:bg-slate-800/50 hover:border-white/10'}
           `}
         >
           {activeMode === TRACKER.id && (
@@ -107,16 +106,33 @@ export default function ModeSelector({ activeMode, onModeChange }) {
               <span className="sm:hidden">{TRACKER.shortLabel}</span>
             </span>
           </div>
-          <p className={`hidden sm:block text-xs transition-colors duration-300 ${activeMode === TRACKER.id ? 'text-slate-400' : 'text-slate-600'}`}>
+          <p className={`hidden sm:block text-xs transition-colors duration-300 ${activeMode === TRACKER.id ? 'text-slate-300' : 'text-slate-500'}`}>
             {TRACKER.description}
           </p>
         </button>
       </div>
     </div>
 
-    {MODE_EXPLANATIONS[activeMode] && (
-      <div className="mt-4 px-5 py-4 rounded-xl bg-slate-900/60 border border-slate-700/40">
-        <p className="text-slate-400 text-sm leading-relaxed">{MODE_EXPLANATIONS[activeMode]}</p>
+    <div className="flex justify-end mt-2">
+      <button
+        onClick={() => setInfoOpen(v => !v)}
+        className="flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-400 transition-colors py-1"
+        aria-expanded={infoOpen}
+      >
+        <svg className="w-3 h-3" fill="none" viewBox="0 0 12 12">
+          <circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.2"/>
+          <path d="M6 5v4M6 3.5v.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
+        </svg>
+        What does this do?
+        <svg className={`w-3 h-3 transition-transform duration-150 ${infoOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 12 12">
+          <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    {infoOpen && MODE_EXPLANATIONS[activeMode] && (
+      <div className="mt-1 px-4 py-3 rounded-xl bg-slate-900/60 border border-white/5 animate-fade-in">
+        <p className="text-slate-400 text-xs leading-relaxed">{MODE_EXPLANATIONS[activeMode]}</p>
       </div>
     )}
     </div>

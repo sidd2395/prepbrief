@@ -66,6 +66,8 @@ export default function App() {
   const [resumeText, setResumeText] = useState(() => localStorage.getItem('prepbrief_resume') || '')
   const [resumeFile, setResumeFile] = useState(null)
   const [, setTick] = useState(0)
+  const [howItWorksOpen, setHowItWorksOpen] = useState(false)
+  const [whyPrepBriefOpen, setWhyPrepBriefOpen] = useState(false)
   const stageTimerRef = useRef(null)
   const resultsRef = useRef(null)
 
@@ -265,95 +267,22 @@ export default function App() {
           </div>
         </header>
 
-        <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-          <div className="mb-16 sm:mb-24 relative">
+        <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-20">
+          <div className="mb-6 sm:mb-8 relative">
             <div className="hero-dots absolute inset-0 pointer-events-none" aria-hidden="true" />
             <div
               className="absolute inset-0 pointer-events-none"
-              style={{ background: 'radial-gradient(ellipse 55% 60% at 5% 45%, rgba(245,158,11,0.12), transparent)', zIndex: 0 }}
+              style={{ background: 'radial-gradient(ellipse 55% 60% at 5% 45%, rgba(245,158,11,0.08), transparent)', zIndex: 0 }}
               aria-hidden="true"
             />
             <h1
-              className="relative font-heading font-bold text-slate-100 leading-tight mb-4"
-              style={{ fontSize: 'clamp(2.6rem, 6vw, 4rem)', zIndex: 1 }}
+              className="relative font-heading font-bold text-white leading-tight mb-3"
+              style={{ fontSize: 'clamp(2.2rem, 5vw, 3.2rem)', zIndex: 1 }}
             >
               Know before you apply.
             </h1>
-            <p className="relative text-slate-100 text-lg sm:text-xl max-w-2xl leading-relaxed font-medium mb-6" style={{ zIndex: 1 }}>
+            <p className="relative text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed" style={{ zIndex: 1 }}>
               Most job applications fail before a human ever reads them. PrepBrief helps you fix that.
-            </p>
-            <ul className="relative space-y-3 mb-8" style={{ zIndex: 1 }}>
-              <li className="flex items-start gap-3 text-slate-300 text-sm sm:text-base">
-                <svg className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 16 16">
-                  <path d="M3 8l4 4 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-                Know your real fit before wasting time applying
-              </li>
-              <li className="flex items-start gap-3 text-slate-300 text-sm sm:text-base">
-                <svg className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 16 16">
-                  <path d="M3 8l4 4 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-                Make your resume speak the language recruiters and ATS systems are scanning for
-              </li>
-              <li className="flex items-start gap-3 text-slate-300 text-sm sm:text-base">
-                <svg className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 16 16">
-                  <path d="M3 8l4 4 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-                Walk into every interview knowing exactly what to say
-              </li>
-            </ul>
-            <p className="relative text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed" style={{ zIndex: 1 }}>
-              Score your fit, align your language, and walk into any interview prepared.
-            </p>
-          </div>
-
-          {/* Why PrepBrief section */}
-          <div className="mb-16 sm:mb-24">
-            <h2 className="font-heading font-bold text-slate-100 text-2xl sm:text-3xl mb-2">Why not just use ChatGPT?</h2>
-            <p className="text-slate-500 text-sm mb-8">Good question. Here is the honest answer.</p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-
-              {/* Card 1 — Doing it manually */}
-              <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-800/40 to-slate-900/60 border border-slate-700/50">
-                <div className="flex items-center gap-2 mb-3">
-                  <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 16 16">
-                    <path d="M8 2a6 6 0 100 12A6 6 0 008 2z" stroke="currentColor" strokeWidth="1.3"/>
-                    <path d="M8 5v4l2.5 2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  <h3 className="font-heading font-semibold text-slate-300 text-sm">Doing it manually</h3>
-                </div>
-                <p className="text-slate-500 text-sm leading-relaxed">You paste your resume, paste the JD, write a detailed prompt, get generic output, then do it all again for the next section. No structure, no validation, no memory across steps. Every application takes 20 to 30 minutes of prompt wrangling to get anything useful.</p>
-              </div>
-
-              {/* Card 2 — Generic job tools */}
-              <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-800/40 to-slate-900/60 border border-slate-700/50">
-                <div className="flex items-center gap-2 mb-3">
-                  <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 16 16">
-                    <rect x="2" y="2" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
-                    <rect x="9" y="2" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
-                    <rect x="2" y="9" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
-                    <rect x="9" y="9" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
-                  </svg>
-                  <h3 className="font-heading font-semibold text-slate-300 text-sm">Generic job tools</h3>
-                </div>
-                <p className="text-slate-500 text-sm leading-relaxed">Tools like Jobscan score your keywords but do not tell you what to do about gaps. LinkedIn Premium gives you salary data but no personalised prep. Resume builders format your CV but do not analyse it against a specific role. None of them connect the dots across your full application process.</p>
-              </div>
-
-              {/* Card 3 — PrepBrief (highlighted) */}
-              <div className="p-6 rounded-2xl bg-gradient-to-br from-amber-500/10 to-slate-900/60 border border-amber-500/40 shadow-lg shadow-amber-500/5 relative overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-amber-500/60 via-amber-400/80 to-amber-500/60 rounded-t-2xl" />
-                <div className="flex items-center gap-2 mb-3">
-                  <svg className="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 16 16">
-                    <path d="M8 1.5l1.8 3.6 4 .6-2.9 2.8.7 4L8 10.4l-3.6 1.9.7-4L2.2 5.7l4-.6L8 1.5z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
-                  </svg>
-                  <h3 className="font-heading font-semibold text-amber-300 text-sm">PrepBrief</h3>
-                </div>
-                <p className="text-slate-300 text-sm leading-relaxed">One tool that covers the full journey from deciding whether to apply, to submitting a stronger resume, to walking into the interview prepared. Every output is tied to your specific resume and the specific role. Coaching tips reference your actual experience by name. Interview questions are generated from your real background, not templates.</p>
-              </div>
-
-            </div>
-            <p className="text-slate-200 text-sm sm:text-base font-medium text-center max-w-2xl mx-auto">
-              The difference is specificity. Generic AI gives generic advice. PrepBrief only tells you things that are true about you.
             </p>
           </div>
 
@@ -376,7 +305,7 @@ export default function App() {
                 </div>
                 <button
                   onClick={clearCurrentResult}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-800/60 border border-slate-700/60 hover:border-amber-500/30 hover:bg-amber-500/5 text-slate-400 hover:text-slate-200 text-xs font-medium transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800/60 border border-white/10 hover:border-white/20 hover:bg-slate-700/50 text-slate-300 hover:text-white text-xs font-medium transition-colors"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 14 14">
                     <path d="M7 1v3M7 10v3M1 7h3M10 7h3M3.2 3.2l2.1 2.1M8.7 8.7l2.1 2.1M3.2 10.8l2.1-2.1M8.7 5.3l2.1-2.1" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
@@ -428,6 +357,107 @@ export default function App() {
               )}
             </>
           )}
+
+          {/* How it works — collapsible */}
+          <div className="mt-16 border-t border-white/5 pt-8">
+            <button
+              onClick={() => setHowItWorksOpen(v => !v)}
+              className="flex items-center gap-3 w-full text-left group"
+            >
+              <span className="font-heading font-semibold text-white text-base flex-1">How it works</span>
+              <span className="text-xs text-slate-400 group-hover:text-slate-300 transition-colors">
+                {howItWorksOpen ? 'Hide' : 'Show'}
+              </span>
+              <svg
+                className={`w-4 h-4 text-slate-500 group-hover:text-slate-300 transition-all duration-200 ${howItWorksOpen ? 'rotate-180' : ''}`}
+                fill="none" viewBox="0 0 16 16"
+              >
+                <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+            {howItWorksOpen && (
+              <div className="mt-6 animate-fade-in">
+                <p className="text-slate-400 text-sm mb-6">Three tools, one workflow. Use them in order or jump to what you need.</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {[
+                    { step: '1', label: 'Fit Score', body: 'Paste a job description and your resume. PrepBrief analyses how well you match the role and gives you an honest score from 0 to 100. More importantly, it tells you exactly what is missing and what to do about each gap. Use this before you apply to decide if the role is worth your time.' },
+                    { step: '2', label: 'Tailor to Apply', body: 'Before you apply, your resume needs to speak the same language as the job description. ATS systems scan for exact phrases, not meaning. This mode finds every place where your experience matches the role but your wording does not, and shows you exactly what to change. Nothing is fabricated.' },
+                    { step: '3', label: 'Prep Brief', body: 'You got the interview. Now prepare properly. PrepBrief researches the company, maps your background against the role, generates the questions they are likely to ask you based on your specific resume, and gives you talking points drawn from your actual experience. This takes about 60 to 90 seconds.' },
+                    { step: '✦', label: 'Tracker', body: 'Every time you run an analysis, your results are saved here automatically. Track which roles you have applied to, where you are in each process, and revisit any past analysis before an interview. Your data stays on your device and is never sent to our servers.' },
+                  ].map((item) => (
+                    <div key={item.step} className="p-5 rounded-xl bg-slate-900/50 border border-white/5">
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="w-6 h-6 flex items-center justify-center rounded-full bg-slate-800 border border-white/10 text-xs font-bold text-slate-300 shrink-0">{item.step}</span>
+                        <span className="font-heading font-semibold text-white text-sm">{item.label}</span>
+                      </div>
+                      <p className="text-slate-400 text-xs leading-relaxed">{item.body}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Why PrepBrief — collapsible */}
+          <div className="mt-6 border-t border-white/5 pt-8">
+            <button
+              onClick={() => setWhyPrepBriefOpen(v => !v)}
+              className="flex items-center gap-3 w-full text-left group"
+            >
+              <span className="font-heading font-semibold text-white text-base flex-1">Why not just use ChatGPT?</span>
+              <span className="text-xs text-slate-400 group-hover:text-slate-300 transition-colors">
+                {whyPrepBriefOpen ? 'Hide' : 'Show'}
+              </span>
+              <svg
+                className={`w-4 h-4 text-slate-500 group-hover:text-slate-300 transition-all duration-200 ${whyPrepBriefOpen ? 'rotate-180' : ''}`}
+                fill="none" viewBox="0 0 16 16"
+              >
+                <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+            {whyPrepBriefOpen && (
+              <div className="mt-6 animate-fade-in">
+                <p className="text-slate-400 text-sm mb-6">Good question. Here is the honest answer.</p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                  <div className="p-6 rounded-2xl bg-slate-900/50 border border-white/5">
+                    <div className="flex items-center gap-2 mb-3">
+                      <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 16 16">
+                        <path d="M8 2a6 6 0 100 12A6 6 0 008 2z" stroke="currentColor" strokeWidth="1.3"/>
+                        <path d="M8 5v4l2.5 2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                      <h3 className="font-heading font-semibold text-white text-sm">Doing it manually</h3>
+                    </div>
+                    <p className="text-slate-400 text-sm leading-relaxed">You paste your resume, paste the JD, write a detailed prompt, get generic output, then do it all again for the next section. No structure, no validation, no memory across steps. Every application takes 20 to 30 minutes of prompt wrangling to get anything useful.</p>
+                  </div>
+                  <div className="p-6 rounded-2xl bg-slate-900/50 border border-white/5">
+                    <div className="flex items-center gap-2 mb-3">
+                      <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 16 16">
+                        <rect x="2" y="2" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
+                        <rect x="9" y="2" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
+                        <rect x="2" y="9" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
+                        <rect x="9" y="9" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
+                      </svg>
+                      <h3 className="font-heading font-semibold text-white text-sm">Generic job tools</h3>
+                    </div>
+                    <p className="text-slate-400 text-sm leading-relaxed">Tools like Jobscan score your keywords but do not tell you what to do about gaps. LinkedIn Premium gives you salary data but no personalised prep. Resume builders format your CV but do not analyse it against a specific role. None of them connect the dots across your full application process.</p>
+                  </div>
+                  <div className="p-6 rounded-2xl bg-slate-900/50 border border-white/20 relative overflow-hidden">
+                    <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+                    <div className="flex items-center gap-2 mb-3">
+                      <svg className="w-4 h-4 text-slate-300 shrink-0" fill="none" viewBox="0 0 16 16">
+                        <path d="M8 1.5l1.8 3.6 4 .6-2.9 2.8.7 4L8 10.4l-3.6 1.9.7-4L2.2 5.7l4-.6L8 1.5z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
+                      </svg>
+                      <h3 className="font-heading font-semibold text-white text-sm">PrepBrief</h3>
+                    </div>
+                    <p className="text-slate-300 text-sm leading-relaxed">One tool that covers the full journey from deciding whether to apply, to submitting a stronger resume, to walking into the interview prepared. Every output is tied to your specific resume and the specific role. Coaching tips reference your actual experience by name. Interview questions are generated from your real background, not templates.</p>
+                  </div>
+                </div>
+                <p className="text-slate-200 text-sm font-medium text-center max-w-2xl mx-auto">
+                  The difference is specificity. Generic AI gives generic advice. PrepBrief only tells you things that are true about you.
+                </p>
+              </div>
+            )}
+          </div>
 
           <p className="mt-14 text-xs text-slate-700 text-center sm:hidden">
             Your data is sent to the Anthropic API and is not stored by this application.

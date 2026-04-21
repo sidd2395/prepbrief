@@ -33,17 +33,17 @@ const PRINT_STYLES = `
 function SectionHeading({ label, accent, subtext }) {
   return (
     <div className="mb-5">
-      <h3 className={`font-heading font-semibold text-base pl-4 border-l-[3px] border-amber-500/50 ${accent || 'text-slate-100'}`}>
+      <h3 className={`font-heading font-semibold text-base pl-4 border-l-[3px] border-amber-500/50 ${accent || 'text-white'}`}>
         {label}
       </h3>
-      {subtext && <p className="text-xs text-slate-500 mt-1.5 pl-4">{subtext}</p>}
+      {subtext && <p className="text-xs text-slate-400 mt-1.5 pl-4">{subtext}</p>}
     </div>
   )
 }
 
 function Card({ children, className = '' }) {
   return (
-    <div className={`p-6 rounded-xl bg-gradient-to-br from-slate-800/50 to-slate-900/60 border border-slate-700/50 ${className}`}>
+    <div className={`p-6 rounded-xl bg-slate-900/50 border border-white/8 ${className}`}>
       {children}
     </div>
   )
