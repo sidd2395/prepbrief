@@ -113,7 +113,7 @@ export default function TailorOutput({ data }) {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="font-heading font-semibold text-slate-100 text-base pl-4 border-l-[3px] border-amber-500/50">Language swaps</h3>
-          <p className="text-xs text-slate-500 mt-2 pl-4">Language changes that help your resume pass automated screening filters. Each swap only suggests rewording experience you already have.</p>
+          <p className="text-xs text-slate-500 mt-2 pl-4">These are the exact language changes that help your resume pass automated screening. Each one shows your current phrasing, the preferred phrasing, and the specific part of your resume it applies to.</p>
         </div>
         <span className="text-xs text-slate-400 bg-slate-800/60 px-3.5 py-1.5 rounded-full border border-slate-700/60 self-start whitespace-nowrap">
           {totalCount} {totalCount === 1 ? 'suggestion' : 'suggestions'}
@@ -137,7 +137,7 @@ export default function TailorOutput({ data }) {
         <div className="space-y-4">
           <div>
             <h3 className="font-heading font-semibold text-slate-100 text-base pl-4 border-l-[3px] border-amber-500/50">Suggested Bullet Rewrites</h3>
-            <p className="text-xs text-slate-500 mt-2 pl-4">These are suggested rewrites for your strongest matching bullets. Review each one before using.</p>
+            <p className="text-xs text-slate-500 mt-2 pl-4">These are suggested full rewrites of your strongest relevant bullets. Review each one carefully. The goal is to keep your voice while using language that resonates with this specific role.</p>
           </div>
           <div className="space-y-3">
             {resume_rewrites.map((rw, i) => (

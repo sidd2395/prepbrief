@@ -93,7 +93,10 @@ export default function FitScore({ data }) {
       {/* Score hero card */}
       <div className={`rounded-2xl border ${cfg.ring} bg-gradient-to-br ${cfg.glow} p-8 sm:p-10`}>
         <div className="flex flex-col sm:flex-row items-center gap-8">
-          <CircularProgress score={fit_score} cfg={cfg} />
+          <div className="flex flex-col items-center gap-2 shrink-0">
+            <CircularProgress score={fit_score} cfg={cfg} />
+            <p className="text-xs text-slate-500 text-center max-w-[160px] leading-snug">This score reflects how a recruiter screening your resume would rate your match for this specific role.</p>
+          </div>
           <div className="flex flex-col items-center sm:items-start gap-3 flex-1">
             <span className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border uppercase tracking-widest ${cfg.badge}`}>
               {verdict}
@@ -133,7 +136,7 @@ export default function FitScore({ data }) {
             <h3 className="font-heading font-semibold text-slate-100 text-base pl-4 border-l-[3px] border-amber-500/50 mb-2">
               Gaps to address
             </h3>
-            <p className="text-xs text-slate-500 mb-4 pl-4">Missing or unclear experience, each with a coaching tip.</p>
+            <p className="text-xs text-slate-500 mb-4 pl-4">These are the areas where your resume falls short of what this role requires. Each gap includes a specific tip on whether to address it, how to address it, and what that means for your application decision.</p>
             <div className="space-y-3">
               {gaps.map((g, i) => (
                 <div

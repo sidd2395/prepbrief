@@ -279,8 +279,81 @@ export default function App() {
             >
               Know before you apply.
             </h1>
-            <p className="relative text-slate-400 text-lg sm:text-xl max-w-2xl leading-relaxed" style={{ zIndex: 1 }}>
+            <p className="relative text-slate-100 text-lg sm:text-xl max-w-2xl leading-relaxed font-medium mb-6" style={{ zIndex: 1 }}>
+              Most job applications fail before a human ever reads them. PrepBrief helps you fix that.
+            </p>
+            <ul className="relative space-y-3 mb-8" style={{ zIndex: 1 }}>
+              <li className="flex items-start gap-3 text-slate-300 text-sm sm:text-base">
+                <svg className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 16 16">
+                  <path d="M3 8l4 4 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                Know your real fit before wasting time applying
+              </li>
+              <li className="flex items-start gap-3 text-slate-300 text-sm sm:text-base">
+                <svg className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 16 16">
+                  <path d="M3 8l4 4 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                Make your resume speak the language recruiters and ATS systems are scanning for
+              </li>
+              <li className="flex items-start gap-3 text-slate-300 text-sm sm:text-base">
+                <svg className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 16 16">
+                  <path d="M3 8l4 4 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                Walk into every interview knowing exactly what to say
+              </li>
+            </ul>
+            <p className="relative text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed" style={{ zIndex: 1 }}>
               Score your fit, align your language, and walk into any interview prepared.
+            </p>
+          </div>
+
+          {/* Why PrepBrief section */}
+          <div className="mb-16 sm:mb-24">
+            <h2 className="font-heading font-bold text-slate-100 text-2xl sm:text-3xl mb-2">Why not just use ChatGPT?</h2>
+            <p className="text-slate-500 text-sm mb-8">Good question. Here is the honest answer.</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+
+              {/* Card 1 — Doing it manually */}
+              <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-800/40 to-slate-900/60 border border-slate-700/50">
+                <div className="flex items-center gap-2 mb-3">
+                  <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 16 16">
+                    <path d="M8 2a6 6 0 100 12A6 6 0 008 2z" stroke="currentColor" strokeWidth="1.3"/>
+                    <path d="M8 5v4l2.5 2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  <h3 className="font-heading font-semibold text-slate-300 text-sm">Doing it manually</h3>
+                </div>
+                <p className="text-slate-500 text-sm leading-relaxed">You paste your resume, paste the JD, write a detailed prompt, get generic output, then do it all again for the next section. No structure, no validation, no memory across steps. Every application takes 20 to 30 minutes of prompt wrangling to get anything useful.</p>
+              </div>
+
+              {/* Card 2 — Generic job tools */}
+              <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-800/40 to-slate-900/60 border border-slate-700/50">
+                <div className="flex items-center gap-2 mb-3">
+                  <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 16 16">
+                    <rect x="2" y="2" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
+                    <rect x="9" y="2" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
+                    <rect x="2" y="9" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
+                    <rect x="9" y="9" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
+                  </svg>
+                  <h3 className="font-heading font-semibold text-slate-300 text-sm">Generic job tools</h3>
+                </div>
+                <p className="text-slate-500 text-sm leading-relaxed">Tools like Jobscan score your keywords but do not tell you what to do about gaps. LinkedIn Premium gives you salary data but no personalised prep. Resume builders format your CV but do not analyse it against a specific role. None of them connect the dots across your full application process.</p>
+              </div>
+
+              {/* Card 3 — PrepBrief (highlighted) */}
+              <div className="p-6 rounded-2xl bg-gradient-to-br from-amber-500/10 to-slate-900/60 border border-amber-500/40 shadow-lg shadow-amber-500/5 relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-amber-500/60 via-amber-400/80 to-amber-500/60 rounded-t-2xl" />
+                <div className="flex items-center gap-2 mb-3">
+                  <svg className="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 16 16">
+                    <path d="M8 1.5l1.8 3.6 4 .6-2.9 2.8.7 4L8 10.4l-3.6 1.9.7-4L2.2 5.7l4-.6L8 1.5z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
+                  </svg>
+                  <h3 className="font-heading font-semibold text-amber-300 text-sm">PrepBrief</h3>
+                </div>
+                <p className="text-slate-300 text-sm leading-relaxed">One tool that covers the full journey from deciding whether to apply, to submitting a stronger resume, to walking into the interview prepared. Every output is tied to your specific resume and the specific role. Coaching tips reference your actual experience by name. Interview questions are generated from your real background, not templates.</p>
+              </div>
+
+            </div>
+            <p className="text-slate-200 text-sm sm:text-base font-medium text-center max-w-2xl mx-auto">
+              The difference is specificity. Generic AI gives generic advice. PrepBrief only tells you things that are true about you.
             </p>
           </div>
 

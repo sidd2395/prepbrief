@@ -93,7 +93,7 @@ function FitPanel({ fitSummary, strengths, gaps }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="p-5 rounded-xl bg-gradient-to-br from-emerald-950/40 to-slate-900/60 border border-emerald-500/20">
           <div className="text-xs text-emerald-400 uppercase tracking-wider font-medium mb-1">Strengths</div>
-          <p className="text-xs text-slate-500 mt-1 mb-4">Where your background directly matches what this role needs.</p>
+          <p className="text-xs text-slate-500 mt-1 mb-4">These are your strongest selling points for this role. Lead with these in your cover letter and open your interview answers with them.</p>
           <ul className="space-y-3">
             {strengths.map((s, i) => (
               <li key={i} className="flex gap-3 text-sm text-slate-200 leading-relaxed">
@@ -105,7 +105,7 @@ function FitPanel({ fitSummary, strengths, gaps }) {
         </div>
         <div className="p-5 rounded-xl bg-gradient-to-br from-rose-950/40 to-slate-900/60 border border-rose-500/20">
           <div className="text-xs text-rose-400 uppercase tracking-wider font-medium mb-1">Gaps to address</div>
-          <p className="text-xs text-slate-500 mt-1 mb-4">Missing or unclear experience, each with an actionable tip.</p>
+          <p className="text-xs text-slate-500 mt-1 mb-4">These are the areas where your resume falls short of what this role requires. Each gap includes a specific tip on whether to address it, how to address it, and what that means for your application decision.</p>
           <ul className="space-y-4">
             {gaps.map((g, i) => (
               <li key={i}>
@@ -244,25 +244,25 @@ export default function BriefOutput({ data, companyName, role }) {
       id: 'company',
       heading: 'Company Context',
       accent: 'text-amber-500',
-      subtext: 'What we found about the company to help you speak knowledgeably in your interview.',
+      subtext: 'This is what we found about the company in the past six months. Use this to speak knowledgeably about their business, direction, and priorities in your interview.',
       content: <CompanyContextPanel context={company_context} />,
     },
     {
       id: 'fit',
       heading: 'Your Fit',
-      subtext: 'Based on how a recruiter would screen your resume against this role.',
+      subtext: 'Based on how a recruiter would screen your resume against this role. Your strengths are your key selling points; your gaps are the areas to address before applying.',
       content: <FitPanel fitSummary={fit_summary} strengths={strengths} gaps={gaps} />,
     },
     {
       id: 'resume',
       heading: 'Resume Tips for This Role',
-      subtext: 'Specific changes to make to your resume before applying for this exact role.',
+      subtext: 'Specific edits to make to your resume before submitting this application. These are tailored to this exact role, not generic advice.',
       content: <ResumeTipsPanel tips={resume_tips} />,
     },
     {
       id: 'questions',
       heading: 'Likely Interview Questions',
-      subtext: 'Likely questions based on this specific role and your background. Click each to see why they might ask it and how to answer using your experience.',
+      subtext: 'These questions are generated from this specific job description and your actual resume. They are not generic. Click each one to see why they might ask it and what from your background you should draw on to answer it.',
       content: (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-start">
           {interview_questions.map((q, i) => (
@@ -275,7 +275,7 @@ export default function BriefOutput({ data, companyName, role }) {
       id: 'ask',
       heading: 'Questions to Ask Them',
       accent: 'text-amber-500',
-      subtext: 'Smart questions to ask the interviewer based on what we found about the company. These signal genuine research and curiosity.',
+      subtext: 'Asking smart questions signals genuine interest and research. These are based on what we found about the company. Pick two or three that feel natural to you.',
       content: <QuestionsToAskPanel questions={questions_to_ask} />,
     },
   ]

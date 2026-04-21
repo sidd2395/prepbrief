@@ -6,10 +6,22 @@ const STEPS = [
 
 const TRACKER = { id: 'tracker', label: 'Tracker', shortLabel: 'Track', description: 'Your applications' }
 
+const MODE_EXPLANATIONS = {
+  fit: 'Paste a job description and your resume. PrepBrief analyses how well you match the role and gives you an honest score from 0 to 100. More importantly, it tells you exactly what is missing and what to do about each gap. Use this before you apply to decide if the role is worth your time.',
+  tailor: 'Before you apply, your resume needs to speak the same language as the job description. ATS systems scan for exact phrases, not meaning. This mode finds every place where your experience matches the role but your wording does not, and shows you exactly what to change. It only suggests rewording experience you actually have. Nothing is fabricated.',
+  brief: 'You got the interview. Now prepare properly. PrepBrief researches the company, maps your background against the role, generates the questions they are likely to ask you based on your specific resume, and gives you talking points drawn from your actual experience. This takes about 60 to 90 seconds and replaces hours of manual prep.',
+  tracker: 'Every time you run an analysis, your results are saved here automatically. Track which roles you have applied to, where you are in each process, and revisit any past analysis before an interview. Your data stays on your device and is never sent to our servers.',
+}
+
 export default function ModeSelector({ activeMode, onModeChange }) {
   const activeIndex = STEPS.findIndex((m) => m.id === activeMode)
 
   return (
+    <div>
+      <div className="mb-5">
+        <h2 className="font-heading font-semibold text-slate-100 text-base">How it works</h2>
+        <p className="text-sm text-slate-500 mt-1">Three tools, one workflow. Use them in order or jump to what you need.</p>
+      </div>
     <div className="flex items-stretch gap-2">
       {/* Step tabs */}
       <div className="flex items-stretch flex-1 p-2 bg-slate-950/80 rounded-2xl border border-slate-700/50 shadow-xl shadow-black/30">
@@ -100,6 +112,13 @@ export default function ModeSelector({ activeMode, onModeChange }) {
           </p>
         </button>
       </div>
+    </div>
+
+    {MODE_EXPLANATIONS[activeMode] && (
+      <div className="mt-4 px-5 py-4 rounded-xl bg-slate-900/60 border border-slate-700/40">
+        <p className="text-slate-400 text-sm leading-relaxed">{MODE_EXPLANATIONS[activeMode]}</p>
+      </div>
+    )}
     </div>
   )
 }
