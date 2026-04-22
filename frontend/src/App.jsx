@@ -120,7 +120,7 @@ export default function App() {
     const key = (c, r) => `${c.toLowerCase().trim()}::${r.toLowerCase().trim()}`
     const idx = existing.findIndex(e => key(e.company, e.role) === key(company, role))
     const entry = {
-      id: idx >= 0 ? existing[idx].id : String(Date.now()),
+      id: String(Date.now()),
       company,
       role,
       resumeName,
@@ -132,7 +132,7 @@ export default function App() {
       notes: idx >= 0 ? existing[idx].notes : '',
       full_result: result,
     }
-    if (idx >= 0) { existing[idx] = entry } else { existing.unshift(entry) }
+    existing.unshift(entry)
     localStorage.setItem('prepbrief_applications', JSON.stringify(existing))
   }
 

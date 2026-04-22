@@ -33,40 +33,7 @@ Generate a thorough prep brief as a JSON object with exactly this structure:
     "recent_news": "<2-3 notable recent developments>",
     "culture_signals": "<2-3 sentences on their values and what they look for in people>"
   }},
-  "fit_summary": "<3-4 sentences giving an honest read on how well this candidate maps to this specific role>",
-  "strengths": [
-    "<strength grounded in resume evidence>",
-    "<strength grounded in resume evidence>",
-    "<strength grounded in resume evidence>",
-    "<strength grounded in resume evidence>"
-  ],
-  "gaps": [
-    {{
-      "gap": "<honest gap or risk area>",
-      "gap_type": "<missing_experience | keyword_mismatch | seniority_signal>",
-      "coaching_tip": "<specific, actionable tip referencing the exact resume section and JD requirement — 2 sentences max. For keyword_mismatch: name the resume phrase and the JD phrase it should map to. For missing_experience: ask whether they have done the exact thing the JD requires and if yes what to add. For seniority_signal: name the specific bullet or role where ownership language is weak and suggest how to reframe it. Never say 'highlight your experience' or 'consider adding relevant skills'.>"
-    }},
-    {{
-      "gap": "...",
-      "gap_type": "...",
-      "coaching_tip": "..."
-    }},
-    {{
-      "gap": "...",
-      "gap_type": "...",
-      "coaching_tip": "..."
-    }},
-    {{
-      "gap": "...",
-      "gap_type": "...",
-      "coaching_tip": "..."
-    }}
-  ],
-  "resume_tips": [
-    "<name a specific resume section or bullet (e.g. 'Your second bullet at [company]' or 'Your skills section'), name the specific JD requirement it must address, then give a concrete rewrite instruction such as 'rewrite to include [specific JD phrase] since the role requires [specific requirement]' — never say 'strengthen your experience' or 'highlight your skills'>",
-    "<same format: specific resume location + specific JD requirement + concrete rewrite instruction>",
-    "<same format: specific resume location + specific JD requirement + concrete rewrite instruction>"
-  ],
+  "interview_format": "<One paragraph. Based only on signals in the JD and company research — not assumptions. Cover: likely number of rounds, whether to expect behavioural, case study, or technical questions, and one specific thing to prepare given this company's stage and context. If the JD or research gives no signals on a dimension, omit it rather than guess.>",
   "interview_questions": [
     {{
       "question": "<likely interview question based on the role and company>",
@@ -103,21 +70,43 @@ Generate a thorough prep brief as a JSON object with exactly this structure:
       "talking_points": ["...", "..."]
     }}
   ],
+  "hard_questions": [
+    {{
+      "question": "<a tough question the interviewer is likely to ask based on a gap or risk in the candidate's background relative to this JD>",
+      "why_they_ask": "<one sentence on what concern or signal they are probing for>",
+      "how_to_answer": "<specific guidance on how to address this question using actual experience from the resume — acknowledge the gap honestly, then redirect to the most relevant genuine strength or adjacent experience. Name the specific resume section or role to draw from. Never say 'highlight your experience' or 'be honest about your limitations' without specifics.>"
+    }},
+    {{
+      "question": "...",
+      "why_they_ask": "...",
+      "how_to_answer": "..."
+    }},
+    {{
+      "question": "...",
+      "why_they_ask": "...",
+      "how_to_answer": "..."
+    }}
+  ],
   "questions_to_ask": [
     "<smart question grounded in specific company research>",
     "<smart question grounded in the specific role and team context>",
     "<smart question about culture and how success is measured>",
     "<smart question that signals strategic thinking about the company's direction>"
+  ],
+  "culture_signals": [
+    "<A specific value or working style signal from the JD or company research, followed by a concrete story or example from the resume that demonstrates alignment with it. Format: '[Signal observed]: [Resume evidence that maps to it]'>",
+    "<same format>",
+    "<same format>"
   ]
 }}
 
 Requirements:
-- strengths: exactly 4 items, each tied to specific evidence in the resume
-- gaps: exactly 4 objects, each with gap (honest and specific), gap_type (one of missing_experience, keyword_mismatch, seniority_signal), and coaching_tip (2 sentences max, references exact resume section and JD requirement, never generic)
-- resume_tips: exactly 3 items, each must name a specific resume section or bullet by location, name a specific JD requirement it addresses, and give a concrete rewrite instruction — never use vague phrases like "strengthen your experience" or "highlight your skills"
+- interview_format: one paragraph, grounded only in JD language and company research — no invented assumptions
 - interview_questions: exactly 6 items, each with 2-3 talking_points drawn directly from the resume — each talking point must start with "In your work at [company]..." or "Your experience with [specific thing]..." and reference a real project name, metric, or phrase from the resume; never use generic phrases like "highlight your experience" or "discuss your background"
+- hard_questions: exactly 3 items targeting real gaps or risks visible in the resume relative to this JD — each with a specific, honest how_to_answer grounded in actual resume content
 - questions_to_ask: exactly 4 items, each demonstrating knowledge of this specific company
-- Do not fabricate experience. All talking points must come from what is actually on the resume.
+- culture_signals: exactly 3 items in the format "[Signal observed]: [Resume evidence]"
+- Do not fabricate experience. All talking points and how_to_answer guidance must come from what is actually on the resume.
 
 Return only valid JSON. No markdown fences, no extra text."""
 
@@ -164,7 +153,7 @@ def generate_brief(
     if shared_context and (shared_context.get("key_strengths") or shared_context.get("key_gaps")):
         strengths_str = ", ".join(shared_context.get("key_strengths", []))
         gaps_str = ", ".join(shared_context.get("key_gaps", []))
-        prompt += f"\n\nFor consistency with the fit analysis, the candidate's key strengths are {strengths_str} and key gaps are {gaps_str}. Ensure interview questions and talking points reflect this assessment."
+        prompt += f"\n\nFor consistency with the fit analysis, the candidate's key strengths are {strengths_str} and key gaps are {gaps_str}. Use the gaps to inform the hard_questions section and ensure talking points in interview_questions draw on the strengths."
 
     logger.info("Generating brief for: %s", company_name)
     last_error = None
@@ -181,17 +170,16 @@ def generate_brief(
             assert "company_context" in data
             ctx = data["company_context"]
             assert all(k in ctx for k in ("what_they_do", "stage_and_size", "recent_news", "culture_signals"))
-            assert data.get("fit_summary")
-            assert isinstance(data.get("strengths"), list) and len(data["strengths"]) >= 1
-            assert isinstance(data.get("gaps"), list) and len(data["gaps"]) >= 1
-            for g in data["gaps"]:
-                assert "gap" in g and "gap_type" in g and "coaching_tip" in g
-            assert isinstance(data.get("resume_tips"), list) and len(data["resume_tips"]) == 3
+            assert data.get("interview_format")
             assert isinstance(data.get("interview_questions"), list) and len(data["interview_questions"]) == 6
-            assert isinstance(data.get("questions_to_ask"), list) and len(data["questions_to_ask"]) == 4
             for q in data["interview_questions"]:
                 assert "question" in q and "rationale" in q
                 assert isinstance(q.get("talking_points"), list) and len(q["talking_points"]) >= 2
+            assert isinstance(data.get("hard_questions"), list) and len(data["hard_questions"]) == 3
+            for h in data["hard_questions"]:
+                assert "question" in h and "why_they_ask" in h and "how_to_answer" in h
+            assert isinstance(data.get("questions_to_ask"), list) and len(data["questions_to_ask"]) == 4
+            assert isinstance(data.get("culture_signals"), list) and len(data["culture_signals"]) == 3
 
             return data
         except anthropic.RateLimitError as exc:

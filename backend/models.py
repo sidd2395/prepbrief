@@ -85,11 +85,16 @@ class InterviewQuestion(BaseModel):
     talking_points: List[str]
 
 
+class HardQuestion(BaseModel):
+    question: str
+    why_they_ask: str
+    how_to_answer: str
+
+
 class GenerateBriefResponse(BaseModel):
     company_context: CompanyContext
-    fit_summary: str
-    strengths: List[str]
-    gaps: List[Gap]
-    resume_tips: List[str]
+    interview_format: str
     interview_questions: List[InterviewQuestion]
+    hard_questions: List[HardQuestion]
     questions_to_ask: List[str]
+    culture_signals: List[str]
