@@ -257,7 +257,7 @@ export default function App() {
 
       <div className="relative z-10">
         <header className="sticky top-0 z-20 border-b border-slate-800/50 bg-navy-900/80 backdrop-blur-md">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+          <div className="w-full px-8 md:px-16 lg:px-24 py-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -274,7 +274,7 @@ export default function App() {
           </div>
         </header>
 
-        <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-20">
+        <main className="w-full px-8 md:px-16 lg:px-24 pt-6 sm:pt-10 pb-20">
           <div className="mb-6 sm:mb-8 relative">
             <div className="hero-dots absolute inset-0 pointer-events-none" aria-hidden="true" />
             <div
@@ -377,8 +377,14 @@ export default function App() {
           )}
 
           {/* ── Why existing tools fall short ── */}
-          <div ref={whyToolsRef} className="mt-6 scroll-mt-8">
-            <div className="section-divider mb-8" />
+          <div className="mt-8">
+            <div className="section-divider" />
+          </div>
+          <div
+            ref={whyToolsRef}
+            className="-mx-8 md:-mx-16 lg:-mx-24 px-8 md:px-16 lg:px-24 py-8 scroll-mt-0"
+            style={{ background: 'rgba(255,255,255,0.02)' }}
+          >
             <button
               onClick={() => setWhyToolsOpen(v => !v)}
               className="flex items-center gap-3 w-full text-left group"

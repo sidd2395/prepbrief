@@ -188,7 +188,7 @@ function QuestionsToAskPanel({ questions }) {
 
 function CultureSignalsPanel({ signals }) {
   return (
-    <div className="space-y-3">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
       {signals.map((signal, i) => {
         const colonIdx = signal.indexOf(':')
         const label = colonIdx > -1 ? signal.slice(0, colonIdx).trim() : null
@@ -228,51 +228,6 @@ export default function BriefOutput({ data, companyName, role }) {
     culture_signals,
   } = data
 
-  const sections = [
-    {
-      id: 'company',
-      heading: 'Company Context',
-      subtext: 'This is what we found about the company in the past six months. Use this to speak knowledgeably about their business, direction, and priorities in your interview.',
-      content: <CompanyContextPanel context={company_context} />,
-    },
-    {
-      id: 'format',
-      heading: 'What to Expect',
-      subtext: 'Based on signals in the job description and company stage — not generic advice. Use this to calibrate your preparation.',
-      content: <InterviewFormatPanel format={interview_format} />,
-    },
-    {
-      id: 'questions',
-      heading: 'Likely Interview Questions',
-      subtext: 'These questions are generated from this specific job description and your actual resume. They are not generic. Click each one to see why they might ask it and what from your background you should draw on to answer it.',
-      content: (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-start">
-          {interview_questions.map((q, i) => (
-            <InterviewQuestionCard key={i} {...q} index={i + 1} forceOpen={forcePrint} />
-          ))}
-        </div>
-      ),
-    },
-    {
-      id: 'hard',
-      heading: 'Questions That Will Be Hard',
-      subtext: 'These target gaps or concerns the interviewer is likely to probe. Read each one and rehearse the suggested approach using your own words.',
-      content: <HardQuestionsPanel questions={hard_questions} />,
-    },
-    {
-      id: 'ask',
-      heading: 'Questions to Ask Them',
-      subtext: 'Asking smart questions signals genuine interest and research. These are based on what we found about the company. Pick two or three that feel natural to you.',
-      content: <QuestionsToAskPanel questions={questions_to_ask} />,
-    },
-    {
-      id: 'culture',
-      heading: 'Culture Fit Signals',
-      subtext: 'Specific values or working style signals observed in the company research and JD, each paired with evidence from your background that demonstrates alignment.',
-      content: <CultureSignalsPanel signals={culture_signals} />,
-    },
-  ]
-
   return (
     <>
       <style>{PRINT_STYLES}</style>
@@ -292,16 +247,63 @@ export default function BriefOutput({ data, companyName, role }) {
           )}
         </div>
 
-        {sections.map((section, i) => (
-          <div
-            key={section.id}
-            className="animate-fade-in-up"
-            style={{ animationDelay: `${i * 100}ms` }}
-          >
-            <SectionHeading label={section.heading} accent={section.accent} subtext={section.subtext} />
-            {section.content}
+        {/* Row 1: Company Context + What to Expect */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start animate-fade-in-up" style={{ animationDelay: '0ms' }}>
+          <div>
+            <SectionHeading
+              label="Company Context"
+              subtext="This is what we found about the company in the past six months. Use this to speak knowledgeably about their business, direction, and priorities in your interview."
+            />
+            <CompanyContextPanel context={company_context} />
           </div>
-        ))}
+          <div>
+            <SectionHeading
+              label="What to Expect"
+              subtext="Based on signals in the job description and company stage — not generic advice. Use this to calibrate your preparation."
+            />
+            <InterviewFormatPanel format={interview_format} />
+          </div>
+        </div>
+
+        {/* Row 2: Interview Questions — 3 cols on large screens */}
+        <div className="animate-fade-in-up" style={{ animationDelay: '100ms' }}>
+          <SectionHeading
+            label="Likely Interview Questions"
+            subtext="These questions are generated from this specific job description and your actual resume. They are not generic. Click each one to see why they might ask it and what from your background you should draw on to answer it."
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 items-start">
+            {interview_questions.map((q, i) => (
+              <InterviewQuestionCard key={i} {...q} index={i + 1} forceOpen={forcePrint} />
+            ))}
+          </div>
+        </div>
+
+        {/* Row 3: Hard Questions + Questions to Ask */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+          <div>
+            <SectionHeading
+              label="Questions That Will Be Hard"
+              subtext="These target gaps or concerns the interviewer is likely to probe. Read each one and rehearse the suggested approach using your own words."
+            />
+            <HardQuestionsPanel questions={hard_questions} />
+          </div>
+          <div>
+            <SectionHeading
+              label="Questions to Ask Them"
+              subtext="Asking smart questions signals genuine interest and research. These are based on what we found about the company. Pick two or three that feel natural to you."
+            />
+            <QuestionsToAskPanel questions={questions_to_ask} />
+          </div>
+        </div>
+
+        {/* Row 4: Culture Fit Signals — 3 cols on large screens */}
+        <div className="animate-fade-in-up" style={{ animationDelay: '300ms' }}>
+          <SectionHeading
+            label="Culture Fit Signals"
+            subtext="Specific values or working style signals observed in the company research and JD, each paired with evidence from your background that demonstrates alignment."
+          />
+          <CultureSignalsPanel signals={culture_signals} />
+        </div>
 
         <div className="prepbrief-no-print pt-4 flex flex-col gap-4">
           <div className="section-divider" />
