@@ -269,7 +269,7 @@ export default function App() {
               </span>
             </div>
             <p className="text-xs text-slate-600 hidden sm:block text-right leading-snug max-w-xs">
-              Your data is sent to the Anthropic API and is not stored by this application.
+              Your data is sent to the Anthropic API and is never stored on our servers.
             </p>
           </div>
         </header>
@@ -425,7 +425,7 @@ export default function App() {
           </div>
 
           <p className="mt-14 text-xs text-slate-700 text-center sm:hidden">
-            Your data is sent to the Anthropic API and is not stored by this application.
+            Your data is sent to the Anthropic API and is never stored on our servers.
           </p>
         </main>
       </div>

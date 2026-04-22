@@ -128,7 +128,6 @@ def research_company(company_name: str, company_location: str, company_url: str)
                     return result
                 except (json.JSONDecodeError, ValueError, KeyError) as exc:
                     logger.error("Failed to parse research JSON on iteration %d: %s", iteration, exc)
-                    logger.debug("Raw response text: %s", text_content[:400])
             return _fallback_result(company_name, company_location)
 
         if tool_use_blocks:

@@ -482,7 +482,7 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
         {resumeFile ? (
           <p className="text-xs text-slate-500 mt-1.5">Using uploaded file — clear it above to paste text instead</p>
         ) : (
-          <p className="text-xs text-slate-600 mt-1.5">Your resume is sent securely to the AI and is never stored by PrepBrief.</p>
+          <p className="text-xs text-slate-600 mt-1.5">Your resume is sent securely to the AI and is never stored on our servers.</p>
         )}
       </div>
 

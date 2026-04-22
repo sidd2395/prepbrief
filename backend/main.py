@@ -45,8 +45,8 @@ app.add_middleware(
         "https://prepbrief-ochre.vercel.app",
     ],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
 )
 
 
@@ -147,7 +147,9 @@ def health():
 
 
 @app.post("/api/v1/fit-score", response_model=FitScoreResponse)
+@limiter.limit("10/hour")
 def fit_score_endpoint(
+    request: Request,
     job_description: str = Form(""),
     resume_text: Optional[str] = Form(None),
     resume_file: Optional[UploadFile] = File(None),
@@ -180,7 +182,9 @@ def fit_score_endpoint(
 
 
 @app.post("/api/v1/tailor-resume", response_model=TailorResumeResponse)
+@limiter.limit("10/hour")
 def tailor_resume_endpoint(
+    request: Request,
     job_description: str = Form(""),
     resume_text: Optional[str] = Form(None),
     resume_file: Optional[UploadFile] = File(None),

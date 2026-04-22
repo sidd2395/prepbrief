@@ -261,7 +261,6 @@ def analyse_ats(job_description: str, resume_text: Optional[str], shared_context
                 messages=[{"role": "user", "content": prompt}],
             )
             raw = response.content[0].text
-            logger.debug("ATS raw response attempt %d (first 500 chars): %s", attempt + 1, raw[:500])
             data = _extract_json(raw)
 
             assert "swaps" in data, "missing swaps key"
