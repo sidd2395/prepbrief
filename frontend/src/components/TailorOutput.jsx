@@ -27,9 +27,9 @@ function SwapCard({ swap, index }) {
           </svg>
         </div>
 
-        <div className="flex-1 px-4 py-3.5 bg-amber-500/8 border-l border-amber-500/20 min-w-0">
-          <div className="text-xs text-amber-500/80 uppercase tracking-wider mb-1.5">After</div>
-          <span className="text-amber-200 text-sm font-medium break-words">{swap.jd_phrase}</span>
+        <div className="flex-1 px-4 py-3.5 bg-slate-800/40 border-l border-white/8 min-w-0">
+          <div className="text-xs text-slate-500 uppercase tracking-wider mb-1.5">After</div>
+          <span className="text-slate-100 text-sm font-medium break-words">{swap.jd_phrase}</span>
         </div>
       </div>
 
@@ -39,7 +39,7 @@ function SwapCard({ swap, index }) {
           <span className="text-slate-600 text-xs shrink-0 whitespace-nowrap">skills + bullets</span>
         </div>
         {swap.resume_evidence && (
-          <p className="text-amber-600/60 text-xs italic leading-relaxed">Based on: {swap.resume_evidence}</p>
+          <p className="text-slate-600 text-xs italic leading-relaxed">Based on: {swap.resume_evidence}</p>
         )}
       </div>
     </div>
@@ -67,9 +67,9 @@ function RewriteCard({ rewrite, index }) {
           {rewrite.original_bullet}
         </p>
       </div>
-      <div className="px-5 py-4 bg-amber-500/6 border-b border-amber-500/15">
-        <div className="text-xs text-amber-500/80 uppercase tracking-wider mb-2">Rewritten</div>
-        <p className="text-amber-100 text-sm leading-relaxed">{rewrite.rewritten_bullet}</p>
+      <div className="px-5 py-4 bg-slate-800/40 border-b border-white/8">
+        <div className="text-xs text-slate-500 uppercase tracking-wider mb-2">Rewritten</div>
+        <p className="text-slate-100 text-sm leading-relaxed">{rewrite.rewritten_bullet}</p>
       </div>
       <div className="px-5 py-3 bg-slate-900/30 flex items-center justify-between gap-3">
         <p className="text-slate-400 text-xs leading-relaxed">{rewrite.reason}</p>
@@ -123,7 +123,7 @@ export default function TailorOutput({ data }) {
       <div className="space-y-8">
         {categories.map(([key, label]) => (
           <div key={key}>
-            <h4 className="text-xs font-semibold text-amber-600/70 uppercase tracking-widest mb-3 pl-1">{label}</h4>
+            <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3 pl-1">{label}</h4>
             <div className="space-y-3">
               {swaps[key].map((swap, i) => (
                 <SwapCard key={i} swap={swap} index={i} />
@@ -147,7 +147,7 @@ export default function TailorOutput({ data }) {
         </div>
       )}
 
-      <div className="p-5 rounded-xl border border-slate-700/40 bg-gradient-to-br from-slate-800/30 to-slate-900/50 flex gap-3">
+      <div className="p-5 rounded-xl border border-white/8 bg-gradient-to-br from-slate-800/30 to-slate-900/50 flex gap-3">
         <svg className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16">
           <path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM8 5v3.5M8 10.5v.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
         </svg>

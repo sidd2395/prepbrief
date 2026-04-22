@@ -119,10 +119,10 @@ export default function FitScore({ data }) {
             {top_reasons.map((reason, i) => (
               <div
                 key={i}
-                className="flex gap-4 p-5 rounded-xl bg-gradient-to-br from-slate-800/50 to-slate-900/60 border border-slate-700/50 animate-fade-in-up"
+                className="flex gap-4 p-5 rounded-xl bg-gradient-to-br from-slate-800/50 to-slate-900/60 border border-white/8 animate-fade-in-up"
                 style={{ animationDelay: `${i * 60}ms` }}
               >
-                <span className="text-amber-500 font-heading font-bold text-sm shrink-0 mt-0.5 w-5 text-center">
+                <span className="text-slate-500 font-heading font-bold text-sm shrink-0 mt-0.5 w-5 text-center">
                   {i + 1}
                 </span>
                 <p className="text-slate-200 text-sm leading-relaxed">{reason}</p>
@@ -162,12 +162,12 @@ export default function FitScore({ data }) {
       </div>
 
       {/* Recommendation */}
-      <div className="flex gap-4 p-6 rounded-xl bg-gradient-to-br from-amber-500/8 to-slate-900/60 border border-amber-500/20">
-        <svg className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16">
+      <div className="flex gap-4 p-6 rounded-xl bg-gradient-to-br from-slate-800/50 to-slate-900/60 border border-white/8">
+        <svg className="w-5 h-5 text-slate-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16">
           <path d="M8 2L8 10M8 13v.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
         </svg>
         <div>
-          <div className="text-xs uppercase tracking-widest text-amber-600/80 mb-1.5 font-medium">Recommendation</div>
+          <div className="text-xs uppercase tracking-widest text-slate-500 mb-1.5 font-medium">Recommendation</div>
           <p className="text-slate-100 text-sm leading-relaxed">{recommendation}</p>
         </div>
       </div>

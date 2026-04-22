@@ -103,7 +103,7 @@ function InterviewQuestionCard({ question, rationale, talking_points, index, for
         className="prepbrief-no-print w-full flex items-start gap-3 p-5 text-left hover:bg-slate-800/50 transition-colors group"
         aria-expanded={isOpen}
       >
-        <span className="text-amber-500 font-heading font-semibold text-xs shrink-0 mt-0.5 w-6 text-center">
+        <span className="text-slate-500 font-heading font-semibold text-xs shrink-0 mt-0.5 w-6 text-center">
           Q{index}
         </span>
         <span className="text-slate-200 text-sm leading-snug flex-1">{question}</span>
@@ -119,7 +119,7 @@ function InterviewQuestionCard({ question, rationale, talking_points, index, for
         <div className="px-5 pb-5 space-y-4 border-t border-slate-700/40 bg-slate-900/40 animate-fade-in">
           {forceOpen && (
             <div className="pt-3 pb-2 border-b border-slate-800/50">
-              <span className="text-amber-500 font-semibold text-xs">Q{index} </span>
+              <span className="text-slate-400 font-semibold text-xs">Q{index} </span>
               <span className="text-slate-200 text-sm leading-snug">{question}</span>
             </div>
           )}
@@ -132,7 +132,7 @@ function InterviewQuestionCard({ question, rationale, talking_points, index, for
             <ul className="space-y-1.5">
               {talking_points.map((point, i) => (
                 <li key={i} className="flex gap-2 text-xs text-slate-300 leading-relaxed">
-                  <span className="text-amber-500/60 shrink-0 mt-0.5">&#8226;</span>
+                  <span className="text-slate-600 shrink-0 mt-0.5">&#8226;</span>
                   {point}
                 </li>
               ))}
@@ -175,11 +175,11 @@ function QuestionsToAskPanel({ questions }) {
   return (
     <div className="space-y-2">
       {questions.map((q, i) => (
-        <div key={i} className="flex gap-4 p-5 rounded-xl bg-gradient-to-br from-amber-500/10 to-slate-900/60 border border-amber-500/25">
-          <span className="text-amber-400 font-heading font-bold text-xs shrink-0 mt-0.5 w-5 text-center">
+        <div key={i} className="flex gap-4 p-5 rounded-xl bg-slate-900/50 border border-white/8">
+          <span className="text-slate-400 font-heading font-bold text-xs shrink-0 mt-0.5 w-5 text-center">
             {i + 1}
           </span>
-          <p className="text-amber-100/90 text-sm leading-relaxed">{q}</p>
+          <p className="text-slate-200 text-sm leading-relaxed">{q}</p>
         </div>
       ))}
     </div>
@@ -232,7 +232,6 @@ export default function BriefOutput({ data, companyName, role }) {
     {
       id: 'company',
       heading: 'Company Context',
-      accent: 'text-amber-500',
       subtext: 'This is what we found about the company in the past six months. Use this to speak knowledgeably about their business, direction, and priorities in your interview.',
       content: <CompanyContextPanel context={company_context} />,
     },
@@ -263,7 +262,6 @@ export default function BriefOutput({ data, companyName, role }) {
     {
       id: 'ask',
       heading: 'Questions to Ask Them',
-      accent: 'text-amber-500',
       subtext: 'Asking smart questions signals genuine interest and research. These are based on what we found about the company. Pick two or three that feel natural to you.',
       content: <QuestionsToAskPanel questions={questions_to_ask} />,
     },
@@ -305,8 +303,9 @@ export default function BriefOutput({ data, companyName, role }) {
           </div>
         ))}
 
-        <div className="prepbrief-no-print pt-4 border-t border-slate-800/40 flex justify-end">
-          <button
+        <div className="prepbrief-no-print pt-4 flex flex-col gap-4">
+          <div className="section-divider" />
+          <div className="flex justify-end"><button
             onClick={() => setForcePrint(true)}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60 hover:border-slate-600/60 text-slate-300 hover:text-slate-100 text-sm font-medium transition-colors"
           >
@@ -317,7 +316,7 @@ export default function BriefOutput({ data, companyName, role }) {
               <path d="M4 7.5h1" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
             </svg>
             Download as PDF
-          </button>
+          </button></div>
         </div>
 
       </div>

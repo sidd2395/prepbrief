@@ -18,7 +18,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
   return (
     <div className="flex items-stretch gap-2">
       {/* Step tabs */}
-      <div className="flex items-stretch flex-1 p-2 bg-slate-950/80 rounded-2xl border border-slate-700/50 shadow-xl shadow-black/30">
+      <div className="flex items-stretch flex-1 p-2 bg-slate-950/80 rounded-2xl border border-white/8 shadow-xl shadow-black/30">
         {STEPS.map((mode, index) => {
           const isActive = activeMode === mode.id
           const isPast = index < activeIndex
@@ -32,7 +32,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                   className={`
                     w-full min-w-0 relative px-3 sm:px-5 py-3.5 sm:py-4 rounded-xl text-left transition-all duration-300 group
                     ${isActive
-                      ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-amber-500/40 shadow-lg shadow-amber-500/15'
+                      ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-white/15 shadow-lg shadow-black/25'
                       : 'border border-transparent hover:bg-slate-800/50 hover:border-white/10'}
                   `}
                 >
@@ -43,7 +43,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                     <span className={`
                       flex items-center justify-center rounded-full font-heading font-bold shrink-0 transition-all duration-300
                       ${isActive
-                        ? 'w-7 h-7 text-sm bg-amber-500 text-[#080d1a] shadow-md shadow-amber-500/30'
+                        ? 'w-7 h-7 text-sm bg-slate-100 text-slate-900 shadow-md shadow-black/20'
                         : isPast
                         ? 'w-6 h-6 text-xs bg-slate-700 text-slate-400'
                         : 'w-6 h-6 text-xs bg-slate-800 border border-slate-700 text-slate-500'}
@@ -83,14 +83,14 @@ export default function ModeSelector({ activeMode, onModeChange }) {
       </div>
 
       {/* Tracker tab — separated */}
-      <div className="p-2 bg-slate-950/80 rounded-2xl border border-slate-700/50 shadow-xl shadow-black/30">
+      <div className="p-2 bg-slate-950/80 rounded-2xl border border-white/8 shadow-xl shadow-black/30">
         <div className="relative group/tab h-full">
           <button
             onClick={() => onModeChange(TRACKER.id)}
             className={`
               h-full px-3 sm:px-5 py-3.5 sm:py-4 rounded-xl text-left transition-all duration-300 group relative
               ${activeMode === TRACKER.id
-                ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-amber-500/40 shadow-lg shadow-amber-500/15'
+                ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-white/15 shadow-lg shadow-black/25'
                 : 'border border-transparent hover:bg-slate-800/50 hover:border-white/10'}
             `}
           >
@@ -99,7 +99,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
             )}
             <div className="flex items-center gap-2.5 mb-1.5">
               <svg
-                className={`w-4 h-4 shrink-0 transition-colors duration-300 ${activeMode === TRACKER.id ? 'text-amber-400' : 'text-slate-600 group-hover:text-slate-400'}`}
+                className={`w-4 h-4 shrink-0 transition-colors duration-300 ${activeMode === TRACKER.id ? 'text-slate-200' : 'text-slate-600 group-hover:text-slate-400'}`}
                 fill="none" viewBox="0 0 16 16"
               >
                 <path d="M3 2.5h10a.5.5 0 01.5.5v10a.5.5 0 01-.5.5H3a.5.5 0 01-.5-.5V3a.5.5 0 01.5-.5z" stroke="currentColor" strokeWidth="1.3"/>

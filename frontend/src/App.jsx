@@ -259,7 +259,7 @@ export default function App() {
         <header className="sticky top-0 z-20 border-b border-slate-800/50 bg-navy-900/80 backdrop-blur-md">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-7 h-7 rounded-lg bg-amber-500 flex items-center justify-center shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path d="M7 1L9 5.5H13.5L9.5 8.5L11 13L7 10L3 13L4.5 8.5L0.5 5.5H5L7 1Z" fill="#080d1a"/>
                 </svg>
@@ -279,7 +279,7 @@ export default function App() {
             <div className="hero-dots absolute inset-0 pointer-events-none" aria-hidden="true" />
             <div
               className="absolute inset-0 pointer-events-none"
-              style={{ background: 'radial-gradient(ellipse 55% 60% at 5% 45%, rgba(245,158,11,0.08), transparent)', zIndex: 0 }}
+              style={{ background: 'radial-gradient(ellipse 70% 70% at 50% 40%, rgba(99,102,241,0.05), transparent)', zIndex: 0 }}
               aria-hidden="true"
             />
             <h1
@@ -377,7 +377,8 @@ export default function App() {
           )}
 
           {/* ── Why existing tools fall short ── */}
-          <div ref={whyToolsRef} className="mt-6 border-t border-white/5 pt-8 scroll-mt-8">
+          <div ref={whyToolsRef} className="mt-6 scroll-mt-8">
+            <div className="section-divider mb-8" />
             <button
               onClick={() => setWhyToolsOpen(v => !v)}
               className="flex items-center gap-3 w-full text-left group"
@@ -397,7 +398,7 @@ export default function App() {
               <div className="mt-6 animate-fade-in">
                 <p className="text-slate-400 text-sm mb-6">Good question. Here is the honest answer.</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-6 rounded-2xl bg-slate-900/50 border border-white/5">
+                  <div className="p-6 rounded-2xl bg-slate-900/50 border border-white/8">
                     <div className="flex items-center gap-2 mb-3">
                       <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 16 16">
                         <path d="M8 2a6 6 0 100 12A6 6 0 008 2z" stroke="currentColor" strokeWidth="1.3"/>
@@ -407,7 +408,7 @@ export default function App() {
                     </div>
                     <p className="text-slate-400 text-sm leading-relaxed">You paste your resume, paste the job description, write a detailed prompt, get generic output, then do it all again for the next section. No structure, no validation, no memory across steps. Every application takes 20 to 30 minutes of prompt wrangling to get anything useful.</p>
                   </div>
-                  <div className="p-6 rounded-2xl bg-slate-900/50 border border-white/5">
+                  <div className="p-6 rounded-2xl bg-slate-900/50 border border-white/8">
                     <div className="flex items-center gap-2 mb-3">
                       <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 16 16">
                         <rect x="2" y="2" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
