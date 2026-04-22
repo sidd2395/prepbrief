@@ -66,13 +66,9 @@ export default function App() {
   const [resumeText, setResumeText] = useState(() => localStorage.getItem('prepbrief_resume') || '')
   const [resumeFile, setResumeFile] = useState(null)
   const [, setTick] = useState(0)
-  const [howItWorksOpen, setHowItWorksOpen] = useState(false)
-  const [whyDifferentOpen, setWhyDifferentOpen] = useState(false)
   const [whyToolsOpen, setWhyToolsOpen] = useState(false)
   const stageTimerRef = useRef(null)
   const resultsRef = useRef(null)
-  const howItWorksRef = useRef(null)
-  const whyDifferentRef = useRef(null)
   const whyToolsRef = useRef(null)
 
   const scrollToAndOpen = (ref, setter) => {
@@ -292,9 +288,19 @@ export default function App() {
             >
               Know before you apply.
             </h1>
-            <p className="relative text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed" style={{ zIndex: 1 }}>
+            <p className="relative text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed mb-6" style={{ zIndex: 1 }}>
               Most job applications fail before a human ever reads them. PrepBrief helps you fix that.
             </p>
+            <button
+              onClick={() => scrollToAndOpen(whyToolsRef, setWhyToolsOpen)}
+              className="relative flex flex-col items-start gap-1 text-slate-500 hover:text-slate-300 transition-colors group"
+              style={{ zIndex: 1 }}
+            >
+              <span className="text-xs tracking-wide">See how it works</span>
+              <svg className="w-3.5 h-3.5 animate-bounce" fill="none" viewBox="0 0 14 14">
+                <path d="M2 4l5 5 5-5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
           </div>
 
           <ModeSelector activeMode={mode} onModeChange={handleModeChange} />
@@ -367,127 +373,10 @@ export default function App() {
                 </div>
               )}
 
-              {/* Discover more indicator — only on form view */}
-              {!loading && (
-                <div className="flex flex-col items-center gap-2 mt-14">
-                  <button
-                    onClick={() => scrollToAndOpen(howItWorksRef, setHowItWorksOpen)}
-                    className="flex flex-col items-center gap-1.5 text-slate-600 hover:text-slate-400 transition-colors group"
-                  >
-                    <span className="text-xs tracking-widest uppercase">Discover more</span>
-                    <svg className="w-4 h-4 animate-bounce" fill="none" viewBox="0 0 16 16">
-                      <path d="M3 5l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </button>
-                </div>
-              )}
             </>
           )}
 
-          {/* ── Section 1: How it works ── */}
-          <div ref={howItWorksRef} className="mt-16 border-t border-white/5 pt-8 scroll-mt-8">
-            <button
-              onClick={() => setHowItWorksOpen(v => !v)}
-              className="flex items-center gap-3 w-full text-left group"
-            >
-              <span className="font-heading font-semibold text-white text-base flex-1">How it works</span>
-              <span className="text-xs text-slate-400 group-hover:text-slate-300 transition-colors">
-                {howItWorksOpen ? 'Hide' : 'Show'}
-              </span>
-              <svg
-                className={`w-4 h-4 text-slate-500 group-hover:text-slate-300 transition-all duration-200 ${howItWorksOpen ? 'rotate-180' : ''}`}
-                fill="none" viewBox="0 0 16 16"
-              >
-                <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
-            {howItWorksOpen && (
-              <div className="mt-6 animate-fade-in">
-                <p className="text-slate-400 text-sm mb-6">Three tools, one workflow. Use them in order or jump to what you need.</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {[
-                    { step: '1', label: 'Fit Score', body: 'Paste a job description and your resume. PrepBrief analyses how well you match the role and gives you an honest score from 0 to 100. More importantly, it tells you exactly what is missing and what to do about each gap. Use this before you apply to decide if the role is worth your time.' },
-                    { step: '2', label: 'Tailor to Apply', body: 'Before you apply, your resume needs to speak the same language as the job description. ATS systems scan for exact phrases, not meaning. This mode finds every place where your experience matches the role but your wording does not, and shows you exactly what to change. Nothing is fabricated.' },
-                    { step: '3', label: 'Prep Brief', body: 'You got the interview. Now prepare properly. PrepBrief researches the company, maps your background against the role, generates the questions they are likely to ask you based on your specific resume, and gives you talking points drawn from your actual experience. This takes about 60 to 90 seconds.' },
-                    { step: '✦', label: 'Tracker', body: 'Every time you run an analysis, your results are saved here automatically. Track which roles you have applied to, where you are in each process, and revisit any past analysis before an interview. Your data stays on your device and is never sent to our servers.' },
-                  ].map((item) => (
-                    <div key={item.step} className="p-5 rounded-xl bg-slate-900/50 border border-white/5">
-                      <div className="flex items-center gap-2 mb-3">
-                        <span className="w-6 h-6 flex items-center justify-center rounded-full bg-slate-800 border border-white/10 text-xs font-bold text-slate-300 shrink-0">{item.step}</span>
-                        <span className="font-heading font-semibold text-white text-sm">{item.label}</span>
-                      </div>
-                      <p className="text-slate-400 text-xs leading-relaxed">{item.body}</p>
-                    </div>
-                  ))}
-                </div>
-                <button
-                  onClick={() => scrollToAndOpen(whyDifferentRef, setWhyDifferentOpen)}
-                  className="flex items-center gap-2 mt-8 mx-auto text-xs text-slate-600 hover:text-slate-400 transition-colors group"
-                >
-                  Continue reading
-                  <svg className="w-3.5 h-3.5 animate-bounce" fill="none" viewBox="0 0 14 14">
-                    <path d="M2 4l5 5 5-5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* ── Section 2: What makes PrepBrief different ── */}
-          <div ref={whyDifferentRef} className="mt-6 border-t border-white/5 pt-8 scroll-mt-8">
-            <button
-              onClick={() => setWhyDifferentOpen(v => !v)}
-              className="flex items-center gap-3 w-full text-left group"
-            >
-              <span className="font-heading font-semibold text-white text-base flex-1">What makes PrepBrief different</span>
-              <span className="text-xs text-slate-400 group-hover:text-slate-300 transition-colors">
-                {whyDifferentOpen ? 'Hide' : 'Show'}
-              </span>
-              <svg
-                className={`w-4 h-4 text-slate-500 group-hover:text-slate-300 transition-all duration-200 ${whyDifferentOpen ? 'rotate-180' : ''}`}
-                fill="none" viewBox="0 0 16 16"
-              >
-                <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
-            {whyDifferentOpen && (
-              <div className="mt-6 animate-fade-in">
-                <p className="text-slate-400 text-sm mb-6">Most tools answer a narrow question. PrepBrief connects the whole process.</p>
-                <div className="p-6 rounded-2xl bg-slate-900/50 border border-white/20 relative overflow-hidden mb-4">
-                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                    {[
-                      { icon: <path d="M8 1l2 5h5l-4 3 1.5 5L8 11l-4.5 3L5 9 1 6h5z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>, label: 'Specific, not generic', body: 'Every output is tied to your actual resume and the actual role. Coaching tips reference your experience by name. Nothing is templated.' },
-                      { icon: <><path d="M2 8h12M8 2v12" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/></>, label: 'Full journey, one tool', body: 'From deciding whether to apply, to tailoring your resume, to walking into the interview. No switching between tools or re-pasting your resume.' },
-                      { icon: <><circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.3"/><path d="M5.5 8l2 2 3-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/></>, label: 'Nothing fabricated', body: 'PrepBrief only suggests changes to experience you actually have. It never invents skills, roles, or results that are not in your resume.' },
-                    ].map((item) => (
-                      <div key={item.label}>
-                        <div className="flex items-center gap-2 mb-2">
-                          <svg className="w-4 h-4 text-slate-300 shrink-0" fill="none" viewBox="0 0 16 16">{item.icon}</svg>
-                          <span className="font-heading font-semibold text-white text-sm">{item.label}</span>
-                        </div>
-                        <p className="text-slate-300 text-sm leading-relaxed">{item.body}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <p className="text-slate-200 text-sm font-medium text-center max-w-2xl mx-auto mb-8">
-                  The difference is specificity. Generic AI gives generic advice. PrepBrief only tells you things that are true about you.
-                </p>
-                <button
-                  onClick={() => scrollToAndOpen(whyToolsRef, setWhyToolsOpen)}
-                  className="flex items-center gap-2 mx-auto text-xs text-slate-600 hover:text-slate-400 transition-colors"
-                >
-                  Continue reading
-                  <svg className="w-3.5 h-3.5 animate-bounce" fill="none" viewBox="0 0 14 14">
-                    <path d="M2 4l5 5 5-5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* ── Section 3: Why existing tools fall short ── */}
+          {/* ── Why existing tools fall short ── */}
           <div ref={whyToolsRef} className="mt-6 border-t border-white/5 pt-8 scroll-mt-8">
             <button
               onClick={() => setWhyToolsOpen(v => !v)}
