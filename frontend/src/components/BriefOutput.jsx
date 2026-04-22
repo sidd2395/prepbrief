@@ -51,7 +51,7 @@ function Card({ children, className = '' }) {
 
 const RECENCY_STYLES = {
   current:    { label: 'Current',    className: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' },
-  dated:      { label: 'Dated',      className: 'text-amber-400 bg-amber-500/10 border-amber-500/20' },
+  dated:      { label: 'Dated',      className: 'text-slate-400 bg-slate-700/20 border-slate-700/40' },
   background: { label: 'Background', className: 'text-slate-500 bg-slate-700/30 border-slate-700/40' },
 }
 

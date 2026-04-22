@@ -14,7 +14,7 @@ const errorClass = 'text-xs text-red-400 mt-1.5 flex items-center gap-1'
 function fieldBorder(hasError) {
   return hasError
     ? 'border-red-500/60 focus:border-red-500/60 focus:ring-red-500/20'
-    : 'border-slate-800/70 focus:border-amber-500/50 focus:ring-amber-500/20'
+    : 'border-slate-800/70 focus:border-slate-600/50 focus:ring-white/5'
 }
 
 const JD_INPUT_TYPES = [
@@ -167,10 +167,10 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
     `w-full flex flex-col items-center justify-center gap-3 px-4 py-10 rounded-xl border-2 border-dashed transition-colors cursor-pointer ${
       hasError
         ? 'border-red-500/60 bg-red-500/5'
-        : 'border-slate-700/60 hover:border-amber-500/30 hover:bg-amber-500/5'
+        : 'border-slate-700/60 hover:border-white/15 hover:bg-slate-800/40'
     }`
 
-  const fileChipClass = 'flex items-center gap-3 px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/25'
+  const fileChipClass = 'flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-800/60 border border-white/8'
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
@@ -219,16 +219,16 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
             />
             {jdImage ? (
               <div className={fileChipClass}>
-                <svg className="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 16 16">
+                <svg className="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 16 16">
                   <rect x="1.5" y="2.5" width="13" height="11" rx="1" stroke="currentColor" strokeWidth="1.3"/>
                   <path d="M1.5 10l3.5-3.5 3 3 2.5-2.5 4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
                   <circle cx="5.5" cy="6" r="1" fill="currentColor"/>
                 </svg>
-                <span className="text-amber-300 text-xs flex-1 truncate">{jdImage.name}</span>
+                <span className="text-slate-200 text-xs flex-1 truncate">{jdImage.name}</span>
                 <button
                   type="button"
                   onClick={handleJdImageClear}
-                  className="text-amber-400/60 hover:text-amber-300 transition-colors"
+                  className="text-slate-600 hover:text-slate-300 transition-colors"
                   aria-label="Remove image"
                 >
                   &#x2715;
@@ -269,16 +269,16 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
             />
             {jdFile ? (
               <div className={fileChipClass}>
-                <svg className="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 16 16">
+                <svg className="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 16 16">
                   <path d="M3 2h7l3 3v9H3V2z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
                   <path d="M10 2v3h3" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
                   <path d="M5.5 8h5M5.5 10.5h3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
                 </svg>
-                <span className="text-amber-300 text-xs flex-1 truncate">{jdFile.name}</span>
+                <span className="text-slate-200 text-xs flex-1 truncate">{jdFile.name}</span>
                 <button
                   type="button"
                   onClick={handleJdFileClear}
-                  className="text-amber-400/60 hover:text-amber-300 transition-colors"
+                  className="text-slate-600 hover:text-slate-300 transition-colors"
                   aria-label="Remove file"
                 >
                   &#x2715;
@@ -383,7 +383,7 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
               value={form.companyName}
               onChange={set('companyName')}
               placeholder="e.g. Google, Grab, Shopee"
-              className={`${inputClass} border-slate-800/70 focus:border-amber-500/50 focus:ring-amber-500/20`}
+              className={`${inputClass} border-slate-800/70 focus:border-slate-600/50 focus:ring-white/5`}
             />
             <p className="text-xs text-slate-600 mt-1.5">Enter the company name exactly as it appears on their website.</p>
           </div>
@@ -397,7 +397,7 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
               value={form.roleTitle}
               onChange={set('roleTitle')}
               placeholder="e.g. Senior Product Manager"
-              className={`${inputClass} border-slate-800/70 focus:border-amber-500/50 focus:ring-amber-500/20`}
+              className={`${inputClass} border-slate-800/70 focus:border-slate-600/50 focus:ring-white/5`}
             />
             <p className="text-xs text-slate-600 mt-1.5">Optional but helps us track this application in your Tracker.</p>
           </div>
@@ -415,7 +415,7 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
             value={form.roleTitle}
             onChange={set('roleTitle')}
             placeholder="e.g. Senior Product Manager"
-            className={`${inputClass} border-slate-800/70 focus:border-amber-500/50 focus:ring-amber-500/20`}
+            className={`${inputClass} border-slate-800/70 focus:border-slate-600/50 focus:ring-white/5`}
           />
           <p className="text-xs text-slate-600 mt-1.5">Optional but helps us track this application in your Tracker.</p>
         </div>
@@ -448,7 +448,7 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
           </button>
 
           {resumeFile ? (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/60 border border-white/8 text-slate-200 text-xs">
               <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 12 12">
                 <path d="M2 1h5.5L10 3.5V11H2V1z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
               </svg>
@@ -456,7 +456,7 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
               <button
                 type="button"
                 onClick={handleFileClear}
-                className="ml-1 text-amber-400/60 hover:text-amber-300 transition-colors"
+                className="ml-1 text-slate-600 hover:text-slate-300 transition-colors"
                 aria-label="Remove file"
               >
                 &#x2715;
@@ -477,7 +477,7 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
               : 'Paste your resume text here, or upload a PDF or Word file using the button above. Leave blank to use our demo resume (Sarah Tan, Senior UX Designer).'
           }
           rows={6}
-          className={`${inputClass} min-h-[120px] border-slate-800/70 focus:border-amber-500/50 focus:ring-amber-500/20 ${resumeFile ? 'opacity-40 cursor-not-allowed select-none' : ''}`}
+          className={`${inputClass} min-h-[120px] border-slate-800/70 focus:border-slate-600/50 focus:ring-white/5 ${resumeFile ? 'opacity-40 cursor-not-allowed select-none' : ''}`}
         />
         {resumeFile ? (
           <p className="text-xs text-slate-500 mt-1.5">Using uploaded file — clear it above to paste text instead</p>

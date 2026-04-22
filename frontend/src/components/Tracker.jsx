@@ -15,7 +15,7 @@ const STATUSES = [
 
 const STATUS_STYLES = {
   'Researching':          'text-blue-400 bg-blue-500/10',
-  'Applied':              'text-amber-400 bg-amber-500/10',
+  'Applied':              'text-slate-300 bg-slate-700/30',
   'Interview Scheduled':  'text-purple-400 bg-purple-500/10',
   'Interview Done':       'text-indigo-400 bg-indigo-500/10',
   'Offer':                'text-emerald-400 bg-emerald-500/10',
@@ -26,13 +26,13 @@ const STATUS_STYLES = {
 const MODE_META = {
   fit:    { label: 'Fit Score', style: 'text-blue-400 bg-blue-500/10 border-blue-500/20' },
   tailor: { label: 'ATS',       style: 'text-purple-400 bg-purple-500/10 border-purple-500/20' },
-  brief:  { label: 'Brief',     style: 'text-amber-400 bg-amber-500/10 border-amber-500/20' },
+  brief:  { label: 'Brief',     style: 'text-slate-300 bg-slate-700/30 border-slate-700/40' },
 }
 
 function scoreBadgeClass(score) {
   if (score == null) return 'bg-slate-800/60 border-slate-700/50 text-slate-500'
   if (score >= 70) return 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400'
-  if (score >= 40) return 'bg-amber-500/10 border-amber-500/25 text-amber-400'
+  if (score >= 40) return 'bg-slate-700/30 border-slate-600/40 text-slate-300'
   return 'bg-red-500/10 border-red-500/25 text-red-400'
 }
 
