@@ -1,70 +1,115 @@
-# PrepBrief
+# PrepBrief — Know before you apply.
 
-## The problem
+**Live demo:** https://prepbrief-ochre.vercel.app  
+**GitHub:** https://github.com/sidd2395/prepbrief
 
-Job searching has a well-documented information asymmetry problem. Candidates spend hours writing cover letters and tweaking resumes for roles they have not deeply evaluated, walk into interviews underprepared for company context they could have found, and apply with language that does not survive ATS filters despite being genuinely qualified. The friction is not skill. It is process.
+---
 
-Most job search tools either help you find jobs or help you write about yourself. Very few help you think clearly about a specific opportunity before you commit time to it. PrepBrief is an attempt to solve the latter: a focused AI tool that answers three distinct questions every serious candidate should answer before they apply or interview.
+## Why I built this
 
-## The decisions made and why
+Most job applications fail before a human ever reads them. Not because candidates lack the experience, but because the process has blind spots that are hard to see from the inside.
 
-**Three modes rather than one.** The initial instinct was to build a single comprehensive flow: paste the JD, get everything. That sounds elegant but obscures what candidates actually need at different stages. Someone who just found a job posting needs to know if it is worth pursuing before they invest in a cover letter. Someone who has already decided to apply needs tactical resume guidance. Someone who has landed an interview needs deep company research. Collapsing those into one flow means candidates either skip steps or get overwhelmed with output they do not need yet. The three-mode structure lets each stage feel fast and purposeful rather than monolithic.
+Resumes use different language than the JD even when the experience is identical. Candidates apply to roles without a clear read on fit. Interview prep happens in scattered browser tabs with no structure.
 
-**ATS analysis that only surfaces existing experience.** This was the most important product constraint. Every ATS optimization tool on the market will suggest keywords to add, skills to claim, and phrases to insert. Most of those suggestions are fabrications. A candidate who passes ATS by claiming Framer expertise they do not have will be exposed in the first screen. PrepBrief takes a different position: the important note on every tailor result says exactly what the tool does and does not do. It surfaces language differences between the candidate's actual experience and the JD's vocabulary. Nothing is added. The ethical line here matters because the candidate's credibility in an interview depends on the resume being true.
+I built PrepBrief to close those gaps systematically. The three modes map directly to the three moments where most candidates lose ground: before applying, when submitting, and the night before the interview. Each one is a tool I wanted to exist and could not find anywhere else.
 
-**Sarah Tan as the demo persona.** The demo resume needed to produce genuinely interesting output, not placeholder text that reveals nothing about the tool's capability. Sarah is a senior UI/UX designer with seven years of experience across two Singapore fintechs and a healthtech company. She has specific, quantified achievements, clear tool expertise, and a recent foray into AI-assisted design. She is a strong candidate for the pre-filled PaySprint job description but not a perfect one, which means the fit score reflects something real, the ATS swaps find actual gaps, and the brief generates interview questions with genuine talking points. A generic resume would produce generic output. Sarah produces output worth reading.
+---
 
-**Web research before brief generation.** The Prep Brief endpoint makes two sequential LLM calls. The first uses Anthropic's web search tool to research the company, extracting what they do, their stage and size, any recent news, and culture signals. The second call passes that research plus the JD plus the resume into a single structured prompt. This sequencing matters because brief quality degrades significantly when the model has to simultaneously infer company context and generate interview content. Separating them lets each call do one thing well. The frontend shows two distinct loading stages so the user understands what is happening rather than watching a single spinner for twenty seconds.
+## What this project demonstrates
+It is a demonstration of how I approach building AI products.
 
-**No database, fully stateless.** PrepBrief does not store anything. No user data, no job descriptions, no resumes, no generated outputs. This is a deliberate trust decision. The kind of person who would use a tool like this is sharing some of the most private professional information they have: where they work, what they earn, what they are not good at. Building a stateless application means there is nothing to breach and nothing to explain. The privacy note in the header is honest: data goes to the Anthropic API and that is where the story ends.
+The problem came from a real frustration. The three mode structure came from recognising that different stages of job searching need different tools, not one big tool. The ATS translation constraint came from thinking through what happens when a candidate gets to an interview having inflated their resume. The coaching layer came from recognising that a gap list without guidance is noise. The hard questions section came from the insight that preparing for uncomfortable questions is more valuable than rehearsing easy ones.
 
-## What was cut from v1
+The technical implementation was built with Claude Code. The product decisions, the scope calls, and this document are my own work.
 
-A resume score against best practices rather than a specific JD was cut early. It produces generic output and encourages candidates to optimize for an abstract standard rather than the actual role in front of them. Everything in PrepBrief is anchored to a specific job description for this reason.
+---
 
-Cover letter generation was considered and declined. Cover letters generated by AI from a job description tend to be obvious and candidates can tell. More importantly, a cover letter that does not sound like the candidate is worse than no cover letter. Prep Brief gives candidates the raw material to write a good one themselves.
+## What it does
 
-Saved history and account management were deferred entirely. Both would require a database, authentication infrastructure, and privacy overhead that would have taken the build in a different direction. The stateless constraint is a feature disguise as a limitation.
+**Mode 1: Fit Score**
 
-Salary benchmarking was explored but cut because reliable real-time salary data requires licensed data sources or scraping, neither of which is appropriate for a v1.
+Paste a JD and your resume. Get an honest 0 to 100 score with specific reasoning behind it. For every gap found, a coaching tip tailored to your actual experience. A keyword mismatch gets different advice than a genuine experience gap or a seniority signal. The coaching references your specific resume by name, not a generic template.
 
-## What would be built next
+**Mode 2: Tailor to Apply**
 
-The most obvious extension is a PDF or Markdown export for the Prep Brief. Candidates want to carry their brief into the interview, not open a browser tab. A clean export that formats company context, strengths and gaps, and interview questions into something readable on a phone would make the tool materially more useful.
+Finds the language gaps between your resume and the JD and shows you exactly what to change. Only surfaces rewording for experience you already have. Nothing is fabricated. Every suggestion includes the specific resume evidence that justifies it. Also rewrites your strongest matching bullets to use JD language directly.
 
-A comparison mode that evaluates two or three roles side by side would help candidates who are weighing multiple opportunities with limited time. The fit score and brief already produce structured enough output that a comparison view would be mostly a UI problem.
+**Mode 3: Prep Brief**
 
-Custom personas would let candidates save their own resume once and reuse it across sessions without pasting it each time. This would require at minimum a browser-local storage approach that avoids a database dependency.
+Researches the company live via web search, then generates a full interview brief covering the format to expect, the six most likely questions based on your specific resume and JD with talking points drawn from your actual background, the three hardest questions they are likely to ask given your gaps and how to answer them honestly, and culture fit signals with stories from your experience that align.
 
-An interview simulator that takes the generated questions and runs a timed practice session would extend the tool from preparation into rehearsal.
+**Tracker**
 
-## How to run it locally
+Saves every analysis automatically, grouped by role, with full run history. Slide-out panel to revisit any past output. Status tracking, notes, and CSV export.
 
-You will need Python 3.11 or later and Node.js 18 or later.
+---
 
-Clone or download the repository and navigate to the project root. Copy the environment example file and add your Anthropic API key:
+## The product decisions that matter
+
+**Three modes rather than one flow.** A fit score is useful before you apply. ATS optimisation is useful the day you apply. Interview prep is useful the night before the interview. Collapsing them creates overwhelm or wasted output at every stage. Separating them makes each feel fast and purposeful.
+
+**ATS analysis that never fabricates.** Every keyword tool on the market will suggest skills to add regardless of whether the candidate has them. PrepBrief only surfaces language differences between what the candidate actually has and what the JD is scanning for. The constraint is called out explicitly on every output card. It is a product decision, not a technical limitation, and it matters because the candidate's credibility in an interview depends on the resume being true.
+
+**Coaching on gaps, not just listing them.** PrepBrief classifies every gap as a missing experience, a keyword mismatch, or a seniority signal, and each type gets different coaching. The coaching references your specific resume by name, not a template.
+
+**Hard questions as a dedicated section.** Most interview prep tools give you likely questions. PrepBrief adds a section specifically for the questions that probe your gaps directly. Each one explains what the interviewer is probing for and gives a specific approach to answering honestly without being disqualified.
+
+**Coherence across modes.** When Mode 1 completes, the key strengths and gaps are stored in the session and passed as context to Modes 2 and 3. All three modes tell a consistent story about the same candidate.
+
+**Stateless by design.** PrepBrief has no database and no user accounts. Job search information is some of the most private professional data a person shares. A stateless architecture means there is nothing to breach and nothing to explain.
+
+---
+
+## What was cut and why
+
+Cover letter generation was declined. AI-generated cover letters are obvious to experienced recruiters, and a letter that does not sound like the candidate is worse than none. The Prep Brief gives candidates the raw material to write one themselves.
+
+Salary benchmarking was cut. Hallucinated salary ranges are worse than no salary information.
+
+Backend database and accounts were deferred. The stateless constraint became a feature rather than a limitation.
+
+---
+
+## What is next
+
+PDF export for the Prep Brief so candidates can read it on their phone before the interview.
+
+Resume version tracking to show fit score progression across multiple resume iterations for the same role.
+
+Salary and negotiation context based on company stage, role level, and Singapore market signals.
+
+---
+
+## Tech stack
+
+Backend: Python FastAPI on Railway  
+Frontend: React with Tailwind CSS on Vercel  
+LLM: Anthropic API with web search for live company research  
+Storage: Fully stateless, no database, localStorage for session persistence
+
+---
+
+## How to run locally
+
+Clone the repo and add your Anthropic API key:
 
 ```
 cp backend/.env.example backend/.env
 ```
 
-Open `backend/.env` and replace `your_api_key_here` with a valid key from console.anthropic.com. The key needs access to claude-sonnet-4-6.
+Open `backend/.env` and replace the placeholder with a key from console.anthropic.com.
 
-From the project root, run:
+Then run:
 
 ```
 chmod +x start.sh
 ./start.sh
 ```
 
-The script creates a Python virtual environment, installs backend dependencies, installs frontend dependencies, and starts both servers. The first run takes a minute or two. Subsequent runs are instant.
+Open http://localhost:3000. Fields are pre-filled with a sample role. Press Ctrl+C to stop.
 
-Open http://localhost:3000 in your browser. The job description and company fields are pre-filled with a sample role at a fictional Singapore fintech. Hit Generate Brief to see the full pipeline run.
+---
 
-To stop both servers, press Ctrl+C.
+## Data privacy
 
-## A note on data privacy
-
-PrepBrief sends your job description and resume to the Anthropic API for processing. It does not store, log, or persist any of that information. The application has no database and no user accounts. When you close the browser tab, the session ends and nothing remains.
-
-Anthropic's data retention policies apply to API usage. Consult Anthropic's privacy policy and API terms of service if you have concerns about processing sensitive professional information.
+PrepBrief sends job descriptions and resume text to the Anthropic API for processing. It does not store, log, or retain any of that information. No database, no user accounts, no server-side persistence. Anthropic does not use API call data for model training.
