@@ -18,7 +18,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
   return (
     <div className="flex items-stretch gap-2">
       {/* Step tabs */}
-      <div className="flex items-stretch flex-1 p-2 bg-slate-950/80 rounded-2xl border border-white/8 shadow-xl shadow-black/30">
+      <div className="flex items-stretch flex-1 min-w-0 p-2 bg-slate-950/80 rounded-2xl border border-white/8 shadow-xl shadow-black/30">
         {STEPS.map((mode, index) => {
           const isActive = activeMode === mode.id
           const isPast = index < activeIndex
@@ -30,7 +30,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                 <button
                   onClick={() => onModeChange(mode.id)}
                   className={`
-                    w-full min-w-0 relative px-3 sm:px-5 py-3.5 sm:py-4 rounded-xl text-left transition-all duration-300 group
+                    w-full min-w-0 relative px-1.5 sm:px-5 py-3 sm:py-4 rounded-xl text-center sm:text-left transition-all duration-300 group
                     ${isActive
                       ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-white/15 shadow-lg shadow-black/25'
                       : 'border border-transparent hover:bg-slate-800/50 hover:border-white/10'}
@@ -39,7 +39,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                   {isActive && (
                     <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-amber-500/70" />
                   )}
-                  <div className="flex items-center gap-3 mb-1.5">
+                  <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 sm:mb-1.5">
                     <span className={`
                       flex items-center justify-center rounded-full font-heading font-bold shrink-0 transition-all duration-300
                       ${isActive
@@ -68,7 +68,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
               </div>
 
               {index < STEPS.length - 1 && (
-                <div className="shrink-0 px-1 flex items-center">
+                <div className="shrink-0 px-0.5 sm:px-1 flex items-center">
                   <svg
                     width="10" height="10" viewBox="0 0 10 10" fill="none"
                     className={`transition-colors duration-300 ${index < activeIndex ? 'text-slate-500' : 'text-slate-600'}`}
@@ -88,7 +88,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
           <button
             onClick={() => onModeChange(TRACKER.id)}
             className={`
-              h-full px-3 sm:px-5 py-3.5 sm:py-4 rounded-xl text-left transition-all duration-300 group relative
+              h-full px-1.5 sm:px-5 py-3 sm:py-4 rounded-xl text-center sm:text-left transition-all duration-300 group relative
               ${activeMode === TRACKER.id
                 ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-white/15 shadow-lg shadow-black/25'
                 : 'border border-transparent hover:bg-slate-800/50 hover:border-white/10'}
@@ -97,7 +97,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
             {activeMode === TRACKER.id && (
               <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-amber-500/70" />
             )}
-            <div className="flex items-center gap-2.5 mb-1.5">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 sm:mb-1.5">
               <svg
                 className={`w-4 h-4 shrink-0 transition-colors duration-300 ${activeMode === TRACKER.id ? 'text-slate-200' : 'text-slate-600 group-hover:text-slate-400'}`}
                 fill="none" viewBox="0 0 16 16"

@@ -435,6 +435,29 @@ export default function App() {
             Your data is sent to the Anthropic API and is never stored on our servers.
           </p>
         </main>
+
+        <footer className="border-t border-slate-800/50">
+          <div className="w-full px-8 md:px-16 lg:px-24 py-6 text-xs text-slate-500 text-center sm:text-left leading-relaxed">
+            Built by{' '}
+            <a
+              href="https://linkedin.com/in/siddarth-ramesh"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap text-slate-400 hover:text-slate-200 transition-colors"
+            >
+              Siddarth Ramesh
+            </a>
+            {' · '}
+            <a
+              href="https://github.com/sidd2395/prepbrief"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap text-slate-400 hover:text-slate-200 transition-colors"
+            >
+              Product decision log on GitHub
+            </a>
+          </div>
+        </footer>
       </div>
     </div>
   )
