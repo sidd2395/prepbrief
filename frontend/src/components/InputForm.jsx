@@ -1,10 +1,6 @@
-import { useState, useEffect, useRef } from 'react'
-
-const DEMO_COMPANY = {
-  companyName: 'PaySprint',
-  companyLocation: 'Singapore',
-  companyUrl: 'https://paysprint.io',
-}
+import { useState, useRef } from 'react'
+import { DEMO_JD, DEMO_COMPANY } from '../demoData'
+import DemoBanner from './DemoBanner'
 
 const inputClass =
   'w-full bg-navy-800/60 border rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:ring-1 transition-colors text-sm resize-none'
@@ -23,7 +19,11 @@ const JD_INPUT_TYPES = [
   { id: 'file',  label: 'Upload File' },
 ]
 
-export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText, setResumeText, resumeFile, setResumeFile }) {
+export default function InputForm({
+  mode, onSubmit, loading,
+  resumeText, setResumeText, resumeFile, onResumeFile, onClearResumeFile,
+  useDemo, setUseDemo, onPreviewDemo,
+}) {
   const [jdInputType, setJdInputType] = useState(
     () => localStorage.getItem('prepbrief_jd_input_type') || 'text'
   )
@@ -33,10 +33,10 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
   const jdFileRef = useRef(null)
 
   const [form, setForm] = useState({
-    jobDescription: localStorage.getItem('prepbrief_jd') || demoJD,
-    companyName: localStorage.getItem('prepbrief_company') || DEMO_COMPANY.companyName,
-    companyLocation: localStorage.getItem('prepbrief_company_location') || DEMO_COMPANY.companyLocation,
-    companyUrl: localStorage.getItem('prepbrief_company_url') || DEMO_COMPANY.companyUrl,
+    jobDescription: localStorage.getItem('prepbrief_jd') || '',
+    companyName: localStorage.getItem('prepbrief_company') || '',
+    companyLocation: localStorage.getItem('prepbrief_company_location') || '',
+    companyUrl: localStorage.getItem('prepbrief_company_url') || '',
     roleTitle: localStorage.getItem('prepbrief_job_title') || '',
   })
   const [errors, setErrors] = useState({})
@@ -48,6 +48,7 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
     companyName:     useRef(null),
     companyLocation: useRef(null),
     companyUrl:      useRef(null),
+    resume:          useRef(null),
   }
 
   const clearFieldError = (key) =>
@@ -108,15 +109,35 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
   const handleFileChange = (e) => {
     const file = e.target.files[0]
     if (!file) return
-    setResumeFile(file)
-    localStorage.setItem('prepbrief_resume_filename', file.name)
+    onResumeFile(file)
+    clearFieldError('resume')
   }
 
   const handleFileClear = () => {
-    setResumeFile(null)
-    localStorage.removeItem('prepbrief_resume_filename')
+    onClearResumeFile()
     if (fileInputRef.current) fileInputRef.current.value = ''
   }
+
+  const handleUseDemo = () => {
+    setUseDemo(true)
+    clearFieldError('resume')
+  }
+
+  const useSampleJob = () => {
+    handleJdInputType('text')
+    const next = { ...form, jobDescription: DEMO_JD, ...DEMO_COMPANY }
+    setForm(next)
+    localStorage.setItem('prepbrief_jd', DEMO_JD)
+    Object.entries(LS_FIELD_KEYS).forEach(([k, lsKey]) => localStorage.setItem(lsKey, next[k]))
+    setErrors((prev) => {
+      const n = { ...prev }
+      ;['jobDescription', 'companyName', 'companyLocation', 'companyUrl'].forEach((k) => delete n[k])
+      return n
+    })
+  }
+
+  const isSampleJob = jdInputType === 'text' && form.jobDescription === DEMO_JD
+  const hasResume = useDemo || !!resumeFile || !!resumeText.trim()
 
   const validate = () => {
     const errs = {}
@@ -143,9 +164,13 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
       }
     }
 
+    if (!hasResume) {
+      errs.resume = 'Add your resume to continue: upload a PDF or Word file, or paste the text.'
+    }
+
     setErrors(errs)
 
-    const firstErrorKey = ['jobDescription', 'companyName', 'companyLocation', 'companyUrl']
+    const firstErrorKey = ['jobDescription', 'companyName', 'companyLocation', 'companyUrl', 'resume']
       .find((k) => errs[k])
     if (firstErrorKey && fieldRefs[firstErrorKey]?.current) {
       fieldRefs[firstErrorKey].current.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -157,7 +182,7 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (validate()) onSubmit({ ...form, resumeText, resumeFile, jdImage, jdFile })
+    if (validate()) onSubmit({ ...form, resumeText, resumeFile, useDemo, jdImage, jdFile })
   }
 
   const submitLabel =
@@ -175,7 +200,23 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <label className={labelClass}>Job Description</label>
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 mb-2">
+          <label className={`${labelClass} !mb-0`}>Job Description</label>
+          {!isSampleJob && (
+            <button
+              type="button"
+              onClick={useSampleJob}
+              className="min-h-[44px] -my-3 text-sm text-slate-300 hover:text-white underline underline-offset-4 decoration-slate-600 hover:decoration-slate-300 transition-colors"
+            >
+              Use a sample job posting
+            </button>
+          )}
+        </div>
+        {isSampleJob && (
+          <p className="text-sm text-indigo-200 bg-indigo-500/10 border border-indigo-400/25 rounded-lg px-3 py-2 mb-3">
+            Sample job loaded: Senior UX/Product Designer at PaySprint (a made-up company). Replace it with a real posting any time.
+          </p>
+        )}
 
         {/* Input type toggle */}
         <div className="flex items-center gap-0.5 p-1 bg-navy-900/80 rounded-xl border border-slate-800/60 w-fit mb-3">
@@ -421,68 +462,97 @@ export default function InputForm({ mode, onSubmit, loading, demoJD, resumeText,
         </div>
       )}
 
-      <div>
+      <div ref={fieldRefs.resume} tabIndex={-1} className="focus:outline-none">
         <label className={labelClass}>
           Your Resume{' '}
-          <span className="text-slate-600 normal-case tracking-normal font-normal">(optional)</span>
+          <span className="text-slate-400 normal-case tracking-normal font-normal">(required)</span>
         </label>
 
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept=".pdf,.docx"
-          className="hidden"
-          onChange={handleFileChange}
-        />
+        {useDemo ? (
+          <DemoBanner
+            variant="form"
+            onFile={(f) => { onResumeFile(f); clearFieldError('resume') }}
+            onPreview={onPreviewDemo}
+            onExit={() => setUseDemo(false)}
+          />
+        ) : (
+          <>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".pdf,.docx"
+              className="hidden"
+              onChange={handleFileChange}
+            />
 
-        <div className="mb-2 flex items-center gap-3 flex-wrap">
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg bg-navy-800/60 border border-slate-700/60 hover:border-slate-600/60 text-slate-400 hover:text-slate-300 text-xs transition-colors"
-          >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 16 16">
-              <path d="M8 1v9M4 6l4-5 4 5M2 12h12v2H2z" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-            Upload PDF or DOCX
-          </button>
-
-          {resumeFile ? (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/60 border border-white/8 text-slate-200 text-xs">
-              <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 12 12">
-                <path d="M2 1h5.5L10 3.5V11H2V1z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
-              </svg>
-              <span className="max-w-[200px] truncate">{resumeFile.name}</span>
+            <div className="mb-2 flex items-center gap-3 flex-wrap">
               <button
                 type="button"
-                onClick={handleFileClear}
-                className="ml-1 text-slate-600 hover:text-slate-300 transition-colors"
-                aria-label="Remove file"
+                onClick={() => fileInputRef.current?.click()}
+                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-navy-800/60 border border-slate-700/60 hover:border-slate-600/60 text-slate-400 hover:text-slate-300 text-xs transition-colors"
               >
-                &#x2715;
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 16 16">
+                  <path d="M8 1v9M4 6l4-5 4 5M2 12h12v2H2z" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                Upload PDF or DOCX
               </button>
-            </div>
-          ) : savedFileName ? (
-            <span className="text-xs text-slate-600">Last session: {savedFileName} — re-upload to use</span>
-          ) : null}
-        </div>
 
-        <textarea
-          value={resumeFile ? '' : resumeText}
-          onChange={resumeFile ? undefined : set('resumeText')}
-          readOnly={!!resumeFile}
-          placeholder={
-            resumeFile
-              ? ''
-              : 'Paste your resume text here, or upload a PDF or Word file using the button above. Leave blank to use our demo resume (Sarah Tan, Senior UX Designer).'
-          }
-          rows={6}
-          className={`${inputClass} min-h-[120px] border-slate-800/70 focus:border-slate-600/50 focus:ring-white/5 ${resumeFile ? 'opacity-40 cursor-not-allowed select-none' : ''}`}
-        />
-        {resumeFile ? (
-          <p className="text-xs text-slate-500 mt-1.5">Using uploaded file — clear it above to paste text instead</p>
-        ) : (
-          <p className="text-xs text-slate-600 mt-1.5">Your resume is sent securely to the AI and is never stored on our servers.</p>
+              {resumeFile ? (
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/60 border border-white/8 text-slate-200 text-xs">
+                  <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 12 12">
+                    <path d="M2 1h5.5L10 3.5V11H2V1z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
+                  </svg>
+                  <span className="max-w-[200px] truncate">{resumeFile.name}</span>
+                  <button
+                    type="button"
+                    onClick={handleFileClear}
+                    className="ml-1 text-slate-600 hover:text-slate-300 transition-colors"
+                    aria-label="Remove file"
+                  >
+                    &#x2715;
+                  </button>
+                </div>
+              ) : savedFileName && !resumeText.trim() ? (
+                <span className="text-xs text-slate-400">Last time you used {savedFileName}. Files aren't saved, so please upload it again.</span>
+              ) : null}
+            </div>
+
+            <textarea
+              value={resumeFile ? '' : resumeText}
+              onChange={resumeFile ? undefined : (e) => { set('resumeText')(e); clearFieldError('resume') }}
+              readOnly={!!resumeFile}
+              placeholder={resumeFile ? '' : 'Or paste your resume text here.'}
+              rows={6}
+              className={`${inputClass} min-h-[120px] ${fieldBorder(!!errors.resume)} ${resumeFile ? 'opacity-40 cursor-not-allowed select-none' : ''}`}
+            />
+            {errors.resume ? (
+              <p className={errorClass}><span>&#9888;</span> {errors.resume}</p>
+            ) : resumeFile ? (
+              <p className="text-xs text-slate-500 mt-1.5">Using uploaded file. Remove it above to paste text instead.</p>
+            ) : (
+              <p className="text-xs text-slate-600 mt-1.5">Your resume is sent securely to the AI and is never stored on our servers.</p>
+            )}
+
+            {!resumeFile && !resumeText.trim() && (
+              <div className="mt-3 flex flex-wrap items-center gap-x-2 text-sm text-slate-400">
+                <span className="w-full sm:w-auto">No resume handy? See how it works with a sample profile:</span>
+                <button
+                  type="button"
+                  onClick={handleUseDemo}
+                  className="min-h-[44px] px-2 text-slate-100 font-medium underline underline-offset-4 decoration-slate-500 hover:decoration-slate-200 transition-colors"
+                >
+                  Try with demo resume
+                </button>
+                <button
+                  type="button"
+                  onClick={onPreviewDemo}
+                  className="min-h-[44px] px-2 text-slate-300 underline underline-offset-4 decoration-slate-600 hover:decoration-slate-300 transition-colors"
+                >
+                  Preview demo resume
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
 

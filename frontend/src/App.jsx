@@ -7,40 +7,10 @@ import TailorOutput from './components/TailorOutput'
 import BriefOutput from './components/BriefOutput'
 import LoadingState from './components/LoadingState'
 import Tracker from './components/Tracker'
+import DemoBanner from './components/DemoBanner'
+import DemoResumeModal from './components/DemoResumeModal'
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000'
-
-const DEMO_JD = `Senior UX/Product Designer
-PaySprint | Singapore (Hybrid)
-
-About PaySprint
-PaySprint is a Series B fintech building the payments infrastructure for Southeast Asia's gig economy. We process over $2B in annual payment volume across 8 markets and are scaling our platform to serve 10 million freelancers and SMEs by 2026.
-
-The Role
-We're looking for a Senior UX/Product Designer to lead the design of our merchant-facing dashboard and onboarding experience. You'll own the full design lifecycle from research through to production, work directly with our Head of Product and engineering leads, and help mature our nascent design system.
-
-What You'll Do
-- Lead UX research and design for our merchant dashboard: analytics, payouts, reconciliation, and KYC flows
-- Evolve and maintain our Figma-based design system, ensuring consistency across web and mobile
-- Run discovery workshops and usability testing with merchants across SEA
-- Collaborate daily with product managers and engineers in an agile squad
-- Present design rationale and research findings to founders and investors
-- Mentor a junior designer joining the team in Q3
-
-What We're Looking For
-- 5+ years of UX/product design experience, ideally in fintech or payments
-- Strong portfolio demonstrating complex workflow design and measurable outcomes
-- Expert in Figma; experience with Protopie or Framer a plus
-- Comfortable with both qualitative research (user interviews, usability testing) and quantitative signals (analytics, funnel data)
-- Experience building or contributing to a design system at scale
-- Strong communication skills for both technical and non-technical audiences
-- Familiarity with AI-assisted design tools is a nice-to-have
-
-What We Offer
-- Competitive salary + equity
-- Hybrid work (3 days in office, Orchard Road HQ)
-- Annual learning budget of SGD 3,000
-- Fast-moving, low-bureaucracy environment`
 
 function relativeTime(date) {
   const mins = Math.floor((Date.now() - date.getTime()) / 60000)
@@ -65,6 +35,10 @@ export default function App() {
   const [error, setError] = useState(null)
   const [resumeText, setResumeText] = useState(() => localStorage.getItem('prepbrief_resume') || '')
   const [resumeFile, setResumeFile] = useState(null)
+  const [useDemo, setUseDemo] = useState(false)
+  const [demoResume, setDemoResume] = useState(null)       // { name, title, text } from the API
+  const [demoError, setDemoError] = useState(false)
+  const [demoModalOpen, setDemoModalOpen] = useState(false)
   const [, setTick] = useState(0)
   const [whyToolsOpen, setWhyToolsOpen] = useState(false)
   const stageTimerRef = useRef(null)
@@ -77,6 +51,45 @@ export default function App() {
       ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }, 50)
   }
+
+  const loadDemoResume = () => {
+    setDemoError(false)
+    axios.get(`${API_BASE}/api/v1/demo-resume`)
+      .then((res) => setDemoResume(res.data))
+      .catch(() => setDemoError(true))
+  }
+
+  const openDemoPreview = () => {
+    setDemoModalOpen(true)
+    if (!demoResume) loadDemoResume()
+  }
+
+  const handleResumeFile = (file) => {
+    setResumeFile(file)
+    setUseDemo(false)
+    localStorage.setItem('prepbrief_resume_filename', file.name)
+  }
+
+  const handleClearResumeFile = () => {
+    setResumeFile(null)
+    localStorage.removeItem('prepbrief_resume_filename')
+  }
+
+  // Results-page "Upload my resume": attach the file and return to this mode's form
+  // with the job details kept, so the user just presses the button again.
+  const handleResultsUpload = (file) => {
+    handleResumeFile(file)
+    if (mode === 'fit') setFitScoreResult(null)
+    else if (mode === 'tailor') setTailorResult(null)
+    else if (mode === 'brief') setBriefResult(null)
+    setError(null)
+  }
+
+  // Fit-score gaps are passed to Tailor and Brief. They belong to one resume, so
+  // drop them whenever the resume changes to avoid mixing profiles.
+  useEffect(() => {
+    setSharedContext(null)
+  }, [useDemo, resumeFile, resumeText])
 
   // Tick every 30s so relative timestamps stay current
   useEffect(() => {
@@ -95,6 +108,7 @@ export default function App() {
     else if (mode === 'tailor') setTailorResult(null)
     else if (mode === 'brief') setBriefResult(null)
     setError(null)
+    setSharedContext(null)
     // Clear all role-specific persisted fields and remount the form
     ;['prepbrief_jd', 'prepbrief_jd_input_type', 'prepbrief_company',
       'prepbrief_job_title', 'prepbrief_company_location', 'prepbrief_company_url',
@@ -106,8 +120,10 @@ export default function App() {
     const company = formData.companyName?.trim() || 'Unknown'
     const role = formData.roleTitle?.trim() || (company !== 'Unknown' ? `Role at ${company}` : 'Unknown Role')
 
-    let resumeName = 'Demo Resume'
-    if (formData.resumeFile) {
+    let resumeName = 'Your resume'
+    if (formData.useDemo) {
+      resumeName = 'Demo profile (Sarah Tan)'
+    } else if (formData.resumeFile) {
       resumeName = 'Uploaded Resume'
     } else if (formData.resumeText?.trim()) {
       const firstLine = formData.resumeText.trim().split('\n').map(l => l.trim()).find(l => l.length > 0)
@@ -155,7 +171,10 @@ export default function App() {
       const buildForm = (fields) => {
         const fd = new FormData()
         Object.entries(fields).forEach(([k, v]) => { if (v != null) fd.append(k, v) })
-        if (formData.resumeFile) fd.append('resume_file', formData.resumeFile)
+        // Exactly one resume source: the demo (explicit opt-in), a file, or pasted text
+        if (formData.useDemo) fd.append('use_demo', 'true')
+        else if (formData.resumeFile) fd.append('resume_file', formData.resumeFile)
+        else fd.append('resume_text', formData.resumeText)
         if (formData.jdImage) fd.append('jd_image', formData.jdImage)
         if (formData.jdFile) fd.append('jd_file', formData.jdFile)
         return fd
@@ -165,13 +184,11 @@ export default function App() {
         setLoadingStage('fit')
         response = await axios.post(`${API_BASE}/api/v1/fit-score`, buildForm({
           job_description: formData.jobDescription,
-          resume_text: formData.resumeText || null,
         }))
       } else if (mode === 'tailor') {
         setLoadingStage('tailor')
         response = await axios.post(`${API_BASE}/api/v1/tailor-resume`, buildForm({
           job_description: formData.jobDescription,
-          resume_text: formData.resumeText || null,
           shared_context: sharedContext ? JSON.stringify(sharedContext) : null,
         }))
       } else if (mode === 'brief') {
@@ -184,15 +201,15 @@ export default function App() {
           company_name: formData.companyName,
           company_location: formData.companyLocation,
           company_url: formData.companyUrl,
-          resume_text: formData.resumeText || null,
           shared_context: sharedContext ? JSON.stringify(sharedContext) : null,
         }))
         clearTimeout(stageTimerRef.current)
       }
 
       const timestamp = new Date()
+      const isDemo = !!formData.useDemo
       if (mode === 'fit') {
-        setFitScoreResult({ data: response.data, timestamp })
+        setFitScoreResult({ data: response.data, timestamp, isDemo })
         setSharedContext({
           key_strengths: response.data.top_reasons || [],
           key_gaps: (response.data.gaps || []).map(g => g.gap),
@@ -201,12 +218,13 @@ export default function App() {
           industry_background: '',
         })
       } else if (mode === 'tailor') {
-        setTailorResult({ data: response.data, timestamp })
+        setTailorResult({ data: response.data, timestamp, isDemo })
       } else if (mode === 'brief') {
         const jdLines = (formData.jobDescription || '').split('\n').map(l => l.trim()).filter(Boolean)
         setBriefResult({
           data: response.data,
           timestamp,
+          isDemo,
           companyName: formData.companyName || '',
           role: jdLines[0] || '',
         })
@@ -331,6 +349,12 @@ export default function App() {
                 </button>
               </div>
 
+              {currentResult.isDemo && (
+                <div className="mb-6">
+                  <DemoBanner variant="results" onFile={handleResultsUpload} onPreview={openDemoPreview} />
+                </div>
+              )}
+
               {/* Output content */}
               {mode === 'fit' && <FitScore data={currentResult.data} />}
               {mode === 'tailor' && <TailorOutput data={currentResult.data} />}
@@ -350,11 +374,14 @@ export default function App() {
                   mode={mode}
                   onSubmit={handleSubmit}
                   loading={loading}
-                  demoJD={DEMO_JD}
                   resumeText={resumeText}
                   setResumeText={setResumeText}
                   resumeFile={resumeFile}
-                  setResumeFile={setResumeFile}
+                  onResumeFile={handleResumeFile}
+                  onClearResumeFile={handleClearResumeFile}
+                  useDemo={useDemo}
+                  setUseDemo={setUseDemo}
+                  onPreviewDemo={openDemoPreview}
                 />
               </div>
 
@@ -435,6 +462,16 @@ export default function App() {
             Your data is sent to the Anthropic API and is never stored on our servers.
           </p>
         </main>
+
+        <DemoResumeModal
+          open={demoModalOpen}
+          onClose={() => setDemoModalOpen(false)}
+          demo={demoResume}
+          error={demoError}
+          onRetry={loadDemoResume}
+          isActive={useDemo}
+          onUse={() => { setUseDemo(true); setDemoModalOpen(false) }}
+        />
 
         <footer className="border-t border-slate-800/50">
           <div className="w-full px-8 md:px-16 lg:px-24 py-6 text-xs text-slate-500 text-center sm:text-left leading-relaxed">
