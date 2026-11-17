@@ -6,6 +6,8 @@ from typing import Optional
 
 import anthropic
 
+from services import llm
+
 
 logger = logging.getLogger(__name__)
 
@@ -123,20 +125,15 @@ def _extract_json(text: str) -> dict:
     return json.loads(text)
 
 
-def generate_brief(
+BRIEF_MODEL = "claude-haiku-4-5-20251001"
+
+
+def build_brief_request(
     job_description: str,
-    company_name: str,
-    company_location: str,
-    company_url: str,
     resume: str,
     company_research: dict,
     shared_context: Optional[dict] = None,
 ) -> dict:
-    # Space out from the preceding web research API call to avoid per-minute rate limits
-    time.sleep(2)
-
-    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-
     # Truncate inputs to stay within token rate limits; most relevant experience is near the top
     resume = resume[:2000]
     job_description = job_description[:3000]
@@ -153,34 +150,56 @@ def generate_brief(
         strengths_str = ", ".join(shared_context.get("key_strengths", []))
         gaps_str = ", ".join(shared_context.get("key_gaps", []))
         prompt += f"\n\nFor consistency with the fit analysis, the candidate's key strengths are {strengths_str} and key gaps are {gaps_str}. Use the gaps to inform the hard_questions section and ensure talking points in interview_questions draw on the strengths."
+    return {
+        "model": BRIEF_MODEL,
+        "max_tokens": 4096,
+        "messages": [{"role": "user", "content": prompt}],
+    }
+
+
+def parse_brief(message) -> dict:
+    data = _extract_json(llm.text_of(message))
+
+    assert "company_context" in data
+    ctx = data["company_context"]
+    assert all(k in ctx for k in ("what_they_do", "stage_and_size", "recent_news", "culture_signals"))
+    assert data.get("interview_format")
+    assert isinstance(data.get("interview_questions"), list) and len(data["interview_questions"]) == 6
+    for q in data["interview_questions"]:
+        assert "question" in q and "rationale" in q
+        assert isinstance(q.get("talking_points"), list) and len(q["talking_points"]) >= 2
+    assert isinstance(data.get("hard_questions"), list) and len(data["hard_questions"]) == 3
+    for h in data["hard_questions"]:
+        assert "question" in h and "why_they_ask" in h and "how_to_answer" in h
+    assert isinstance(data.get("questions_to_ask"), list) and len(data["questions_to_ask"]) == 4
+    assert isinstance(data.get("culture_signals"), list) and len(data["culture_signals"]) == 3
+    return data
+
+
+def generate_brief(
+    job_description: str,
+    company_name: str,
+    company_location: str,
+    company_url: str,
+    resume: str,
+    company_research: dict,
+    shared_context: Optional[dict] = None,
+) -> dict:
+    # Space out from the preceding web research API call to avoid per-minute rate limits
+    if llm.mode() == "live":
+        time.sleep(2)
+
+    params = build_brief_request(job_description, resume, company_research, shared_context)
 
     logger.info("Generating brief for: %s", company_name)
     last_error = None
 
     for attempt in range(3):
         try:
-            response = client.messages.create(
-                model="claude-haiku-4-5-20251001",
-                max_tokens=4096,
-                messages=[{"role": "user", "content": prompt}],
-            )
-            data = _extract_json(response.content[0].text)
-
-            assert "company_context" in data
-            ctx = data["company_context"]
-            assert all(k in ctx for k in ("what_they_do", "stage_and_size", "recent_news", "culture_signals"))
-            assert data.get("interview_format")
-            assert isinstance(data.get("interview_questions"), list) and len(data["interview_questions"]) == 6
-            for q in data["interview_questions"]:
-                assert "question" in q and "rationale" in q
-                assert isinstance(q.get("talking_points"), list) and len(q["talking_points"]) >= 2
-            assert isinstance(data.get("hard_questions"), list) and len(data["hard_questions"]) == 3
-            for h in data["hard_questions"]:
-                assert "question" in h and "why_they_ask" in h and "how_to_answer" in h
-            assert isinstance(data.get("questions_to_ask"), list) and len(data["questions_to_ask"]) == 4
-            assert isinstance(data.get("culture_signals"), list) and len(data["culture_signals"]) == 3
-
-            return data
+            response = llm.create_message("brief", params, attempt=attempt)
+            return parse_brief(response)
+        except llm.LLMControlFlow:
+            raise
         except anthropic.RateLimitError as exc:
             last_error = exc
             if attempt < 2:

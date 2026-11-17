@@ -3,7 +3,7 @@ import json
 import logging
 from typing import Optional
 
-import anthropic
+from services import llm
 
 logger = logging.getLogger(__name__)
 
@@ -158,34 +158,47 @@ def _extract_json(text: str) -> dict:
         raise
 
 
-def analyse_fit(job_description: str, resume: str) -> dict:
-    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+FIT_MODEL = "claude-sonnet-4-6"
+TAILOR_MODEL = "claude-sonnet-4-6"
+
+
+def build_fit_request(job_description: str, resume: str) -> dict:
     prompt = FIT_SCORE_PROMPT.format(job_description=job_description, resume=resume)
+    return {
+        "model": FIT_MODEL,
+        "max_tokens": 1024,
+        "temperature": 0.3,
+        "messages": [{"role": "user", "content": prompt}],
+    }
+
+
+def parse_fit(message) -> dict:
+    data = _extract_json(llm.text_of(message))
+
+    assert isinstance(data["fit_score"], int), "fit_score must be int"
+    assert 0 <= data["fit_score"] <= 100, "fit_score out of range"
+    assert data["verdict"] in ("strong fit", "moderate fit", "weak fit"), "invalid verdict"
+    assert isinstance(data["top_reasons"], list) and len(data["top_reasons"]) == 3
+    assert data.get("summary")
+    assert data.get("recommendation")
+    assert isinstance(data.get("gaps"), list) and len(data["gaps"]) >= 1
+    for g in data["gaps"]:
+        assert "gap" in g and "gap_type" in g and "coaching_tip" in g
+    return data
+
+
+def analyse_fit(job_description: str, resume: str) -> dict:
+    params = build_fit_request(job_description, resume)
 
     logger.info("Starting fit score analysis")
     last_error = None
 
     for attempt in range(3):
         try:
-            response = client.messages.create(
-                model="claude-sonnet-4-6",
-                max_tokens=1024,
-                temperature=0.3,
-                messages=[{"role": "user", "content": prompt}],
-            )
-            data = _extract_json(response.content[0].text)
-
-            assert isinstance(data["fit_score"], int), "fit_score must be int"
-            assert 0 <= data["fit_score"] <= 100, "fit_score out of range"
-            assert data["verdict"] in ("strong fit", "moderate fit", "weak fit"), "invalid verdict"
-            assert isinstance(data["top_reasons"], list) and len(data["top_reasons"]) == 3
-            assert data.get("summary")
-            assert data.get("recommendation")
-            assert isinstance(data.get("gaps"), list) and len(data["gaps"]) >= 1
-            for g in data["gaps"]:
-                assert "gap" in g and "gap_type" in g and "coaching_tip" in g
-
-            return data
+            response = llm.create_message("fit", params, attempt=attempt)
+            return parse_fit(response)
+        except llm.LLMControlFlow:
+            raise
         except Exception as exc:
             last_error = exc
             logger.error("Fit score attempt %d failed: %s", attempt + 1, exc)
@@ -193,45 +206,54 @@ def analyse_fit(job_description: str, resume: str) -> dict:
     raise RuntimeError(f"Fit score failed after 3 attempts: {last_error}")
 
 
-def analyse_ats(job_description: str, resume: str, shared_context: Optional[dict] = None) -> dict:
-    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+def build_tailor_request(job_description: str, resume: str, shared_context: Optional[dict] = None) -> dict:
     prompt = ATS_PROMPT.format(job_description=job_description, resume=resume)
 
     if shared_context and shared_context.get("key_gaps"):
         gaps_str = ", ".join(shared_context["key_gaps"])
         prompt += f"\n\nFor consistency, the fit analysis identified these key gaps: {gaps_str}. Prioritise keyword swaps that address these gaps specifically."
+    return {
+        "model": TAILOR_MODEL,
+        "max_tokens": 6000,
+        "messages": [{"role": "user", "content": prompt}],
+    }
+
+
+def parse_tailor(message) -> dict:
+    data = _extract_json(llm.text_of(message))
+
+    assert "swaps" in data, "missing swaps key"
+    swaps = data["swaps"]
+    assert isinstance(swaps, dict) and len(swaps) >= 1, "swaps must be a non-empty object"
+    for category, items in swaps.items():
+        assert isinstance(items, list), f"swaps.{category} must be a list"
+        for swap in items:
+            assert "your_phrase" in swap and "jd_phrase" in swap and "reason" in swap and "resume_evidence" in swap, \
+                f"swap in {category} missing required fields"
+    rewrites = data.get("resume_rewrites", [])
+    assert isinstance(rewrites, list), "resume_rewrites must be a list"
+    for rw in rewrites:
+        assert "original_bullet" in rw and "rewritten_bullet" in rw and "reason" in rw, \
+            "rewrite missing required fields"
+    return data
+
+
+def analyse_ats(job_description: str, resume: str, shared_context: Optional[dict] = None) -> dict:
+    params = build_tailor_request(job_description, resume, shared_context)
 
     logger.info("Starting ATS analysis")
     last_error = None
 
     for attempt in range(3):
+        raw = ""
         try:
-            response = client.messages.create(
-                model="claude-sonnet-4-6",
-                max_tokens=6000,
-                messages=[{"role": "user", "content": prompt}],
-            )
-            raw = response.content[0].text
-            data = _extract_json(raw)
-
-            assert "swaps" in data, "missing swaps key"
-            swaps = data["swaps"]
-            assert isinstance(swaps, dict) and len(swaps) >= 1, "swaps must be a non-empty object"
-            for category, items in swaps.items():
-                assert isinstance(items, list), f"swaps.{category} must be a list"
-                for swap in items:
-                    assert "your_phrase" in swap and "jd_phrase" in swap and "reason" in swap and "resume_evidence" in swap, \
-                        f"swap in {category} missing required fields"
-            rewrites = data.get("resume_rewrites", [])
-            assert isinstance(rewrites, list), "resume_rewrites must be a list"
-            for rw in rewrites:
-                assert "original_bullet" in rw and "rewritten_bullet" in rw and "reason" in rw, \
-                    "rewrite missing required fields"
-
-            return data
+            response = llm.create_message("tailor", params, attempt=attempt)
+            raw = llm.text_of(response)
+            return parse_tailor(response)
+        except llm.LLMControlFlow:
+            raise
         except Exception as exc:
             last_error = exc
-            raw_preview = locals().get("raw", "")[:500]
-            logger.error("ATS analysis attempt %d failed: %s | raw response: %s", attempt + 1, exc, raw_preview)
+            logger.error("ATS analysis attempt %d failed: %s | raw response: %s", attempt + 1, exc, raw[:500])
 
     raise RuntimeError(f"ATS analysis failed after 3 attempts: {last_error}")

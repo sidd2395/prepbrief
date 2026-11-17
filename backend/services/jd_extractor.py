@@ -2,16 +2,15 @@ import base64
 import os
 import logging
 
-import anthropic
+from services import llm
 
 logger = logging.getLogger(__name__)
 
 
 def extract_jd_from_image(image_bytes: bytes, media_type: str) -> str:
-    client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
     b64 = base64.standard_b64encode(image_bytes).decode("utf-8")
 
-    response = client.messages.create(
+    response = llm.create_message("jd_image", dict(
         model="claude-haiku-4-5-20251001",
         max_tokens=4000,
         messages=[
@@ -33,9 +32,9 @@ def extract_jd_from_image(image_bytes: bytes, media_type: str) -> str:
                 ],
             }
         ],
-    )
+    ))
 
-    text = response.content[0].text.strip()
+    text = llm.text_of(response).strip()
     if not text:
         raise RuntimeError("No text extracted from image")
     logger.info("JD image extraction returned %d chars", len(text))

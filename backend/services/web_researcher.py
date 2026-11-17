@@ -6,7 +6,11 @@ from datetime import date, datetime
 
 import anthropic
 
+from services import llm
+
 logger = logging.getLogger(__name__)
+
+RESEARCH_MODEL = "claude-haiku-4-5-20251001"
 
 _CACHE: dict = {}
 _CACHE_TTL_SECONDS = 24 * 60 * 60
@@ -77,12 +81,12 @@ def research_company(company_name: str, company_location: str, company_url: str)
         logger.info("Returning cached research for: %s", company_name)
         return cached["result"]
 
-    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+    today = date.today().isoformat()
     prompt = RESEARCH_PROMPT.format(
         company_name=company_name,
         company_location=company_location,
         company_url=company_url,
-        today=date.today().isoformat(),
+        today=today,
     )
 
     logger.info("Starting web research for company: %s", company_name)
@@ -92,12 +96,19 @@ def research_company(company_name: str, company_location: str, company_url: str)
 
     for iteration in range(6):
         try:
-            response = client.messages.create(
-                model="claude-haiku-4-5-20251001",
-                max_tokens=2048,
-                tools=[{"type": "web_search_20250305", "name": "web_search"}],
-                messages=messages,
+            response = llm.create_message(
+                "research",
+                {
+                    "model": RESEARCH_MODEL,
+                    "max_tokens": 2048,
+                    "tools": [{"type": "web_search_20250305", "name": "web_search"}],
+                    "messages": messages,
+                },
+                # the date changes daily; keep replay/eval cache hits stable across days
+                redact=[today],
             )
+        except llm.LLMControlFlow:
+            raise
         except anthropic.RateLimitError as exc:
             if rate_limit_retries < 3:
                 rate_limit_retries += 1
@@ -131,7 +142,7 @@ def research_company(company_name: str, company_location: str, company_url: str)
             return _fallback_result(company_name, company_location)
 
         if tool_use_blocks:
-            messages.append({"role": "assistant", "content": response.content})
+            messages.append({"role": "assistant", "content": [b.model_dump(mode="json", exclude_none=True) for b in response.content]})
             tool_results = [
                 {
                     "type": "tool_result",

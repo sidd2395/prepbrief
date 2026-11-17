@@ -29,8 +29,15 @@ from services.demo_resume import DEMO_PROFILE, DEMO_RESUME
 from services.web_researcher import research_company
 from services.brief_generator import generate_brief
 from services.jd_extractor import extract_jd_from_image
+from services import llm
 
 load_dotenv()
+
+# Dev-only: serve cached real AI outputs for known inputs. check_replay_allowed raises
+# (so the app refuses to start) if REPLAY_MODE is set anywhere but a local dev machine.
+REPLAY_MODE = llm.check_replay_allowed()
+if REPLAY_MODE:
+    llm.configure(mode="replay", cache_dir=os.environ.get("REPLAY_CACHE_DIR") or None)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -38,7 +45,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-limiter = Limiter(key_func=get_remote_address)
+# Rate limits protect the paid API; replay mode never calls it, so dev testing is not throttled.
+limiter = Limiter(key_func=get_remote_address, enabled=not REPLAY_MODE)
 
 app = FastAPI(title="PrepBrief API", version="1.0.0")
 app.state.limiter = limiter
@@ -62,6 +70,20 @@ async def http_exception_handler(request: Request, exc: HTTPException):
     return JSONResponse(
         status_code=exc.status_code,
         content={"error": {"code": "HTTP_ERROR", "message": str(exc.detail)}},
+    )
+
+
+@app.exception_handler(llm.ReplayMissError)
+async def replay_miss_handler(request: Request, exc: llm.ReplayMissError):
+    return JSONResponse(
+        status_code=409,
+        content={"error": {
+            "code": "NOT_CACHED_IN_REPLAY_MODE",
+            "message": (
+                "Not cached in replay mode: this local preview only has saved answers for the "
+                "demo resume with the sample job. Use those, or run the backend without REPLAY_MODE."
+            ),
+        }},
     )
 
 
@@ -120,7 +142,7 @@ def _resolve_jd(
         media_type = _get_image_media_type(jd_image)
         try:
             return extract_jd_from_image(jd_image.file.read(), media_type)
-        except HTTPException:
+        except (HTTPException, llm.ReplayMissError):
             raise
         except Exception as exc:
             logger.error("JD image extraction failed: %s", exc, exc_info=True)
@@ -201,7 +223,7 @@ def _resolve_resume(
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "ok", **({"replay_mode": True} if REPLAY_MODE else {})}
 
 
 @app.get("/api/v1/demo-resume", response_model=DemoResumeResponse)
@@ -232,6 +254,8 @@ def fit_score_endpoint(
     try:
         result = analyse_fit(job_description, resolved_resume)
         return result
+    except llm.ReplayMissError:
+        raise
     except RuntimeError as exc:
         logger.error("fit-score failed: %s", exc, exc_info=True)
         raise HTTPException(
@@ -275,6 +299,8 @@ def tailor_resume_endpoint(
     try:
         result = analyse_ats(job_description, resolved_resume, parsed_context)
         return result
+    except llm.ReplayMissError:
+        raise
     except RuntimeError as exc:
         logger.error("tailor-resume failed: %s", exc, exc_info=True)
         raise HTTPException(
@@ -330,6 +356,8 @@ def generate_brief_endpoint(
             parsed_context,
         )
         return result
+    except llm.ReplayMissError:
+        raise
     except RuntimeError as exc:
         logger.error("generate-brief failed: %s", exc, exc_info=True)
         raise HTTPException(
