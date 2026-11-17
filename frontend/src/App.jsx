@@ -13,6 +13,30 @@ import NextSteps from './components/NextSteps'
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
+// Turn an API failure into something a first-time user can act on.
+function describeError(err) {
+  if (!err.response || err.code === 'ERR_NETWORK' || err.code === 'ECONNREFUSED') {
+    return 'We could not reach our servers. Check your connection and try again.'
+  }
+  const status = err.response.status
+  const { code, message } = err.response.data?.error || {}
+
+  if (code === 'VALIDATION_ERROR' && /job_description/.test(message || '')) {
+    return 'The job description is too short. If you uploaded an image or file, we could not read enough text from it, so try pasting the text instead.'
+  }
+  if (status === 429) {
+    return message || 'You have hit the hourly limit. Please try again a little later.'
+  }
+  // Our own 4xx messages (missing or unreadable resume, wrong file type, unreadable image) are written for users
+  if (status >= 400 && status < 500 && message && code !== 'VALIDATION_ERROR' && code !== 'HTTP_ERROR') {
+    return message
+  }
+  if (code === 'LLM_ERROR') {
+    return 'Our AI service had a hiccup and could not finish. Please try again in a moment.'
+  }
+  return 'Something went wrong on our side. Please try again in a moment.'
+}
+
 function relativeTime(date) {
   const mins = Math.floor((Date.now() - date.getTime()) / 60000)
   if (mins < 1) return 'just now'
@@ -44,6 +68,8 @@ export default function App() {
   const [whyToolsOpen, setWhyToolsOpen] = useState(false)
   const stageTimerRef = useRef(null)
   const resultsRef = useRef(null)
+  const errorRef = useRef(null)
+  const loadingRef = useRef(null)
   const modeSelectorRef = useRef(null)
 
   const loadDemoResume = () => {
@@ -78,6 +104,10 @@ export default function App() {
     else if (mode === 'brief') setBriefResult(null)
     setError(null)
   }
+
+  useEffect(() => {
+    if (error) errorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [error])
 
   // Fit-score gaps are passed to Tailor and Brief. They belong to one resume, so
   // drop them whenever the resume changes to avoid mixing profiles.
@@ -164,6 +194,7 @@ export default function App() {
   const handleSubmit = async (formData) => {
     setLoading(true)
     setError(null)
+    setTimeout(() => loadingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50)
 
     if (stageTimerRef.current) {
       clearTimeout(stageTimerRef.current)
@@ -240,30 +271,7 @@ export default function App() {
         resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, 100)
     } catch (err) {
-      const status = err.response?.status
-      const rawMsg = (
-        err.response?.data?.error?.message ||
-        err.response?.data?.detail?.message ||
-        err.response?.data?.detail ||
-        ''
-      ).toString().toLowerCase()
-
-      let msg
-      if (
-        status === 429 ||
-        rawMsg.includes('rate limit') ||
-        rawMsg.includes('too many requests') ||
-        rawMsg.includes('high demand')
-      ) {
-        msg = 'We are experiencing high demand right now. Please wait a minute and try again.'
-      } else if (rawMsg.includes('could not read that image')) {
-        msg = 'We could not read that image. Please paste the job description text instead.'
-      } else if (!err.response || err.code === 'ERR_NETWORK' || err.code === 'ECONNREFUSED') {
-        msg = 'Unable to reach our servers. Please check your connection and try again.'
-      } else {
-        msg = 'Something went wrong. Please try again in a moment.'
-      }
-      setError(msg)
+      setError(describeError(err))
     } finally {
       setLoading(false)
       setLoadingStage('')
@@ -404,13 +412,13 @@ export default function App() {
               </div>
 
               {loading && (
-                <div className="mt-8">
+                <div ref={loadingRef} className="mt-8">
                   <LoadingState mode={mode} stage={loadingStage} />
                 </div>
               )}
 
               {error && !loading && (
-                <div className="mt-8 p-4 rounded-xl border border-red-500/25 bg-red-500/8 flex gap-3 animate-fade-in">
+                <div ref={errorRef} role="alert" className="mt-8 p-4 rounded-xl border border-red-500/25 bg-red-500/8 flex gap-3 animate-fade-in">
                   <svg className="w-4 h-4 text-red-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16">
                     <path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM8 5v3.5M8 10.5v.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
                   </svg>
