@@ -33,6 +33,12 @@ class ResumeSource(BaseModel):
         return self
 
 
+class DemoResumeResponse(BaseModel):
+    name: str
+    title: str
+    text: str
+
+
 class FitScoreResponse(BaseModel):
     fit_score: int = Field(..., ge=0, le=100)
     verdict: Literal["strong fit", "moderate fit", "weak fit"]

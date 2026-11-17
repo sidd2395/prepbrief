@@ -18,13 +18,14 @@ from slowapi.errors import RateLimitExceeded
 from pydantic import ValidationError
 
 from models import (
+    DemoResumeResponse,
     FitScoreResponse,
     GenerateBriefResponse,
     ResumeSource,
     TailorResumeResponse,
 )
 from services.ats_analyser import analyse_fit, analyse_ats
-from services.demo_resume import DEMO_RESUME
+from services.demo_resume import DEMO_PROFILE, DEMO_RESUME
 from services.web_researcher import research_company
 from services.brief_generator import generate_brief
 from services.jd_extractor import extract_jd_from_image
@@ -201,6 +202,12 @@ def _resolve_resume(
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/api/v1/demo-resume", response_model=DemoResumeResponse)
+def demo_resume_endpoint():
+    """The exact demo resume the analysis endpoints use when use_demo=true."""
+    return {**DEMO_PROFILE, "text": DEMO_RESUME}
 
 
 @app.post("/api/v1/fit-score", response_model=FitScoreResponse)
