@@ -13,33 +13,30 @@ function SwapCard({ swap, index }) {
       className="rounded-xl bg-slate-900/50 border border-white/8 overflow-hidden animate-fade-in-up transition-colors hover:border-white/15"
       style={{ animationDelay: `${index * 40}ms` }}
     >
-      <div className="flex items-stretch">
+      <div className="flex flex-col sm:flex-row items-stretch">
         <div className="flex-1 px-4 py-3.5 bg-slate-900/50 min-w-0">
-          <div className="text-xs text-slate-500 uppercase tracking-wider mb-1.5">Before</div>
+          <div className="text-xs text-slate-400 uppercase tracking-wider mb-1.5">Your resume says</div>
           <span className="text-slate-400 text-sm line-through decoration-rose-500/40 decoration-2 break-words">
             {swap.your_phrase}
           </span>
         </div>
 
-        <div className="flex items-center px-2.5 text-slate-600 shrink-0">
+        <div className="hidden sm:flex items-center px-2.5 text-slate-500 shrink-0" aria-hidden="true">
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 14 14">
             <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </div>
 
-        <div className="flex-1 px-4 py-3.5 bg-slate-800/40 border-l border-white/8 min-w-0">
-          <div className="text-xs text-slate-500 uppercase tracking-wider mb-1.5">After</div>
+        <div className="flex-1 px-4 py-3.5 bg-slate-800/40 border-t sm:border-t-0 sm:border-l border-white/8 min-w-0">
+          <div className="text-xs text-slate-400 uppercase tracking-wider mb-1.5">Change it to (job post wording)</div>
           <span className="text-slate-100 text-sm font-medium break-words">{swap.jd_phrase}</span>
         </div>
       </div>
 
       <div className="px-4 py-3 border-t border-slate-700/40 bg-slate-900/30 space-y-1.5">
-        <div className="flex items-start justify-between gap-3">
-          <p className="text-slate-400 text-xs leading-relaxed">{swap.reason}</p>
-          <span className="text-slate-600 text-xs shrink-0 whitespace-nowrap">skills + bullets</span>
-        </div>
+        <p className="text-slate-300 text-xs leading-relaxed">{swap.reason}</p>
         {swap.resume_evidence && (
-          <p className="text-slate-600 text-xs italic leading-relaxed">Based on: {swap.resume_evidence}</p>
+          <p className="text-slate-400 text-xs italic leading-relaxed">Found in your resume: {swap.resume_evidence}</p>
         )}
       </div>
     </div>
@@ -62,20 +59,20 @@ function RewriteCard({ rewrite, index }) {
       style={{ animationDelay: `${index * 40}ms` }}
     >
       <div className="px-5 py-4 bg-slate-900/50 border-b border-slate-700/40">
-        <div className="text-xs text-slate-500 uppercase tracking-wider mb-2">Original</div>
+        <div className="text-xs text-slate-400 uppercase tracking-wider mb-2">Original</div>
         <p className="text-slate-400 text-sm leading-relaxed line-through decoration-rose-500/40 decoration-2">
           {rewrite.original_bullet}
         </p>
       </div>
       <div className="px-5 py-4 bg-slate-800/40 border-b border-white/8">
-        <div className="text-xs text-slate-500 uppercase tracking-wider mb-2">Rewritten</div>
+        <div className="text-xs text-slate-400 uppercase tracking-wider mb-2">Suggested rewrite</div>
         <p className="text-slate-100 text-sm leading-relaxed">{rewrite.rewritten_bullet}</p>
       </div>
-      <div className="px-5 py-3 bg-slate-900/30 flex items-center justify-between gap-3">
+      <div className="px-5 py-3 bg-slate-900/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-slate-400 text-xs leading-relaxed">{rewrite.reason}</p>
         <button
           onClick={handleCopy}
-          className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/70 border border-slate-700/50 hover:border-slate-600/60 text-slate-400 hover:text-slate-200 text-xs transition-colors"
+          className="shrink-0 self-start sm:self-auto min-h-[44px] flex items-center gap-1.5 px-4 rounded-lg bg-slate-800/70 border border-slate-700/50 hover:border-slate-600/60 text-slate-400 hover:text-slate-200 text-xs transition-colors"
         >
           {copied ? (
             <>
@@ -110,20 +107,30 @@ export default function TailorOutput({ data }) {
 
   return (
     <div className="space-y-8 animate-fade-in-up">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div>
-          <h3 className="font-heading font-semibold text-white text-base pl-4 border-l-[3px] border-amber-500/50">Language swaps</h3>
-          <p className="text-xs text-slate-400 mt-2 pl-4">These are the exact language changes that help your resume pass automated screening. Each one shows your current phrasing, the preferred phrasing, and the specific part of your resume it applies to.</p>
+          <h3 className="font-heading font-semibold text-white text-base pl-4 border-l-[3px] border-amber-500/50">Wording swaps</h3>
+          <p className="text-sm text-slate-400 mt-2 pl-4 max-w-3xl leading-relaxed">
+            Places where your resume and the job post describe the same thing in different words. Many companies use
+            automated resume filters (applicant tracking systems, or ATS) that look for the job's exact phrases, so
+            using their wording helps a human actually see your resume. Only change what is true for you.
+          </p>
         </div>
-        <span className="text-xs text-slate-400 bg-slate-800/60 px-3.5 py-1.5 rounded-full border border-slate-700/60 self-start whitespace-nowrap">
+        <span className="ml-4 sm:ml-0 text-xs text-slate-300 bg-slate-800/60 px-3.5 py-1.5 rounded-full border border-slate-700/60 self-start whitespace-nowrap">
           {totalCount} {totalCount === 1 ? 'suggestion' : 'suggestions'}
         </span>
       </div>
 
+      {totalCount === 0 && (
+        <p className="text-sm text-slate-300 p-5 rounded-xl border border-white/8 bg-slate-900/50">
+          No wording swaps needed. Your resume already uses the same language as this job post.
+        </p>
+      )}
+
       <div className="space-y-8">
         {categories.map(([key, label]) => (
           <div key={key}>
-            <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3 pl-1">{label}</h4>
+            <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3 pl-1">{label}</h4>
             <div className="space-y-3">
               {swaps[key].map((swap, i) => (
                 <SwapCard key={i} swap={swap} index={i} />
@@ -137,7 +144,7 @@ export default function TailorOutput({ data }) {
         <div className="space-y-4">
           <div>
             <h3 className="font-heading font-semibold text-white text-base pl-4 border-l-[3px] border-amber-500/50">Suggested Bullet Rewrites</h3>
-            <p className="text-xs text-slate-400 mt-2 pl-4">These are suggested full rewrites of your strongest relevant bullets. Review each one carefully. The goal is to keep your voice while using language that resonates with this specific role.</p>
+            <p className="text-sm text-slate-400 mt-2 pl-4 max-w-3xl leading-relaxed">Full rewrites of resume bullet points that are most relevant to this job. Same facts, clearer match. Copy the ones you like and adjust them to sound like you.</p>
           </div>
           <div className="space-y-3">
             {resume_rewrites.map((rw, i) => (

@@ -269,7 +269,7 @@ export default function BriefOutput({ data, companyName, role }) {
         <div className="animate-fade-in-up" style={{ animationDelay: '100ms' }}>
           <SectionHeading
             label="Likely Interview Questions"
-            subtext="These questions are generated from this specific job description and your actual resume. They are not generic. Click each one to see why they might ask it and what from your background you should draw on to answer it."
+            subtext="These questions are generated from this specific job description and your actual resume. Tap a question to see why they might ask it and what from your background to use in your answer."
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 items-start">
             {interview_questions.map((q, i) => (

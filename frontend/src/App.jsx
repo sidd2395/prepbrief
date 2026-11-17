@@ -9,6 +9,7 @@ import LoadingState from './components/LoadingState'
 import Tracker from './components/Tracker'
 import DemoBanner from './components/DemoBanner'
 import DemoResumeModal from './components/DemoResumeModal'
+import NextSteps from './components/NextSteps'
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
@@ -43,6 +44,7 @@ export default function App() {
   const [whyToolsOpen, setWhyToolsOpen] = useState(false)
   const stageTimerRef = useRef(null)
   const resultsRef = useRef(null)
+  const modeSelectorRef = useRef(null)
 
   const loadDemoResume = () => {
     setDemoError(false)
@@ -147,6 +149,16 @@ export default function App() {
   const handleModeChange = (newMode) => {
     setMode(newMode)
     setError(null)
+  }
+
+  const switchModeFromResults = (newMode) => {
+    handleModeChange(newMode)
+    setTimeout(() => modeSelectorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+  }
+
+  const startOver = () => {
+    clearCurrentResult()
+    setTimeout(() => modeSelectorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
   }
 
   const handleSubmit = async (formData) => {
@@ -322,7 +334,9 @@ export default function App() {
             </ol>
           </div>
 
-          <ModeSelector activeMode={mode} onModeChange={handleModeChange} />
+          <div ref={modeSelectorRef} className="scroll-mt-20">
+            <ModeSelector activeMode={mode} onModeChange={handleModeChange} />
+          </div>
 
           {mode === 'tracker' ? (
             <div className="mt-8">
@@ -331,22 +345,23 @@ export default function App() {
           ) : showOutput ? (
             <div ref={resultsRef} className="mt-8">
               {/* Output header bar */}
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-2 text-xs text-slate-600">
-                  <svg className="w-3.5 h-3.5 text-slate-700 shrink-0" fill="none" viewBox="0 0 14 14">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div className="flex items-center gap-2 text-xs text-slate-400">
+                  <svg className="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" viewBox="0 0 14 14">
                     <circle cx="7" cy="7" r="5.5" stroke="currentColor" strokeWidth="1.2"/>
                     <path d="M7 4v3.5l2 1.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                   Last analysed: {relativeTime(currentResult.timestamp)}
                 </div>
                 <button
-                  onClick={clearCurrentResult}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800/60 border border-white/10 hover:border-white/20 hover:bg-slate-700/50 text-slate-300 hover:text-white text-xs font-medium transition-colors"
+                  onClick={startOver}
+                  title="Clears the job details. Your resume is kept."
+                  className="min-h-[44px] flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800/60 border border-white/10 hover:border-white/20 hover:bg-slate-700/50 text-slate-300 hover:text-white text-xs font-medium transition-colors"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 14 14">
                     <path d="M7 1v3M7 10v3M1 7h3M10 7h3M3.2 3.2l2.1 2.1M8.7 8.7l2.1 2.1M3.2 10.8l2.1-2.1M8.7 5.3l2.1-2.1" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
                   </svg>
-                  Analyse a new role
+                  Start over with a new job
                 </button>
               </div>
 
@@ -366,6 +381,8 @@ export default function App() {
                   role={currentResult.role}
                 />
               )}
+
+              <NextSteps mode={mode} onSwitchMode={switchModeFromResults} onStartOver={startOver} />
             </div>
           ) : (
             <>
