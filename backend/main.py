@@ -133,11 +133,17 @@ def _get_image_media_type(upload: UploadFile) -> str:
     )
 
 
+def _normalize_newlines(text: Optional[str]) -> Optional[str]:
+    """Browsers send textarea text in multipart forms with CRLF line endings."""
+    return text.replace("\r\n", "\n").replace("\r", "\n") if text else text
+
+
 def _resolve_jd(
     job_description: str,
     jd_image: Optional[UploadFile],
     jd_file: Optional[UploadFile],
 ) -> str:
+    job_description = _normalize_newlines(job_description)
     if jd_image and jd_image.filename and not job_description.strip():
         media_type = _get_image_media_type(jd_image)
         try:
@@ -200,6 +206,7 @@ def _resolve_resume(
     use_demo: bool,
 ) -> str:
     """Return the resume to analyse. Never falls back to the demo profile."""
+    resume_text = _normalize_newlines(resume_text)
     has_file = bool(resume_file and resume_file.filename)
     try:
         source = ResumeSource(resume_text=resume_text, has_file=has_file, use_demo=use_demo)

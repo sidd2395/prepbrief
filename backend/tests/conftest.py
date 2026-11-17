@@ -43,7 +43,7 @@ def fake_ai(monkeypatch):
         def push(self, step, item):
             self.queues.setdefault(step, []).append(item)
 
-        def __call__(self, step, params, redact=(), attempt=0):
+        def __call__(self, step, params, redact=(), attempt=0, alias=None):
             self.calls.append((step, params))
             q = self.queues.get(step)
             if not q:

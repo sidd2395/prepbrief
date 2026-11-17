@@ -128,18 +128,51 @@ def store(key: str, step: str, params: dict, message: Message, batch: bool = Fal
     p.write_text(json.dumps(record, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
+def write_alias(alias: dict, key: str) -> None:
+    ap = _alias_path(alias)
+    ap.parent.mkdir(parents=True, exist_ok=True)
+    ap.write_text(json.dumps({"key": key, "alias": alias}, ensure_ascii=False), encoding="utf-8")
+
+
+# Request fields newer than the pinned SDK's create() signature go in the body as-is.
+_EXTRA_BODY_KEYS = ("output_config",)
+
+
+def sdk_kwargs(params: dict) -> dict:
+    kw = {k: v for k, v in params.items() if k not in _EXTRA_BODY_KEYS}
+    extra = {k: params[k] for k in _EXTRA_BODY_KEYS if k in params}
+    if extra:
+        kw["extra_body"] = extra
+    return kw
+
+
 def client() -> anthropic.Anthropic:
     key = _state["api_key"] or os.environ.get("ANTHROPIC_API_KEY")
     return anthropic.Anthropic(api_key=key)
 
 
-def create_message(step: str, params: dict, redact: Iterable[str] = (), attempt: int = 0) -> Message:
+def _alias_path(alias: dict) -> Path:
+    blob = json.dumps(alias, sort_keys=True, ensure_ascii=False)
+    return Path(_state["cache_dir"]) / f"alias-{hashlib.sha256(blob.encode('utf-8')).hexdigest()}.json"
+
+
+def create_message(step: str, params: dict, redact: Iterable[str] = (), attempt: int = 0,
+                   alias: Optional[dict] = None) -> Message:
     """Make (or replay) one Messages API call. `step` names the pipeline step for logs;
-    `attempt` > 0 marks a retry of the same request (a separate cache entry)."""
+    `attempt` > 0 marks a retry of the same request (a separate cache entry).
+
+    `alias` (optional) names the request by its user-visible inputs only (e.g. step +
+    resume + job, without the optional Fit context). Replay falls back to it when the
+    exact request isn't cached, so the demo works whichever tab the user opens first.
+    """
     m = _state["mode"]
     key = cache_key(params, redact, attempt=attempt)
     if m in ("replay", "cache_first"):
         cached = load_cached(key)
+        if cached is None and m == "replay" and alias is not None and not attempt:
+            ap = _alias_path(alias)
+            if ap.exists():
+                cached = load_cached(json.loads(ap.read_text(encoding="utf-8"))["key"])
         if cached is not None:
             for fn in _state["after"]:
                 fn(step, params, cached, {"key": key, "cached": True, "batch": False})
@@ -148,9 +181,11 @@ def create_message(step: str, params: dict, redact: Iterable[str] = (), attempt:
             raise ReplayMissError(step)
     for fn in _state["before"]:
         fn(step, params)
-    message = client().messages.create(**params)
+    message = client().messages.create(**sdk_kwargs(params))
     if m == "cache_first":
         store(key, step, params, message)
+        if alias is not None and not attempt:
+            write_alias(alias, key)
     for fn in _state["after"]:
         fn(step, params, message, {"key": key, "cached": False, "batch": False})
     return message

@@ -89,3 +89,14 @@ def test_replay_never_calls_the_api(replay_client, monkeypatch):
     monkeypatch.setattr(llm, "client", boom)
     r = client.post("/api/v1/tailor-resume", data={"job_description": JD, "use_demo": "true"})
     assert r.status_code == 409
+
+
+def test_crlf_from_browser_forms_matches_cached_lf_request(replay_client):
+    client, _ = replay_client
+    jd = "Line one of a made-up job post.\nLine two with requirements and more words here."
+    fit = {"fit_score": 50, "verdict": "moderate fit", "summary": "s", "top_reasons": ["a", "b", "c"],
+           "gaps": [{"gap": "g", "gap_type": "keyword_mismatch", "coaching_tip": "t"}], "recommendation": "r"}
+    params = build_fit_request(jd, DEMO_RESUME)
+    llm.store(llm.cache_key(params), "fit", params, fake_message(json.dumps(fit)))
+    r = client.post("/api/v1/fit-score", data={"job_description": jd.replace("\n", "\r\n"), "use_demo": "true"})
+    assert r.status_code == 200, r.text

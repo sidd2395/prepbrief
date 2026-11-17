@@ -196,7 +196,8 @@ def generate_brief(
 
     for attempt in range(3):
         try:
-            response = llm.create_message("brief", params, attempt=attempt)
+            response = llm.create_message("brief", params, attempt=attempt,
+                                          alias={"step": "brief", "jd": job_description, "resume": resume, "company": company_name})
             return parse_brief(response)
         except llm.LLMControlFlow:
             raise

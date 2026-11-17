@@ -247,7 +247,8 @@ def analyse_ats(job_description: str, resume: str, shared_context: Optional[dict
     for attempt in range(3):
         raw = ""
         try:
-            response = llm.create_message("tailor", params, attempt=attempt)
+            response = llm.create_message("tailor", params, attempt=attempt,
+                                          alias={"step": "tailor", "jd": job_description, "resume": resume})
             raw = llm.text_of(response)
             return parse_tailor(response)
         except llm.LLMControlFlow:
