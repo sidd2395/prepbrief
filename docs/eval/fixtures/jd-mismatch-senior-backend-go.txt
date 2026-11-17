@@ -1,0 +1,34 @@
+Senior Backend Engineer (Go / Kubernetes)
+Northwind Logistics Cloud | Singapore (On-site)
+
+About Us
+Northwind Logistics Cloud builds the real-time routing and tracking platform used by freight operators across Asia Pacific. Our systems process 40,000 events per second with strict latency requirements.
+
+The Role
+We are looking for a Senior Backend Engineer to design, build and operate high-throughput distributed services in Go. You will own services end to end, from design documents to on-call.
+
+What You'll Do
+- Design and build low-latency microservices in Go that handle millions of shipment events per day
+- Run and scale workloads on Kubernetes (EKS), including Helm charts, autoscaling and service mesh configuration
+- Design data models and queries for PostgreSQL and Cassandra at scale
+- Build event-driven pipelines with Kafka, including schema evolution and exactly-once processing
+- Own observability for your services using Prometheus, Grafana and OpenTelemetry
+- Take part in an on-call rotation and lead incident post-mortems
+
+Requirements
+- 6+ years of professional backend software engineering experience
+- 3+ years writing production Go
+- Deep experience with Kubernetes, Docker and infrastructure as code (Terraform)
+- Strong knowledge of distributed systems: consistency, partitioning, back-pressure, retries
+- Experience with Kafka or a similar streaming platform
+- Computer Science degree or equivalent practical experience
+
+Nice to Have
+- Experience with gRPC and Protocol Buffers
+- Contributions to open-source infrastructure projects
+- Experience in logistics or supply-chain domains
+
+What We Offer
+- Competitive salary and RSUs
+- On-site in our one-north office
+- Annual conference budget

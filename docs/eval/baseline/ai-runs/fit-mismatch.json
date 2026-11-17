@@ -1,0 +1,39 @@
+{
+  "name": "fit-mismatch",
+  "mode": "Fit",
+  "seconds": 14.924,
+  "outcome": "ok",
+  "alert": null,
+  "consoleErrors": [],
+  "response": {
+    "status": 200,
+    "body": {
+      "fit_score": 4,
+      "verdict": "weak fit",
+      "summary": "Sarah Tan is an accomplished Senior UI/UX Designer with a strong fintech and healthtech portfolio, but she has zero demonstrated experience in backend engineering, Go, Kubernetes, distributed systems, or any of the core technical requirements for this role. This is a complete discipline mismatch — not a skills gap that can be bridged — and no amount of adjacent experience changes that. She would not pass an initial recruiter screen for this position.",
+      "top_reasons": [
+        "No Go programming experience whatsoever — the JD requires 3+ years of production Go, which is a hard mandatory requirement with no evidence of any backend coding in the resume.",
+        "No Kubernetes, Docker, Terraform, Kafka, PostgreSQL, Cassandra, or any infrastructure/distributed systems experience — these are all listed as required, and the resume's entire technical stack is design tooling (Figma, ProtoPie, Framer, Maze).",
+        "The candidate's 7+ years of experience is entirely in UI/UX design, a fundamentally different discipline from backend software engineering — seniority in one field does not transfer to the other."
+      ],
+      "gaps": [
+        {
+          "gap": "No backend engineering or Go experience",
+          "gap_type": "missing_experience",
+          "coaching_tip": "The resume contains no programming languages, backend frameworks, or software engineering work anywhere across all three roles. The JD requires 3+ years of production Go and 6+ years of backend engineering — this gap is critical and disqualifying for this role."
+        },
+        {
+          "gap": "No Kubernetes, Kafka, or distributed systems experience",
+          "gap_type": "missing_experience",
+          "coaching_tip": "The Skills section lists only design and collaboration tools with no mention of Kubernetes, Kafka, Terraform, Prometheus, or any infrastructure technology. The JD lists these as core required competencies, and their complete absence makes the candidate ineligible."
+        },
+        {
+          "gap": "Role title and discipline are misaligned with the job posting",
+          "gap_type": "keyword_mismatch",
+          "coaching_tip": "The resume headline reads 'Senior UI/UX Designer' while the JD targets a 'Senior Backend Engineer' — these are distinct professions, not adjacent ones. Sarah should apply only to product design, UX, or design systems roles where her actual skills are directly relevant."
+        }
+      ],
+      "recommendation": "Do not apply — this resume has no meaningful overlap with the role's requirements, and submitting it would not be a productive use of the candidate's or hiring team's time."
+    }
+  }
+}

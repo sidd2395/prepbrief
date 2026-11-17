@@ -1,0 +1,38 @@
+strings scored: 92  words: 1272  sentences: 138
+Flesch-Kincaid grade (all UI prose): 4.9
+
+Hardest 12 strings:
+   13.9  Specific values or working style signals observed in the company research and JD, each paired with evidence from your background that demonstrates ali
+   12.6  Use it before you apply, so automated resume filters (applicant tracking systems, or ATS) recognise your experience.
+   12.5  Using general AI assistants
+    9.8  Researches the company and prepares you for the interview: likely questions, tough questions, and what to ask them.
+    9.8  Copy the whole job posting from LinkedIn, JobStreet, Indeed or the company website and paste it here.
+    9.4  You paste your resume, paste the job description, write a detailed prompt, get generic output, then do it all again for the next section. No structure
+    9.2  PrepBrief — Interview Prep
+    9.1  Run a Fit Score, Tailor to Apply, or Prep Brief and your results will appear here automatically.
+    8.2  Places where your resume and the job post describe the same thing in different words. Many companies use automated resume filters (applicant tracking 
+    8.2  Keyword matching tools score your resume against a job description but do not tell you what to do about gaps. Job platform tools give you salary data 
+    8.0  This is what we found about the company in the past six months. Use this to speak knowledgeably about their business, direction, and priorities in you
+    8.0  Paste the full job description here. Include the role title, responsibilities, requirements, and any other details from the job posting. The more comp
+
+Jargon occurrences in UI copy:
+  ATS: 2
+      - Use it before you apply, so automated resume filters (applicant tracking systems, or ATS) recognise your experience.
+      - Places where your resume and the job post describe the same thing in different words. Many companies use automated resume filters (applicant
+  JD: 1
+      - Specific values or working style signals observed in the company research and JD, each paired with evidence from your background that demons
+  API: 1
+      - Your data is sent to the Anthropic API and is never stored on our servers.
+  Anthropic: 1
+      - Your data is sent to the Anthropic API and is never stored on our servers.
+  seniority signal: 1
+      - Seniority Signals
+  culture fit signals: 2
+      - Culture signals
+      - Culture Fit Signals
+  PDF/DOCX: 1
+      - Upload PDF or DOCX
+  CSV: 1
+      - Export CSV
+  recruiter screen: 1
+      - Likely to pass a recruiter screen. Apply.

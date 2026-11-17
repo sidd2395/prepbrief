@@ -1,0 +1,100 @@
+{
+  "name": "tailor-match",
+  "mode": "Tailor",
+  "seconds": 32.09,
+  "outcome": "ok",
+  "alert": null,
+  "consoleErrors": [],
+  "response": {
+    "status": 200,
+    "body": {
+      "swaps": {
+        "skills": [
+          {
+            "your_phrase": "Accessibility (WCAG 2.1)",
+            "jd_phrase": "accessibility (WCAG 2.1 AA)",
+            "reason": "The JD specifies WCAG 2.1 AA compliance, and matching the exact standard signals ATS alignment and shows the candidate meets the stated requirement precisely.",
+            "resume_evidence": "Resume lists 'Accessibility (WCAG 2.1)' in skills and separately references 'WCAG 2.1 AA standard' in the Holmusk bullet, confirming AA-level work was performed."
+          },
+          {
+            "your_phrase": "Information Architecture, Interaction Design, Visual Design",
+            "jd_phrase": "complex B2B workflows",
+            "reason": "The JD's requirements section emphasises portfolio evidence of complex B2B workflows, and surfacing this framing in the skills section reinforces direct alignment with that requirement.",
+            "resume_evidence": "Resume documents design of payment orchestration dashboards and loan application flows for SME and enterprise B2B clients across multiple fintech roles."
+          }
+        ],
+        "tools": [
+          {
+            "your_phrase": "Figma (expert)",
+            "jd_phrase": "Expert in Figma",
+            "reason": "Mirroring the JD's exact phrasing 'Expert in Figma' rather than a parenthetical qualifier helps ATS parsers recognise a direct match to the stated tool requirement.",
+            "resume_evidence": "Resume lists 'Figma (expert)' in the tools section and demonstrates extensive Figma use across all three roles including a 200+ component design system."
+          }
+        ],
+        "responsibilities": [
+          {
+            "your_phrase": "Led end-to-end design for Finmo's payment orchestration dashboard",
+            "jd_phrase": "Lead end-to-end design for the payments and treasury dashboard, from discovery to launch",
+            "reason": "Adding 'from discovery to launch' and referencing both payments and treasury aligns the bullet directly with the JD's primary responsibility statement.",
+            "resume_evidence": "Resume documents leading end-to-end design including research, system-building, and stakeholder presentation on Finmo's payments dashboard serving enterprise clients."
+          },
+          {
+            "your_phrase": "Established and maintained a 200+ component design system in Figma",
+            "jd_phrase": "Own and evolve our Figma design system, partnering with engineers on design tokens and component APIs",
+            "reason": "The JD emphasises joint ownership of tokens and component APIs with engineering, and the resume's separate mention of that collaboration should be unified into a single responsibility statement to match ATS keyword patterns.",
+            "resume_evidence": "Resume separately states 'Partnered with engineering leads to co-define component APIs and token structures' and 'Established and maintained a 200+ component design system in Figma' confirming both activities were performed."
+          },
+          {
+            "your_phrase": "Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers",
+            "jd_phrase": "Plan and run user research: in-depth interviews, usability testing and contextual inquiry with SME finance managers",
+            "reason": "Replacing 'conducted' with 'planned and ran' and reordering to open with the JD's planning framing signals ownership of the full research process, matching the seniority level implied by the JD.",
+            "resume_evidence": "Resume explicitly lists in-depth interviews, usability tests, and contextual inquiry with SME finance managers across Singapore, Indonesia, and the Philippines."
+          },
+          {
+            "your_phrase": "Ran fortnightly design reviews with C-suite and board stakeholders",
+            "jd_phrase": "Present research findings and design rationale to senior stakeholders and leadership",
+            "reason": "The JD specifically calls out presenting research findings and design rationale, and the resume's framing of 'design reviews' undersells the communication skill the JD is screening for.",
+            "resume_evidence": "Resume states 'Ran fortnightly design reviews with C-suite and board stakeholders; iterated on the investor portal based on direct feedback' confirming regular senior stakeholder presentations."
+          }
+        ],
+        "seniority_signals": [
+          {
+            "your_phrase": "Mentored 2 junior designers",
+            "jd_phrase": "Mentor two mid-level designers and run regular design critiques",
+            "reason": "The JD specifies mentoring mid-level designers, and separately calls out running design critiques as a distinct senior responsibility; unifying these two activities mirrors the JD's framing of that leadership expectation.",
+            "resume_evidence": "Resume states 'Mentored 2 junior designers; introduced structured weekly design critique sessions' confirming both mentoring and critique facilitation were performed."
+          },
+          {
+            "your_phrase": "enabling 4 cross-functional product squads to ship features 40% faster",
+            "jd_phrase": "scale our design system as we grow from two to five product squads",
+            "reason": "Referencing squad-level scaling in seniority framing directly echoes the JD's stated growth context, signalling that the candidate has operated at exactly the scope the role requires.",
+            "resume_evidence": "Resume documents design system enabling 4 cross-functional product squads, confirming experience scaling a design system across multiple squads simultaneously."
+          }
+        ]
+      },
+      "resume_rewrites": [
+        {
+          "original_bullet": "Established and maintained a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors",
+          "rewritten_bullet": "Owned and evolved a 200+ component Figma design system — partnering with engineering leads on design tokens and component APIs — enabling 4 cross-functional product squads to ship features 40% faster with measurably fewer handoff errors",
+          "reason": "Merges the separate component-API collaboration bullet into this system bullet and adopts the JD's 'owned and evolved' and 'design tokens and component APIs' language, creating a single high-impact statement that matches the primary design system responsibility."
+        },
+        {
+          "original_bullet": "Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines",
+          "rewritten_bullet": "Planned and ran 80+ moderated user research sessions — including in-depth interviews, usability testing, and contextual inquiry — with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines",
+          "reason": "Shifts from 'conducted' to 'planned and ran' to reflect full research ownership, and reorders the method list to match the JD's exact sequence, strengthening both ATS keyword matching and the seniority signal."
+        },
+        {
+          "original_bullet": "Mentored 2 junior designers; introduced structured weekly design critique sessions that were later adopted as a standing ritual across the full product team",
+          "rewritten_bullet": "Mentored 2 designers and ran regular design critiques that were later adopted as a standing ritual across the full product team, directly supporting a cross-functional squad model",
+          "reason": "Aligns mentor count framing and critique language with the JD's exact phrasing while adding the squad-model context that speaks to Lumio Pay's stated growth from two to five product squads."
+        },
+        {
+          "original_bullet": "Led end-to-end design for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions",
+          "rewritten_bullet": "Led end-to-end design for Finmo's payments and treasury dashboard — from discovery to launch — reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions",
+          "reason": "Inserts 'payments and treasury dashboard' and 'from discovery to launch' to mirror the JD's primary role description exactly, ensuring this headline achievement maps directly to the core responsibility the role is hiring for."
+        }
+      ],
+      "important_note": "These suggestions only surface language differences for experience you already have. Nothing has been fabricated or added."
+    }
+  }
+}

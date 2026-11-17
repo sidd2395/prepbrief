@@ -1,0 +1,24 @@
+[
+  {
+    "name": "fit-match-2",
+    "seconds": 19.018,
+    "outcome": "ok",
+    "score": 91
+  },
+  {
+    "name": "fit-mismatch",
+    "seconds": 14.924,
+    "outcome": "ok",
+    "score": 4
+  },
+  {
+    "name": "tailor-match",
+    "seconds": 32.09,
+    "outcome": "ok"
+  },
+  {
+    "name": "brief-match",
+    "seconds": 51.307,
+    "outcome": "ok"
+  }
+]

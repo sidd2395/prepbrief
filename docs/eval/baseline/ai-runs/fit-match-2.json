@@ -1,0 +1,39 @@
+{
+  "name": "fit-match-2",
+  "mode": "Fit",
+  "seconds": 19.018,
+  "outcome": "ok",
+  "alert": null,
+  "consoleErrors": [],
+  "response": {
+    "status": 200,
+    "body": {
+      "fit_score": 91,
+      "verdict": "strong fit",
+      "summary": "Sarah is an exceptionally close match for this role, meeting or exceeding every mandatory requirement with direct, quantified evidence from fintech environments nearly identical to Lumio Pay's context. Her current role at Finmo maps almost point-for-point to the JD — payment orchestration dashboard, 200+ component design system, SME finance manager research across Singapore, Indonesia, and the Philippines, and co-defining component APIs with engineering. The only meaningful gaps are minor and coachable rather than disqualifying.",
+      "top_reasons": [
+        "Direct fintech domain match with 6+ years across payment orchestration, lending, and treasury workflows — her Finmo role alone covers payments dashboard ownership, cross-functional squad collaboration, and design system scaling at the exact complexity level the JD requires.",
+        "Research depth and methodology alignment is exceptional: 80+ moderated sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers across Singapore, Indonesia, and the Philippines mirrors the JD's stated research mandate and Southeast Asian market requirement almost verbatim.",
+        "Design system credentials are hard to fault: built Validus's system from scratch and scaled Finmo's to 200+ components with measurable engineering impact (40% faster shipping, 50% fewer handoff errors), directly satisfying the JD's requirement to own and evolve the Figma design system with design tokens and component APIs."
+      ],
+      "gaps": [
+        {
+          "gap": "No explicit mention of mentoring mid-level designers specifically — resume references mentoring junior designers only",
+          "gap_type": "keyword_mismatch",
+          "coaching_tip": "The Validus bullet says 'mentored 2 junior designers' but the JD requires mentoring 'two mid-level designers.' If Sarah has since mentored mid-level or senior ICs at Finmo, she should add a bullet explicitly naming the seniority level of those she coached to close this gap."
+        },
+        {
+          "gap": "No evidence of designing specifically for FX or reconciliation workflows, which the JD calls out by name",
+          "gap_type": "missing_experience",
+          "coaching_tip": "This is a moderate gap: the Finmo bullet covers 'payment orchestration' broadly but never names FX or reconciliation as workflow types she has designed. Sarah should add a bullet or portfolio note at Finmo explicitly referencing any FX rate display, multi-currency reconciliation, or payout confirmation flows she owned."
+        },
+        {
+          "gap": "Stakeholder presentation language at Finmo is absent — the JD requires presenting research findings and design rationale to senior stakeholders and leadership",
+          "gap_type": "seniority_signal",
+          "coaching_tip": "The Validus role has a strong bullet ('ran fortnightly design reviews with C-suite and board stakeholders') but the Finmo section — her most recent and relevant role — contains no equivalent signal. She should add a bullet to the Finmo block describing how she presented research findings or design rationale to leadership, since this is a stated JD requirement and its absence from her current role looks like a regression."
+        }
+      ],
+      "recommendation": "Apply with high confidence — Sarah is a genuinely competitive candidate who should clear a recruiter screen and is likely to be shortlisted; she should address the Finmo stakeholder communication gap before submitting."
+    }
+  }
+}

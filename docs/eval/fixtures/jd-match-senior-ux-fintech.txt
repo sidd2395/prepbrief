@@ -1,0 +1,33 @@
+Senior UX Designer
+Lumio Pay | Singapore (Hybrid)
+
+About Lumio Pay
+Lumio Pay is a Series B fintech helping small and medium businesses across Southeast Asia manage cross-border payments, invoicing and treasury in one place. We serve 15,000 businesses in Singapore, Indonesia, Malaysia and the Philippines.
+
+The Role
+We are hiring a Senior UX Designer to own the end-to-end experience of our business payments dashboard. You will work in a cross-functional squad with a product manager and engineers, lead user research with finance teams, and help scale our design system as we grow from two to five product squads.
+
+What You'll Do
+- Lead end-to-end design for the payments and treasury dashboard, from discovery to launch
+- Plan and run user research: in-depth interviews, usability testing and contextual inquiry with SME finance managers
+- Own and evolve our Figma design system, partnering with engineers on design tokens and component APIs
+- Turn complex financial workflows (payouts, reconciliation, FX) into simple, error-resistant interfaces
+- Present research findings and design rationale to senior stakeholders and leadership
+- Mentor two mid-level designers and run regular design critiques
+
+Requirements
+- 5+ years of UX or product design experience, including at least 2 years in fintech or financial services
+- Strong portfolio showing complex B2B workflows and measurable outcomes
+- Expert in Figma; prototyping experience with ProtoPie or Framer
+- Hands-on experience building or scaling a design system
+- Experience designing for accessibility (WCAG 2.1 AA)
+- Clear communicator with technical and non-technical audiences
+
+Nice to Have
+- Experience with AI-assisted design tools
+- Experience designing for multiple Southeast Asian markets
+
+What We Offer
+- Competitive salary and equity
+- Hybrid working, 3 days a week in our Tanjong Pagar office
+- SGD 2,500 annual learning budget

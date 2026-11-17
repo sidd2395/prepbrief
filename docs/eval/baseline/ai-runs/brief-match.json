@@ -1,0 +1,105 @@
+{
+  "name": "brief-match",
+  "mode": "Brief",
+  "seconds": 51.307,
+  "outcome": "ok",
+  "alert": null,
+  "consoleErrors": [],
+  "response": {
+    "status": 200,
+    "body": {
+      "company_context": {
+        "what_they_do": "Lumio Pay is a Series B fintech platform serving 15,000 SMEs across Southeast Asia (Singapore, Indonesia, Malaysia, Philippines). They provide integrated cross-border payments, invoicing, and treasury management in a single dashboard.",
+        "stage_and_size": "Series B stage, operating across four Southeast Asian markets with 15,000 active business customers. Scaling from two to five product squads indicates growth phase.",
+        "recent_news": "No recent public news available. Research their LinkedIn page and company blog for recent product launches, market expansion announcements, or hiring updates.",
+        "culture_signals": "The JD emphasizes cross-functional collaboration (squad model), hands-on design leadership (mentoring, design critiques), and research-driven decision-making. They value designers who can communicate with both technical and non-technical stakeholders and operate in a growth-stage, scaling environment.",
+        "news_recency": "unknown"
+      },
+      "interview_format": "Expect a multi-round process typical of Series B fintech: likely 2-3 rounds including a screening call, a design portfolio/case study deep-dive (bring 1-2 examples of end-to-end B2B financial workflows with measurable outcomes), and a cross-functional conversation with product and engineering leads. Given the role involves design system ownership and mentorship, be prepared for behavioral questions about team scaling, design-to-dev collaboration, and stakeholder management. Have specific metrics and research methodologies ready—this team clearly measures impact (task completion time, feature shipping velocity) and will expect you to articulate the same.",
+      "interview_questions": [
+        {
+          "question": "Walk us through your approach to designing a complex financial workflow. How did you balance simplicity with accuracy, and how did you validate your solutions with real users?",
+          "rationale": "The core responsibility is turning complex financial workflows (payouts, reconciliation, FX) into error-resistant interfaces; they need to understand your discovery and validation process.",
+          "talking_points": [
+            "In your work at Finmo, you led end-to-end design for the payment orchestration dashboard, reducing task completion time by 34% across enterprise clients handling $800M+ in annual transactions—walk through the specific research methods (in-depth interviews, usability tests, contextual inquiry) you used to understand finance managers' pain points.",
+            "Your experience conducting 80+ moderated user research sessions with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines directly demonstrates how you gather insights from your target user segment and iterate based on their feedback.",
+            "At Validus Capital, you owned the borrower-facing loan application flow redesign, improving completion rate from 61% to 84%—explain what workflows you simplified, what error patterns you discovered in research, and how you tested your solutions before launch."
+          ]
+        },
+        {
+          "question": "Tell us about a time you built or evolved a design system to support multiple product teams. How did you decide what to standardize, and how did you get buy-in from engineering and product?",
+          "rationale": "They are explicitly hiring someone to 'own and evolve' their design system as they scale from 2 to 5 squads; your system-building experience and cross-functional partnership skills are critical.",
+          "talking_points": [
+            "In your work at Finmo, you established and maintained a 200+ component design system in Figma that enabled 4 cross-functional squads to ship features 40% faster—explain the prioritization logic for which components you built first, how you governed updates, and how you measured adoption.",
+            "Your experience partnering with engineering leads at Finmo to co-define component APIs and token structures, reducing handoff ambiguity by 50%, shows you understand the technical side of design systems—be specific about what conversations you had with engineers and how you documented decisions.",
+            "At Validus Capital, you built their first formal design system from scratch, standardizing typography, color, spacing, motion, and interactive states across web and iOS, adopted by 3 product teams within 6 months—walk through how you gained initial buy-in and what rituals or processes you created to keep it maintained."
+          ]
+        },
+        {
+          "question": "How do you approach mentoring mid-level designers, and what does a healthy design critique culture look like to you?",
+          "rationale": "The role explicitly requires mentoring two mid-level designers and running regular design critiques; they need to see you have both hands-on mentorship experience and a philosophy for scaling design practice.",
+          "talking_points": [
+            "In your work at Validus Capital, you mentored 2 junior designers and introduced structured weekly design critique sessions that were later adopted as a standing ritual across the full product team—explain what structure you brought (how you gave feedback, what you focused on, how you created psychological safety).",
+            "At Finmo, you operate in a 4-squad environment with a 200+ component design system—this scale implies you've likely coordinated design reviews across multiple teams; speak to how you've maintained quality and consistency while empowering designers to own their own work.",
+            "Your experience running fortnightly design reviews with C-suite and board stakeholders at Validus shows you can present design rationale to senior audiences—this translates to your ability to coach junior designers on how to defend their decisions and communicate with leadership."
+          ]
+        },
+        {
+          "question": "You've worked across Southeast Asia (Singapore, Indonesia, Philippines) with SME finance teams. How have market or user differences shaped your design decisions?",
+          "rationale": "Lumio Pay explicitly serves four Southeast Asian markets and the JD lists 'designing for multiple Southeast Asian markets' as a nice-to-have; your direct regional experience is a significant advantage.",
+          "talking_points": [
+            "In your work at Finmo, you conducted 80+ moderated user research sessions with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines—discuss specific user needs, language considerations, workflows, or trust factors that differed by market and how you adapted your interface design.",
+            "Your experience with Validus Capital running 40+ guerrilla usability tests with SME owners at co-working spaces shows you have on-the-ground research methods for emerging markets—explain how you've adapted your research approach for resource constraints or cultural contexts.",
+            "When you scaled Finmo's design system across 4 squads, you were doing so in a multi-market context—speak to any localization, internationalization, or market-specific customization you built into the system to support regional teams."
+          ]
+        },
+        {
+          "question": "Tell us about a time when research findings conflicted with stakeholder assumptions or business priorities. How did you navigate that?",
+          "rationale": "Lumio Pay is scaling rapidly with leadership visibility; the role requires presenting research findings and design rationale to senior stakeholders—they need to see you can advocate for user research while remaining pragmatic.",
+          "talking_points": [
+            "In your work at Validus Capital, you ran fortnightly design reviews with C-suite and board stakeholders and iterated on the investor portal based on direct feedback from 12 high-net-worth users in facilitated sessions—this suggests you balanced stakeholder input with user research; walk through a specific tension and how you resolved it.",
+            "Your 80+ user research sessions at Finmo with finance managers vs. your work integrating AI-assisted design tools into sprint workflows suggests you've had to advocate for research rigor while also moving fast—discuss a moment where user research shaped a decision that felt risky to the business initially.",
+            "At Finmo, your redesign of the payment orchestration dashboard reduced task completion time by 34%—explain whether this improvement validated earlier assumptions or surprised the team, and how you communicated the findings."
+          ]
+        },
+        {
+          "question": "You've recently integrated AI-assisted design tools into your workflow at Finmo, cutting initial wireframe production time from 2 days to under 4 hours. How do you think about the role of AI in your design process, and what still requires a human designer?",
+          "rationale": "The JD lists 'experience with AI-assisted design tools' as a nice-to-have; your hands-on experience is ahead of curve, and they'll want to understand your philosophy so the team can adopt thoughtfully.",
+          "talking_points": [
+            "In your work at Finmo, you integrated Galileo AI, Uizard, and Figma AI into the team's sprint workflow, achieving 4-hour wireframe production instead of 2 days—explain the specific types of work you handed to AI (exploratory layouts, component variations, etc.) and what you kept as human-led work.",
+            "Your 34% improvement in task completion time on the payment orchestration dashboard came from rigorous user research and iterative testing—speak to whether AI tools helped generate hypotheses faster but human research validation remained essential.",
+            "At Validus Capital, you built the design system and ran 40+ guerrilla tests—discuss whether you see AI as a tool to accelerate the busywork (variants, documentation) so you can spend more time on research and critique, or whether there are risks to watch."
+          ]
+        }
+      ],
+      "hard_questions": [
+        {
+          "question": "The role requires 2+ years of specific fintech or financial services experience. You've had about 2.5 years at Validus and roughly 2+ years at Finmo—both in fintech, which is great. But can you speak to whether you've led design through a critical business moment, like a major regulatory change, a market downturn, or a competitive threat?",
+          "why_they_ask": "Series B fintechs face regulatory, compliance, and competitive pressures that shape design priorities; they want to know if you've navigated complexity beyond feature work.",
+          "how_to_answer": "Your resume doesn't explicitly mention regulatory or crisis context, so be honest: acknowledge that your roles at Validus and Finmo have been growth-focused rather than defensive or compliance-heavy. Then redirect to the adjacent strength: at Validus, you redesigned the loan application flow and improved completion from 61% to 84%, which suggests you've improved complex, heavily-scrutinized workflows—that same mindset applies to regulatory or compliance-driven design. At Finmo, you've worked with 15,000 SME customers across 4 markets, which is inherently complex and risk-sensitive. If you have any examples of accessibility work (WCAG 2.1 AA), error-resistant interface design, or audit trails, mention those—they signal compliance thinking. Close by saying you're eager to learn regulatory nuances in this role and ask what the current compliance priorities are."
+        },
+        {
+          "question": "Your portfolio shows strong design system work and user research at two companies, but we notice you haven't led a design team larger than 2 junior designers. This role asks you to mentor two mid-level designers. How confident are you scaling to that level, and how would you approach it differently?",
+          "why_they_ask": "Scaling from mentoring juniors to mentoring mid-level designers is a step up; mid-level designers need different feedback (ownership vs. foundation-building) and are more likely to push back or have competing priorities.",
+          "how_to_answer": "Acknowledge the gap directly: your resume shows you mentored 2 junior designers at Validus and introduced design critiques that became a standing ritual—that was foundational mentorship. Mid-level designers require a different approach: they need strategic feedback, autonomy on key decisions, and clear career pathways. Point to your experience at Finmo running design reviews across 4 squads and partnering with engineering on component APIs—those cross-functional leadership moments are where you've operated at a mid-level design cadence (less tactical feedback, more systems thinking). You can also reference your work presenting to C-suite stakeholders at Validus, which required you to articulate design strategy—that skill transfers to coaching mid-levels on how to influence upward. Close by asking about the mid-level designers' current level (what are they strong at, where do they need growth?) so you can tailor your approach."
+        },
+        {
+          "question": "The job description emphasizes designing for accessibility (WCAG 2.1 AA). Your resume mentions AI-assisted tools, design systems, and research—but doesn't explicitly call out accessibility work. Is this something you've done, or is it new territory?",
+          "why_they_ask": "Fintech is heavily regulated, and accessible design is non-negotiable in regulated spaces; they need to know if this is a strength or a learning edge.",
+          "how_to_answer": "Your resume doesn't explicitly detail WCAG 2.1 AA work, so be direct: say this is a critical area and you're committed to leading accessible design, but acknowledge if your previous roles didn't have formal accessibility audits or testing. Then bridge to adjacent experience: when you built the design system at Validus (typography, color, spacing, motion, interactive states), you laid groundwork for accessible components—discuss whether contrast, motion limits, or state clarity were part of that work. At Finmo, your 80+ user research sessions with finance managers of varying technical fluency required you to think about inclusivity and error tolerance—reframe that as accessibility thinking. You can also reference your AI tool integration at Finmo and ask whether tools like Figma's accessibility checker or color-contrast plugins were part of your workflow. Close by saying you'd want to establish an accessibility audit process and testing rhythm with the engineering team, and ask how Lumio Pay currently approaches WCAG 2.1 AA compliance—this signals you take it seriously and are ready to invest."
+        }
+      ],
+      "questions_to_ask": [
+        "You mentioned you're scaling from two to five product squads—what are the two squads currently focused on, and what problems are the next three squads being formed to solve? How will the design system need to evolve to support that growth?",
+        "Walk me through a recent user research insight that changed how you think about the SME finance manager's experience. What surprised you most about how your users actually work with cross-border payments or treasury tools?",
+        "The role involves mentoring two mid-level designers. What does the design critique culture look like today, and what gaps or growth areas are you hoping a Senior Designer will help build?",
+        "Lumio Pay serves four Southeast Asian markets. Are there differences in how SMEs in Singapore vs. Indonesia vs. Philippines approach cross-border payments or treasury that shape your roadmap, or is the core product designed to work uniformly across regions?"
+      ],
+      "culture_signals": [
+        "[Cross-functional collaboration and squad ownership]: Your experience at Finmo partnering with engineering leads to co-define component APIs and token structures, reducing handoff ambiguity by 50%, demonstrates the hands-on, mutually-accountable partnership model that Series B fintech squads require.",
+        "[User-research-driven decision-making]: Your practice of conducting 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams directly aligns with Lumio Pay's emphasis on leading user research and presenting findings to stakeholders; you don't ship features based on assumptions.",
+        "[Building systems and scaling practice]: Your work establishing a 200+ component design system at Finmo that enabled 4 squads to ship 40% faster, and introducing structured design critique rituals at Validus that became standing practice across the full product team, shows you think systemically about how to unblock and elevate other designers—exactly what a scaling fintech needs."
+      ]
+    }
+  }
+}

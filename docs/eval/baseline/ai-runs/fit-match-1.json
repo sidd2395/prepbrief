@@ -1,0 +1,39 @@
+{
+  "name": "fit-match-1",
+  "mode": "Fit",
+  "seconds": 18.553,
+  "outcome": "ok",
+  "alert": null,
+  "consoleErrors": [],
+  "response": {
+    "status": 200,
+    "body": {
+      "fit_score": 91,
+      "verdict": "strong fit",
+      "summary": "Sarah Tan is an exceptionally strong match for this role, meeting or exceeding every mandatory requirement with direct, quantified evidence from fintech environments nearly identical to Lumio Pay's context. Her current role at Finmo maps almost one-to-one to the job description — payment orchestration dashboard, Figma design system at scale, SME finance manager research across Singapore, Indonesia, and the Philippines, and AI-assisted tooling. The only meaningful gaps are minor and easily addressable before interview.",
+      "top_reasons": [
+        "Direct fintech domain match: 6+ years across Finmo and Validus Capital covering payment dashboards, treasury ops, loan workflows, and SME finance users — precisely the domain Lumio Pay operates in, with measurable outcomes (34% task completion improvement, 61%→84% loan completion rate).",
+        "Design system ownership at scale: Built Finmo's 200+ component Figma system used by 4 squads and built Validus's first design system from scratch, directly satisfying the JD requirement to own and scale a design system with component API and token co-definition with engineering.",
+        "Research depth and geographic relevance: 80+ moderated sessions (interviews, usability tests, contextual inquiry) with SME finance managers across Singapore, Indonesia, and the Philippines — matching both the research methodology requirements and the Southeast Asian market nice-to-have."
+      ],
+      "gaps": [
+        {
+          "gap": "Mentorship scope understated relative to JD requirement",
+          "gap_type": "seniority_signal",
+          "coaching_tip": "The Validus bullet reads 'Mentored 2 junior designers' but the JD specifies mentoring two mid-level designers and running design critiques as a formal leadership responsibility. Reframe to emphasise the structured critique ritual you introduced and any growth outcomes for those designers to signal senior-level people leadership, not just informal guidance."
+        },
+        {
+          "gap": "Malaysia market experience not evidenced",
+          "gap_type": "missing_experience",
+          "coaching_tip": "The JD lists Malaysia as one of four core markets and calls out multi-Southeast-Asian-market experience as a nice-to-have; the resume covers Singapore, Indonesia, and the Philippines but never mentions Malaysia. This is not critical, but if any Malaysia-adjacent research or localisation work exists, add it to the Finmo bullet to close the gap."
+        },
+        {
+          "gap": "Stakeholder presentation framing uses passive language",
+          "gap_type": "seniority_signal",
+          "coaching_tip": "The Validus bullet 'Ran fortnightly design reviews with C-suite and board stakeholders' describes a cadence but not influence or outcome, whereas the JD requires presenting research findings and design rationale to senior stakeholders and leadership. Add a concrete outcome (e.g., a decision made or direction changed) to demonstrate that you drove alignment, not just facilitated a meeting."
+        }
+      ],
+      "recommendation": "Apply with high confidence — this candidate is genuinely competitive and should expect to pass a recruiter screen; the minor gaps identified are coachable before interview and do not undermine the core match."
+    }
+  }
+}
