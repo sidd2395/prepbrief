@@ -287,7 +287,7 @@ export default function App() {
 
       <div className="relative z-10">
         <header className="sticky top-0 z-20 border-b border-slate-800/50 bg-navy-900/80 backdrop-blur-md">
-          <div className="w-full px-8 md:px-16 lg:px-24 py-4 flex items-center justify-between gap-4">
+          <div className="w-full px-4 sm:px-8 md:px-16 lg:px-24 py-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -304,7 +304,7 @@ export default function App() {
           </div>
         </header>
 
-        <main className="w-full px-8 md:px-16 lg:px-24 pt-6 sm:pt-10 pb-20">
+        <main className="w-full px-4 sm:px-8 md:px-16 lg:px-24 pt-6 sm:pt-10 pb-20">
           <div className="mb-6 sm:mb-8 relative">
             <div className="hero-dots absolute inset-0 pointer-events-none" aria-hidden="true" />
             <div
@@ -434,7 +434,7 @@ export default function App() {
             <div className="section-divider" />
           </div>
           <div
-            className="-mx-8 md:-mx-16 lg:-mx-24 px-8 md:px-16 lg:px-24 py-8 scroll-mt-0"
+            className="-mx-4 sm:-mx-8 md:-mx-16 lg:-mx-24 px-4 sm:px-8 md:px-16 lg:px-24 py-8 scroll-mt-0"
             style={{ background: 'rgba(255,255,255,0.02)' }}
           >
             <button
@@ -484,7 +484,7 @@ export default function App() {
             )}
           </div>
 
-          <p className="mt-14 text-xs text-slate-700 text-center sm:hidden">
+          <p className="mt-14 text-xs text-slate-500 text-center sm:hidden">
             Your data is sent to the Anthropic API and is never stored on our servers.
           </p>
         </main>
@@ -500,13 +500,13 @@ export default function App() {
         />
 
         <footer className="border-t border-slate-800/50">
-          <div className="w-full px-8 md:px-16 lg:px-24 py-6 text-xs text-slate-500 text-center sm:text-left leading-relaxed">
+          <div className="w-full px-4 sm:px-8 md:px-16 lg:px-24 py-6 text-xs text-slate-500 text-center sm:text-left leading-relaxed">
             Built by{' '}
             <a
               href="https://linkedin.com/in/siddarth-ramesh"
               target="_blank"
               rel="noopener noreferrer"
-              className="whitespace-nowrap text-slate-400 hover:text-slate-200 transition-colors"
+              className="inline-flex items-center min-h-[44px] whitespace-nowrap text-slate-400 hover:text-slate-200 transition-colors"
             >
               Siddarth Ramesh
             </a>
@@ -515,7 +515,7 @@ export default function App() {
               href="https://github.com/sidd2395/prepbrief"
               target="_blank"
               rel="noopener noreferrer"
-              className="whitespace-nowrap text-slate-400 hover:text-slate-200 transition-colors"
+              className="inline-flex items-center min-h-[44px] whitespace-nowrap text-slate-400 hover:text-slate-200 transition-colors"
             >
               Product decision log on GitHub
             </a>

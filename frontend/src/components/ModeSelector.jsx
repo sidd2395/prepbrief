@@ -63,11 +63,11 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                       {mode.step}
                     </span>
                     <span className={`font-heading font-semibold transition-colors duration-300 truncate ${isActive ? 'text-slate-100 text-sm' : 'text-sm text-slate-400 group-hover:text-slate-300'}`}>
-                      <span className="hidden sm:inline">{mode.label}</span>
-                      <span className="sm:hidden">{mode.shortLabel}</span>
+                      <span className="hidden lg:inline">{mode.label}</span>
+                      <span className="lg:hidden">{mode.shortLabel}</span>
                     </span>
                   </div>
-                  <p className={`hidden sm:block text-xs pl-9 transition-colors duration-300 ${isActive ? 'text-slate-300' : 'text-slate-500'}`}>
+                  <p className={`hidden lg:block text-xs pl-9 transition-colors duration-300 ${isActive ? 'text-slate-300' : 'text-slate-500'}`}>
                     {mode.description}
                   </p>
                 </button>
@@ -115,11 +115,11 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                 <path d="M5.5 6h5M5.5 8.5h5M5.5 11h3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
               </svg>
               <span className={`font-heading font-semibold text-sm transition-colors duration-300 whitespace-nowrap ${activeMode === TRACKER.id ? 'text-slate-100' : 'text-slate-400 group-hover:text-slate-300'}`}>
-                <span className="hidden sm:inline">{TRACKER.label}</span>
-                <span className="sm:hidden">{TRACKER.shortLabel}</span>
+                <span className="hidden lg:inline">{TRACKER.label}</span>
+                <span className="lg:hidden">{TRACKER.shortLabel}</span>
               </span>
             </div>
-            <p className={`hidden sm:block text-xs transition-colors duration-300 ${activeMode === TRACKER.id ? 'text-slate-300' : 'text-slate-500'}`}>
+            <p className={`hidden lg:block text-xs transition-colors duration-300 ${activeMode === TRACKER.id ? 'text-slate-300' : 'text-slate-500'}`}>
               {TRACKER.description}
             </p>
           </button>

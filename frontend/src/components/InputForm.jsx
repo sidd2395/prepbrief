@@ -4,7 +4,7 @@ import DemoBanner from './DemoBanner'
 import InfoTip from './InfoTip'
 
 const inputClass =
-  'w-full bg-navy-800/60 border rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:ring-1 transition-colors text-sm resize-none'
+  'w-full bg-navy-800/60 border rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:ring-1 transition-colors text-base lg:text-sm resize-none'
 const labelClass = 'block text-xs font-medium text-slate-400 uppercase tracking-wider'
 const errorClass = 'text-xs text-red-400 mt-1.5 flex items-center gap-1'
 const helpClass = 'text-xs text-slate-400 mt-1.5 leading-relaxed'
@@ -249,7 +249,7 @@ export default function InputForm({
               key={id}
               type="button"
               onClick={() => handleJdInputType(id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
+              className={`min-h-[44px] px-3.5 py-1.5 rounded-lg text-sm sm:text-xs font-medium transition-all duration-200 ${
                 jdInputType === id
                   ? 'bg-slate-700/80 text-slate-200 shadow-sm'
                   : 'text-slate-500 hover:text-slate-300'
@@ -294,7 +294,7 @@ export default function InputForm({
                 <button
                   type="button"
                   onClick={handleJdImageClear}
-                  className="text-slate-600 hover:text-slate-300 transition-colors"
+                  className="w-11 h-11 -m-3 flex items-center justify-center text-slate-400 hover:text-slate-200 transition-colors"
                   aria-label="Remove image"
                 >
                   &#x2715;
@@ -344,7 +344,7 @@ export default function InputForm({
                 <button
                   type="button"
                   onClick={handleJdFileClear}
-                  className="text-slate-600 hover:text-slate-300 transition-colors"
+                  className="w-11 h-11 -m-3 flex items-center justify-center text-slate-400 hover:text-slate-200 transition-colors"
                   aria-label="Remove file"
                 >
                   &#x2715;
@@ -508,7 +508,7 @@ export default function InputForm({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-navy-800/60 border border-slate-700/60 hover:border-slate-600/60 text-slate-400 hover:text-slate-300 text-xs transition-colors"
+                className="min-h-[44px] flex items-center gap-2 px-4 py-2 rounded-lg bg-navy-800/60 border border-slate-700/60 hover:border-slate-600/60 text-slate-300 hover:text-slate-100 text-sm transition-colors"
               >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 16 16">
                   <path d="M8 1v9M4 6l4-5 4 5M2 12h12v2H2z" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
@@ -525,7 +525,7 @@ export default function InputForm({
                   <button
                     type="button"
                     onClick={handleFileClear}
-                    className="ml-1 text-slate-600 hover:text-slate-300 transition-colors"
+                    className="w-11 h-11 -my-3 -mr-3 flex items-center justify-center text-slate-400 hover:text-slate-200 transition-colors"
                     aria-label="Remove file"
                   >
                     &#x2715;
@@ -576,11 +576,11 @@ export default function InputForm({
         )}
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
         <button
           type="submit"
           disabled={loading}
-          className="px-7 py-3 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 disabled:bg-amber-500/30 disabled:cursor-not-allowed text-[#080d1a] font-heading font-semibold text-sm rounded-xl transition-all duration-150 shadow-lg shadow-amber-500/15 hover:shadow-amber-500/25 focus:outline-none focus:ring-2 focus:ring-amber-500/50"
+          className="min-h-[48px] w-full sm:w-auto px-7 py-3 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 disabled:bg-amber-500/30 disabled:cursor-not-allowed text-[#080d1a] font-heading font-semibold text-sm rounded-xl transition-all duration-150 shadow-lg shadow-amber-500/15 hover:shadow-amber-500/25 focus:outline-none focus:ring-2 focus:ring-amber-500/50"
         >
           {loading ? 'Working...' : submitLabel}
         </button>

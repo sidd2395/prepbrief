@@ -309,7 +309,7 @@ export default function BriefOutput({ data, companyName, role }) {
           <div className="section-divider" />
           <div className="flex justify-end"><button
             onClick={() => setForcePrint(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60 hover:border-slate-600/60 text-slate-300 hover:text-slate-100 text-sm font-medium transition-colors"
+            className="min-h-[44px] flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60 hover:border-slate-600/60 text-slate-300 hover:text-slate-100 text-sm font-medium transition-colors"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 16 16">
               <path d="M4 5.5V2.5a.5.5 0 01.5-.5h7a.5.5 0 01.5.5v3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
