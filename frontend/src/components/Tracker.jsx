@@ -25,7 +25,7 @@ const STATUS_STYLES = {
 
 const MODE_META = {
   fit:    { label: 'Fit Score', style: 'text-blue-400 bg-blue-500/10 border-blue-500/20' },
-  tailor: { label: 'ATS',       style: 'text-purple-400 bg-purple-500/10 border-purple-500/20' },
+  tailor: { label: 'Tailor',     style: 'text-purple-400 bg-purple-500/10 border-purple-500/20' },
   brief:  { label: 'Brief',     style: 'text-slate-300 bg-slate-700/30 border-slate-700/40' },
 }
 

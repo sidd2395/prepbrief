@@ -43,14 +43,6 @@ export default function App() {
   const [whyToolsOpen, setWhyToolsOpen] = useState(false)
   const stageTimerRef = useRef(null)
   const resultsRef = useRef(null)
-  const whyToolsRef = useRef(null)
-
-  const scrollToAndOpen = (ref, setter) => {
-    setter(true)
-    setTimeout(() => {
-      ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 50)
-  }
 
   const loadDemoResume = () => {
     setDemoError(false)
@@ -306,19 +298,28 @@ export default function App() {
             >
               Know before you apply.
             </h1>
-            <p className="relative text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed mb-6" style={{ zIndex: 1 }}>
-              Most job applications fail before a human ever reads them. PrepBrief helps you fix that.
+            <p className="relative text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed mb-6" style={{ zIndex: 1 }}>
+              Paste a job posting and your resume. PrepBrief tells you how well you match,
+              how to word your resume for that job, and how to prepare for the interview. Free, no sign-up.
             </p>
-            <button
-              onClick={() => scrollToAndOpen(whyToolsRef, setWhyToolsOpen)}
-              className="relative flex flex-col items-start gap-1 text-slate-500 hover:text-slate-300 transition-colors group"
-              style={{ zIndex: 1 }}
-            >
-              <span className="text-xs tracking-wide">See how it works</span>
-              <svg className="w-3.5 h-3.5 animate-bounce" fill="none" viewBox="0 0 14 14">
-                <path d="M2 4l5 5 5-5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
+
+            <ol className="relative grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 max-w-4xl" style={{ zIndex: 1 }} aria-label="How it works">
+              {[
+                ['Add your resume', 'Upload a file, paste the text, or try our demo profile.'],
+                ['Add the job', 'Paste the job posting you are interested in.'],
+                ['Pick a tool', 'Fit score, resume wording or interview prep. Results in about a minute.'],
+              ].map(([title, body], i) => (
+                <li key={title} className="flex gap-3 p-3 sm:p-4 rounded-xl bg-slate-900/40 border border-white/8">
+                  <span className="w-6 h-6 shrink-0 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-heading font-bold flex items-center justify-center">
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-slate-100">{title}</p>
+                    <p className="text-sm text-slate-400 leading-snug mt-0.5">{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
 
           <ModeSelector activeMode={mode} onModeChange={handleModeChange} />
@@ -408,13 +409,13 @@ export default function App() {
             <div className="section-divider" />
           </div>
           <div
-            ref={whyToolsRef}
             className="-mx-8 md:-mx-16 lg:-mx-24 px-8 md:px-16 lg:px-24 py-8 scroll-mt-0"
             style={{ background: 'rgba(255,255,255,0.02)' }}
           >
             <button
               onClick={() => setWhyToolsOpen(v => !v)}
-              className="flex items-center gap-3 w-full text-left group"
+              aria-expanded={whyToolsOpen}
+              className="flex items-center gap-3 w-full min-h-[44px] text-left group"
             >
               <span className="font-heading font-semibold text-white text-base flex-1">Why not just use AI or existing tools?</span>
               <span className="text-xs text-slate-400 group-hover:text-slate-300 transition-colors">

@@ -1,11 +1,35 @@
 import { useState, useRef } from 'react'
 import { DEMO_JD, DEMO_COMPANY } from '../demoData'
 import DemoBanner from './DemoBanner'
+import InfoTip from './InfoTip'
 
 const inputClass =
   'w-full bg-navy-800/60 border rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:ring-1 transition-colors text-sm resize-none'
-const labelClass = 'block text-xs font-medium text-slate-500 uppercase tracking-wider mb-2'
+const labelClass = 'block text-xs font-medium text-slate-400 uppercase tracking-wider'
 const errorClass = 'text-xs text-red-400 mt-1.5 flex items-center gap-1'
+const helpClass = 'text-xs text-slate-400 mt-1.5 leading-relaxed'
+
+function FieldLabel({ children, hint, tip, htmlFor, className = 'mb-2' }) {
+  return (
+    <div className={`flex items-center gap-2 ${className}`}>
+      <label htmlFor={htmlFor} className={labelClass}>
+        {children}
+        {hint && <span className="text-slate-500 normal-case tracking-normal font-normal"> ({hint})</span>}
+      </label>
+      {tip && <InfoTip label={`About ${children}`}>{tip}</InfoTip>}
+    </div>
+  )
+}
+
+const TIPS = {
+  jd: 'The full text of the job ad: title, responsibilities and requirements. Copy it from LinkedIn, JobStreet, Indeed or the company careers page. A screenshot or PDF of the posting works too.',
+  companyOptional: 'Only used to label this run in your Tracker. It does not change your results.',
+  companyName: 'We search the web for this company to find recent news and what they value. Use the name as it appears on their website.',
+  location: 'The city or country of the role (or "Remote"). It helps us find the right company if it has offices in several places.',
+  companyUrl: 'The company homepage or careers page, starting with https://. Search the company name and copy the address from your browser. It makes sure we research the right company.',
+  jobTitle: 'Only used to label this application in your Tracker.',
+  resume: 'Your current resume or CV as a PDF or Word file, or paste the text. We only read the words, so formatting does not matter. Scanned PDFs (photos of pages) cannot be read; paste the text instead.',
+}
 
 function fieldBorder(hasError) {
   return hasError
@@ -201,7 +225,7 @@ export default function InputForm({
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 mb-2">
-          <label className={`${labelClass} !mb-0`}>Job Description</label>
+          <FieldLabel hint="required" tip={TIPS.jd} htmlFor="jd-text" className="">Job Description</FieldLabel>
           {!isSampleJob && (
             <button
               type="button"
@@ -239,6 +263,7 @@ export default function InputForm({
         {/* Paste Text */}
         {jdInputType === 'text' && (
           <textarea
+            id="jd-text"
             ref={fieldRefs.jobDescription}
             value={form.jobDescription}
             onChange={set('jobDescription')}
@@ -291,7 +316,7 @@ export default function InputForm({
                 </svg>
                 <div className="text-center">
                   <p className="text-slate-400 text-sm">Upload a screenshot of the job posting</p>
-                  <p className="text-slate-600 text-xs mt-1">Drag and drop or click to browse · JPG, PNG, WEBP</p>
+                  <p className="text-slate-400 text-xs mt-1">Tap to choose, or drag a file here · JPG, PNG, WEBP</p>
                 </div>
               </button>
             )}
@@ -341,7 +366,7 @@ export default function InputForm({
                 </svg>
                 <div className="text-center">
                   <p className="text-slate-400 text-sm">Upload a PDF or Word document of the job posting</p>
-                  <p className="text-slate-600 text-xs mt-1">Drag and drop or click to browse · PDF, DOCX</p>
+                  <p className="text-slate-400 text-xs mt-1">Tap to choose, or drag a file here · PDF, DOCX</p>
                 </div>
               </button>
             )}
@@ -351,19 +376,20 @@ export default function InputForm({
         {errors.jobDescription ? (
           <p className={errorClass}><span>&#9888;</span> {errors.jobDescription}</p>
         ) : jdInputType === 'text' ? (
-          <p className="text-xs text-slate-600 mt-1.5">Copy the entire job posting from LinkedIn, JobStreet, or the company website and paste it here.</p>
+          <p className={helpClass}>Copy the whole job posting from LinkedIn, JobStreet, Indeed or the company website and paste it here.</p>
         ) : jdInputType === 'image' ? (
-          <p className="text-xs text-slate-600 mt-1.5">Works with screenshots from LinkedIn, JobStreet, or any job board</p>
+          <p className={helpClass}>A screenshot of the job posting from any job board. We read the text from the image.</p>
         ) : (
-          <p className="text-xs text-slate-600 mt-1.5">Upload a PDF or Word document saved from a job board or company website.</p>
+          <p className={helpClass}>A PDF or Word document of the job posting.</p>
         )}
       </div>
 
       {mode === 'brief' && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className={labelClass}>Company Name</label>
+            <FieldLabel hint="required" tip={TIPS.companyName} htmlFor="company-name">Company Name</FieldLabel>
             <input
+              id="company-name"
               ref={fieldRefs.companyName}
               type="text"
               value={form.companyName}
@@ -374,12 +400,13 @@ export default function InputForm({
             {errors.companyName ? (
               <p className={errorClass}><span>&#9888;</span> {errors.companyName}</p>
             ) : (
-              <p className="text-xs text-slate-600 mt-1.5">Enter the company name exactly as it appears on their website.</p>
+              <p className={helpClass}>As it appears on their website, e.g. "Grab", not "Grab Holdings".</p>
             )}
           </div>
           <div>
-            <label className={labelClass}>Location</label>
+            <FieldLabel hint="required" tip={TIPS.location} htmlFor="company-location">Location</FieldLabel>
             <input
+              id="company-location"
               ref={fieldRefs.companyLocation}
               type="text"
               value={form.companyLocation}
@@ -390,12 +417,13 @@ export default function InputForm({
             {errors.companyLocation ? (
               <p className={errorClass}><span>&#9888;</span> {errors.companyLocation}</p>
             ) : (
-              <p className="text-xs text-slate-600 mt-1.5">This helps us find the right company if there are multiple offices worldwide.</p>
+              <p className={helpClass}>Where the role is based. Helps us find the right company.</p>
             )}
           </div>
           <div>
-            <label className={labelClass}>Company URL</label>
+            <FieldLabel hint="required" tip={TIPS.companyUrl} htmlFor="company-url">Company URL</FieldLabel>
             <input
+              id="company-url"
               ref={fieldRefs.companyUrl}
               type="text"
               value={form.companyUrl}
@@ -406,7 +434,7 @@ export default function InputForm({
             {errors.companyUrl ? (
               <p className={errorClass}><span>&#9888;</span> {errors.companyUrl}</p>
             ) : (
-              <p className="text-xs text-slate-600 mt-1.5">Paste the company homepage or careers page URL. This helps us research them accurately.</p>
+              <p className={helpClass}>Their homepage or careers page, starting with https://</p>
             )}
           </div>
         </div>
@@ -415,58 +443,49 @@ export default function InputForm({
       {mode !== 'brief' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className={labelClass}>
-              Company{' '}
-              <span className="text-slate-600 normal-case tracking-normal font-normal">(optional)</span>
-            </label>
+            <FieldLabel hint="optional" tip={TIPS.companyOptional} htmlFor="company-optional">Company</FieldLabel>
             <input
+              id="company-optional"
               type="text"
               value={form.companyName}
               onChange={set('companyName')}
               placeholder="e.g. Google, Grab, Shopee"
               className={`${inputClass} border-slate-800/70 focus:border-slate-600/50 focus:ring-white/5`}
             />
-            <p className="text-xs text-slate-600 mt-1.5">Enter the company name exactly as it appears on their website.</p>
+            <p className={helpClass}>Used to label this run in your Tracker.</p>
           </div>
           <div>
-            <label className={labelClass}>
-              Job Title{' '}
-              <span className="text-slate-600 normal-case tracking-normal font-normal">(optional)</span>
-            </label>
+            <FieldLabel hint="optional" tip={TIPS.jobTitle} htmlFor="job-title">Job Title</FieldLabel>
             <input
+              id="job-title"
               type="text"
               value={form.roleTitle}
               onChange={set('roleTitle')}
               placeholder="e.g. Senior Product Manager"
               className={`${inputClass} border-slate-800/70 focus:border-slate-600/50 focus:ring-white/5`}
             />
-            <p className="text-xs text-slate-600 mt-1.5">Optional but helps us track this application in your Tracker.</p>
+            <p className={helpClass}>Used to label this application in your Tracker.</p>
           </div>
         </div>
       )}
 
       {mode === 'brief' && (
         <div>
-          <label className={labelClass}>
-            Job Title{' '}
-            <span className="text-slate-600 normal-case tracking-normal font-normal">(optional)</span>
-          </label>
+          <FieldLabel hint="optional" tip={TIPS.jobTitle} htmlFor="job-title-brief">Job Title</FieldLabel>
           <input
+            id="job-title-brief"
             type="text"
             value={form.roleTitle}
             onChange={set('roleTitle')}
             placeholder="e.g. Senior Product Manager"
             className={`${inputClass} border-slate-800/70 focus:border-slate-600/50 focus:ring-white/5`}
           />
-          <p className="text-xs text-slate-600 mt-1.5">Optional but helps us track this application in your Tracker.</p>
+          <p className={helpClass}>Used to label this application in your Tracker.</p>
         </div>
       )}
 
       <div ref={fieldRefs.resume} tabIndex={-1} className="focus:outline-none">
-        <label className={labelClass}>
-          Your Resume{' '}
-          <span className="text-slate-400 normal-case tracking-normal font-normal">(required)</span>
-        </label>
+        <FieldLabel hint="required" tip={TIPS.resume} htmlFor="resume-text">Your Resume</FieldLabel>
 
         {useDemo ? (
           <DemoBanner
@@ -518,6 +537,7 @@ export default function InputForm({
             </div>
 
             <textarea
+              id="resume-text"
               value={resumeFile ? '' : resumeText}
               onChange={resumeFile ? undefined : (e) => { set('resumeText')(e); clearFieldError('resume') }}
               readOnly={!!resumeFile}
@@ -528,9 +548,9 @@ export default function InputForm({
             {errors.resume ? (
               <p className={errorClass}><span>&#9888;</span> {errors.resume}</p>
             ) : resumeFile ? (
-              <p className="text-xs text-slate-500 mt-1.5">Using uploaded file. Remove it above to paste text instead.</p>
+              <p className={helpClass}>Using uploaded file. Remove it above to paste text instead.</p>
             ) : (
-              <p className="text-xs text-slate-600 mt-1.5">Your resume is sent securely to the AI and is never stored on our servers.</p>
+              <p className={helpClass}>Your resume is sent securely to the AI and is never stored on our servers.</p>
             )}
 
             {!resumeFile && !resumeText.trim() && (
@@ -565,8 +585,8 @@ export default function InputForm({
           {loading ? 'Working...' : submitLabel}
         </button>
         {mode === 'brief' && !loading && (
-          <p className="text-xs text-slate-600 hidden sm:block">
-            This makes two AI calls: company research, then brief generation.
+          <p className="text-xs text-slate-400 leading-relaxed">
+            Takes about a minute: we research the company first, then write your brief.
           </p>
         )}
       </div>
