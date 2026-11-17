@@ -15,12 +15,16 @@ from slowapi import Limiter
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
+from pydantic import ValidationError
+
 from models import (
     FitScoreResponse,
-    TailorResumeResponse,
     GenerateBriefResponse,
+    ResumeSource,
+    TailorResumeResponse,
 )
 from services.ats_analyser import analyse_fit, analyse_ats
+from services.demo_resume import DEMO_RESUME
 from services.web_researcher import research_company
 from services.brief_generator import generate_brief
 from services.jd_extractor import extract_jd_from_image
@@ -62,9 +66,16 @@ async def http_exception_handler(request: Request, exc: HTTPException):
 
 @app.exception_handler(RateLimitExceeded)
 async def rate_limit_handler(request: Request, exc: RateLimitExceeded):
+    path = request.url.path
+    if path.endswith("/generate-brief"):
+        what = "3 prep briefs per hour"
+    elif path.endswith("/tailor-resume"):
+        what = "10 resume tailoring runs per hour"
+    else:
+        what = "10 fit scores per hour"
     return JSONResponse(
         status_code=429,
-        content={"error": {"code": "RATE_LIMITED", "message": "You have reached the limit of 3 brief generations per hour. Please try again later."}},
+        content={"error": {"code": "RATE_LIMITED", "message": f"You've hit the limit of {what}. Please try again a little later."}},
     )
 
 
@@ -120,25 +131,71 @@ def _resolve_jd(
                 },
             )
     if jd_file and jd_file.filename and not job_description.strip():
-        return _extract_file_text(jd_file)
+        return _extract_file_text(
+            jd_file,
+            error_code="JD_UNREADABLE",
+            error_message="We couldn't read text from that job description file. Please paste the text instead.",
+        )
     return job_description
 
 
-def _extract_file_text(file: UploadFile) -> str:
+MIN_RESUME_CHARS = 100
+
+
+def _extract_file_text(
+    file: UploadFile,
+    error_code: str,
+    error_message: str,
+    min_chars: int = 1,
+) -> str:
     contents = file.file.read()
     name = (file.filename or "").lower()
-    if name.endswith(".pdf"):
-        with pdfplumber.open(io.BytesIO(contents)) as pdf:
-            text = "\n".join(page.extract_text() or "" for page in pdf.pages)
-    elif name.endswith(".docx"):
-        doc = Document(io.BytesIO(contents))
-        text = "\n".join(p.text for p in doc.paragraphs)
-    else:
+    if not name.endswith((".pdf", ".docx")):
         raise HTTPException(
             status_code=400,
             detail={"code": "INVALID_FILE", "message": "Only .pdf and .docx files are supported."},
         )
-    return text.strip()
+    try:
+        if name.endswith(".pdf"):
+            with pdfplumber.open(io.BytesIO(contents)) as pdf:
+                text = "\n".join(page.extract_text() or "" for page in pdf.pages)
+        else:
+            doc = Document(io.BytesIO(contents))
+            text = "\n".join(p.text for p in doc.paragraphs)
+    except Exception as exc:
+        logger.warning("File parse failed (%s): %s", name, exc)
+        raise HTTPException(status_code=422, detail={"code": error_code, "message": error_message})
+    text = text.strip()
+    if len(text) < min_chars:
+        raise HTTPException(status_code=422, detail={"code": error_code, "message": error_message})
+    return text
+
+
+def _resolve_resume(
+    resume_text: Optional[str],
+    resume_file: Optional[UploadFile],
+    use_demo: bool,
+) -> str:
+    """Return the resume to analyse. Never falls back to the demo profile."""
+    has_file = bool(resume_file and resume_file.filename)
+    try:
+        source = ResumeSource(resume_text=resume_text, has_file=has_file, use_demo=use_demo)
+    except ValidationError as exc:
+        message = exc.errors()[0]["msg"].removeprefix("Value error, ")
+        raise HTTPException(status_code=422, detail={"code": "RESUME_REQUIRED", "message": message})
+    if source.use_demo:
+        return DEMO_RESUME
+    if has_file:
+        return _extract_file_text(
+            resume_file,
+            error_code="RESUME_UNREADABLE",
+            error_message=(
+                "We couldn't read text from that resume file. If it's a scanned PDF or an image, "
+                "paste your resume text instead."
+            ),
+            min_chars=MIN_RESUME_CHARS,
+        )
+    return source.resume_text.strip()
 
 
 @app.get("/health")
@@ -153,17 +210,18 @@ def fit_score_endpoint(
     job_description: str = Form(""),
     resume_text: Optional[str] = Form(None),
     resume_file: Optional[UploadFile] = File(None),
+    use_demo: bool = Form(False),
     jd_image: Optional[UploadFile] = File(None),
     jd_file: Optional[UploadFile] = File(None),
 ):
     logger.info("POST /api/v1/fit-score")
+    resolved_resume = _resolve_resume(resume_text, resume_file, use_demo)
     job_description = _resolve_jd(job_description, jd_image, jd_file)
     if len(job_description.strip()) < 50:
         raise HTTPException(
             status_code=422,
             detail={"code": "VALIDATION_ERROR", "message": "job_description: ensure this value has at least 50 characters"},
         )
-    resolved_resume = _extract_file_text(resume_file) if resume_file and resume_file.filename else resume_text
     try:
         result = analyse_fit(job_description, resolved_resume)
         return result
@@ -188,18 +246,19 @@ def tailor_resume_endpoint(
     job_description: str = Form(""),
     resume_text: Optional[str] = Form(None),
     resume_file: Optional[UploadFile] = File(None),
+    use_demo: bool = Form(False),
     jd_image: Optional[UploadFile] = File(None),
     jd_file: Optional[UploadFile] = File(None),
     shared_context: Optional[str] = Form(None),
 ):
     logger.info("POST /api/v1/tailor-resume")
+    resolved_resume = _resolve_resume(resume_text, resume_file, use_demo)
     job_description = _resolve_jd(job_description, jd_image, jd_file)
     if len(job_description.strip()) < 50:
         raise HTTPException(
             status_code=422,
             detail={"code": "VALIDATION_ERROR", "message": "job_description: ensure this value has at least 50 characters"},
         )
-    resolved_resume = _extract_file_text(resume_file) if resume_file and resume_file.filename else resume_text
     parsed_context = None
     if shared_context:
         try:
@@ -233,18 +292,19 @@ def generate_brief_endpoint(
     company_url: str = Form(...),
     resume_text: Optional[str] = Form(None),
     resume_file: Optional[UploadFile] = File(None),
+    use_demo: bool = Form(False),
     jd_image: Optional[UploadFile] = File(None),
     jd_file: Optional[UploadFile] = File(None),
     shared_context: Optional[str] = Form(None),
 ):
     logger.info("POST /api/v1/generate-brief for company: %s", company_name)
+    resolved_resume = _resolve_resume(resume_text, resume_file, use_demo)
     job_description = _resolve_jd(job_description, jd_image, jd_file)
     if len(job_description.strip()) < 50:
         raise HTTPException(
             status_code=422,
             detail={"code": "VALIDATION_ERROR", "message": "job_description: ensure this value has at least 50 characters"},
         )
-    resolved_resume = _extract_file_text(resume_file) if resume_file and resume_file.filename else resume_text
     parsed_context = None
     if shared_context:
         try:

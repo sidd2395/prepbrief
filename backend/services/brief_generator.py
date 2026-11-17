@@ -6,7 +6,6 @@ from typing import Optional
 
 import anthropic
 
-from .ats_analyser import get_resume
 
 logger = logging.getLogger(__name__)
 
@@ -129,7 +128,7 @@ def generate_brief(
     company_name: str,
     company_location: str,
     company_url: str,
-    resume_text: Optional[str],
+    resume: str,
     company_research: dict,
     shared_context: Optional[dict] = None,
 ) -> dict:
@@ -139,7 +138,7 @@ def generate_brief(
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
     # Truncate inputs to stay within token rate limits; most relevant experience is near the top
-    resume = get_resume(resume_text)[:2000]
+    resume = resume[:2000]
     job_description = job_description[:3000]
 
     company_research_str = json.dumps(company_research, indent=2)
