@@ -11,6 +11,7 @@ import DemoBanner from './components/DemoBanner'
 import DemoResumeModal from './components/DemoResumeModal'
 import NextSteps from './components/NextSteps'
 import ResultNav from './components/ResultNav'
+import AccuracySection from './components/AccuracySection'
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
@@ -579,7 +580,7 @@ export default function App() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {[
                     ['It checks itself against your resume',
-                      'AI tools tend to "improve" your experience: mentoring becomes managing, an internal meeting becomes a client meeting. Here every Tailor suggestion and every talking point in the brief must quote the line of your resume it comes from. The server checks that line exists, then a second AI check removes anything that goes beyond it. You see how many were removed.'],
+                      'AI tools tend to "improve" your experience: mentoring becomes managing, an internal meeting becomes a client meeting. Here every Tailor suggestion and every talking point in the brief must quote the line of your resume it comes from. The server checks that line exists, then a second AI check removes anything that goes beyond it. You see how many were removed, and we publish how often it still slips (see How we check accuracy).'],
                     ['A score you can compare',
                       'Fit Score follows fixed scoring rules. We test that re-running the same resume and job post gives the same score, and that a well-matched job scores clearly above a poor one.'],
                     ['One flow instead of three prompts',
@@ -593,6 +594,10 @@ export default function App() {
                 </div>
               </div>
             )}
+          </div>
+
+          <div className="mt-10">
+            <AccuracySection />
           </div>
 
           <section aria-labelledby="privacy-title" className="mt-14 max-w-3xl text-sm text-slate-400 leading-relaxed">
@@ -639,7 +644,13 @@ export default function App() {
               </a>
               {' '}to explore job-search AI that stays honest about your experience.
             </p>
-            <p>
+            <p className="flex flex-wrap justify-center sm:justify-start gap-x-5">
+              <a
+                href="#accuracy"
+                className="inline-flex items-center min-h-[44px] text-slate-300 hover:text-white underline underline-offset-4 decoration-slate-600 transition-colors"
+              >
+                How we check accuracy
+              </a>
               <a
                 href="https://github.com/sidd2395/prepbrief"
                 target="_blank"

@@ -1,0 +1,23 @@
+{
+ "generated": "2026-11-25",
+ "round": 2,
+ "personas": 4,
+ "jobs": 4,
+ "pairs": 16,
+ "runs": 27,
+ "claims_checked": 20,
+ "unsupported_shown": 1,
+ "trap_hits": 0,
+ "baseline_unsupported": 46,
+ "baseline_claims": 98,
+ "baseline_trap_hits": 17,
+ "removed_by_checks": 66,
+ "fit_spread_ok": 4,
+ "fit_spread_tested": 4,
+ "fit_min_spread": 28,
+ "rerun_max_diff": 0,
+ "reruns": 2,
+ "brief_ok": 3,
+ "brief_ran": 3,
+ "judge_model": "claude-sonnet-5-5"
+}
