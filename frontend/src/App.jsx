@@ -466,7 +466,7 @@ export default function App() {
                       </svg>
                       <h3 className="font-heading font-semibold text-white text-sm">Using general AI assistants</h3>
                     </div>
-                    <p className="text-slate-400 text-sm leading-relaxed">You paste your resume, paste the job description, write a detailed prompt, get generic output, then do it all again for the next section. No structure, no validation, no memory across steps. Every application takes 20 to 30 minutes of prompt wrangling to get anything useful.</p>
+                    <p className="text-slate-400 text-sm leading-relaxed">You paste your resume, paste the job description, write a detailed prompt, get generic output, then do it all again for the next section. No structure, no memory across steps, and nothing checks the output against your resume.</p>
                   </div>
                   <div className="p-6 rounded-2xl bg-slate-900/50 border border-white/8">
                     <div className="flex items-center gap-2 mb-3">

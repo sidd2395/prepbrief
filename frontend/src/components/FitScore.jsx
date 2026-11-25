@@ -54,7 +54,7 @@ const GAP_TYPE_HELP = {
 }
 
 const BANDS = [
-  { min: 70, max: 100, label: 'Strong', meaning: 'Likely to pass a recruiter screen. Apply.', dot: 'bg-emerald-400' },
+  { min: 70, max: 100, label: 'Strong', meaning: 'You show most of what the job asks for. Apply.', dot: 'bg-emerald-400' },
   { min: 40, max: 69, label: 'Moderate', meaning: 'Worth applying if you can close the gaps below.', dot: 'bg-amber-400' },
   { min: 0, max: 39, label: 'Weak', meaning: 'A long shot as your resume stands today.', dot: 'bg-rose-400' },
 ]
@@ -135,14 +135,14 @@ export default function FitScore({ data }) {
 
   return (
     <div className="space-y-6 animate-fade-in-up">
-      <p className="text-sm text-slate-400">How well your resume matches this job's requirements, scored the way a recruiter would.</p>
+      <p className="text-sm text-slate-400">How well your resume matches what this job post asks for, with the must-haves weighted most.</p>
 
       {/* Score hero card */}
       <div className={`rounded-2xl border ${cfg.ring} bg-gradient-to-br ${cfg.glow} p-8 sm:p-10`}>
         <div className="flex flex-col sm:flex-row items-center gap-8">
           <div className="flex flex-col items-center gap-2 shrink-0">
             <CircularProgress score={fit_score} cfg={cfg} />
-            <p className="text-xs text-slate-400 text-center max-w-[180px] leading-snug">Out of 100. Most candidates score below 70.</p>
+            <p className="text-xs text-slate-400 text-center max-w-[180px] leading-snug">Out of 100.</p>
           </div>
           <div className="flex flex-col items-center sm:items-start gap-3 flex-1">
             <span className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border uppercase tracking-widest ${cfg.badge}`}>

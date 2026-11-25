@@ -27,3 +27,14 @@ def test_fit_gives_up_after_three_failures(fake_ai):
         fake_ai.push("fit", fake_message("nope"))
     with pytest.raises(RuntimeError):
         ats_analyser.analyse_fit("jd " * 30, "resume " * 30)
+
+
+def test_prompts_are_cached_and_free_of_unbacked_claims():
+    from services import brief_generator
+    for p in (ats_analyser.build_fit_request("jd " * 30, "resume " * 30),
+              ats_analyser.build_tailor_request("jd " * 30, "resume " * 30),
+              brief_generator.build_brief_request("jd " * 30, "resume " * 30, {})):
+        assert p["system"][0]["cache_control"] == {"type": "ephemeral"}
+        text = p["system"][0]["text"]
+        assert "Most candidates" not in text and "should be common" not in text
+        assert "JD" not in text.replace('"JD"', "")

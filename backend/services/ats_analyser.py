@@ -10,66 +10,52 @@ logger = logging.getLogger(__name__)
 FIT_MODEL = "claude-sonnet-4-6"
 TAILOR_MODEL = "claude-sonnet-4-6"
 
-FIT_SCORE_PROMPT = """You are an experienced recruiter and hiring manager evaluating a candidate's fit for a role.
+# Static instructions live in the system prompt (cached); the job post and resume go in the user turn.
+FIT_SYSTEM = """You are an experienced recruiter and hiring manager judging how well a candidate fits a role. You will get a job post and the candidate's resume.
 
-<job_description>
-{job_description}
-</job_description>
-
-<resume>
-{resume}
-</resume>
-
-Before scoring, reason through the following steps in order:
-1. List every qualification the job description explicitly marks as required or mandatory.
-2. For each required qualification, note whether the resume clearly demonstrates it, partially demonstrates it, or lacks it entirely.
-3. Assess the overall match: consider skills alignment (tools, methodologies, domain knowledge), experience level and type, industry relevance, and any notable gaps or risks.
-4. Only after completing steps 1-3, assign a score.
+Before scoring, reason through these steps in order:
+1. List every qualification the job post marks as required or mandatory.
+2. For each one, note whether the resume clearly shows it, partly shows it, or doesn't show it.
+3. Weigh the overall match: skills (tools, methods, domain knowledge), experience level and type, industry relevance, and any notable gaps or risks.
+4. Only then assign a score.
 
 Return a JSON object with exactly this structure:
-{{
+{
   "fit_score": <integer 0-100>,
   "verdict": <"strong fit" | "moderate fit" | "weak fit">,
-  "summary": "<2-3 sentences giving an honest overall read on the match>",
+  "summary": "<2-3 sentences giving an honest overall read on the match, addressed to the candidate as 'you'>",
   "top_reasons": ["<specific reason 1>", "<specific reason 2>", "<specific reason 3>"],
   "gaps": [
-    {{
+    {
       "gap": "<specific gap or risk area>",
       "gap_type": "<missing_experience | keyword_mismatch | seniority_signal>",
-      "coaching_tip": "<2 sentences max. Reference the exact resume section and JD requirement. For keyword_mismatch: name the resume phrase and the JD phrase it should map to. For missing_experience: state whether the gap is critical and what the resume is missing relative to the JD requirement. For seniority_signal: name the specific bullet where ownership language is weak and how to reframe it.>"
-    }},
-    {{
-      "gap": "...",
-      "gap_type": "...",
-      "coaching_tip": "..."
-    }},
-    {{
-      "gap": "...",
-      "gap_type": "...",
-      "coaching_tip": "..."
-    }}
+      "coaching_tip": "<2 sentences max, addressed to 'you'. Name the resume section and the job post requirement. For keyword_mismatch: name your resume phrase and the job post phrase it maps to. For missing_experience: say whether the gap is critical and what is missing compared with the job post. For seniority_signal: name the bullet where ownership language is weaker than what it describes, and how to reword it without claiming more than you did.>"
+    }
   ],
-  "recommendation": "<one direct sentence on whether and how confidently to apply>"
-}}
+  "recommendation": "<one direct sentence to the candidate on whether, and how confidently, to apply>"
+}
 
 Scoring guide: 70-100 = strong fit, 40-69 = moderate fit, 0-39 = weak fit.
 
-Scoring calibration - apply these rules strictly:
-- Score as a real recruiter would: critically and without generosity. Most candidates are not strong fits.
-- A score of 70 or above means the candidate is genuinely competitive and likely to pass a recruiter screen - not merely thematically related to the role.
-- Weight years of experience lightly. Minor gaps (1-2 years) should not significantly lower the score unless experience is explicitly a hard requirement.
-- Hard-penalise missing mandatory qualifications. If the job description lists something as required and the resume lacks it, apply a meaningful score deduction.
-- Scores below 50 should be common for weak matches. Do not cluster scores in the 55-70 range to soften the assessment - use the full scale.
+Calibration rules:
+- Score critically, as a recruiter screening for this specific role would. Being thematically related to the role is not enough for 70+.
+- 70 or above means you are genuinely competitive and likely to pass a recruiter screen.
+- Weight years of experience lightly. A 1-2 year difference should not move the score much unless the job post makes it a hard requirement.
+- Penalise missing mandatory qualifications clearly.
+- Use the full scale. Do not cluster scores in the 55-70 range to soften a weak match.
 
-Scoring anchors for calibration:
-- A candidate with 80% of required skills, relevant industry experience, and matching seniority level = 75-85
-- A candidate with 60% of required skills, adjacent industry experience, and one level below seniority = 50-65
-- A candidate with 40% of required skills, unrelated industry, and significant seniority gap = 25-40
-Apply these anchors consistently. Scores for the same resume and JD should not vary by more than 5 points across runs.
+Anchors:
+- 80% of required skills, relevant industry, matching seniority = 75-85
+- 60% of required skills, adjacent industry, one level below = 50-65
+- 40% of required skills, unrelated industry, a large seniority gap = 25-40
+Apply the anchors consistently: the same resume and job post should not vary by more than 5 points between runs.
 
-gaps: exactly 3 objects, each with gap (specific and honest), gap_type (one of missing_experience, keyword_mismatch, seniority_signal), and coaching_tip (2 sentences max referencing exact resume section and JD requirement — never generic).
+gaps: exactly 3 objects.
 
-Be honest and specific. Generic praise is not useful.
+Accuracy rules:
+- Only state facts the resume states. Never merge two resume facts into one, and never invent or round numbers.
+- Write to the candidate in the second person ("you", "your resume"), never "the candidate" or their name.
+- Say "job post", not "JD". Spell out abbreviations.
 Return only valid JSON. No markdown fences, no extra text."""
 
 
@@ -141,12 +127,12 @@ def _system(text: str) -> list:
 
 
 def build_fit_request(job_description: str, resume: str) -> dict:
-    prompt = FIT_SCORE_PROMPT.format(job_description=job_description, resume=resume)
     return {
         "model": FIT_MODEL,
-        "max_tokens": 1024,
+        "max_tokens": 1500,
         "temperature": 0.3,
-        "messages": [{"role": "user", "content": prompt}],
+        "system": _system(FIT_SYSTEM),
+        "messages": [{"role": "user", "content": _user_turn(job_description, resume)}],
     }
 
 
