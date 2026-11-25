@@ -1,0 +1,12 @@
+{
+  "totalTabPresses": 27,
+  "flow": [
+    "hero button -> focus on \"Score My Fit\"",
+    "fit result: ok",
+    "tailor result via Next (no extra step): ok",
+    "brief result via Next: ok"
+  ],
+  "focusStops": 27,
+  "stopsWithoutVisibleFocus": [],
+  "pageErrors": []
+}

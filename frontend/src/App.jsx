@@ -558,6 +558,7 @@ export default function App() {
             className="-mx-4 sm:-mx-8 md:-mx-16 lg:-mx-24 px-4 sm:px-8 md:px-16 lg:px-24 py-8 scroll-mt-0"
             style={{ background: 'rgba(255,255,255,0.02)' }}
           >
+            <h2 className="m-0">
             <button
               onClick={() => setWhyToolsOpen(v => !v)}
               aria-expanded={whyToolsOpen}
@@ -574,6 +575,7 @@ export default function App() {
                 <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </button>
+            </h2>
             {whyToolsOpen && (
               <div className="mt-6 animate-fade-in">
                 <p className="text-slate-400 text-sm mb-6 max-w-3xl">Good question. A well-written prompt in a general AI chat can get you a long way. Here is what PrepBrief adds.</p>
