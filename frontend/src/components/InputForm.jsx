@@ -47,6 +47,7 @@ export default function InputForm({
   mode, onSubmit, loading,
   resumeText, setResumeText, resumeFile, onResumeFile, onClearResumeFile,
   useDemo, setUseDemo, onPreviewDemo, sampleRequest = 0, autoRun = false, onAutoRunHandled,
+  resumeFileError = null, resumeFocusRequest = 0,
 }) {
   const [jdInputType, setJdInputType] = useState(
     () => localStorage.getItem('prepbrief_jd_input_type') || 'text'
@@ -179,6 +180,17 @@ export default function InputForm({
     onAutoRunHandled?.()
     if (validate()) onSubmit({ ...form, resumeText, resumeFile, useDemo, jdImage, jdFile })
   }, [autoRun]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // After an unreadable file is removed, put the cursor in the paste box
+  useEffect(() => {
+    if (!resumeFocusRequest) return
+    setUseDemo(false)
+    setTimeout(() => {
+      const ta = document.getElementById('resume-text')
+      ta?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      ta?.focus({ preventScroll: true })
+    }, 60)
+  }, [resumeFocusRequest]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const isSampleJob = jdInputType === 'text' && form.jobDescription === DEMO_JD
   const hasResume = useDemo || !!resumeFile || !!resumeText.trim()
@@ -565,8 +577,8 @@ export default function InputForm({
               rows={6}
               className={`${inputClass} min-h-[120px] ${fieldBorder(!!errors.resume)} ${resumeFile ? 'opacity-40 cursor-not-allowed select-none' : ''}`}
             />
-            {errors.resume ? (
-              <p className={errorClass}><span>&#9888;</span> {errors.resume}</p>
+            {errors.resume || resumeFileError ? (
+              <p className={errorClass} role={resumeFileError ? 'alert' : undefined}><span>&#9888;</span> {errors.resume || resumeFileError}</p>
             ) : resumeFile ? (
               <p className={helpClass}>Using uploaded file. Remove it above to paste text instead.</p>
             ) : (

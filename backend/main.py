@@ -98,7 +98,7 @@ async def rate_limit_handler(request: Request, exc: RateLimitExceeded):
         what = "10 fit scores per hour"
     return JSONResponse(
         status_code=429,
-        content={"error": {"code": "RATE_LIMITED", "message": f"You've hit the limit of {what}. Please try again a little later."}},
+        content={"error": {"code": "RATE_LIMITED", "message": f"You've hit the limit of {what}. The limit resets within an hour; your inputs are kept, so you can try again then."}},
     )
 
 
@@ -237,6 +237,22 @@ def health():
 def demo_resume_endpoint():
     """The exact demo resume the analysis endpoints use when use_demo=true."""
     return {**DEMO_PROFILE, "text": DEMO_RESUME}
+
+
+@app.post("/api/v1/parse-resume")
+@limiter.limit("60/hour")
+def parse_resume_endpoint(request: Request, resume_file: UploadFile = File(...)):
+    """Check an uploaded resume can be read, before any AI run is spent on it. No AI call."""
+    text = _extract_file_text(
+        resume_file,
+        error_code="RESUME_UNREADABLE",
+        error_message=(
+            "We couldn't read text from that resume file. If it's a scanned PDF or an image, "
+            "paste your resume text instead."
+        ),
+        min_chars=MIN_RESUME_CHARS,
+    )
+    return {"ok": True, "chars": len(text)}
 
 
 @app.post("/api/v1/fit-score", response_model=FitScoreResponse)

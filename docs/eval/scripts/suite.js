@@ -249,8 +249,9 @@ async function deviceRun(dev) {
   // 4. Error states: message + what to do + a way to recover
   const ERRORS = [
     { name: 'unreadable-file', setup: async (page) => {
-      await page.locator('input[type=file]').last().setInputFiles(path.join(FIX, 'resume-scanned-no-text.pdf'))
-    }, expect: /couldn.t read text|scanned/i },
+      await page.locator('input[type=file][accept=".pdf,.docx"]').last().setInputFiles(path.join(FIX, 'resume-scanned-no-text.pdf'))
+      await page.waitForTimeout(800) // checked on upload, before any run
+    }, expect: /couldn.t read text|scanned/i, noSubmit: true },
     { name: 'jd-too-short', jd: 'Product designer, Singapore.', expect: /job (description|post)/i, inline: true },
     { name: 'rate-limit', route: { status: 429, json: { error: { code: 'RATE_LIMITED', message: "You've hit the limit of 10 fit scores per hour. Please try again in about an hour." } } }, expect: /limit/i },
     { name: 'ai-failure', route: { status: 500, json: { error: { code: 'LLM_ERROR', message: 'Failed to generate fit score. Please try again.' } } }, expect: /try again/i },
@@ -265,17 +266,21 @@ async function deviceRun(dev) {
     else if (e.setup) { await tap(sampleBtn(page)); await e.setup(page) }
     else await loadDemoInputs(page, tap)
     if (e.offline) await ctx.setOffline(true)
-    await submitBtn(page).scrollIntoViewIfNeeded()
-    await tap(submitBtn(page))
-    await page.waitForTimeout(2000)
+    if (!e.noSubmit) {
+      await submitBtn(page).scrollIntoViewIfNeeded()
+      await tap(submitBtn(page))
+      await page.waitForTimeout(2000)
+    }
     const txt = (await page.getByRole('alert').allInnerTexts().catch(() => [])).join(' ') + ' ' + (await page.locator('p.text-red-400').allInnerTexts()).join(' ')
     const retry = await page.getByRole('alert').getByRole('button', { name: /try again/i }).count()
     check(dev, `error ${e.name}: message shown`, e.expect.test(txt), txt.trim().slice(0, 90))
-    if (!e.inline) check(dev, `error ${e.name}: "Try again" inside the message`, retry > 0, '', false)
+    // retrying doesn't help for a rate limit (wait) or an unreadable file (paste instead), so no button there
+    if (!e.inline && !['rate-limit', 'unreadable-file'].includes(e.name)) check(dev, `error ${e.name}: "Try again" inside the message`, retry > 0)
     if (e.name === 'unreadable-file') {
       const ta = page.locator('#resume-text')
       const editable = await ta.isEditable().catch(() => false)
-      check(dev, 'error unreadable-file: can paste text right away', editable, '', false)
+      const focused = await page.evaluate(() => document.activeElement?.id === 'resume-text')
+      check(dev, 'error unreadable-file: file removed, paste box editable and focused', editable && focused)
     }
     await shot(page, dev, `error-${e.name}`, false)
     if (e.offline) await ctx.setOffline(false)

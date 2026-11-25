@@ -100,3 +100,12 @@ def test_crlf_from_browser_forms_matches_cached_lf_request(replay_client):
     llm.store(llm.cache_key(params), "fit", params, fake_message(json.dumps(fit)))
     r = client.post("/api/v1/fit-score", data={"job_description": jd.replace("\n", "\r\n"), "use_demo": "true"})
     assert r.status_code == 200, r.text
+
+
+def test_parse_resume_rejects_scanned_pdf_without_ai(monkeypatch):
+    import main
+    monkeypatch.setattr(main.limiter, "enabled", False)
+    pdf = (BACKEND.parent / "docs" / "eval" / "fixtures" / "resume-scanned-no-text.pdf").read_bytes()
+    r = TestClient(main.app).post("/api/v1/parse-resume", files={"resume_file": ("scan.pdf", pdf, "application/pdf")})
+    assert r.status_code == 422
+    assert r.json()["error"]["code"] == "RESUME_UNREADABLE"

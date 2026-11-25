@@ -14,27 +14,28 @@ import NextSteps from './components/NextSteps'
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
 // Turn an API failure into something a first-time user can act on.
+// Returns { message, code, retry }: retry=true shows a "Try again" button inside the message.
 function describeError(err) {
   if (!err.response || err.code === 'ERR_NETWORK' || err.code === 'ECONNREFUSED') {
-    return 'We could not reach our servers. Check your connection and try again.'
+    return { message: 'We could not reach our servers. Check your connection and try again.', retry: true }
   }
   const status = err.response.status
   const { code, message } = err.response.data?.error || {}
 
   if (code === 'VALIDATION_ERROR' && /job_description/.test(message || '')) {
-    return 'The job description is too short. If you uploaded an image or file, we could not read enough text from it, so try pasting the text instead.'
+    return { message: 'The job description is too short. If you uploaded an image or file, we could not read enough text from it, so try pasting the text instead.', code }
   }
   if (status === 429) {
-    return message || 'You have hit the hourly limit. Please try again a little later.'
+    return { message: message || 'You have hit the hourly limit. The limit resets within an hour.', code: 'RATE_LIMITED' }
   }
   // Our own 4xx messages (missing or unreadable resume, wrong file type, unreadable image) are written for users
   if (status >= 400 && status < 500 && message && code !== 'VALIDATION_ERROR' && code !== 'HTTP_ERROR') {
-    return message
+    return { message, code }
   }
   if (code === 'LLM_ERROR') {
-    return 'Our AI service had a hiccup and could not finish. Please try again in a moment.'
+    return { message: 'Our AI service had a hiccup and could not finish. Your inputs are kept.', code, retry: true }
   }
-  return 'Something went wrong on our side. Please try again in a moment.'
+  return { message: 'Something went wrong on our side. Your inputs are kept.', code, retry: true }
 }
 
 // Small stable hash of the job post text (whitespace and case ignored) for Tracker grouping
@@ -96,13 +97,33 @@ export default function App() {
     if (!demoResume) loadDemoResume()
   }
 
+  const [resumeFileError, setResumeFileError] = useState(null)
+  const [resumeFocusRequest, setResumeFocusRequest] = useState(0)
+
+  const rejectResumeFile = (message) => {
+    setResumeFile(null)
+    localStorage.removeItem('prepbrief_resume_filename')
+    setResumeFileError(message)
+    setResumeFocusRequest((n) => n + 1)
+  }
+
+  // Check the file can be read as soon as it is chosen (no AI call), so a scanned PDF is caught
+  // before a run is spent on it.
   const handleResumeFile = (file) => {
     setResumeFile(file)
     setUseDemo(false)
+    setResumeFileError(null)
     localStorage.setItem('prepbrief_resume_filename', file.name)
+    const fd = new FormData()
+    fd.append('resume_file', file)
+    axios.post(`${API_BASE}/api/v1/parse-resume`, fd).catch((err) => {
+      const e = err.response?.data?.error
+      if (err.response?.status === 422 || e?.code === 'INVALID_FILE') rejectResumeFile(e?.message || 'We could not read that file. Paste your resume text instead.')
+    })
   }
 
   const handleClearResumeFile = () => {
+    setResumeFileError(null)
     setResumeFile(null)
     localStorage.removeItem('prepbrief_resume_filename')
   }
@@ -223,7 +244,10 @@ export default function App() {
     setTimeout(() => modeSelectorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
   }
 
+  const lastSubmitRef = useRef(null)
+
   const handleSubmit = async (formData) => {
+    lastSubmitRef.current = formData
     setLoading(true)
     setError(null)
     setTimeout(() => loadingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50)
@@ -304,7 +328,12 @@ export default function App() {
         resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, 100)
     } catch (err) {
-      setError(describeError(err))
+      const e = describeError(err)
+      if (e.code === 'RESUME_UNREADABLE') {
+        // Remove the bad file and put the cursor in the paste box, so the instruction can be followed
+        rejectResumeFile(e.message)
+      }
+      setError(e)
     } finally {
       setLoading(false)
       setLoadingStage('')
@@ -459,6 +488,8 @@ export default function App() {
                   setUseDemo={setUseDemo}
                   onPreviewDemo={openDemoPreview}
                   sampleRequest={sampleRequest}
+                  resumeFileError={resumeFileError}
+                  resumeFocusRequest={resumeFocusRequest}
                   autoRun={autoRunMode === mode}
                   onAutoRunHandled={() => setAutoRunMode(null)}
                 />
@@ -475,7 +506,18 @@ export default function App() {
                   <svg className="w-4 h-4 text-red-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16">
                     <path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM8 5v3.5M8 10.5v.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
                   </svg>
-                  <p className="text-red-400 text-sm leading-relaxed">{error}</p>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-red-400 text-sm leading-relaxed">{error.message}</p>
+                    {error.retry && lastSubmitRef.current && (
+                      <button
+                        type="button"
+                        onClick={() => handleSubmit(lastSubmitRef.current)}
+                        className="mt-3 min-h-[44px] px-4 rounded-lg border border-red-400/40 hover:border-red-300 text-red-200 hover:text-white text-sm font-medium transition-colors"
+                      >
+                        Try again
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
 
