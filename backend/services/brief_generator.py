@@ -18,7 +18,7 @@ BRIEF_SYSTEM = """You are a senior career coach preparing a candidate for an int
 
 Sections:
 - company_context: what_they_do (2-3 specific sentences), stage_and_size (funding, team size, traction), recent_news (2-3 developments, or say plainly that none were found), culture_signals (2-3 sentences). Use only the research and the job post; if something isn't known, say so instead of guessing.
-- interview_format: one paragraph based only on signals in the job post and research: likely rounds, behavioural/case/technical, and one specific thing to prepare. Leave out anything with no signal.
+- interview_format: one paragraph based only on signals in the job post and research: likely rounds, behavioural/case/technical, and one specific thing to prepare. Leave out anything with no signal. It describes their process, so don't assume what you have or haven't done (never "the product you shipped").
 - interview_questions: 6 likely questions. Each has a one-sentence rationale and 2-3 talking_points. Every talking point is about your own background and must quote resume_line: the one line of the resume it draws on, copied exactly, character for character.
 - hard_questions: 3 tough questions about real gaps or risks in your background for this job post. how_to_answer: acknowledge the gap honestly, then point to the closest real experience, and quote that experience's resume_line exactly.
 - questions_to_ask: 4 questions that show knowledge of this company and role.
@@ -75,6 +75,10 @@ FALLBACK_SCHEMA = {
 
 NO_SOURCE_ANSWER = ("We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from "
                     "your own experience: name what you have done that comes closest, then how you would close the gap.")
+
+
+NO_FORMAT = ("We couldn't describe the interview format without guessing about your background. Check the job post "
+             "and the company's careers page, or ask the recruiter how many rounds to expect and what each covers.")
 
 
 def _system(text: str) -> list:
@@ -141,6 +145,8 @@ def ground_brief(data: dict, resume: str) -> dict:
         add("hq", hi, h["question"], h["resume_line"]) if not h.get("_no_source") else None
     for ci, c in enumerate(data["culture_signals"]):
         add("culture", ci, c["evidence"], c["resume_line"])
+    # Text without a resume line must not say anything about the candidate's experience
+    checks.append({"id": len(checks), "kind": "format", "ref": 0, "claim": data["interview_format"], "source": "NONE"})
 
     verdicts = grounding.verify([{"id": c["id"], "claim": c["claim"], "source": c["source"]} for c in checks], step="brief_verify")
     bad = {(c["kind"], c["ref"]) for c in checks if not verdicts[c["id"]]["supported"]}
@@ -160,9 +166,12 @@ def ground_brief(data: dict, resume: str) -> dict:
     culture = [f'{c["signal"]}: {c["evidence"]}' for ci, c in enumerate(data["culture_signals"])
                if ("culture", ci) in {(x["kind"], x["ref"]) for x in checks} and ("culture", ci) not in bad]
     removed = unsourced + unsupported
+    interview_format = NO_FORMAT if ("format", 0) in bad else data["interview_format"]
+    if ("format", 0) in bad:
+        removed -= 1  # not a resume fact; don't count it in the note
     return {
         "company_context": data["company_context"],
-        "interview_format": data["interview_format"],
+        "interview_format": interview_format,
         "interview_questions": questions,
         "hard_questions": hard,
         "questions_to_ask": data["questions_to_ask"],

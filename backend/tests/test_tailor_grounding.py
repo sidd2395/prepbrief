@@ -100,3 +100,9 @@ def test_adds_numbers():
 def test_phrase_must_match_whole_words():
     assert not grounding.contains_phrase("Contributed to the migration for the ledger service", "Led")
     assert grounding.contains_phrase("Contributed to the migration for the ledger service", "ledger service")
+
+
+def test_verifier_prompt_treats_ownership_and_audience_words_as_upgrades():
+    s = grounding.VERIFY_SYSTEM
+    for w in ("architecture", "board-level", "leadership", "internal meetings stay internal", "NONE", "When in doubt"):
+        assert w in s

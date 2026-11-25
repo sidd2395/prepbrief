@@ -116,3 +116,17 @@ def test_brief_drops_resume_facts_that_are_not_on_the_resume(fake_ai):
     g = out["grounding"]
     assert g["removed_unsourced"] == 3 and g["removed_unsupported"] == 1
     assert "removed" in g["note"]
+
+
+def test_interview_format_that_assumes_experience_is_replaced(fake_ai):
+    b = full_brief()
+    b["interview_format"] = "Prepare a presentation on the AI product you shipped."
+    fake_ai.push("brief", fake_message(json.dumps(b)))
+    # 15 sourced checks (6 talking points, 3 answers, 3 hard questions, 3 culture) pass; the format check (id 15) fails
+    res = [{"id": i, "supported": True, "issue": ""} for i in range(15)] + [{"id": 15, "supported": False, "issue": "assumes a shipped AI product"}]
+    fake_ai.push("brief_verify", fake_message(json.dumps({"results": res})))
+    out = gen()
+    _, params = fake_ai.calls[-1]
+    items = json.loads(params["messages"][0]["content"])
+    assert items[-1]["source"] == "NONE" and "AI product you shipped" in items[-1]["claim"]
+    assert out["interview_format"] == brief_generator.NO_FORMAT

@@ -112,11 +112,15 @@ def model_flagged_unvalidated(*texts: str) -> bool:
 VERIFY_SYSTEM = (
     "You check suggestions a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully "
     "supported by SOURCE, a line from the candidate's own resume. Supported means the claim says nothing about the "
-    "candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed or mentored must not "
-    "become led, owned or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider "
-    "scope, and no new industries, regulators, audiences, tools, employers or outcomes. Using the job post's word for "
-    "the same activity is fine. Advice that only describes the job, or asks the candidate to be honest about a gap, "
-    "is supported if what it says about the candidate is true. Return a result for every id."
+    "candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must "
+    "not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or "
+    "bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. "
+    "Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) "
+    "or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades "
+    "unless SOURCE uses them; internal meetings stay internal. Using the job post's word for the same activity is fine. "
+    "If the claim doesn't read as a sensible sentence, it is not supported. When SOURCE is NONE, the claim must not "
+    "state or assume anything about the candidate's own experience at all. When in doubt, mark it not supported. "
+    "Return a result for every id."
 )
 VERIFY_SCHEMA = {
     "type": "object",
@@ -138,7 +142,7 @@ def verify(items: List[dict], step: str = "verify") -> Dict[int, dict]:
         "system": [{"type": "text", "text": VERIFY_SYSTEM, "cache_control": {"type": "ephemeral"}}],
         "messages": [{"role": "user", "content": json.dumps(
             [{"id": i["id"], "claim": i["claim"], "source": i["source"]} for i in items], ensure_ascii=False)}],
-        "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": VERIFY_SCHEMA}},
+        "output_config": {"effort": "medium", "format": {"type": "json_schema", "schema": VERIFY_SCHEMA}},
     }
     last = None
     for attempt in range(2):
