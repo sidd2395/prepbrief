@@ -40,7 +40,7 @@ const DEVICES = {
   'iphone-14': { browser: webkit, ctx: devices['iPhone 14'] },
   'pixel-7': { browser: chromium, ctx: devices['Pixel 7'] },
 }
-const DONE = { fit: /Why this score/i, tailor: /Wording swaps|No wording swaps|suggestion/i, brief: /Likely Interview Questions/i }
+const DONE = { fit: /Why this score/i, tailor: /Wording swaps|No wording changes to suggest/i, brief: /Likely Interview Questions/i }
 const TAB = { fit: /Fit/, tailor: /Tailor/, brief: /Brief/, tracker: /Track/ }
 
 const results = { base: BASE, aiSource: MOCK ? 'mock (saved real responses)' : 'REPLAY_MODE backend', devices: {} }

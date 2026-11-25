@@ -73,7 +73,10 @@ export default function App() {
   const [demoError, setDemoError] = useState(false)
   const [demoModalOpen, setDemoModalOpen] = useState(false)
   const [, setTick] = useState(0)
-  const [whyToolsOpen, setWhyToolsOpen] = useState(false)
+  // Open by default on laptops, where there is room; collapsed on phones
+  const [whyToolsOpen, setWhyToolsOpen] = useState(() => {
+    try { return window.matchMedia('(min-width: 1024px)').matches } catch { return false }
+  })
   const [sampleRequest, setSampleRequest] = useState(0)   // bumps when the hero "try a sample" button is used
   const stageTimerRef = useRef(null)
   const resultsRef = useRef(null)
@@ -359,6 +362,10 @@ export default function App() {
               Paste a job post and your resume. PrepBrief tells you how well you match,
               how to word your resume for that job, and how to prepare for the interview. Free, no sign-up.
             </p>
+            <p className="relative text-sm text-slate-400 max-w-2xl leading-relaxed mb-6 -mt-3" style={{ zIndex: 1 }}>
+              Unlike pasting into a chatbot, every suggestion about your experience is checked against a line in your
+              resume, and anything that goes beyond it is removed before you see it.
+            </p>
 
             <div className="relative flex flex-col sm:flex-row sm:items-center gap-3 mb-6" style={{ zIndex: 1 }}>
               <button
@@ -488,7 +495,7 @@ export default function App() {
               aria-expanded={whyToolsOpen}
               className="flex items-center gap-3 w-full min-h-[44px] text-left group"
             >
-              <span className="font-heading font-semibold text-white text-base flex-1">Why not just use AI or existing tools?</span>
+              <span className="font-heading font-semibold text-white text-base flex-1">How is this different from asking ChatGPT?</span>
               <span className="text-xs text-slate-400 group-hover:text-slate-300 transition-colors">
                 {whyToolsOpen ? 'Hide' : 'Show'}
               </span>
@@ -501,30 +508,21 @@ export default function App() {
             </button>
             {whyToolsOpen && (
               <div className="mt-6 animate-fade-in">
-                <p className="text-slate-400 text-sm mb-6">Good question. Here is the honest answer.</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-6 rounded-2xl bg-slate-900/50 border border-white/8">
-                    <div className="flex items-center gap-2 mb-3">
-                      <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 16 16">
-                        <path d="M8 2a6 6 0 100 12A6 6 0 008 2z" stroke="currentColor" strokeWidth="1.3"/>
-                        <path d="M8 5v4l2.5 2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                      <h3 className="font-heading font-semibold text-white text-sm">Using general AI assistants</h3>
+                <p className="text-slate-400 text-sm mb-6 max-w-3xl">Good question. A well-written prompt in a general AI chat can get you a long way. Here is what PrepBrief adds.</p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {[
+                    ['It checks itself against your resume',
+                      'AI tools tend to "improve" your experience: mentoring becomes managing, an internal meeting becomes a client meeting. Here every Tailor suggestion and every talking point in the brief must quote the line of your resume it comes from. The server checks that line exists, then a second AI check removes anything that goes beyond it. You see how many were removed.'],
+                    ['A score you can compare',
+                      'Fit Score follows fixed scoring rules. We test that re-running the same resume and job post gives the same score, and that a well-matched job scores clearly above a poor one.'],
+                    ['One flow instead of three prompts',
+                      'Fit, wording and interview prep share the same job and resume, the gaps found by Fit carry into the next steps, and every run is saved in your Tracker on this device.'],
+                  ].map(([title, body]) => (
+                    <div key={title} className="p-6 rounded-2xl bg-slate-900/50 border border-white/8">
+                      <h3 className="font-heading font-semibold text-white text-sm mb-2">{title}</h3>
+                      <p className="text-slate-400 text-sm leading-relaxed">{body}</p>
                     </div>
-                    <p className="text-slate-400 text-sm leading-relaxed">You paste your resume, paste the job description, write a detailed prompt, get generic output, then do it all again for the next section. No structure, no memory across steps, and nothing checks the output against your resume.</p>
-                  </div>
-                  <div className="p-6 rounded-2xl bg-slate-900/50 border border-white/8">
-                    <div className="flex items-center gap-2 mb-3">
-                      <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 16 16">
-                        <rect x="2" y="2" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
-                        <rect x="9" y="2" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
-                        <rect x="2" y="9" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
-                        <rect x="9" y="9" width="5" height="5" rx="0.8" stroke="currentColor" strokeWidth="1.3"/>
-                      </svg>
-                      <h3 className="font-heading font-semibold text-white text-sm">Existing job tools</h3>
-                    </div>
-                    <p className="text-slate-400 text-sm leading-relaxed">Keyword matching tools score your resume against a job description but do not tell you what to do about gaps. Job platform tools give you salary data but no personalised prep. Resume builders format your document but do not analyse it against a specific role. None of them connect the dots across your full application process.</p>
-                  </div>
+                  ))}
                 </div>
               </div>
             )}
