@@ -282,6 +282,52 @@ async function deviceRun(dev) {
     await ctx.close()
   }
 
+  // 4b. Next steps: weak fit leads with "Try a different job"; "Next: tailor" runs Tailor with no extra tap
+  {
+    const { ctx, page, tap } = await newPage(dev, { mock: false })
+    await page.route(/\/api\/v1\/fit-score/, (r) => r.fulfill({ json: body('fit-mismatch') }))
+    await page.goto(BASE)
+    await loadDemoInputs(page, tap)
+    await submitBtn(page).scrollIntoViewIfNeeded()
+    await tap(submitBtn(page))
+    await page.getByText(DONE.fit).first().waitFor({ timeout: 15000 })
+    const primary = (await page.locator('#next-steps-title').locator('xpath=..').locator('button').first().innerText()).trim()
+    check(dev, 'weak fit: primary next step is "Try a different job"', /different job/i.test(primary), primary)
+    await ctx.close()
+  }
+  {
+    const { ctx, page, tap } = await newPage(dev)
+    await page.goto(BASE)
+    await loadDemoInputs(page, tap)
+    await runMode(page, tap, 'fit')
+    const next = page.getByRole('button', { name: /next: tailor/i }).first()
+    await next.scrollIntoViewIfNeeded()
+    await tap(next)
+    const ok = await page.getByText(DONE.tailor).first().waitFor({ timeout: 15000 }).then(() => true).catch(() => false)
+    check(dev, '"Next: tailor" runs Tailor directly', ok)
+    await ctx.close()
+  }
+
+  // 4c. Tracker: Fit without a company name, then Brief with one, for the same job post = one row
+  if (dev === 'iphone-14' || dev === 'laptop-1440') {
+    const { ctx, page, tap } = await newPage(dev)
+    await page.goto(BASE)
+    await page.locator('#jd-text').fill('Operations Associate at a made-up logistics startup in Singapore. You will improve warehouse processes, run vendor reviews and roll out new tools to frontline teams.')
+    await tap(demoBtn(page))
+    await runMode(page, tap, 'fit')
+    await tap(page.getByRole('tab', { name: TAB.brief }).first())
+    await page.locator('#company-name').fill('Made-up Logistics')
+    await page.locator('#company-location').fill('Singapore')
+    await page.locator('#company-url').fill('https://made-up-logistics.example')
+    await runMode(page, tap, 'brief')
+    await tap(page.getByRole('tab', { name: TAB.tracker }).first())
+    await page.waitForTimeout(400)
+    const txt = await page.locator('main').innerText()
+    const rolesLine = (txt.match(/(\d+) roles?, (\d+) runs?/) || [])[0] || ''
+    check(dev, 'tracker: same job with and without company = one row', /^1 role, 2 runs/.test(rolesLine) && !/Unknown/.test(txt), rolesLine)
+    await ctx.close()
+  }
+
   // 5. Prep Brief: job-post-only fallback is labelled; a slow run shows a progress message after 30s
   {
     const fb = { ...MOCKS['generate-brief'], hard_questions: [], culture_signals: [], fallback: true, fallback_reason: 'ValueError',

@@ -37,6 +37,7 @@ function scoreBadgeClass(score) {
 }
 
 function groupKey(app) {
+  if (app.jobKey) return app.jobKey
   return `${app.company.toLowerCase().trim()}::${app.role.toLowerCase().trim()}`
 }
 

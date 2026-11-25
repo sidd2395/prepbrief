@@ -37,6 +37,14 @@ function describeError(err) {
   return 'Something went wrong on our side. Please try again in a moment.'
 }
 
+// Small stable hash of the job post text (whitespace and case ignored) for Tracker grouping
+function jobKeyOf(text) {
+  const t = text.toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 4000)
+  let h = 5381
+  for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0
+  return `jd-${h.toString(36)}-${t.length}`
+}
+
 function relativeTime(date) {
   const mins = Math.floor((Date.now() - date.getTime()) / 60000)
   if (mins < 1) return 'just now'
@@ -128,10 +136,11 @@ export default function App() {
     mode === 'brief' ? briefResult :
     null
 
-  const clearCurrentResult = () => {
-    if (mode === 'fit') setFitScoreResult(null)
-    else if (mode === 'tailor') setTailorResult(null)
-    else if (mode === 'brief') setBriefResult(null)
+  // Start over = a new job: clear every tab's result, not just this one
+  const clearAllResults = () => {
+    setFitScoreResult(null)
+    setTailorResult(null)
+    setBriefResult(null)
     setError(null)
     setSharedContext(null)
     // Clear all role-specific persisted fields and remount the form
@@ -142,8 +151,12 @@ export default function App() {
   }
 
   function saveApplication(currentMode, formData, result) {
-    const company = formData.companyName?.trim() || 'Unknown'
-    const role = formData.roleTitle?.trim() || (company !== 'Unknown' ? `Role at ${company}` : 'Unknown Role')
+    const jdText = (formData.jobDescription || '').trim()
+    const firstLine = jdText.split('\n').map(l => l.trim()).find(Boolean) || ''
+    const company = formData.companyName?.trim() || 'Company not given'
+    const role = formData.roleTitle?.trim() || firstLine.slice(0, 80) || (formData.companyName?.trim() ? `Role at ${company}` : 'Untitled job')
+    // One Tracker row per job post: key on the job text, not on the optional company/title fields
+    const jobKey = jdText ? jobKeyOf(jdText) : null
 
     let resumeName = 'Your resume'
     if (formData.useDemo) {
@@ -159,11 +172,21 @@ export default function App() {
     let existing = []
     try { existing = JSON.parse(localStorage.getItem('prepbrief_applications') || '[]') } catch { existing = [] }
     const key = (c, r) => `${c.toLowerCase().trim()}::${r.toLowerCase().trim()}`
-    const idx = existing.findIndex(e => key(e.company, e.role) === key(company, role))
+    const idx = existing.findIndex(e => (jobKey && e.jobKey === jobKey) || (!jobKey && key(e.company, e.role) === key(company, role)))
+    // A later run that names the company or title fills it in for earlier runs of the same job
+    if (jobKey) {
+      existing = existing.map(e => e.jobKey !== jobKey ? e : {
+        ...e,
+        company: formData.companyName?.trim() ? company : e.company,
+        role: formData.roleTitle?.trim() ? role : e.role,
+      })
+    }
+    const prev = idx >= 0 ? existing[idx] : null
     const entry = {
       id: String(Date.now()),
-      company,
-      role,
+      jobKey,
+      company: formData.companyName?.trim() ? company : (prev?.company || company),
+      role: formData.roleTitle?.trim() ? role : (prev?.role || role),
       resumeName,
       fitScore,
       previousFitScore: idx >= 0 ? existing[idx].fitScore : null,
@@ -182,13 +205,18 @@ export default function App() {
     setError(null)
   }
 
-  const switchModeFromResults = (newMode) => {
+  const [autoRunMode, setAutoRunMode] = useState(null)   // a "Next:" button asked this mode to run straight away
+
+  const switchModeFromResults = (newMode, { run = false } = {}) => {
     handleModeChange(newMode)
+    const hasResult = { fit: fitScoreResult, tailor: tailorResult, brief: briefResult }[newMode]
+    if (run && !hasResult) setAutoRunMode(newMode)
     setTimeout(() => modeSelectorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
   }
 
   const startOver = () => {
-    clearCurrentResult()
+    clearAllResults()
+    if (mode === 'tracker') setMode('fit')
     setTimeout(() => modeSelectorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
   }
 
@@ -378,7 +406,7 @@ export default function App() {
                 </div>
                 <button
                   onClick={startOver}
-                  title="Clears the job details. Your resume is kept."
+                  title="Clears the job details and every result. Your resume is kept."
                   className="min-h-[44px] flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800/60 border border-white/10 hover:border-white/20 hover:bg-slate-700/50 text-slate-300 hover:text-white text-xs font-medium transition-colors"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 14 14">
@@ -405,7 +433,7 @@ export default function App() {
                 />
               )}
 
-              <NextSteps mode={mode} onSwitchMode={switchModeFromResults} onStartOver={startOver} />
+              <NextSteps mode={mode} data={currentResult.data} onSwitchMode={switchModeFromResults} onStartOver={startOver} />
             </div>
           ) : (
             <>
@@ -424,6 +452,8 @@ export default function App() {
                   setUseDemo={setUseDemo}
                   onPreviewDemo={openDemoPreview}
                   sampleRequest={sampleRequest}
+                  autoRun={autoRunMode === mode}
+                  onAutoRunHandled={() => setAutoRunMode(null)}
                 />
               </div>
 

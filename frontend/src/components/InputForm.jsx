@@ -46,7 +46,7 @@ const JD_INPUT_TYPES = [
 export default function InputForm({
   mode, onSubmit, loading,
   resumeText, setResumeText, resumeFile, onResumeFile, onClearResumeFile,
-  useDemo, setUseDemo, onPreviewDemo, sampleRequest = 0,
+  useDemo, setUseDemo, onPreviewDemo, sampleRequest = 0, autoRun = false, onAutoRunHandled,
 }) {
   const [jdInputType, setJdInputType] = useState(
     () => localStorage.getItem('prepbrief_jd_input_type') || 'text'
@@ -171,6 +171,14 @@ export default function InputForm({
       submitRef.current?.focus({ preventScroll: true })
     }, 80)
   }, [sampleRequest]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A "Next:" button on a result runs this tool straight away with the inputs already filled.
+  // If something is missing (e.g. company details for the brief), validation shows what to add.
+  useEffect(() => {
+    if (!autoRun) return
+    onAutoRunHandled?.()
+    if (validate()) onSubmit({ ...form, resumeText, resumeFile, useDemo, jdImage, jdFile })
+  }, [autoRun]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const isSampleJob = jdInputType === 'text' && form.jobDescription === DEMO_JD
   const hasResume = useDemo || !!resumeFile || !!resumeText.trim()
