@@ -245,6 +245,19 @@ export default function App() {
   }
 
   const lastSubmitRef = useRef(null)
+  const [dataCleared, setDataCleared] = useState(false)
+
+  // Remove everything PrepBrief keeps in this browser and reset the page
+  const clearMyData = () => {
+    if (!window.confirm('Delete your saved resume text, job details and Tracker from this browser? This cannot be undone.')) return
+    try {
+      Object.keys(localStorage).filter((k) => k.startsWith('prepbrief_')).forEach((k) => localStorage.removeItem(k))
+    } catch { /* storage unavailable: nothing to clear */ }
+    setFitScoreResult(null); setTailorResult(null); setBriefResult(null)
+    setSharedContext(null); setResumeText(''); setResumeFile(null); setUseDemo(false); setError(null)
+    setMode('fit'); setFormKey((n) => n + 1); setDataCleared(true)
+    setTimeout(() => setDataCleared(false), 4000)
+  }
 
   const handleSubmit = async (formData) => {
     lastSubmitRef.current = formData
@@ -452,6 +465,13 @@ export default function App() {
                 </button>
               </div>
 
+              <p className="mb-6 text-sm text-slate-300 flex gap-2 items-start">
+                <svg className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M8 1.5l6.5 12H1.5L8 1.5zM8 6v3.5M8 11.5v.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                <span><span className="font-semibold text-slate-100">Check before you use it:</span> AI can be wrong. Only use what is true for you.</span>
+              </p>
+
               {currentResult.isDemo && (
                 <div className="mb-6">
                   <DemoBanner variant="results" onFile={handleResultsUpload} onPreview={openDemoPreview} />
@@ -570,9 +590,24 @@ export default function App() {
             )}
           </div>
 
-          <p className="mt-14 text-xs text-slate-500 text-center sm:hidden">
-            Your resume and the job post are sent to Anthropic (the company behind the Claude AI) to be analysed, and are never stored on our servers.
-          </p>
+          <section aria-labelledby="privacy-title" className="mt-14 max-w-3xl text-sm text-slate-400 leading-relaxed">
+            <h2 id="privacy-title" className="font-heading font-semibold text-slate-200 text-sm mb-1.5">Your data</h2>
+            <p>
+              Your resume and the job post are sent to Anthropic (the company behind the Claude AI) to be analysed, and are
+              never stored on our servers. This browser keeps your pasted resume, the last job you entered and your results
+              (the Tracker) so you can come back to them. Nothing is shared with other devices.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={clearMyData}
+                className="min-h-[44px] px-4 rounded-lg border border-white/15 hover:border-white/30 text-slate-200 text-sm font-medium transition-colors"
+              >
+                Clear my data from this browser
+              </button>
+              {dataCleared && <span role="status" className="text-sm text-emerald-300">Cleared.</span>}
+            </div>
+          </section>
         </main>
 
         <DemoResumeModal

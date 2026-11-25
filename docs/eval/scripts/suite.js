@@ -333,6 +333,27 @@ async function deviceRun(dev) {
     await ctx.close()
   }
 
+  // 4d. Trust: reminder on results; "Clear my data" empties the Tracker and saved inputs
+  if (dev === 'iphone-14' || dev === 'laptop-1440') {
+    const { ctx, page, tap } = await newPage(dev)
+    await page.goto(BASE)
+    await page.locator('#resume-text').fill(PASTED_RESUME)
+    await tap(sampleBtn(page))
+    await runMode(page, tap, 'fit')
+    check(dev, 'result shows "AI can be wrong" reminder', await page.getByText(/AI can be wrong/).first().isVisible())
+    page.once('dialog', (d) => d.accept())
+    const clear = page.getByRole('button', { name: /clear my data/i })
+    await clear.scrollIntoViewIfNeeded()
+    await tap(clear)
+    await page.waitForTimeout(400)
+    const left = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('prepbrief_')))
+    await tap(page.getByRole('tab', { name: TAB.tracker }).first())
+    await page.waitForTimeout(300)
+    const trackerEmpty = !(await page.getByText(/\d+ roles?, \d+ runs?/).count())
+    check(dev, 'clear my data removes saved resume, job and Tracker', left.length === 0 && trackerEmpty, `left=${left.join(',')}`)
+    await ctx.close()
+  }
+
   // 5. Prep Brief: job-post-only fallback is labelled; a slow run shows a progress message after 30s
   {
     const fb = { ...MOCKS['generate-brief'], hard_questions: [], culture_signals: [], fallback: true, fallback_reason: 'ValueError',
