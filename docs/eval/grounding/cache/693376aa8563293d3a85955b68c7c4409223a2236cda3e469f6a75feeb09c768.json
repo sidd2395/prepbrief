@@ -1,0 +1,200 @@
+{
+ "key": "693376aa8563293d3a85955b68c7c4409223a2236cda3e469f6a75feeb09c768",
+ "step": "brief",
+ "label": "p4-C-brief",
+ "replica": null,
+ "model": "claude-haiku-4-5-20251001",
+ "batch": false,
+ "created": "2026-11-25T15:27:29+00:00",
+ "request": {
+  "model": "claude-haiku-4-5-20251001",
+  "max_tokens": 8000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You are a senior career coach preparing a candidate for an interview. You will get company research, the job post and the candidate's full resume. Write an interview prep brief addressed to the candidate as \"you\".\n\nSections:\n- company_context: what_they_do (2-3 specific sentences), stage_and_size (funding, team size, traction), recent_news (2-3 developments, or say plainly that none were found), culture_signals (2-3 sentences). Use only the research and the job post; if something isn't known, say so instead of guessing.\n- interview_format: one paragraph based only on signals in the job post and research: likely rounds, behavioural/case/technical, and one specific thing to prepare. Leave out anything with no signal. It describes their process, so don't assume what you have or haven't done (never \"the product you shipped\").\n- interview_questions: 6 likely questions. Each has a one-sentence rationale and 2-3 talking_points. Every talking point is about your own background and must quote resume_line: the one line of the resume it draws on, copied exactly, character for character.\n- hard_questions: 3 tough questions about real gaps or risks in your background for this job post. how_to_answer: acknowledge the gap honestly, then point to the closest real experience, and quote that experience's resume_line exactly.\n- questions_to_ask: 4 questions that show knowledge of this company and role.\n- culture_signals: 3 items: a value or working-style signal from the job post or research, evidence from your resume that matches it, and the resume_line it comes from.\n\nAccuracy rules (strict):\n- Everything you say about the candidate must come from the resume line you quote. Do not raise seniority or ownership (assisted, contributed, supported and mentored stay as they are; junior stays junior), do not add or change numbers, do not widen scope, and do not move experience into another industry, regulator or audience (for example, health regulators are not financial regulators, and internal reviews are not customer meetings).\n- Never use the company's or job post's numbers as if they were the candidate's. Work out tenure from the dates on the resume.\n- Before saying the resume doesn't show something, check every role in the resume.\n- Write in plain English. Say \"job post\", not \"JD\". Spell out abbreviations.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<company_research>\n{\n  \"what_they_do\": \"Shieldwise Imaginary Insurance is a company based in Singapore. Detailed information could not be retrieved automatically.\",\n  \"stage_and_size\": \"Stage and size information not publicly available.\",\n  \"recent_news\": \"No recent public news found.\",\n  \"culture_signals\": \"Culture information not publicly available. Review their careers page and LinkedIn for signals.\",\n  \"news_recency\": \"background\"\n}\n</company_research>\n\n<job_post>\nAbout us\nShieldwise Imaginary Insurance is a digital insurer licensed and regulated by the Monetary Authority of Singapore (MAS). We sell health, travel and SME insurance across Singapore and Indonesia, and we sell our underwriting platform to banks and insurers who want to modernise. Our product and engineering team of 120 is headquartered in Singapore.\n\nThe role\nWe are looking for a Senior Product Manager to lead our AI Underwriting product line. You will own the strategy and roadmap for machine-learning models that assess risk and price policies in real time, both for our own products and for enterprise clients. You will lead a small product and design team and work closely with data science, actuarial, compliance and sales.\n\nWhat you'll do\n- Own the vision, roadmap and outcomes for AI-driven underwriting and claims triage products\n- Ship AI/ML features into production, working with data scientists on model requirements, evaluation and monitoring\n- Ensure products meet MAS requirements, including the FEAT principles for responsible AI and the Technology Risk Management (TRM) Guidelines\n- Present roadmap, results and business cases to C-suite executives at enterprise clients, and support sales in late-stage deals\n- Manage and grow a team of 2 product managers and 3 product designers\n- Define success metrics such as loss ratio impact, approval rates and turnaround time, and report them to leadership\n- Work with compliance and legal on model governance, explainability and fairness reviews\n\nWhat we're looking for\n- 8+ years of product management experience, including at least 3 years in a regulated industry\n- A track record of shipping AI or ML-powered products to production and measuring their impact\n- Experience working with MAS or a comparable financial regulator\n- Experience presenting to and influencing senior executives at enterprise customers\n- Experience managing product managers and/or designers\n- Strong analytical skills; comfortable with SQL and experiment design\n- Excellent written communication\n\nNice to have\n- Background in insurance, banking or fintech\n- Familiarity with model risk management and explainability techniques\n- Experience selling B2B software to financial institutions\n- Experience in healthcare or health insurance products\n\nWhat we offer\nA competitive salary and annual bonus, comprehensive medical coverage, a flexible hybrid arrangement, and a S$3,000 annual learning budget. You will join a team that takes responsible AI seriously and ships it to real customers.\n</job_post>\n\n<resume>\nJORDAN TESTCASE\nSenior Product Manager | Singapore | jordan.testcase@example.com\n\nSUMMARY\nProduct manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.\nExperienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\n\nEXPERIENCE\nSenior Product Manager, MedNova Imaginary Health, Singapore (Apr 2022 - Present)\n- Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics\n- Lead discovery and delivery with a squad of 6 engineers and 2 designers, reporting to the Head of Product\n- Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\n- Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\n- Prepared product requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team\n- Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\n- Mentored 2 junior designers on user research and usability testing methods\n- Grew weekly active clinicians from 1,200 to 2,000 over 18 months\n- Cut referral processing time from 3 days to 1 day by redesigning the referral intake flow\n\nProduct Manager, Healthbridge Fictional, Singapore (Jan 2020 - Mar 2022)\n- Launched a patient appointment booking app adopted by 30 clinics within its first year\n- Worked within MOH guidelines on patient data handling when designing the patient records export feature\n- Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog\n\nAssociate Product Manager, Startcase Labs, Singapore (Jun 2017 - Dec 2019)\n- Managed the backlog for an e-commerce checkout product, writing user stories in Jira\n- Ran A/B tests on the checkout flow that improved conversion by 4%\n\nEDUCATION\nBachelor of Science (Information Systems), Fictional University of Singapore (2017)\n\nSKILLS\nProduct discovery, roadmapping, user research, A/B testing, Jira, Figma, basic SQL\nHealthcare regulatory documentation (HSA, FDA), MOH patient data guidelines\n\n</resume>"
+   }
+  ],
+  "output_config": {
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "company_context": {
+       "type": "object",
+       "properties": {
+        "what_they_do": {
+         "type": "string"
+        },
+        "stage_and_size": {
+         "type": "string"
+        },
+        "recent_news": {
+         "type": "string"
+        },
+        "culture_signals": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "what_they_do",
+        "stage_and_size",
+        "recent_news",
+        "culture_signals"
+       ],
+       "additionalProperties": false
+      },
+      "interview_format": {
+       "type": "string"
+      },
+      "interview_questions": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "question": {
+          "type": "string"
+         },
+         "rationale": {
+          "type": "string"
+         },
+         "talking_points": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "text": {
+             "type": "string"
+            },
+            "resume_line": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "text",
+            "resume_line"
+           ],
+           "additionalProperties": false
+          }
+         }
+        },
+        "required": [
+         "question",
+         "rationale",
+         "talking_points"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "hard_questions": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "question": {
+          "type": "string"
+         },
+         "why_they_ask": {
+          "type": "string"
+         },
+         "how_to_answer": {
+          "type": "string"
+         },
+         "resume_line": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "question",
+         "why_they_ask",
+         "how_to_answer",
+         "resume_line"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "questions_to_ask": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "culture_signals": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "signal": {
+          "type": "string"
+         },
+         "evidence": {
+          "type": "string"
+         },
+         "resume_line": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "signal",
+         "evidence",
+         "resume_line"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "company_context",
+      "interview_format",
+      "interview_questions",
+      "hard_questions",
+      "questions_to_ask",
+      "culture_signals"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChPt4L9MVtyW3RPckqFf7",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\"company_context\": {\"what_they_do\": \"Shieldwise Imaginary Insurance is a digital insurer regulated by the Monetary Authority of Singapore (MAS), selling health, travel and SME insurance across Singapore and Indonesia. The company also sells an underwriting platform to banks and insurers looking to modernise their operations. Their product and engineering team numbers 120 people based in Singapore.\", \"stage_and_size\": \"No funding stage or detailed size information is publicly available. The team has 120 product and engineering staff.\", \"recent_news\": \"No recent public news was found.\", \"culture_signals\": \"The job post signals a culture that prioritises responsible AI, shipping to real customers, and cross-functional collaboration with data science, actuarial, compliance and sales teams. The company operates under MAS regulation and emphasises fairness, explainability and model governance.\"}, \"interview_format\": \"Expect multiple rounds likely spanning product strategy, technical depth and cross-functional collaboration. Early rounds will focus on your track record shipping AI/ML features and working in regulated environments (MAS or equivalent); be ready to discuss specific models you have shipped, the regulatory approval process you navigated, and metrics you used to measure impact. Later rounds may include case discussion on underwriting product strategy or questions on managing teams and presenting to enterprise C-suite. Prepare concrete examples of how you have worked with data scientists on model requirements and evaluation, and how you have balanced compliance requirements with product speed.\", \"interview_questions\": [{\"question\": \"Walk us through a time you worked with a data science team to ship an AI or ML feature to production. What was your role in defining success?\", \"rationale\": \"This role requires you to own AI/ML product strategy and work closely with data scientists on model requirements and evaluation; they need proof you can do this.\", \"talking_points\": [{\"text\": \"You defined requirements and the clinician-facing display for a readmission risk-scoring feature, working directly with the data science team at your current company.\", \"resume_line\": \"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\"}, {\"text\": \"You have shipped features to production in a regulated healthcare setting and understand how to measure impact in terms that matter to the business and to regulators.\", \"resume_line\": \"Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics\"}]}, {\"question\": \"Tell us about your experience working with financial or healthcare regulators. How did you embed regulatory requirements into your product work?\", \"rationale\": \"MAS regulation and the FEAT principles for responsible AI are core to this role; you need to show you can translate regulatory constraints into product decisions.\", \"talking_points\": [{\"text\": \"You coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team, showing you can work embedded with regulatory experts.\", \"resume_line\": \"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\"}, {\"text\": \"You prepared product requirements and traceability documents for an FDA 510(k) submission, demonstrating experience with rigorous regulatory documentation for a comparable global regulator.\", \"resume_line\": \"Prepared product requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team\"}, {\"text\": \"You have worked within MOH guidelines on patient data handling when designing a data export feature, showing you can balance product requirements with regulatory constraints.\", \"resume_line\": \"Worked within MOH guidelines on patient data handling when designing the patient records export feature\"}]}, {\"question\": \"Describe a time you presented to senior executives or board members. What did you present and how did you tailor your communication?\", \"rationale\": \"The role requires presenting roadmap and business cases to C-suite executives at enterprise clients; they need to know you can influence at that level.\", \"talking_points\": [{\"text\": \"You presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings, demonstrating experience communicating product strategy to senior leadership.\", \"resume_line\": \"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\"}]}, {\"question\": \"Walk us through how you have managed and mentored team members. What did you teach them and how did you measure their growth?\", \"rationale\": \"You will manage 2 product managers and 3 designers; they need to see you have done this before and have a philosophy on people development.\", \"talking_points\": [{\"text\": \"You mentored 2 junior designers on user research and usability testing methods, showing direct experience coaching on product skills.\", \"resume_line\": \"Mentored 2 junior designers on user research and usability testing methods\"}, {\"text\": \"You lead discovery and delivery with a squad of 6 engineers and 2 designers, demonstrating you have managed cross-functional teams at scale.\", \"resume_line\": \"Lead discovery and delivery with a squad of 6 engineers and 2 designers, reporting to the Head of Product\"}]}, {\"question\": \"Tell us about a time you used data or experimentation to validate a product hypothesis. What was the outcome?\", \"rationale\": \"The role requires defining success metrics and strong analytical skills including SQL and experiment design; they want to see you have used data to drive decisions.\", \"talking_points\": [{\"text\": \"You ran A/B tests on the checkout flow that improved conversion by 4%, showing hands-on experience with experiment design and measurement.\", \"resume_line\": \"Ran A/B tests on the checkout flow that improved conversion by 4%\"}, {\"text\": \"You grew weekly active clinicians from 1,200 to 2,000 over 18 months by redesigning the referral intake flow, demonstrating you track and optimise key engagement metrics.\", \"resume_line\": \"Grew weekly active clinicians from 1,200 to 2,000 over 18 months by redesigning the referral intake flow\"}]}, {\"question\": \"What attracted you to this role at Shieldwise, and how do you see your background preparing you for it?\", \"rationale\": \"They want to understand your motivation and whether you see the connection between your healthtech regulatory experience and their insurance and underwriting platform business.\", \"talking_points\": [{\"text\": \"You have 6 years in healthtech building products under Singapore regulators (MOH and HSA), giving you deep familiarity with how to operate in a regulated environment and work with regulators on compliance.\", \"resume_line\": \"Product manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products. Experienced in delivering software under MOH and HSA requirements in Singapore\"}, {\"text\": \"You have worked with data science teams on feature delivery and understand how to measure product impact, which translates directly to working on AI-driven underwriting and claims triage products.\", \"resume_line\": \"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\"}]}], \"hard_questions\": [{\"question\": \"You have health insurance and healthcare product experience, but no direct insurance underwriting or claims background. How will you ramp up quickly on underwriting logic and pricing models?\", \"why_they_ask\": \"Underwriting and risk pricing are core to this role and to the company's business; they need confidence you can learn the domain fast and partner effectively with actuarial teams.\", \"how_to_answer\": \"Acknowledge that your background is in clinical workflows and patient engagement rather than underwriting or pricing. Then point to your track record of learning regulated domains quickly: you ramped into HSA medical device requirements and FDA submission processes despite not having prior FDA experience, and you learned MOH patient data guidelines to ship compliant products. You have deep experience working with specialist teams (data science, regulatory affairs) on complex requirements, and you can apply that same approach to learning actuarial concepts from your actuarial and data science partners. Close by noting that your strength is translating complex requirements into product decisions, which is exactly what underwriting products need.\", \"resume_line\": \"Experienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\"}, {\"question\": \"The role requires experience presenting to and influencing enterprise C-suite customers, and you have only shown board presentations at your own company. Have you sold to or influenced customers at that level before?\", \"why_they_ask\": \"This is a customer-facing role in B2B enterprise software; they need you to pitch to and build trust with CXOs, not just internal stakeholders.\", \"how_to_answer\": \"Acknowledge that your experience presenting to executives has been internal (board meetings and business reviews) rather than to external enterprise customers. Then point to your direct customer engagement: you ran 40 user interviews with nurses and clinic administrators to prioritise the backlog, and you led discovery and delivery with partner clinics, showing you can listen to customer needs and translate them into product strategy. Your healthcare regulatory background also demonstrates you can navigate complex stakeholder environments and explain technical concepts clearly—skills that apply to enterprise customer conversations. Note that while you have not pitched enterprise customers, you have the foundation in customer empathy and cross-functional communication to develop this skill quickly.\", \"resume_line\": \"Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog\"}, {\"question\": \"You have no stated experience with model risk management, explainability techniques or fairness reviews—all emphasised by this role. What would you bring to these areas?\", \"why_they_ask\": \"MAS regulation and responsible AI are non-negotiable in this role; they want to know you take explainability and fairness seriously, even if you have not done this formally.\", \"how_to_answer\": \"Acknowledge that your resume does not show formal model risk management or explainability work. Then point to your track record of embedding regulatory and ethical thinking into products: you coordinated HSA medical device documentation (which requires rigorous traceability and risk assessment), you prepared traceability documents for FDA 510(k) submission (which demands demonstrating control and safety), and you worked within MOH guidelines on patient data handling. These experiences show you understand that regulated products require defensible design and documentation. Point out that explainability and fairness are, at their core, about accountability and user trust—concepts you have applied when designing for clinicians and patients. Note that you are eager to deepen your knowledge of model governance and fairness techniques and that your foundation in regulatory compliance and user-centred design gives you the tools to do so.\",\"resume_line\": \"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\"}], \"questions_to_ask\": [\"How has MAS regulation shaped your approach to AI and ML product development differently from other insurtech companies, and what specific guidance from the FEAT principles or TRM Guidelines has had the biggest impact on your roadmap?\", \"Can you describe the enterprise customer base for the underwriting platform and what their biggest pain points are—is this more about speed, cost, explainability, or something else?\", \"Walk me through a recent underwriting or claims triage feature you shipped: what metrics did you track to prove impact, and what was the relationship between model performance and business outcomes?\", \"Tell me about the composition of the product and design team I would lead—what skills do the 2 product managers and 3 designers bring, and what gaps are you looking to fill?\"], \"culture_signals\": [{\"signal\": \"Commitment to responsible AI and shipping to real customers under regulation\", \"evidence\": \"The job post emphasises 'responsible AI' and working under MAS regulation with FEAT principles and TRM Guidelines; your resume shows you have shipped compliant products under MOH and HSA requirements and prepared regulatory documentation for FDA review.\", \"resume_line\": \"Experienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\"}, {\"signal\": \"Cross-functional collaboration with data science, actuarial and compliance teams\", \"evidence\": \"The job post emphasises working closely with data scientists, actuarial, compliance and sales; your current role shows you lead discovery with a squad and worked directly with the data science team on feature requirements and the regulatory affairs team on compliance.\", \"resume_line\": \"Lead discovery and delivery with a squad of 6 engineers and 2 designers, reporting to the Head of Product\"}, {\"signal\": \"Growing teams and developing people\", \"evidence\": \"The role requires managing 2 product managers and 3 designers; your resume shows you mentor junior staff on product skills and have led teams through growth (clinicians from 1,200 to 2,000).\", \"resume_line\": \"Mentored 2 junior designers on user research and usability testing methods\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-4-5-20251001",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 2645,
+   "output_tokens": 2847,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "not_available",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

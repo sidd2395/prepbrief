@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p3",
+  "job": "B",
+  "mode": "fit",
+  "group": "c",
+  "est_usd": 0.009
+ },
+ "id": "p3-B-fit",
+ "prompt_version": "aa51eda10e0a",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 2,
+  "verdict": "weak fit",
+  "summary": "You are a recent business graduate with internship experience in marketing and finance operations, and your background does not align with this senior backend engineering role. The job post requires 6+ years of backend engineering experience, deep proficiency in Go or Java, hands-on Kafka and Kubernetes expertise, and a track record of leading large-scale platform migrations in production — none of which appear on your resume. Applying to this role at this stage of your career would not be a productive use of your time.",
+  "top_reasons": [
+   "Your resume shows no backend engineering experience whatsoever; the job post requires 6+ years of backend engineering with at least 2 years in a senior or lead capacity.",
+   "You have no demonstrated experience with any of the core technical requirements — Go, Java, Kafka, Kubernetes, PostgreSQL, or event-driven architecture — which are all mandatory qualifications.",
+   "Your most relevant technical skills listed are basic Python and basic SQL, which are far below the depth required for a role that demands production-level cluster operations, schema evolution, and zero-downtime database migrations."
+  ],
+  "gaps": [
+   {
+    "gap": "No backend engineering experience or software development background",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This gap is critical. The job post requires 6+ years of backend engineering experience building high-throughput payment services in Go or Java; your resume shows only business and marketing internships with no software engineering work. You would need to build foundational engineering skills and years of professional software development experience before this role would be reachable."
+   },
+   {
+    "gap": "No experience with Kafka, Kubernetes, or distributed systems",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This gap is critical. The job post lists deep Kafka event-driven architecture design and hands-on Kubernetes cluster operations as mandatory requirements; your resume lists no exposure to these technologies at any level. Building projects or completing structured courses in these areas would be a necessary first step toward roles in this domain."
+   },
+   {
+    "gap": "No regulatory or financial institution compliance experience",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The job post requires owning compliance with MAS Technology Risk Management Guidelines and acting as an engineering point of contact for audits; your resume's finance operations internship involved invoice reconciliation in Excel, which does not demonstrate regulatory compliance ownership in a licensed financial institution. This is a secondary gap behind the core engineering requirements."
+   }
+  ],
+  "recommendation": "Do not apply to this role — it requires a senior software engineer profile that is fundamentally different from your current background, and no amount of resume refinement would bridge that gap at this stage."
+ },
+ "seconds": 0.0
+}

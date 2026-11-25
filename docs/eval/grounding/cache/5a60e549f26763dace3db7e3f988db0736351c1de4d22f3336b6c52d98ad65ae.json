@@ -1,0 +1,105 @@
+{
+ "key": "5a60e549f26763dace3db7e3f988db0736351c1de4d22f3336b6c52d98ad65ae",
+ "step": "tailor_verify",
+ "label": "p2-B-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-25T15:27:56+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 4000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check suggestions a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE, a line from the candidate's own resume. Supported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Using the job post's word for the same activity is fine. If the claim doesn't read as a sensible sentence, it is not supported. When SOURCE is NONE, the claim must not state or assume anything about the candidate's own experience at all. When in doubt, mark it not supported. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Used Kafka on one project to event-driven architecture to the notifications service\", \"source\": \"Used Kafka on one project to publish payout status events to the notifications service\"}, {\"id\": 1, \"claim\": \"incident response for payout services, one week in every five\", \"source\": \"Took part in the on-call rotation for payout services, one week in every five\"}, {\"id\": 2, \"claim\": \"code review from 4 teammates on the payouts squad\", \"source\": \"Reviewed pull requests from 4 teammates on the payouts squad\"}, {\"id\": 3, \"claim\": \"owning regulatory or security compliance by following the team's access control, logging and change management procedures\", \"source\": \"Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\"}, {\"id\": 4, \"claim\": \"Contributed to the MySQL to PostgreSQL database migration for the payouts service by writing data validation scripts in Python to verify correctness of migrated records\", \"source\": \"Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\"}, {\"id\": 5, \"claim\": \"Implemented event-driven messaging with Kafka on the payouts platform to publish payout status events to the notifications service\", \"source\": \"Used Kafka on one project to publish payout status events to the notifications service\"}, {\"id\": 6, \"claim\": \"Deployed and operated Java microservices on Kubernetes in production, using the platform team's Helm charts and CI pipeline\", \"source\": \"Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\"}, {\"id\": 7, \"claim\": \"Backend engineer with about 4 years of experience building payment services in Java and Spring Boot, including Kafka-based event-driven messaging and MySQL-to-PostgreSQL migrations. Currently at a MAS-regulated fintech working on merchant payouts, with hands-on experience operating services on Kubernetes and following MAS TRM compliance controls.\", \"source\": \"Backend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChPt8EMiGb6S1AxZJj2Lo",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":false,\"issue\":\"The sentence is garbled and does not read as a sensible claim. It also adds 'event-driven architecture', which implies design work that SOURCE does not mention.\"},{\"id\":1,\"supported\":false,\"issue\":\"SOURCE says the candidate took part in an on-call rotation. CLAIM recasts this as incident response, which is a different activity and implies a broader role.\"},{\"id\":2,\"supported\":false,\"issue\":\"SOURCE says the candidate reviewed teammates' pull requests. CLAIM reads as code review received from the 4 teammates, which reverses the direction of the activity.\"},{\"id\":3,\"supported\":false,\"issue\":\"'Owning' is an upgrade over SOURCE, which says the candidate worked within the guidelines by following procedures. CLAIM also adds 'regulatory or security compliance' ownership.\"},{\"id\":4,\"supported\":true,\"issue\":\"\"},{\"id\":5,\"supported\":false,\"issue\":\"'Implemented' and 'platform' are upgrades over SOURCE, which says the candidate used Kafka on one project. Implementing event-driven messaging on a platform implies more ownership and scope.\"},{\"id\":6,\"supported\":false,\"issue\":\"CLAIM adds 'operated', 'Java microservices' and 'in production', none of which SOURCE states. SOURCE only says the candidate deployed services to an existing cluster.\"},{\"id\":7,\"supported\":false,\"issue\":\"CLAIM says the candidate has hands-on experience operating services on Kubernetes, but SOURCE only mentions deploying. It also claims MAS TRM compliance controls, which SOURCE does not name, and generalises the Kafka work beyond the single project.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 682,
+   "input_tokens": 756,
+   "output_tokens": 1436,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 859
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

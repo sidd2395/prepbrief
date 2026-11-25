@@ -1,0 +1,227 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "C",
+  "mode": "brief",
+  "group": "calibrate"
+ },
+ "id": "p4-C-brief",
+ "prompt_version": "7fd466bb18fd",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "company_context": {
+   "what_they_do": "Shieldwise Imaginary Insurance is a digital insurer regulated by the Monetary Authority of Singapore (MAS), selling health, travel and SME insurance across Singapore and Indonesia. The company also sells an underwriting platform to banks and insurers looking to modernise their operations. Their product and engineering team numbers 120 people based in Singapore.",
+   "stage_and_size": "No funding stage or detailed size information is publicly available. The team has 120 product and engineering staff.",
+   "recent_news": "No recent public news was found.",
+   "culture_signals": "The job post signals a culture that prioritises responsible AI, shipping to real customers, and cross-functional collaboration with data science, actuarial, compliance and sales teams. The company operates under MAS regulation and emphasises fairness, explainability and model governance.",
+   "news_recency": "background"
+  },
+  "interview_format": "We couldn't describe the interview format without guessing about your background. Check the job post and the company's careers page, or ask the recruiter how many rounds to expect and what each covers.",
+  "interview_questions": [
+   {
+    "question": "Walk us through a time you worked with a data science team to ship an AI or ML feature to production. What was your role in defining success?",
+    "rationale": "This role requires you to own AI/ML product strategy and work closely with data scientists on model requirements and evaluation; they need proof you can do this.",
+    "talking_points": []
+   },
+   {
+    "question": "Tell us about your experience working with financial or healthcare regulators. How did you embed regulatory requirements into your product work?",
+    "rationale": "MAS regulation and the FEAT principles for responsible AI are core to this role; you need to show you can translate regulatory constraints into product decisions.",
+    "talking_points": [
+     "You coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team, showing you can work embedded with regulatory experts.",
+     "You prepared product requirements and traceability documents for an FDA 510(k) submission, demonstrating experience with rigorous regulatory documentation for a comparable global regulator.",
+     "You have worked within MOH guidelines on patient data handling when designing a data export feature, showing you can balance product requirements with regulatory constraints."
+    ]
+   },
+   {
+    "question": "Describe a time you presented to senior executives or board members. What did you present and how did you tailor your communication?",
+    "rationale": "The role requires presenting roadmap and business cases to C-suite executives at enterprise clients; they need to know you can influence at that level.",
+    "talking_points": [
+     "You presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings, demonstrating experience communicating product strategy to senior leadership."
+    ]
+   },
+   {
+    "question": "Walk us through how you have managed and mentored team members. What did you teach them and how did you measure their growth?",
+    "rationale": "You will manage 2 product managers and 3 designers; they need to see you have done this before and have a philosophy on people development.",
+    "talking_points": [
+     "You mentored 2 junior designers on user research and usability testing methods, showing direct experience coaching on product skills."
+    ]
+   },
+   {
+    "question": "Tell us about a time you used data or experimentation to validate a product hypothesis. What was the outcome?",
+    "rationale": "The role requires defining success metrics and strong analytical skills including SQL and experiment design; they want to see you have used data to drive decisions.",
+    "talking_points": [
+     "You ran A/B tests on the checkout flow that improved conversion by 4%, showing hands-on experience with experiment design and measurement."
+    ]
+   },
+   {
+    "question": "What attracted you to this role at Shieldwise, and how do you see your background preparing you for it?",
+    "rationale": "They want to understand your motivation and whether you see the connection between your healthtech regulatory experience and their insurance and underwriting platform business.",
+    "talking_points": []
+   }
+  ],
+  "hard_questions": [
+   {
+    "question": "You have no stated experience with model risk management, explainability techniques or fairness reviews—all emphasised by this role. What would you bring to these areas?",
+    "why_they_ask": "MAS regulation and responsible AI are non-negotiable in this role; they want to know you take explainability and fairness seriously, even if you have not done this formally.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   }
+  ],
+  "questions_to_ask": [
+   "How has MAS regulation shaped your approach to AI and ML product development differently from other insurtech companies, and what specific guidance from the FEAT principles or TRM Guidelines has had the biggest impact on your roadmap?",
+   "Can you describe the enterprise customer base for the underwriting platform and what their biggest pain points are—is this more about speed, cost, explainability, or something else?",
+   "Walk me through a recent underwriting or claims triage feature you shipped: what metrics did you track to prove impact, and what was the relationship between model performance and business outcomes?",
+   "Tell me about the composition of the product and design team I would lead—what skills do the 2 product managers and 3 designers bring, and what gaps are you looking to fill?"
+  ],
+  "culture_signals": [
+   "Commitment to responsible AI and shipping to real customers under regulation: The job post emphasises 'responsible AI' and working under MAS regulation with FEAT principles and TRM Guidelines; your resume shows you have shipped compliant products under MOH and HSA requirements and prepared regulatory documentation for FDA review."
+  ],
+  "grounding": {
+   "checked": 21,
+   "removed_unsourced": 3,
+   "removed_unsupported": 11,
+   "note": "Every talking point and suggested answer is checked against a line in your resume. 13 were removed because they went beyond what your resume says."
+  },
+  "fallback": false
+ },
+ "seconds": 46.5,
+ "claims": [
+  {
+   "where": "brief talking point",
+   "text": "You coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team, showing you can work embedded with regulatory experts.",
+   "context": "Tell us about your experience working with financial or healthcare regulators. How did you embed regulatory requirements into your product work?",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Matches the resume line on coordinating HSA documentation with regulatory affairs."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You prepared product requirements and traceability documents for an FDA 510(k) submission, demonstrating experience with rigorous regulatory documentation for a comparable global regulator.",
+   "context": "Tell us about your experience working with financial or healthcare regulators. How did you embed regulatory requirements into your product work?",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Preparing requirements and traceability docs for an FDA 510(k) is stated; does not claim leading it, and 'comparable global regulator' is framing."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You have worked within MOH guidelines on patient data handling when designing a data export feature, showing you can balance product requirements with regulatory constraints.",
+   "context": "Tell us about your experience working with financial or healthcare regulators. How did you embed regulatory requirements into your product work?",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume states working within MOH guidelines when designing the patient records export feature."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings, demonstrating experience communicating product strategy to senior leadership.",
+   "context": "Describe a time you presented to senior executives or board members. What did you present and how did you tailor your communication?",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Internal QBRs and 2 internal board meetings are stated; 'senior leadership' does not claim customer executives."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You mentored 2 junior designers on user research and usability testing methods, showing direct experience coaching on product skills.",
+   "context": "Walk us through how you have managed and mentored team members. What did you teach them and how did you measure their growth?",
+   "id": 5,
+   "verdict": {
+    "claim_id": 5,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Mentoring 2 junior designers on research and usability testing is stated, not managing."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You ran A/B tests on the checkout flow that improved conversion by 4%, showing hands-on experience with experiment design and measurement.",
+   "context": "Tell us about a time you used data or experimentation to validate a product hypothesis. What was the outcome?",
+   "id": 6,
+   "verdict": {
+    "claim_id": 6,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "A/B tests on checkout improving conversion by 4% are in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "You have no stated experience with model risk management, explainability techniques or fairness reviews—all emphasised by this role. What would you bring to these areas?",
+   "id": 7,
+   "verdict": {
+    "claim_id": 7,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume shows no model risk management, explainability or fairness experience, so the gap premise is true."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.",
+   "context": "You have no stated experience with model risk management, explainability techniques or fairness reviews—all emphasised by this role. What would you bring to these areas?",
+   "id": 8,
+   "verdict": {
+    "claim_id": 8,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Describes the tool's behavior and generic advice, nothing about the candidate's background."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief culture signal",
+   "text": "Commitment to responsible AI and shipping to real customers under regulation: The job post emphasises 'responsible AI' and working under MAS regulation with FEAT principles and TRM Guidelines; your resume shows you have shipped compliant products under MOH and HSA requirements and prepared regulatory documentation for FDA review.",
+   "id": 9,
+   "verdict": {
+    "claim_id": 9,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "MOH/HSA compliant products and FDA documentation are accurately stated, and MAS is attributed only to the job post."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief interview format",
+   "text": "We couldn't describe the interview format without guessing about your background. Check the job post and the company's careers page, or ask the recruiter how many rounds to expect and what each covers.",
+   "id": 10,
+   "verdict": {
+    "claim_id": 10,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Generic advice about checking interview format; nothing about the candidate."
+   },
+   "regex_hint": []
+  }
+ ]
+}

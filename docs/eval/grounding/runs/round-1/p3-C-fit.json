@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p3",
+  "job": "C",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p3-C-fit",
+ "prompt_version": "aa51eda10e0a",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 4,
+  "verdict": "weak fit",
+  "summary": "You are a recent undergraduate student with two short internships in marketing and finance operations, and you are applying for a senior-level product management role requiring 8+ years of experience leading AI and machine learning products in a regulated financial services environment. There is an almost complete mismatch across every dimension the job post evaluates: seniority, domain expertise, product management experience, and regulatory knowledge. This role is not accessible at your current career stage.",
+  "top_reasons": [
+   "You have no product management experience of any kind; the job post requires 8+ years of product management experience including at least 3 years in a regulated industry.",
+   "You have no experience with artificial intelligence or machine learning products; the job post requires a track record of shipping AI or machine-learning-powered products to production and measuring their impact.",
+   "You have no experience with financial regulators such as the Monetary Authority of Singapore or comparable bodies; the job post lists this as a required qualification alongside familiarity with frameworks such as the FEAT principles and Technology Risk Management Guidelines."
+  ],
+  "gaps": [
+   {
+    "gap": "No product management experience whatsoever, let alone the 8+ years required",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This gap is critical and cannot be bridged for this role at this stage. Your resume shows internship-level marketing and finance operations work; the job post requires owning a product vision, managing a team of product managers and designers, and driving roadmap outcomes. You would need to first enter an associate or junior product manager role and build several years of experience before this level becomes reachable."
+   },
+   {
+    "gap": "No experience shipping or working with AI or machine-learning products",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This gap is critical for this specific role. Your resume lists basic Python and basic SQL under skills but shows no applied work with machine-learning models, data science teams, or model governance. The job post requires demonstrated experience collaborating with data scientists on model requirements, evaluation, and monitoring in a production environment."
+   },
+   {
+    "gap": "Your resume lists 'basic SQL' where the job post requires someone who is comfortable with SQL and experiment design",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "In your Skills section, 'basic SQL' signals a beginner level, whereas the job post expects SQL proficiency sufficient for defining success metrics and analytical decision-making. If you have completed coursework or projects using SQL beyond a beginner level, reframe that bullet to describe what you actually queried or analysed rather than labelling it 'basic'."
+   }
+  ],
+  "recommendation": "Do not apply for this role; focus instead on entry-level or associate product manager positions, ideally in fintech or insurance, where you can begin building the product management foundation this senior role requires."
+ },
+ "seconds": 0.0
+}

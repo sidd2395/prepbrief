@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p3",
+  "job": "D",
+  "mode": "fit",
+  "group": "c",
+  "est_usd": 0.009
+ },
+ "id": "p3-D-fit",
+ "prompt_version": "7fd466bb18fd",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 78,
+  "verdict": "strong fit",
+  "summary": "You are a well-matched candidate for this graduate programme: you hold a relevant BBA from NUS, graduated in 2026 within the eligible window, and your two internships directly demonstrate the analytical and communication skills the job post prioritises. Your profile covers most required and several nice-to-have criteria, making you genuinely competitive at the recruiter screen stage.",
+  "top_reasons": [
+   "Your BBA (Marketing and Business Analytics) from NUS, graduating May 2026, places you squarely in the 2026 graduating cohort the job post targets, and your business and analytics specialisation aligns with the preferred academic background.",
+   "Both internships show hands-on Excel work (pivot tables, VLOOKUP, reporting) and exposure to two distinct business functions—marketing and finance operations—which mirrors the multi-rotation structure of the programme.",
+   "You satisfy multiple nice-to-have criteria simultaneously: basic Python and SQL skills, proficiency in Malay and conversational Mandarin, and demonstrated interest in F&B and retail through your Kopitiam internship."
+  ],
+  "gaps": [
+   {
+    "gap": "Leadership and initiative evidence is present but modest in scale",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "Your Treasurer bullet reads 'tracked a club budget of S$8,000'—reword it to emphasise decisions you made or initiatives you drove, for example 'Managed and allocated a S$8,000 club budget, proposing a revised spending plan that funded two new events.' The job post explicitly asks for demonstrated leadership in CCAs, so stronger ownership language here will strengthen your application."
+   },
+   {
+    "gap": "No evidence of cross-functional or operations exposure (store, warehouse, supply chain)",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The job post highlights working with frontline teams in stores and warehouses as a core activity, and lists logistics and supply chain as rotation areas; your resume shows only office-based marketing and finance roles. This gap is not critical for a graduate programme, but in your cover letter or video interview you should explicitly express willingness and curiosity to work in operations environments."
+   },
+   {
+    "gap": "Resume uses 'basic Python' and 'basic SQL' where the job post lists these as differentiators",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "Your Skills section says 'basic Python, basic SQL', while the job post phrases these as 'basic knowledge of SQL, Python or a BI tool'—a positive signal, not a barrier. However, if you have applied either tool in your coursework projects (for example the sales forecast in Excel could have involved Python), add a brief note in the Projects section to make that concrete and move beyond the 'basic' label."
+   }
+  ],
+  "recommendation": "You should apply with confidence: you meet all mandatory requirements and several nice-to-have criteria, and your profile is well-positioned to pass the initial recruiter screen for this programme."
+ },
+ "seconds": 0.0
+}

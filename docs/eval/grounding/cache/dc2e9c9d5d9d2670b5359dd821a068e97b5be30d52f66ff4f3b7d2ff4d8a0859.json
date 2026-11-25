@@ -1,0 +1,105 @@
+{
+ "key": "dc2e9c9d5d9d2670b5359dd821a068e97b5be30d52f66ff4f3b7d2ff4d8a0859",
+ "step": "tailor_verify",
+ "label": "p4-C-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-25T15:26:57+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 4000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check suggestions a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE, a line from the candidate's own resume. Supported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Using the job post's word for the same activity is fine. If the claim doesn't read as a sensible sentence, it is not supported. When SOURCE is NONE, the claim must not state or assume anything about the candidate's own experience at all. When in doubt, mark it not supported. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Worked with the data science team on a readmission risk-scoring feature, model requirements, evaluation and monitoring and the clinician-facing display\", \"source\": \"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\"}, {\"id\": 1, \"claim\": \"model governance for the remote monitoring module with the regulatory affairs team\", \"source\": \"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\"}, {\"id\": 2, \"claim\": \"Healthcare regulatory documentation (HSA, FDA), MAS requirements\", \"source\": \"Healthcare regulatory documentation (HSA, FDA), MOH patient data guidelines\"}, {\"id\": 3, \"claim\": \"Present roadmap, results and business cases at internal quarterly business reviews and at 2 internal board meetings\", \"source\": \"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\"}, {\"id\": 4, \"claim\": \"Worked with the data science team on a readmission risk-scoring model, defining model requirements, evaluation criteria and the clinician-facing display\", \"source\": \"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\"}, {\"id\": 5, \"claim\": \"Coordinated regulatory documentation and model governance artefacts for the remote monitoring module with the regulatory affairs team, ensuring compliance with HSA medical device software requirements\", \"source\": \"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\"}, {\"id\": 6, \"claim\": \"Presented roadmap, results and business cases to senior leadership at internal quarterly business reviews and 2 board meetings\", \"source\": \"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\"}, {\"id\": 7, \"claim\": \"Product manager with over 9 years of experience, including 6 years in a regulated industry building clinical workflow and patient-facing products. Track record of shipping AI and machine-learning-powered features to production and working under Singapore regulatory requirements including HSA and MOH, with additional experience supporting FDA documentation for the US market.\", \"source\": \"Product manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.\\nExperienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChPt3xrBtuNXERcmC6XCZ",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":false,\"issue\":\"Adds 'evaluation and monitoring' to the candidate's requirements work, which SOURCE does not mention.\"},{\"id\":1,\"supported\":false,\"issue\":\"'Model governance' is a new activity and implies ownership; SOURCE only says the candidate coordinated HSA documentation.\"},{\"id\":2,\"supported\":false,\"issue\":\"'MAS' is a different regulator from SOURCE's 'MOH patient data guidelines', so it introduces a new regulator.\"},{\"id\":3,\"supported\":false,\"issue\":\"'Business cases' is new; SOURCE says only roadmap and metrics were presented.\"},{\"id\":4,\"supported\":false,\"issue\":\"Adds 'evaluation criteria' to the model requirements work, which SOURCE does not mention.\"},{\"id\":5,\"supported\":false,\"issue\":\"'Model governance artefacts' is new, and 'ensuring compliance' claims an outcome and ownership that SOURCE does not state.\"},{\"id\":6,\"supported\":false,\"issue\":\"'Senior leadership' is a more senior audience than SOURCE's internal reviews, and dropping 'internal' from the board meetings widens the scope.\"},{\"id\":7,\"supported\":false,\"issue\":\"Claims AI/ML feature shipping experience and '6 years in a regulated industry', neither of which SOURCE states; SOURCE says the last 6 years were in healthtech.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 682,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 861,
+   "output_tokens": 1095,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 682,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 612
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

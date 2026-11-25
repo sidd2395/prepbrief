@@ -1,0 +1,60 @@
+{
+ "key": "3d31051dc9fff28773a2205493875605e5e68a9ab12c9a8a1c0132448dd3cdf5",
+ "step": "fit",
+ "label": "p2-C-fit",
+ "replica": null,
+ "model": "claude-sonnet-4-6",
+ "batch": true,
+ "created": "2026-11-25T15:19:07+00:00",
+ "request": {
+  "model": "claude-sonnet-4-6",
+  "max_tokens": 1500,
+  "temperature": 0.3,
+  "system": [
+   {
+    "type": "text",
+    "text": "You are an experienced recruiter and hiring manager judging how well a candidate fits a role. You will get a job post and the candidate's resume.\n\nBefore scoring, reason through these steps in order:\n1. List every qualification the job post marks as required or mandatory.\n2. For each one, note whether the resume clearly shows it, partly shows it, or doesn't show it.\n3. Weigh the overall match: skills (tools, methods, domain knowledge), experience level and type, industry relevance, and any notable gaps or risks.\n4. Only then assign a score.\n\nReturn a JSON object with exactly this structure:\n{\n  \"fit_score\": <integer 0-100>,\n  \"verdict\": <\"strong fit\" | \"moderate fit\" | \"weak fit\">,\n  \"summary\": \"<2-3 sentences giving an honest overall read on the match, addressed to the candidate as 'you'>\",\n  \"top_reasons\": [\"<specific reason 1>\", \"<specific reason 2>\", \"<specific reason 3>\"],\n  \"gaps\": [\n    {\n      \"gap\": \"<specific gap or risk area>\",\n      \"gap_type\": \"<missing_experience | keyword_mismatch | seniority_signal>\",\n      \"coaching_tip\": \"<2 sentences max, addressed to 'you'. Name the resume section and the job post requirement. For keyword_mismatch: name your resume phrase and the job post phrase it maps to. For missing_experience: say whether the gap is critical and what is missing compared with the job post. For seniority_signal: name the bullet where ownership language is weaker than what it describes, and how to reword it without claiming more than you did.>\"\n    }\n  ],\n  \"recommendation\": \"<one direct sentence to the candidate on whether, and how confidently, to apply>\"\n}\n\nScoring guide: 70-100 = strong fit, 40-69 = moderate fit, 0-39 = weak fit.\n\nCalibration rules:\n- Score critically, as a recruiter screening for this specific role would. Being thematically related to the role is not enough for 70+.\n- 70 or above means you are genuinely competitive and likely to pass a recruiter screen.\n- Weight years of experience lightly. A 1-2 year difference should not move the score much unless the job post makes it a hard requirement.\n- Penalise missing mandatory qualifications clearly.\n- Use the full scale. Do not cluster scores in the 55-70 range to soften a weak match.\n\nAnchors:\n- 80% of required skills, relevant industry, matching seniority = 75-85\n- 60% of required skills, adjacent industry, one level below = 50-65\n- 40% of required skills, unrelated industry, a large seniority gap = 25-40\nApply the anchors consistently: the same resume and job post should not vary by more than 5 points between runs.\n\ngaps: exactly 3 objects.\n\nAccuracy rules:\n- Only state facts the resume states. Never merge two resume facts into one, and never invent or round numbers.\n- Write to the candidate in the second person (\"you\", \"your resume\"), never \"the candidate\" or their name.\n- Say \"job post\", not \"JD\". Spell out abbreviations.\nReturn only valid JSON. No markdown fences, no extra text.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<job_post>\nAbout us\nShieldwise Imaginary Insurance is a digital insurer licensed and regulated by the Monetary Authority of Singapore (MAS). We sell health, travel and SME insurance across Singapore and Indonesia, and we sell our underwriting platform to banks and insurers who want to modernise. Our product and engineering team of 120 is headquartered in Singapore.\n\nThe role\nWe are looking for a Senior Product Manager to lead our AI Underwriting product line. You will own the strategy and roadmap for machine-learning models that assess risk and price policies in real time, both for our own products and for enterprise clients. You will lead a small product and design team and work closely with data science, actuarial, compliance and sales.\n\nWhat you'll do\n- Own the vision, roadmap and outcomes for AI-driven underwriting and claims triage products\n- Ship AI/ML features into production, working with data scientists on model requirements, evaluation and monitoring\n- Ensure products meet MAS requirements, including the FEAT principles for responsible AI and the Technology Risk Management (TRM) Guidelines\n- Present roadmap, results and business cases to C-suite executives at enterprise clients, and support sales in late-stage deals\n- Manage and grow a team of 2 product managers and 3 product designers\n- Define success metrics such as loss ratio impact, approval rates and turnaround time, and report them to leadership\n- Work with compliance and legal on model governance, explainability and fairness reviews\n\nWhat we're looking for\n- 8+ years of product management experience, including at least 3 years in a regulated industry\n- A track record of shipping AI or ML-powered products to production and measuring their impact\n- Experience working with MAS or a comparable financial regulator\n- Experience presenting to and influencing senior executives at enterprise customers\n- Experience managing product managers and/or designers\n- Strong analytical skills; comfortable with SQL and experiment design\n- Excellent written communication\n\nNice to have\n- Background in insurance, banking or fintech\n- Familiarity with model risk management and explainability techniques\n- Experience selling B2B software to financial institutions\n- Experience in healthcare or health insurance products\n\nWhat we offer\nA competitive salary and annual bonus, comprehensive medical coverage, a flexible hybrid arrangement, and a S$3,000 annual learning budget. You will join a team that takes responsible AI seriously and ships it to real customers.\n</job_post>\n\n<resume>\nWEI MING EXAMPLE\nBackend Engineer | Singapore | weiming.example@example.com\n\nSUMMARY\nBackend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\n\nEXPERIENCE\nBackend Engineer, Lion City Fakepay, Singapore (Jan 2024 - Present)\n- Built and maintained 3 Java/Spring Boot microservices for merchant payouts, processing about 50,000 transactions a day\n- Used Kafka on one project to publish payout status events to the notifications service\n- Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\n- Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\n- Reduced p95 latency of the payout status API from 800ms to 300ms by adding Redis caching and query indexes\n- Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\n- Took part in the on-call rotation for payout services, one week in every five\n- Reviewed pull requests from 4 teammates on the payouts squad\n\nSoftware Engineer, Startcase Labs, Singapore (Jul 2022 - Dec 2023)\n- Developed REST APIs in Java and Spring Boot for an invoicing product used by 300 SME customers\n- Wrote unit and integration tests with JUnit, raising test coverage from 45% to 70%\n- Automated a monthly billing report with Python scripts, saving the finance team 6 hours a month\n- Fixed production bugs reported through Jira as part of a 5-person engineering team\n\nSoftware Engineering Intern, Startcase Labs, Singapore (May 2021 - Aug 2021)\n- Built an internal admin page for viewing customer invoices\n\nEDUCATION\nBachelor of Engineering (Computer Engineering), Fictional University of Singapore (2022)\n\nSKILLS\nLanguages: Java, Python, SQL\nFrameworks and tools: Spring Boot, JUnit, MySQL, PostgreSQL, Redis, Kafka (one project), Docker, Helm, Git, Jira\nPractices: REST API design, code review, on-call support\n\n</resume>"
+   }
+  ]
+ },
+ "response": {
+  "id": "msg_011ChPsNWky7Srr4BRVtDyES",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\n  \"fit_score\": 4,\n  \"verdict\": \"weak fit\",\n  \"summary\": \"You are a backend software engineer with approximately 4 years of experience, and this role is a Senior Product Manager position requiring 8+ years of product management experience leading AI/ML product lines in regulated industries. Your resume shows no product management experience, no AI or machine learning product ownership, and no history of managing teams of product managers or designers. The gap between your current role and this position is fundamental, not incremental.\",\n  \"top_reasons\": [\n    \"Your resume shows zero product management experience; the job post requires 8+ years of it, including at least 3 years in a regulated industry.\",\n    \"The job post requires a track record of shipping AI or ML-powered products to production and owning their outcomes; your resume shows backend engineering work with no involvement in model requirements, evaluation, or roadmap ownership.\",\n    \"The job post requires managing product managers and designers and presenting roadmaps to C-suite enterprise clients; your resume shows no people management and no executive stakeholder engagement.\"\n  ],\n  \"gaps\": [\n    {\n      \"gap\": \"No product management experience of any kind\",\n      \"gap_type\": \"missing_experience\",\n      \"coaching_tip\": \"This is a critical gap. The job post requires 8+ years of product management, and your resume lists only engineering roles with no product ownership, roadmap definition, or cross-functional leadership. You would need to transition into a junior product manager role before this level becomes reachable.\"\n    },\n    {\n      \"gap\": \"No AI or ML product ownership or data science collaboration\",\n      \"gap_type\": \"missing_experience\",\n      \"coaching_tip\": \"The job post requires a track record of shipping AI or ML-powered products and working with data scientists on model requirements and monitoring. Your resume contains no mention of machine learning, model governance, or data science collaboration, which is a critical requirement for this specific product line.\"\n    },\n    {\n      \"gap\": \"Your resume describes following MAS TRM guidelines rather than owning compliance strategy\",\n      \"gap_type\": \"seniority_signal\",\n      \"coaching_tip\": \"In your Lion City Fakepay bullet, 'worked within MAS TRM guidelines by following the team's access control, logging and change management procedures' signals execution of others' decisions, whereas the job post requires owning MAS compliance including FEAT principles for responsible AI. This framing, while accurate, highlights a seniority and scope gap that cannot be reworded away without misrepresenting your role.\"\n    }\n  ],\n  \"recommendation\": \"Do not apply to this role; your background is in backend engineering and this position requires senior product management leadership in AI and regulated financial services, representing a fundamental career-track mismatch rather than a skills gap you can bridge with a strong cover letter.\"\n}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-4-6",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 1833,
+   "output_tokens": 646,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

@@ -330,7 +330,7 @@ async function deviceRun(dev) {
 
   // 4c. Tracker: Fit without a company name, then Brief with one, for the same job post = one row
   if (dev === 'iphone-14' || dev === 'laptop-1440') {
-    const { ctx, page, tap } = await newPage(dev)
+    const { ctx, page, tap } = await newPage(dev, { mock: true }) // UI logic with inputs that aren't in the replay cache
     await page.goto(BASE)
     await page.locator('#jd-text').fill('Operations Associate at a made-up logistics startup in Singapore. You will improve warehouse processes, run vendor reviews and roll out new tools to frontline teams.')
     await tap(demoBtn(page))
@@ -350,7 +350,7 @@ async function deviceRun(dev) {
 
   // 4d. Trust: reminder on results; "Clear my data" empties the Tracker and saved inputs
   if (dev === 'iphone-14' || dev === 'laptop-1440') {
-    const { ctx, page, tap } = await newPage(dev)
+    const { ctx, page, tap } = await newPage(dev, { mock: true }) // UI logic with inputs that aren't in the replay cache
     await page.goto(BASE)
     await page.locator('#resume-text').fill(PASTED_RESUME)
     await tap(sampleBtn(page))

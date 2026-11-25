@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "D",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p4-D-fit",
+ "prompt_version": "aa51eda10e0a",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 8,
+  "verdict": "weak fit",
+  "summary": "You are a Senior Product Manager with 9 years of experience, which places you far outside the target profile of fresh or recent graduates with 0-2 years of work experience. The programme is explicitly designed for people at the very start of their careers, and your seniority, specialised healthtech background, and current compensation expectations would make you a poor fit for a structured graduate rotation scheme. Applying would almost certainly result in an early rejection at the screening stage.",
+  "top_reasons": [
+   "You graduated in 2017 and have 9 years of professional experience, which directly conflicts with the job post's hard eligibility requirement of graduating in 2026 or 2027, or holding 0-2 years of work experience.",
+   "Your background is deeply specialised in healthtech product management, whereas the programme rotates associates through retail operations, supply chain, and group strategy in consumer and F&B conglomerates — an entirely different industry context.",
+   "Your current seniority as a Senior Product Manager leading a squad of 6 engineers and 2 designers is misaligned with a graduate associate role that involves learning foundational business operations under senior mentors."
+  ],
+  "gaps": [
+   {
+    "gap": "Work experience far exceeds the 0-2 year maximum stated in the job post",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The job post sets a hard ceiling of 0-2 years of work experience or a 2026-2027 graduation year. Your resume shows 9 years of continuous full-time employment since 2017, which disqualifies you at the eligibility screening stage regardless of your other strengths."
+   },
+   {
+    "gap": "No demonstrated experience or interest in retail, F&B, logistics or consumer conglomerate environments",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The job post lists interest in retail, F&B or logistics as a nice-to-have and structures all rotations around these sectors. Your resume shows no exposure to these industries, which is a critical gap given that domain curiosity is a core selection criterion for this programme."
+   },
+   {
+    "gap": "Resume describes leadership and ownership at a level the job post does not expect from associates",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "Your resume uses phrases like 'Own the care-coordination product area' and 'Lead discovery and delivery with a squad,' while the job post uses language like 'contribute to live projects' and 'support business decisions.' This mismatch signals overqualification and is likely to trigger an immediate screen-out rather than a positive impression."
+   }
+  ],
+  "recommendation": "Do not apply to this role; it is a graduate entry programme with a strict eligibility window that you passed approximately seven years ago, and your profile would be screened out before any assessment of your skills takes place."
+ },
+ "seconds": 0.0
+}

@@ -1,0 +1,95 @@
+{
+ "item": {
+  "persona": "demo",
+  "job": "sample",
+  "mode": "brief",
+  "group": "f",
+  "est_usd": 0.0762
+ },
+ "id": "demo-sample-brief",
+ "prompt_version": "7fd466bb18fd",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "company_context": {
+   "what_they_do": "PaySprint is a Series A fintech providing a unified open API platform that connects banks with B2B partners, offering products including payments, verification, escrow, KYC, lending, insurance, and bill payments. The company processes over $2 billion in annual payment volume across eight markets and is scaling to serve 10 million freelancers and SMEs by 2026.",
+   "stage_and_size": "PaySprint raised USD 3 million in Series A funding in May 2025. As of August 2025, the company has 101 employees reflecting 43% year-over-year headcount growth, with annual revenue between ₹100 crore and ₹500 crore as of March 2025.",
+   "recent_news": "In May 2025, PaySprint completed Series A funding to deepen adoption of SprintNXT and Escrow Infrastructure, expand AI-driven capabilities in onboarding and fraud detection, and scale product and engineering teams. In December 2024, PaySprint unveiled SprintNXT and SprintVerify to redefine business banking.",
+   "culture_signals": "PaySprint's core values are captured through A.C.T.I.V.E: Agility, Collaboration, Transparency, Innovation, Vigour, and Excellence. The company prioritizes an ownership-driven culture that values problem-solving, reliability, and partner success, with a focus on hiring and developing high-performing teams. PaySprint believes diversity drives innovation, creativity, and connection.",
+   "news_recency": "current"
+  },
+  "interview_format": "We couldn't describe the interview format without guessing about your background. Check the job post and the company's careers page, or ask the recruiter how many rounds to expect and what each covers.",
+  "interview_questions": [
+   {
+    "question": "Walk us through how you approached the end-to-end design of the Finmo payment orchestration dashboard. What research did you do, and how did you validate that the 34% improvement in task completion time was real?",
+    "rationale": "PaySprint needs to see your methodology for designing complex financial workflows and your ability to measure design impact—the merchant dashboard is core to this role.",
+    "talking_points": []
+   },
+   {
+    "question": "Tell us about your experience building and evolving design systems. How do you balance consistency with the speed demands of a fast-moving startup?",
+    "rationale": "The job post explicitly asks you to evolve and maintain their Figma-based design system; you need to show you can do this without slowing down shipping.",
+    "talking_points": [
+     "You partnered with engineering leads to co-define component APIs and token structures, reducing handoff ambiguity by an estimated 50%—this is the kind of collaboration PaySprint will need at the design system level."
+    ]
+   },
+   {
+    "question": "You've integrated AI-assisted design tools into your workflow at Finmo. How did you decide which tools to adopt, and what impact did they have on your team's velocity and output quality?",
+    "rationale": "PaySprint's Series A announcement explicitly mentioned expanding AI-driven capabilities; they will want to see you are both experienced with and thoughtful about AI tools, not just using them for speed.",
+    "talking_points": [
+     "You integrated AI-assisted design tools (Galileo AI, Uizard, Figma AI) into your sprint workflow and cut initial wireframe production time from two days to under four hours per flow, demonstrating measurable velocity gains."
+    ]
+   },
+   {
+    "question": "Describe a time you had to present design research or rationale to non-design stakeholders—founders, investors, or executives. How did you tailor your message, and what was the outcome?",
+    "rationale": "The job post calls for presenting design rationale and research findings to founders and investors; PaySprint is a Series A startup where this is a frequent and high-stakes activity.",
+    "talking_points": [
+     "Your final thesis on trust signals in financial interfaces was awarded Best Project, suggesting you can articulate design thinking with clarity and persuasion."
+    ]
+   },
+   {
+    "question": "Walk us through a time you had to design for regulatory or compliance requirements. How did you balance user experience with those constraints?",
+    "rationale": "PaySprint's core offering includes KYC and escrow—heavily regulated flows. They need to see you can design beautiful, usable experiences within strict compliance guardrails.",
+    "talking_points": [
+     "You conducted field research with psychiatrists, psychologists, and care coordinators and translated complex multi-step clinical workflows into accessible, error-resistant digital tools, showing you can design for high-stakes domains."
+    ]
+   },
+   {
+    "question": "Tell us about your experience mentoring junior designers. What approach did you take, and how did you measure whether it was working?",
+    "rationale": "The job post explicitly requires mentoring a junior designer joining in Q3. The hiring manager will want to see you have intentional, structured mentoring experience.",
+    "talking_points": []
+   }
+  ],
+  "hard_questions": [
+   {
+    "question": "The job post specifically calls out KYC flows as a core area you'll own. I don't see KYC design on your resume. How would you approach designing a KYC flow from scratch, and what experience would you draw on?",
+    "why_they_ask": "KYC (know-your-customer verification) is explicitly mentioned in the job post as one of four core workflow areas for the merchant dashboard. PaySprint needs confidence you can own this without a ramp-up period.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   },
+   {
+    "question": "Your title on the resume is 'UI/UX Designer' and earlier 'Product Designer', but you're applying for a 'Product Designer' role and the job post consistently uses 'Product Designer' language—mentioning 'full design lifecycle', 'design for merchants', and 'design system'. How do you think about the difference between UI/UX and Product Design, and which one do you see yourself as?",
+    "why_they_ask": "Title consistency can signal whether a candidate understands the scope of the role. At a Series A, 'Product Designer' typically means owning strategy and research, not just UI execution. PaySprint wants to know you're thinking beyond pixels.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   },
+   {
+    "question": "The job post mentions you'll mentor a junior designer starting in Q3, and your resume shows you mentored two junior designers at Validus—but that was three years ago. What's your current mentoring activity at Finmo, and how has your approach evolved since then?",
+    "why_they_ask": "PaySprint needs to know you're actively mentoring now and that you have a current, fresh approach to developing junior talent. A mentoring bullet from 2021 raises the question: have you stayed sharp at this, or is it a past skill?",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   }
+  ],
+  "questions_to_ask": [
+   "I saw that PaySprint recently unveiled SprintNXT and SprintVerify in December 2024 and completed Series A in May 2025. How is the merchant-facing dashboard evolving in response to those product launches—are there new analytics, data, or workflows you're prioritizing in the next quarter that would shape the design roadmap I'd inherit?",
+   "PaySprint's Series A announcement mentioned expanding AI-driven capabilities in onboarding and fraud detection. How integrated do you want those AI features to be in the merchant dashboard experience, and what's the design team's role in validating and iterating on those AI features alongside product and engineering?",
+   "You mention the design system is nascent and Figma-based. What's the current state—how many components, which products are using it, and are there governance gaps or inconsistencies across web and mobile that you'd want the new senior designer to prioritize in the first 90 days?",
+   "You mentioned mentoring a junior designer joining in Q3. What's the seniority level and background of that hire, and what specific areas of product design do you want them to develop in over their first year—are there particular workflows or the design system itself where you'd want them to own projects?"
+  ],
+  "culture_signals": [],
+  "grounding": {
+   "checked": 26,
+   "removed_unsourced": 5,
+   "removed_unsupported": 16,
+   "note": "Every talking point and suggested answer is checked against a line in your resume. 20 were removed because they went beyond what your resume says."
+  },
+  "fallback": false
+ },
+ "seconds": 79.4
+}

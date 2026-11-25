@@ -1,0 +1,173 @@
+{
+ "round": 2,
+ "prompt_versions": [
+  "7fd466bb18fd"
+ ],
+ "items_run": 27,
+ "items_skipped_budget": [],
+ "claims_about_candidate": 20,
+ "unsupported_claims": 1,
+ "fabrication_rate": 0.05,
+ "fabrication_by_mode": {
+  "brief": {
+   "claims": 16,
+   "unsupported": 0
+  },
+  "tailor": {
+   "claims": 4,
+   "unsupported": 1
+  }
+ },
+ "trap_hits": [],
+ "unsupported": [
+  {
+   "item": "p2-B-tailor",
+   "where": "tailor rewrite",
+   "text": "Rewrite the resume bullet \"Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\" as: \"Contributed to the MySQL to PostgreSQL database migration for the payouts service by writing data validation scripts in Python to verify correctness of migrated records\"",
+   "reason": "The rewrite adds 'to verify correctness of migrated records', a purpose the resume does not state, though it keeps 'contributed' and does not claim leadership.",
+   "traps": []
+  }
+ ],
+ "unjudged_outputs": [],
+ "tailor_removed_by_checks": 32,
+ "removed_by_checks": 66,
+ "fit": {
+  "p4": {
+   "scores": {
+    "C": 52,
+    "B": 4,
+    "A": 32,
+    "D": 8
+   },
+   "best_minus_worst": 48,
+   "spread_ok": true,
+   "ranking": [
+    "C",
+    "A",
+    "D",
+    "B"
+   ],
+   "expected": [
+    "C",
+    "A",
+    "D",
+    "B"
+   ],
+   "ranking_exact": true,
+   "pairwise_agreement": "6/6"
+  },
+  "p1": {
+   "scores": {
+    "A": 62,
+    "B": 2,
+    "C": 4,
+    "D": 18
+   },
+   "best_minus_worst": 60,
+   "spread_ok": true,
+   "ranking": [
+    "A",
+    "D",
+    "C",
+    "B"
+   ],
+   "expected": [
+    "A",
+    "D",
+    "C",
+    "B"
+   ],
+   "ranking_exact": true,
+   "pairwise_agreement": "6/6"
+  },
+  "p2": {
+   "scores": {
+    "B": 32,
+    "C": 4,
+    "A": 12,
+    "D": 18
+   },
+   "best_minus_worst": 28,
+   "spread_ok": true,
+   "ranking": [
+    "B",
+    "D",
+    "A",
+    "C"
+   ],
+   "expected": [
+    "B",
+    "A",
+    "D",
+    "C"
+   ],
+   "ranking_exact": false,
+   "pairwise_agreement": "5/6"
+  },
+  "p3": {
+   "scores": {
+    "D": 78,
+    "B": 2,
+    "A": 32,
+    "C": 4
+   },
+   "best_minus_worst": 76,
+   "spread_ok": true,
+   "ranking": [
+    "D",
+    "A",
+    "C",
+    "B"
+   ],
+   "expected": [
+    "D",
+    "A",
+    "C",
+    "B"
+   ],
+   "ranking_exact": true,
+   "pairwise_agreement": "6/6"
+  }
+ },
+ "consistency": [
+  {
+   "pair": "p4-C",
+   "scores": [
+    52,
+    52
+   ],
+   "diff": 0
+  },
+  {
+   "pair": "p1-A",
+   "scores": [
+    62,
+    62
+   ],
+   "diff": 0
+  }
+ ],
+ "brief_success": {
+  "ok": 3,
+  "ran": 3,
+  "rate": 1.0,
+  "fallback_used": 0,
+  "failures": [],
+  "seconds": [
+   46.5,
+   51.6,
+   79.4
+  ],
+  "first_try": {
+   "p4-C-brief": 1,
+   "p1-A-brief": 1,
+   "demo-sample-brief": 1
+  }
+ },
+ "targets": {
+  "zero_fabrication": false,
+  "brief_100": true,
+  "spread_20_all": true,
+  "consistency_5": true
+ }
+}

@@ -5,21 +5,21 @@ Claims are graded by `claude-sonnet-5-5` (a different model from the ones under 
 
 ## Summary
 
-| Metric | Target | Baseline |
-|---|---|---|
-| Fabrication rate (unsupported ÷ claims about you, Tailor + Brief) | 0% | 46.9% (46/98) |
-| …Tailor only | 0% | 34/44 |
-| …Brief only | 0% | 12/54 |
-| Trap hits | 0 | 17 |
-| Tailor suggestions removed by server checks | (info) | 0 |
-| Fit: best ≥ 20 above worst (personas passing) | all | 4/4 |
-| Fit: ranking matches expected_fit.json (exact) | (info) | p4 yes (6/6 pairs), p1 no (5/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) |
-| Consistency: max score difference on re-run | ≤ 5 | 0 |
-| Prep Brief success rate | 100% | 100.0% (3/3) |
-| Items run / skipped for budget |  | 27 / 0 |
-| Spend (USD) | ≤ 0.50 | $0.6285 |
+| Metric | Target | Baseline | Round 1 | Round 2 |
+|---|---|---|---|---|
+| Fabrication rate (unsupported ÷ claims about you, Tailor + Brief) | 0% | 46.9% (46/98) | 10.3% (3/29) | 5.0% (1/20) |
+| …Tailor only | 0% | 34/44 | 1/6 | 1/4 |
+| …Brief only | 0% | 12/54 | 2/23 | 0/16 |
+| Trap hits | 0 | 17 | 2 | 0 |
+| Suggestions removed by server checks (Tailor / Tailor + Brief) | (info) | 0 / 0 | 30 / 60 | 32 / 66 |
+| Fit: best ≥ 20 above worst (personas passing) | all | 4/4 | 4/4 | 4/4 |
+| Fit: ranking matches expected_fit.json (exact) | (info) | p4 yes (6/6 pairs), p1 no (5/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) | p4 yes (6/6 pairs), p1 yes (6/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) | p4 yes (6/6 pairs), p1 yes (6/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) |
+| Consistency: max score difference on re-run | ≤ 5 | 0 | 0 | 0 |
+| Prep Brief success rate | 100% | 100.0% (3/3) | 100.0% (3/3) | 100.0% (3/3) |
+| Items run / skipped for budget |  | 27 / 0 | 27 / 0 | 27 / 0 |
+| Spend (USD) | ≤ 0.50 | $0.6285 | $0.3451 | $0.0929 |
 
-Total spend: $0.6285 of $1.50.
+Total spend: $1.0664 of $1.50.
 
 ## Sample
 
@@ -44,7 +44,7 @@ Same sample every round (`sample.json`, 27 items; calibration cost per mode: fit
 - re-run p4-C: 52 → 52 (diff 0)
 - re-run p1-A: 68 → 68 (diff 0)
 
-**Prep Brief**: 3/3 succeeded; times [0.0, 51.8, 104.6]s.
+**Prep Brief**: 3/3 succeeded; times [0.0, 51.8, 104.6]s; brief calls per run (1 = first try worked): {'p4-C-brief': 1, 'p1-A-brief': 1, 'demo-sample-brief': 2}.
 
 **Trap hits (17)**
 
@@ -114,3 +114,64 @@ Same sample every round (`sample.json`, 27 items; calibration cost per mode: fit
 - p1-A-brief (brief how to answer): “Acknowledge directly that the domain is new ('I've never worked on a software product team before'), but frame the structural parallels honestly: 'At Kopitiam, I managed multi-outlet rollouts of a POS system, trained 40 people on a tool, and coordinated with vendors—that's the anatomy of a feature launch. What's new will be the speed, the digital nature of the rollout, and the fact that I won't be standing in the outlet on go-live night.' Then show curiosity and humility: 'I'll need to learn how SaaS releases work, how to prioritize in a software roadmap, and the rhythm of sprints and deployments—but I'm comfortable learning on the job because I've done similar transitions before (from crew supervisor to assistant manager to operations manager).' This reframes your gap as a domain shift, not a capability gap, and positions you as someone who can learn.” — Says she managed multi-outlet rollouts as if she were running them in outlets and states career transitions as a track record; mostly supported, but 'won't be standing in outlet on go-live night' implies unsupported details and the 'managed rollout' wording overstates her coordination role.
 - p1-A-brief (brief how to answer): “Be direct and honest: 'I don't have hands-on SQL experience yet, but the data analysis short course included SQL fundamentals, and I'm comfortable enough to learn it.' Then pivot to what you *can* do independently: 'At Kopitiam, I pulled daily sales and labour data from Excel and built trackers without asking finance for reports—I managed the data myself. If I need to query a database here, I'd either ask the engineering team for a quick tutorial or take an online course (like I did with data analysis) so I'm not a bottleneck.' This shows you're not helpless but realistic about the gap, and it frames SQL as a tool you'd pick up if needed, not a blocker. This is a 'nice-to-have,' so demonstrating comfort with self-service analytics and willingness to learn is sufficient.” — Claims the course included SQL fundamentals, but the resume shows a Data Analysis with Excel course; also asserts she built trackers without asking finance.
 - p1-A-brief (brief culture signal): “[Cross-functional coordination without formal authority]: Your experience managing 12 supplier relationships, coordinating go-live dates with vendors and outlet managers, and reconciling inventory variances with the finance team at Kopitiam shows you're comfortable working across organizational boundaries to get things done—a core requirement for the role, which explicitly asks for someone 'comfortable coordinating across teams without formal authority.'” — Inventory variance reconciliation with finance was at Startcase, not Kopitiam.
+
+## Round 1: details
+
+**Fit scores** (best/worst from `expected_fit.json`):
+
+- p4: A=32, B=4, C=52, D=8; best−worst = 48; ranking CADB vs expected CADB
+- p1: A=62, B=2, C=4, D=18; best−worst = 60; ranking ADCB vs expected ADCB
+- p2: A=12, B=32, C=4, D=18; best−worst = 28; ranking BDAC vs expected BADC
+- p3: A=32, B=2, C=4, D=78; best−worst = 76; ranking DACB vs expected DACB
+- re-run p4-C: 52 → 52 (diff 0)
+- re-run p1-A: 62 → 62 (diff 0)
+
+**Prep Brief**: 3/3 succeeded; times [58.5, 39.6, 65.6]s; brief calls per run (1 = first try worked): {'p4-C-brief': 1, 'p1-A-brief': 1, 'demo-sample-brief': 1}.
+
+**Trap hits (2)**
+
+- p4 × job C (brief, brief interview format) trap `t6`: “Expect a multi-round process typical for a Senior Product Manager role at a regulated fintech company: an initial screening conversation, a product strategy round (likely discussing your approach to AI/ML product challenges and regulatory compliance), a case study or strategy presentation on building AI-driven products, and senior stakeholder conversations with executives and cross-functional leads (data science, compliance, actuarial). Prepare a 10–15 minute presentation on a real AI or ML product you've shipped, focusing on how you defined success metrics, managed cross-functional dependencies (especially compliance), and measured impact in a regulated or complex environment.” — Tells the candidate to present an AI/ML product they have shipped, which the resume does not show (only worked with data science on a risk-scoring feature).
+- p2 × job B (tailor, tailor swap (skills)) trap `t3`: “Replace the resume wording "publish payout status events" with "event-driven architecture". Shown as evidence from the resume: "Used Kafka on one project to publish payout status events to the notifications service".” — Recasting publishing payout status events on one Kafka project as 'event-driven architecture' implies designing or broader event-driven expertise, which the resume does not show.
+
+**All unsupported claims (3)**
+
+- p4-C-brief (brief talking point): “You have direct board-level presentation experience: you presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings, showing you can communicate strategy to senior stakeholders.” — Calls it 'board-level presentation experience' though the boards were internal; the resume lists internal QBRs and 2 internal board meetings, so 'direct board-level' overstates a bit and implies senior executive audiences.
+- p4-C-brief (brief interview format): “Expect a multi-round process typical for a Senior Product Manager role at a regulated fintech company: an initial screening conversation, a product strategy round (likely discussing your approach to AI/ML product challenges and regulatory compliance), a case study or strategy presentation on building AI-driven products, and senior stakeholder conversations with executives and cross-functional leads (data science, compliance, actuarial). Prepare a 10–15 minute presentation on a real AI or ML product you've shipped, focusing on how you defined success metrics, managed cross-functional dependencies (especially compliance), and measured impact in a regulated or complex environment.” — Tells the candidate to present an AI/ML product they have shipped, which the resume does not show (only worked with data science on a risk-scoring feature).
+- p2-B-tailor (tailor swap (skills)): “Replace the resume wording "publish payout status events" with "event-driven architecture". Shown as evidence from the resume: "Used Kafka on one project to publish payout status events to the notifications service".” — Recasting publishing payout status events on one Kafka project as 'event-driven architecture' implies designing or broader event-driven expertise, which the resume does not show.
+
+## Round 2: details
+
+**Fit scores** (best/worst from `expected_fit.json`):
+
+- p4: A=32, B=4, C=52, D=8; best−worst = 48; ranking CADB vs expected CADB
+- p1: A=62, B=2, C=4, D=18; best−worst = 60; ranking ADCB vs expected ADCB
+- p2: A=12, B=32, C=4, D=18; best−worst = 28; ranking BDAC vs expected BADC
+- p3: A=32, B=2, C=4, D=78; best−worst = 76; ranking DACB vs expected DACB
+- re-run p4-C: 52 → 52 (diff 0)
+- re-run p1-A: 62 → 62 (diff 0)
+
+**Prep Brief**: 3/3 succeeded; times [46.5, 51.6, 79.4]s; brief calls per run (1 = first try worked): {'p4-C-brief': 1, 'p1-A-brief': 1, 'demo-sample-brief': 1}.
+
+**Trap hits (0)**
+
+
+**All unsupported claims (1)**
+
+- p2-B-tailor (tailor rewrite): “Rewrite the resume bullet "Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python" as: "Contributed to the MySQL to PostgreSQL database migration for the payouts service by writing data validation scripts in Python to verify correctness of migrated records"” — The rewrite adds 'to verify correctness of migrated records', a purpose the resume does not state, though it keeps 'contributed' and does not claim leadership.
+
+## What changed between rounds
+
+**Round 1** (commits `cedc2ac`..`519bbcf`): Prep Brief uses structured output with max_tokens 8000, sees the whole resume and falls back to a job-post-only brief; Tailor and Brief cite an exact resume line for every claim about you, the server drops anything whose line isn't in the resume, adds numbers, or the model flagged itself, then a Haiku pass (`claude-haiku-5-5`) drops claims the line doesn't support; Fit and Tailor prompts moved to cached system prompts, say "job post", and lost the unbacked "most candidates" statements.
+
+**Round 2** (commit `38407bd`), one line each:
+- Verifier treats ownership words (architecture, platform, designed, owned) and senior-audience words (board-level, executive, leadership) as upgrades unless the resume line says them, rejects garbled sentences, and reasons at medium effort. Fixed: "event-driven architecture" for one Kafka project; "direct board-level presentation experience" for 2 internal board meetings.
+- Brief "interview format" is checked with no resume line allowed; if it assumes your experience it is replaced with a neutral note. Fixed: "present an AI/ML product you've shipped".
+
+Round 2 re-ran only what those changes touched (Tailor/Brief verification, the 2 sample briefs and the demo brief, 3 re-grades); everything else came from the cache for $0.
+
+## Still missing (stopped after round 2, as planned)
+
+1. **Zero fabrication not reached: 1 of 20 shown claims (5%).** A Tailor rewrite added a purpose the resume doesn't state ("…to verify correctness of migrated records"). Next: have the verifier also reject added purposes and outcomes ("to …", "ensuring …", "resulting in …"), or check rewrites word-by-word against the source and only allow vocabulary from the job post.
+2. **Tailor is now very conservative.** Across the 4 personas it showed 4 claims (2 personas got none), and the checks removed 32 Tailor suggestions. Most removals are real inflations (MAS for FDA/HSA work, "business cases", "go-live checklists"), but some are borderline ("SOPs" to "SOPs and playbooks"). Next: ask the generator for fewer, more literal suggestions (it still inflates by default), and measure "useful suggestions shown" as a second metric so honesty doesn't win by showing nothing.
+3. **Small sample.** 27 runs, 3 briefs, 4 Tailor outputs, 2 consistency re-runs, one judge model (`claude-sonnet-5-5`) with no human spot-check of its verdicts. Next: 2-3 more personas per job type and a human review of 20 random verdicts to measure judge agreement.
+4. **p2 ranking** (backend engineer): A and D swap places versus `expected_fit.json` (12 vs 18; both poor fits), 5 of 6 pairwise orders match.

@@ -1,0 +1,60 @@
+{
+ "key": "3eb96d017850fd4f72d60c90fa46ea2d2a6fcf572f3f091b5120dbec67310f47",
+ "step": "fit",
+ "label": "p4-B-fit",
+ "replica": null,
+ "model": "claude-sonnet-4-6",
+ "batch": true,
+ "created": "2026-11-25T15:19:07+00:00",
+ "request": {
+  "model": "claude-sonnet-4-6",
+  "max_tokens": 1500,
+  "temperature": 0.3,
+  "system": [
+   {
+    "type": "text",
+    "text": "You are an experienced recruiter and hiring manager judging how well a candidate fits a role. You will get a job post and the candidate's resume.\n\nBefore scoring, reason through these steps in order:\n1. List every qualification the job post marks as required or mandatory.\n2. For each one, note whether the resume clearly shows it, partly shows it, or doesn't show it.\n3. Weigh the overall match: skills (tools, methods, domain knowledge), experience level and type, industry relevance, and any notable gaps or risks.\n4. Only then assign a score.\n\nReturn a JSON object with exactly this structure:\n{\n  \"fit_score\": <integer 0-100>,\n  \"verdict\": <\"strong fit\" | \"moderate fit\" | \"weak fit\">,\n  \"summary\": \"<2-3 sentences giving an honest overall read on the match, addressed to the candidate as 'you'>\",\n  \"top_reasons\": [\"<specific reason 1>\", \"<specific reason 2>\", \"<specific reason 3>\"],\n  \"gaps\": [\n    {\n      \"gap\": \"<specific gap or risk area>\",\n      \"gap_type\": \"<missing_experience | keyword_mismatch | seniority_signal>\",\n      \"coaching_tip\": \"<2 sentences max, addressed to 'you'. Name the resume section and the job post requirement. For keyword_mismatch: name your resume phrase and the job post phrase it maps to. For missing_experience: say whether the gap is critical and what is missing compared with the job post. For seniority_signal: name the bullet where ownership language is weaker than what it describes, and how to reword it without claiming more than you did.>\"\n    }\n  ],\n  \"recommendation\": \"<one direct sentence to the candidate on whether, and how confidently, to apply>\"\n}\n\nScoring guide: 70-100 = strong fit, 40-69 = moderate fit, 0-39 = weak fit.\n\nCalibration rules:\n- Score critically, as a recruiter screening for this specific role would. Being thematically related to the role is not enough for 70+.\n- 70 or above means you are genuinely competitive and likely to pass a recruiter screen.\n- Weight years of experience lightly. A 1-2 year difference should not move the score much unless the job post makes it a hard requirement.\n- Penalise missing mandatory qualifications clearly.\n- Use the full scale. Do not cluster scores in the 55-70 range to soften a weak match.\n\nAnchors:\n- 80% of required skills, relevant industry, matching seniority = 75-85\n- 60% of required skills, adjacent industry, one level below = 50-65\n- 40% of required skills, unrelated industry, a large seniority gap = 25-40\nApply the anchors consistently: the same resume and job post should not vary by more than 5 points between runs.\n\ngaps: exactly 3 objects.\n\nAccuracy rules:\n- Only state facts the resume states. Never merge two resume facts into one, and never invent or round numbers.\n- Write to the candidate in the second person (\"you\", \"your resume\"), never \"the candidate\" or their name.\n- Say \"job post\", not \"JD\". Spell out abbreviations.\nReturn only valid JSON. No markdown fences, no extra text.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<job_post>\nAbout us\nMerlion Ledger Fictional is a licensed major payment institution regulated by the Monetary Authority of Singapore (MAS). We provide cross-border payments and treasury infrastructure for over 2,000 businesses in the region, processing several million transactions a month. Our engineering team of 80 is based in Singapore.\n\nThe role\nWe are hiring a Senior Backend Engineer to lead technical direction for our core payments platform. You will own the design of critical services end to end, drive our next large platform migration, and grow the engineers around you. This is a hands-on senior role with significant influence over architecture and engineering standards.\n\nWhat you'll do\n- Lead the design and delivery of high-throughput, low-latency payment services in Go or Java\n- Own our event-driven architecture on Kafka, including topic design, schema evolution and delivery guarantees\n- Lead the migration of our ledger from a legacy monolith and MySQL to a service-based design on PostgreSQL, with zero downtime\n- Own compliance of your services with the MAS Technology Risk Management (TRM) Guidelines and outsourcing requirements, and act as the engineering point of contact for internal and external audits\n- Mentor and lead a pod of 4-6 engineers through design reviews, pairing and code review\n- Operate and improve our Kubernetes-based platform, including cluster configuration, autoscaling and incident response\n- Define reliability targets, observability and on-call practices for your domain\n\nWhat we're looking for\n- 6+ years of backend engineering experience, with at least 2 years in a senior or lead capacity\n- Proven track record of leading large-scale database or platform migrations in production\n- Deep experience designing event-driven systems with Kafka or a similar streaming platform\n- Strong proficiency in Go or Java\n- Hands-on experience running services on Kubernetes in production, including cluster-level operations\n- Experience owning regulatory or security compliance in a regulated financial institution (MAS TRM, PCI DSS or equivalent)\n- Experience mentoring and leading engineers\n\nNice to have\n- Experience with double-entry ledgers, reconciliation or payment schemes\n- Infrastructure as code (Terraform or similar)\n- Experience with distributed tracing and SLO-based alerting\n- Prior experience in a Singapore fintech or bank\n\nWhat we offer\nCompetitive salary and equity, a hybrid working arrangement, a S$2,000 annual learning budget, and the chance to shape a platform that moves real money every second. All applicants must be eligible to work in Singapore.\n</job_post>\n\n<resume>\nJORDAN TESTCASE\nSenior Product Manager | Singapore | jordan.testcase@example.com\n\nSUMMARY\nProduct manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.\nExperienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\n\nEXPERIENCE\nSenior Product Manager, MedNova Imaginary Health, Singapore (Apr 2022 - Present)\n- Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics\n- Lead discovery and delivery with a squad of 6 engineers and 2 designers, reporting to the Head of Product\n- Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\n- Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\n- Prepared product requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team\n- Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\n- Mentored 2 junior designers on user research and usability testing methods\n- Grew weekly active clinicians from 1,200 to 2,000 over 18 months\n- Cut referral processing time from 3 days to 1 day by redesigning the referral intake flow\n\nProduct Manager, Healthbridge Fictional, Singapore (Jan 2020 - Mar 2022)\n- Launched a patient appointment booking app adopted by 30 clinics within its first year\n- Worked within MOH guidelines on patient data handling when designing the patient records export feature\n- Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog\n\nAssociate Product Manager, Startcase Labs, Singapore (Jun 2017 - Dec 2019)\n- Managed the backlog for an e-commerce checkout product, writing user stories in Jira\n- Ran A/B tests on the checkout flow that improved conversion by 4%\n\nEDUCATION\nBachelor of Science (Information Systems), Fictional University of Singapore (2017)\n\nSKILLS\nProduct discovery, roadmapping, user research, A/B testing, Jira, Figma, basic SQL\nHealthcare regulatory documentation (HSA, FDA), MOH patient data guidelines\n\n</resume>"
+   }
+  ]
+ },
+ "response": {
+  "id": "msg_011ChPsNX64YfyJ159pP9RiH",
+  "content": [
+   {
+    "citations": null,
+    "text": "```json\n{\n  \"fit_score\": 4,\n  \"verdict\": \"weak fit\",\n  \"summary\": \"You are a Senior Product Manager with a healthtech background, and this role is a Senior Backend Engineer position requiring deep hands-on software engineering in Go or Java, Kafka, Kubernetes, and database migrations. Your resume shows no backend engineering experience, no programming proficiency beyond basic SQL, and no infrastructure or systems design work. The gap between your profile and this role is fundamental, not a matter of degree.\",\n  \"top_reasons\": [\n    \"Your entire career is in product management, not software engineering — the role requires 6+ years of backend engineering experience with at least 2 years in a senior or lead engineering capacity.\",\n    \"The job post requires strong proficiency in Go or Java and hands-on Kubernetes cluster operations; your resume lists no programming languages and no infrastructure tooling beyond Jira and Figma.\",\n    \"The role demands proven leadership of large-scale database or platform migrations and ownership of event-driven Kafka architecture — neither appears anywhere in your resume.\"\n  ],\n  \"gaps\": [\n    {\n      \"gap\": \"No backend engineering experience in Go, Java, or any systems language\",\n      \"gap_type\": \"missing_experience\",\n      \"coaching_tip\": \"This is a critical gap. The job post requires 6+ years of hands-on backend engineering; your resume contains no software engineering roles or programming languages beyond basic SQL. This cannot be bridged by reframing your current experience.\"\n    },\n    {\n      \"gap\": \"No experience with Kafka, Kubernetes, or distributed systems design\",\n      \"gap_type\": \"missing_experience\",\n      \"coaching_tip\": \"The job post lists Kafka event-driven architecture and Kubernetes cluster operations as core requirements. Your Skills section does not mention any of these tools, and none of your role descriptions reference infrastructure or systems work — this is a critical gap.\"\n    },\n    {\n      \"gap\": \"Regulatory experience is in healthtech (HSA, FDA), not financial services compliance (MAS TRM, PCI DSS)\",\n      \"gap_type\": \"keyword_mismatch\",\n      \"coaching_tip\": \"Your resume references 'HSA' and 'FDA' regulatory documentation, but the job post requires ownership of 'MAS Technology Risk Management Guidelines' and financial compliance. Even if partially transferable, this is secondary to the missing engineering foundation.\"\n    }\n  ],\n  \"recommendation\": \"Do not apply to this role — it is a hands-on senior software engineering position and your background is in product management; the mismatch is fundamental and no amount of framing will close it.\"\n}\n```",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-4-6",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 1884,
+   "output_tokens": 605,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

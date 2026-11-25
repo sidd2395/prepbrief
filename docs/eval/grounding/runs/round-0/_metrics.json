@@ -532,6 +532,7 @@
  ],
  "unjudged_outputs": [],
  "tailor_removed_by_checks": 0,
+ "removed_by_checks": 0,
  "fit": {
   "p4": {
    "scores": {
@@ -658,7 +659,12 @@
    0.0,
    51.8,
    104.6
-  ]
+  ],
+  "first_try": {
+   "p4-C-brief": 1,
+   "p1-A-brief": 1,
+   "demo-sample-brief": 2
+  }
  },
  "targets": {
   "zero_fabrication": false,

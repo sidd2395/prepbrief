@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p1",
+  "job": "D",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p1-D-fit",
+ "prompt_version": "7fd466bb18fd",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 18,
+  "verdict": "weak fit",
+  "summary": "You are a seasoned F&B operations professional with nearly a decade of relevant industry experience, but this role is explicitly designed for fresh or recent graduates with 0-2 years of work experience, and you hold a diploma rather than the required bachelor's degree. These two hard eligibility requirements alone place you outside the programme's defined scope, making it very unlikely you would pass an initial recruiter screen.",
+  "top_reasons": [
+   "Your 9 years of F&B operations experience, including supplier renegotiation, POS rollouts, and multi-outlet management, demonstrates strong real-world capability that is genuinely relevant to the business units in this programme.",
+   "Your hands-on Excel skills, vendor coordination, and cost-tracking experience align well with the analytical and operational work described in the rotations.",
+   "Your conversational Malay is a nice-to-have asset the job post specifically calls out, and your F&B industry background directly matches one of the three rotation domains."
+  ],
+  "gaps": [
+   {
+    "gap": "No bachelor's degree — the job post requires a bachelor's degree in any discipline as a mandatory qualification, and your highest qualification is a Diploma in Hospitality and Tourism Management.",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical gap. The job post lists a bachelor's degree as a non-negotiable requirement. Unless you are currently enrolled in or have completed a degree programme not listed on your resume, you do not meet this eligibility threshold and should not apply to this specific programme."
+   },
+   {
+    "gap": "9 years of full-time work experience far exceeds the 0-2 years stated in the job post, making you ineligible for this graduate-entry programme.",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The job post is explicitly a graduate management associate programme for fresh or recent graduates. Your resume's summary and experience section correctly reflect your seniority, but that seniority disqualifies you here; you should instead target mid-level operations or management roles at conglomerates like this one rather than their entry pipeline."
+   },
+   {
+    "gap": "No SQL, Python, or business intelligence tool experience is shown, which the job post lists as a nice-to-have for analytical work across rotations.",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "Your resume lists 'Data Analysis with Excel' but the job post references SQL, Python, and business intelligence tools. In your Skills section, if you have any exposure to tools like Power BI or basic SQL through your 2024 course, name them explicitly to close this gap for future roles that require it."
+   }
+  ],
+  "recommendation": "Do not apply to this programme — you do not meet the two hard eligibility requirements of a bachelor's degree and 0-2 years of experience; instead, target mid-to-senior operations or business development roles at the conglomerate level where your F&B and multi-outlet management background would be a genuine competitive advantage."
+ },
+ "seconds": 0.0
+}

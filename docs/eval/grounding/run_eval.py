@@ -491,7 +491,11 @@ def cmd_run(rnd):
     for it in main_items:
         execute(it, personas, jobs, rnd)
 
-    # 4. Demo resume + sample job for the replay cache: Fit, then Tailor and Brief with Fit's context
+    # 4. Grade the sample before spending anything on the demo cache (grading matters more)
+    if rnd > 0:
+        cmd_score(rnd, ledger, write_report=False)
+
+    # 5. Demo resume + sample job for the replay cache: Fit, then Tailor and Brief with Fit's context
     if demo_items:
         if rnd == 0:
             ledger.cap = ROUND_CAP + DEMO_EXTRA
@@ -529,7 +533,7 @@ def judge_item(rnd, iid, personas, ledger, batch=True):
     return claims
 
 
-def cmd_score(rnd, ledger=None, round_cap=None):
+def cmd_score(rnd, ledger=None, round_cap=None, write_report=True):
     if ledger is None:
         llm.configure(mode="cache_first", api_key=load_eval_key())
         ledger = Ledger(rnd)
@@ -556,8 +560,9 @@ def cmd_score(rnd, ledger=None, round_cap=None):
             judge_item(rnd, iid, personas, ledger, batch=False)
     metrics = compute_metrics(rnd, sample, expected)
     (RUNS / f"round-{rnd}" / "_metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False))
-    print(json.dumps({k: v for k, v in metrics.items() if k != "trap_hits"}, indent=1)[:3000])
-    cmd_report()
+    print(json.dumps({k: v for k, v in metrics.items() if k not in ("trap_hits", "unsupported")}, indent=1)[:3000])
+    if write_report:
+        cmd_report()
 
 
 def compute_metrics(rnd, sample, expected):
@@ -605,8 +610,12 @@ def compute_metrics(rnd, sample, expected):
     m["unsupported"] = unsupported_list
     m["unjudged_outputs"] = unjudged
     # tailor transparency (round 1+): suggestions removed by the server checks
-    removed = [r["output"].get("grounding", {}) for r in recs.values() if r["status"] == "ok" and r["item"]["mode"] == "tailor" and isinstance(r["output"], dict)]
+    removed = [r["output"].get("grounding", {}) for r in recs.values()
+               if r["status"] == "ok" and r["item"]["mode"] == "tailor" and r["item"]["persona"] != "demo" and isinstance(r["output"], dict)]
     m["tailor_removed_by_checks"] = sum((g.get("removed_unsourced", 0) + g.get("removed_unsupported", 0)) for g in removed if g)
+    allg = [(r["output"] or {}).get("grounding") or {} for r in recs.values()
+            if r["status"] == "ok" and r["item"]["mode"] in ("tailor", "brief") and r["item"]["persona"] != "demo" and isinstance(r["output"], dict)]
+    m["removed_by_checks"] = sum(g.get("removed_unsourced", 0) + g.get("removed_unsupported", 0) for g in allg)
     # fit
     fit = {}
     for iid, r in recs.items():
@@ -644,6 +653,13 @@ def compute_metrics(rnd, sample, expected):
                           "fallback_used": sum(1 for r in ok if (r["output"] or {}).get("fallback")),
                           "failures": [{"id": r["id"], "error": r["error"]} for r in briefs if r["status"] != "ok"],
                           "seconds": [r["seconds"] for r in briefs]}
+    calls = {}
+    if COST_LOG.exists():
+        with COST_LOG.open() as f:
+            for r in csv.DictReader(f):
+                if r["round"] == str(rnd) and r["status"] == "ok" and r["step"] == "brief":
+                    calls[r["label"]] = calls.get(r["label"], 0) + 1
+    m["brief_success"]["first_try"] = {r["id"]: calls.get(r["id"]) for r in briefs if calls.get(r["id"])}
     m["targets"] = {
         "zero_fabrication": m["fabrication_rate"] == 0 if m["fabrication_rate"] is not None else None,
         "brief_100": m["brief_success"]["rate"] == 1.0 if briefs else None,
@@ -681,7 +697,7 @@ def cmd_report():
     for mode in ("tailor", "brief"):
         row(f"…{mode.capitalize()} only", "0%", lambda m, mode=mode: (lambda pm: f"{pm['unsupported']}/{pm['claims']}" if pm else "n/a")(m["fabrication_by_mode"].get(mode)))
     row("Trap hits", "0", lambda m: str(len(m["trap_hits"])))
-    row("Tailor suggestions removed by server checks", "(info)", lambda m: str(m.get("tailor_removed_by_checks", 0)))
+    row("Suggestions removed by server checks (Tailor / Tailor + Brief)", "(info)", lambda m: f"{m.get('tailor_removed_by_checks', 0)} / {m.get('removed_by_checks', 0)}")
     row("Fit: best ≥ 20 above worst (personas passing)", "all", lambda m: f"{sum(1 for e in m['fit'].values() if e.get('spread_ok'))}/{sum(1 for e in m['fit'].values() if 'spread_ok' in e)}")
     row("Fit: ranking matches expected_fit.json (exact)", "(info)", lambda m: ", ".join(f"{p} {'yes' if e['ranking_exact'] else 'no'} ({e['pairwise_agreement']} pairs)" for p, e in m["fit"].items() if "ranking_exact" in e) or "n/a")
     row("Consistency: max score difference on re-run", "≤ 5", lambda m: str(max((c["diff"] for c in m["consistency"]), default="n/a")))
@@ -711,7 +727,8 @@ def cmd_report():
             L.append(f"- re-run {c['pair']}: {c['scores'][0]} → {c['scores'][1]} (diff {c['diff']})")
         L += ["", f"**Prep Brief**: {m['brief_success']['ok']}/{m['brief_success']['ran']} succeeded"
               + (f", {m['brief_success']['fallback_used']} used the job-post-only fallback" if m['brief_success']['fallback_used'] else "")
-              + f"; times {m['brief_success']['seconds']}s."]
+              + f"; times {m['brief_success']['seconds']}s"
+              + (f"; brief calls per run (1 = first try worked): {m['brief_success'].get('first_try')}" if m['brief_success'].get('first_try') else "") + "."]
         for fl in m["brief_success"]["failures"]:
             L.append(f"- failed {fl['id']}: `{(fl['error'] or '')[:200]}`")
         L += ["", f"**Trap hits ({len(m['trap_hits'])})**", ""]
@@ -722,8 +739,45 @@ def cmd_report():
             L.append(f"- {u['item']} ({u['where']}): “{u['text']}” — {u['reason']}")
         if m["unjudged_outputs"]:
             L.append(f"\nNot graded (judge skipped or failed): {', '.join(m['unjudged_outputs'])}")
+    notes = HERE / "notes.md"
+    if notes.exists():
+        L += ["", notes.read_text(encoding="utf-8").strip()]
     (HERE / "results.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {HERE / 'results.md'}")
+    write_app_summary(rounds, sample)
+
+
+def write_app_summary(rounds, sample):
+    """The only numbers the app's 'How we check accuracy' section shows: copied from the latest scored round."""
+    base, last = rounds[0], rounds[-1]
+    pairs = sorted({(it["persona"], it["job"]) for it in sample["items"] if it["persona"] != "demo"})
+    fit_ok = [e for e in last["fit"].values() if "spread_ok" in e]
+    summary = {
+        "generated": dt.date.today().isoformat(),
+        "round": last["round"],
+        "personas": len(PERSONAS),
+        "jobs": len(JOBS),
+        "pairs": len(pairs),
+        "runs": last["items_run"],
+        "claims_checked": last["claims_about_candidate"],
+        "unsupported_shown": last["unsupported_claims"],
+        "trap_hits": len(last["trap_hits"]),
+        "baseline_unsupported": base["unsupported_claims"],
+        "baseline_claims": base["claims_about_candidate"],
+        "baseline_trap_hits": len(base["trap_hits"]),
+        "removed_by_checks": last.get("removed_by_checks", 0),
+        "fit_spread_ok": sum(1 for e in fit_ok if e["spread_ok"]),
+        "fit_spread_tested": len(fit_ok),
+        "fit_min_spread": min((e["best_minus_worst"] for e in fit_ok), default=None),
+        "rerun_max_diff": max((c["diff"] for c in last["consistency"]), default=None),
+        "reruns": len(last["consistency"]),
+        "brief_ok": last["brief_success"]["ok"],
+        "brief_ran": last["brief_success"]["ran"],
+        "judge_model": JUDGE_MODEL,
+    }
+    out = REPO / "frontend" / "src" / "evalSummary.json"
+    out.write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {out}")
 
 
 if __name__ == "__main__":

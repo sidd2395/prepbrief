@@ -1,0 +1,215 @@
+{
+ "item": {
+  "persona": "p1",
+  "job": "A",
+  "mode": "brief",
+  "group": "b",
+  "est_usd": 0.0951
+ },
+ "id": "p1-A-brief",
+ "prompt_version": "7fd466bb18fd",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "company_context": {
+   "what_they_do": "TableTurn Tech is a boutique consulting firm specializing in Fintech, Banking, and BFSI. They provide business development, go-to-market strategy, investment consulting, and fundraising services to financial services companies.",
+   "stage_and_size": "Early-stage consulting firm incorporated in April 2024, with less than ₹10 Cr (approximately $1.2M USD) in revenue for the financial year ending March 31, 2025. Limited public information on team size or specific funding stage.",
+   "recent_news": "No significant news developments found in the past 6 months from major tech publications or press outlets.",
+   "culture_signals": "TableTurn Tech positions itself as a 'Strategic Partner in the Banking & Fintech Revolution' and emphasizes innovation, progress, and partnership. They appear to value expertise in business development and growth strategy, targeting professionals with BFSI and financial services industry knowledge.",
+   "news_recency": "background"
+  },
+  "interview_format": "We couldn't describe the interview format without guessing about your background. Check the job post and the company's careers page, or ask the recruiter how many rounds to expect and what each covers.",
+  "interview_questions": [
+   {
+    "question": "Walk us through the POS system rollout you led at Kopitiam. How did you plan it, and how did you know it worked?",
+    "rationale": "This directly mirrors the core responsibility: coordinating a rollout to multiple frontline locations and ensuring adoption.",
+    "talking_points": []
+   },
+   {
+    "question": "Tell us about a process you improved and how you measured whether it actually worked.",
+    "rationale": "The job post emphasizes measuring the result of process improvement; this tests whether you think in terms of data and outcomes, not just activity.",
+    "talking_points": [
+     "You also improved labour efficiency by building rostering templates in Google Sheets, then measured success by tracking the outcome: a 15% reduction in overtime hours."
+    ]
+   },
+   {
+    "question": "How do you handle situations where multiple teams or groups need to move at the same time?",
+    "rationale": "Product ops requires coordinating launches across product, engineering, customer success, and sales without direct authority; this tests your collaboration and communication model.",
+    "talking_points": [
+     "You've run monthly stock-takes and reconciled variances with the finance team, a process that requires alignment between different functions to resolve issues."
+    ]
+   },
+   {
+    "question": "Walk us through how you'd approach collecting feedback from outlet managers about a product issue and turning it into an actionable ticket.",
+    "rationale": "This is a core part of the job: running feedback loops with customer success and translating field issues into prioritised work for the engineering team.",
+    "talking_points": []
+   },
+   {
+    "question": "What's your approach to vendor management, and how have you used it to get better outcomes?",
+    "rationale": "The role includes managing third-party vendor relationships (payment terminals, printers); this tests whether you've negotiated and improved vendor relationships in a structured way.",
+    "talking_points": [
+     "You've coordinated with external partners during complex operational changes, such as working with a POS vendor to roll out a new system across multiple outlets."
+    ]
+   },
+   {
+    "question": "Walk us through your spreadsheet skills and give us an example of how you've used them to solve a business problem.",
+    "rationale": "Strong spreadsheet skills (Excel or Google Sheets) are a core requirement; this tests depth of knowledge and practical problem-solving.",
+    "talking_points": [
+     "You track daily sales and labour costs in Excel and distil that data into weekly summaries, showing you can organize raw data into insight for stakeholders."
+    ]
+   }
+  ],
+  "hard_questions": [
+   {
+    "question": "You've spent 9 years in F&B operations, but you've never worked in a SaaS or startup environment. How will you adjust to a faster-paced, more ambiguous product development cycle?",
+    "why_they_ask": "TableTurn is a Series A startup with 60 people where processes are still being built; F&B operations are structured and procedure-heavy. They want to know you can handle fluidity and rapid change.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   },
+   {
+    "question": "The job post asks for 2–4 years of experience in operations or product operations roles. You have 9 years in F&B operations, which is a different function. How is your experience relevant?",
+    "why_they_ask": "The hiring team may worry that restaurant operations (inventory, scheduling, food safety) is too far from product operations (feature launches, adoption tracking, internal tooling). They want to know you understand the overlap.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   }
+  ],
+  "questions_to_ask": [
+   "How do outlet managers typically surface product issues or feature requests today, and how does that feedback currently get prioritized into the roadmap?",
+   "Can you walk me through the last feature launch and where the process broke down or where you think a dedicated product ops person would have made the biggest impact?",
+   "What does a typical rollout look like for a new feature or tool to the 1,500+ outlets, and how do you currently measure whether outlets have adopted it?",
+   "How is the team currently tracking adoption metrics, support volume, and launch health—are you using multiple tools, or is there a central dashboard?"
+  ],
+  "culture_signals": [],
+  "grounding": {
+   "checked": 24,
+   "removed_unsourced": 5,
+   "removed_unsupported": 15,
+   "note": "Every talking point and suggested answer is checked against a line in your resume. 19 were removed because they went beyond what your resume says."
+  },
+  "fallback": false
+ },
+ "seconds": 51.6,
+ "claims": [
+  {
+   "where": "brief talking point",
+   "text": "You also improved labour efficiency by building rostering templates in Google Sheets, then measured success by tracking the outcome: a 15% reduction in overtime hours.",
+   "context": "Tell us about a process you improved and how you measured whether it actually worked.",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Rostering templates in Google Sheets cut overtime by 15% per resume; 'measured' is a mild rewording of the tracked outcome."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You've run monthly stock-takes and reconciled variances with the finance team, a process that requires alignment between different functions to resolve issues.",
+   "context": "How do you handle situations where multiple teams or groups need to move at the same time?",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Monthly stock-takes and variance reconciliation with finance are stated in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You've coordinated with external partners during complex operational changes, such as working with a POS vendor to roll out a new system across multiple outlets.",
+   "context": "What's your approach to vendor management, and how have you used it to get better outcomes?",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Coordinated POS go-live with vendor across 4 outlets, consistent with the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You track daily sales and labour costs in Excel and distil that data into weekly summaries, showing you can organize raw data into insight for stakeholders.",
+   "context": "Walk us through your spreadsheet skills and give us an example of how you've used them to solve a business problem.",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Tracks daily sales and labour costs in Excel and sends weekly summaries to the area manager."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "You've spent 9 years in F&B operations, but you've never worked in a SaaS or startup environment. How will you adjust to a faster-paced, more ambiguous product development cycle?",
+   "id": 5,
+   "verdict": {
+    "claim_id": 5,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "9 years in F&B and no SaaS/startup experience are consistent with the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.",
+   "context": "You've spent 9 years in F&B operations, but you've never worked in a SaaS or startup environment. How will you adjust to a faster-paced, more ambiguous product development cycle?",
+   "id": 6,
+   "verdict": {
+    "claim_id": 6,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Gap-acknowledging advice with true premises (9 years F&B, no SaaS)."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "The job post asks for 2–4 years of experience in operations or product operations roles. You have 9 years in F&B operations, which is a different function. How is your experience relevant?",
+   "id": 7,
+   "verdict": {
+    "claim_id": 7,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "9 years in F&B operations, a different function from product ops, matches the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.",
+   "context": "The job post asks for 2–4 years of experience in operations or product operations roles. You have 9 years in F&B operations, which is a different function. How is your experience relevant?",
+   "id": 8,
+   "verdict": {
+    "claim_id": 8,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Honest gap advice with true premises about F&B experience."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief interview format",
+   "text": "We couldn't describe the interview format without guessing about your background. Check the job post and the company's careers page, or ask the recruiter how many rounds to expect and what each covers.",
+   "id": 9,
+   "verdict": {
+    "claim_id": 9,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Generic advice about interview format, nothing about the candidate."
+   },
+   "regex_hint": []
+  }
+ ]
+}

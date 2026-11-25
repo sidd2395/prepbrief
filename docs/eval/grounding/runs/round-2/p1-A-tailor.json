@@ -1,0 +1,31 @@
+{
+ "item": {
+  "persona": "p1",
+  "job": "A",
+  "mode": "tailor",
+  "group": "a",
+  "est_usd": 0.0231
+ },
+ "id": "p1-A-tailor",
+ "prompt_version": "7fd466bb18fd",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "swaps": {
+   "skills": [],
+   "tools": [],
+   "responsibilities": [],
+   "seniority_signals": []
+  },
+  "resume_rewrites": [],
+  "important_note": "Every suggestion is checked against a line in your resume. 10 suggestions were removed because they went beyond what your resume says. Still read each one: only use wording that is true for you.",
+  "grounding": {
+   "checked": 10,
+   "shown": 0,
+   "removed_unsourced": 0,
+   "removed_unsupported": 10
+  }
+ },
+ "seconds": 6.3,
+ "claims": []
+}

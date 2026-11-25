@@ -1,0 +1,105 @@
+{
+ "key": "a04dab89e6f717031d28a3531e67a3702900da0eb017ecc83cfb3a0f7959f887",
+ "step": "tailor_verify",
+ "label": "demo-sample-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-25T15:30:04+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 4000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check suggestions a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE, a line from the candidate's own resume. Supported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Using the job post's word for the same activity is fine. If the claim doesn't read as a sensible sentence, it is not supported. When SOURCE is NONE, the claim must not state or assume anything about the candidate's own experience at all. When in doubt, mark it not supported. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Senior UX/Product Designer | Finmo (Fintech) | Singapore | Jan 2022 - Present\", \"source\": \"Senior UI/UX Designer | Finmo (Fintech) | Singapore | Jan 2022 - Present\"}, {\"id\": 1, \"claim\": \"Led full design lifecycle from research through to production for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\", \"source\": \"Led end-to-end design for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\"}, {\"id\": 2, \"claim\": \"Conducted 80+ moderated user research sessions (qualitative research (user interviews, usability testing), contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\", \"source\": \"Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\"}, {\"id\": 3, \"claim\": \"Conducted 80+ discovery workshops and usability testing (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\", \"source\": \"Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\"}, {\"id\": 4, \"claim\": \"Established and maintained a 200+ component Figma-based design system, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\", \"source\": \"Established and maintained a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\"}, {\"id\": 5, \"claim\": \"Evolve and maintain a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\", \"source\": \"Established and maintained a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\"}, {\"id\": 6, \"claim\": \"Present design rationale and research findings to founders and investors; iterated on the investor portal based on direct feedback gathered from 12 high-net-worth users in facilitated sessions\", \"source\": \"Ran fortnightly design reviews with C-suite and board stakeholders; iterated on the investor portal based on direct feedback gathered from 12 high-net-worth users in facilitated sessions\"}, {\"id\": 7, \"claim\": \"Collaboration: agile squad, Design Sprints, Stakeholder Facilitation, Cross-functional Team Leadership, Design Critique Facilitation, OKR Planning\", \"source\": \"Collaboration: Agile/Scrum, Design Sprints, Stakeholder Facilitation, Cross-functional Team Leadership, Design Critique Facilitation, OKR Planning\"}, {\"id\": 8, \"claim\": \"Led the full design lifecycle — from research through to production — for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\", \"source\": \"Led end-to-end design for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\"}, {\"id\": 9, \"claim\": \"Led 80+ qualitative research sessions — including user interviews, usability testing, and contextual inquiry — with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\", \"source\": \"Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\"}, {\"id\": 10, \"claim\": \"Evolved and maintained a Figma-based design system of 200+ components, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\", \"source\": \"Established and maintained a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\"}, {\"id\": 11, \"claim\": \"Mentored 2 junior designers and introduced structured weekly design critique sessions that were later adopted as a standing ritual across the full product team\", \"source\": \"Mentored 2 junior designers; introduced structured weekly design critique sessions that were later adopted as a standing ritual across the full product team\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChPtHb2fB3fHLA7xWULbk",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":false,\"issue\":\"Title changes from 'Senior UI/UX Designer' to 'Senior UX/Product Designer', adding a different role title.\"},{\"id\":1,\"supported\":false,\"issue\":\"'Full design lifecycle from research through to production' widens scope beyond SOURCE's 'end-to-end design'.\"},{\"id\":2,\"supported\":true,\"issue\":\"\"},{\"id\":3,\"supported\":false,\"issue\":\"'Discovery workshops' is a new activity not in SOURCE, which describes moderated user research sessions.\"},{\"id\":4,\"supported\":true,\"issue\":\"\"},{\"id\":5,\"supported\":false,\"issue\":\"'Evolve' is a new activity not in SOURCE, which only says established and maintained.\"},{\"id\":6,\"supported\":false,\"issue\":\"Source says design reviews with C-suite and board stakeholders; claim changes this to presenting to founders and investors, a different audience.\"},{\"id\":7,\"supported\":true,\"issue\":\"\"},{\"id\":8,\"supported\":false,\"issue\":\"Same as item 1: 'full design lifecycle from research through to production' widens the scope beyond SOURCE's 'end-to-end design'.\"},{\"id\":9,\"supported\":false,\"issue\":\"'Led' upgrades SOURCE's 'Conducted' to a leadership role the source does not state.\"},{\"id\":10,\"supported\":false,\"issue\":\"'Evolved' is a new activity not in SOURCE, which only says established and maintained.\"},{\"id\":11,\"supported\":true,\"issue\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 682,
+   "input_tokens": 1690,
+   "output_tokens": 1484,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 970
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}
