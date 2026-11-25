@@ -103,7 +103,10 @@ async function newPage(dev, { mock = MOCK } = {}) {
   return { ctx, page, tap, mobile }
 }
 
-const sampleBtn = (page) => page.getByRole('button', { name: /sample job/i }).first()
+// hero shortcut (loads sample job + demo resume) vs the form link (sample job only)
+const heroBtn = (page) => page.getByRole('button', { name: /try it with a sample job/i }).first()
+const sampleBtn = (page) => page.getByRole('button', { name: /use a sample job posting/i }).first()
+const firstSampleBtn = (page) => page.getByRole('button', { name: /sample job/i }).first()
 const demoBtn = (page) => page.getByRole('button', { name: /try (it )?with (the )?demo resume|use (the )?demo resume/i }).first()
 const submitBtn = (page) => page.locator('form button[type=submit]').first()
 
@@ -144,7 +147,7 @@ async function deviceRun(dev) {
     check(dev, 'landing: tap targets >= 44px', !mobile || a.small.length === 0, a.small.slice(0, 3).join('; '))
     check(dev, 'landing: inputs >= 16px', !mobile || a.smallInputs.length === 0, a.smallInputs.join('; '))
     const vh = page.viewportSize().height
-    const sb = await sampleBtn(page).boundingBox()
+    const sb = await firstSampleBtn(page).boundingBox()
     check(dev, 'landing: sample job button visible without scrolling', sb && sb.y >= 0 && sb.y + sb.height <= vh, sb ? `y=${Math.round(sb.y)} vh=${vh}` : 'not found')
     // Tooltip opens on tap / click
     const tip = page.locator('button[aria-expanded]').filter({ has: page.locator('svg') }).first()

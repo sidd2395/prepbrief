@@ -66,6 +66,7 @@ export default function App() {
   const [demoModalOpen, setDemoModalOpen] = useState(false)
   const [, setTick] = useState(0)
   const [whyToolsOpen, setWhyToolsOpen] = useState(false)
+  const [sampleRequest, setSampleRequest] = useState(0)   // bumps when the hero "try a sample" button is used
   const stageTimerRef = useRef(null)
   const resultsRef = useRef(null)
   const errorRef = useRef(null)
@@ -282,6 +283,13 @@ export default function App() {
 
   const showOutput = currentResult && !loading
 
+  // Hero shortcut: fill the sample job + demo resume and take the user straight to the button
+  const trySample = () => {
+    if (mode === 'tracker' || (currentResult && !loading)) setMode('fit')
+    setError(null)
+    setSampleRequest((n) => n + 1)
+  }
+
   return (
     <div className="min-h-screen app-bg text-slate-100">
       <div className="noise-overlay" aria-hidden="true" />
@@ -320,24 +328,30 @@ export default function App() {
               Know before you apply.
             </h1>
             <p className="relative text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed mb-6" style={{ zIndex: 1 }}>
-              Paste a job posting and your resume. PrepBrief tells you how well you match,
+              Paste a job post and your resume. PrepBrief tells you how well you match,
               how to word your resume for that job, and how to prepare for the interview. Free, no sign-up.
             </p>
 
-            <ol className="relative grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 max-w-4xl" style={{ zIndex: 1 }} aria-label="How it works">
+            <div className="relative flex flex-col sm:flex-row sm:items-center gap-3 mb-6" style={{ zIndex: 1 }}>
+              <button
+                type="button"
+                onClick={trySample}
+                className="min-h-[48px] w-full sm:w-auto px-6 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-[#080d1a] font-heading font-semibold text-sm transition-colors shadow-lg shadow-amber-500/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              >
+                Try it with a sample job
+              </button>
+              <p className="text-sm text-slate-400">Uses a made-up job and a demo resume.</p>
+            </div>
+
+            <ol className="relative flex flex-col sm:flex-row gap-x-8 gap-y-1.5 max-w-4xl text-sm text-slate-400" style={{ zIndex: 1 }} aria-label="How it works">
               {[
-                ['Add your resume', 'Upload a file, paste the text, or try our demo profile.'],
-                ['Add the job', 'Paste the job posting you are interested in.'],
-                ['Pick a tool', 'Fit score, resume wording or interview prep. Results in under a minute; the interview brief takes about a minute.'],
+                ['Add the job', 'paste the job post.'],
+                ['Add your resume', 'upload, paste, or use the demo.'],
+                ['Pick a tool', 'fit score, resume wording or interview prep.'],
               ].map(([title, body], i) => (
-                <li key={title} className="flex gap-3 p-3 sm:p-4 rounded-xl bg-slate-900/40 border border-white/8">
-                  <span className="w-6 h-6 shrink-0 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-heading font-bold flex items-center justify-center">
-                    {i + 1}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-100">{title}</p>
-                    <p className="text-sm text-slate-400 leading-snug mt-0.5">{body}</p>
-                  </div>
+                <li key={title} className="flex gap-2 items-baseline">
+                  <span className="text-slate-500 font-heading font-semibold tabular-nums" aria-hidden="true">{i + 1}.</span>
+                  <span><span className="text-slate-200 font-medium">{title}:</span> {body}</span>
                 </li>
               ))}
             </ol>
@@ -409,6 +423,7 @@ export default function App() {
                   useDemo={useDemo}
                   setUseDemo={setUseDemo}
                   onPreviewDemo={openDemoPreview}
+                  sampleRequest={sampleRequest}
                 />
               </div>
 

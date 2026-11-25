@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { DEMO_JD, DEMO_COMPANY } from '../demoData'
 import DemoBanner from './DemoBanner'
 import InfoTip from './InfoTip'
@@ -46,7 +46,7 @@ const JD_INPUT_TYPES = [
 export default function InputForm({
   mode, onSubmit, loading,
   resumeText, setResumeText, resumeFile, onResumeFile, onClearResumeFile,
-  useDemo, setUseDemo, onPreviewDemo,
+  useDemo, setUseDemo, onPreviewDemo, sampleRequest = 0,
 }) {
   const [jdInputType, setJdInputType] = useState(
     () => localStorage.getItem('prepbrief_jd_input_type') || 'text'
@@ -159,6 +159,18 @@ export default function InputForm({
       return n
     })
   }
+
+  // Hero "Try it with a sample job": fill both inputs, then bring the submit button into view
+  const submitRef = useRef(null)
+  useEffect(() => {
+    if (!sampleRequest) return
+    useSampleJob()
+    if (!resumeFile) handleUseDemo()
+    setTimeout(() => {
+      submitRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      submitRef.current?.focus({ preventScroll: true })
+    }, 80)
+  }, [sampleRequest]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const isSampleJob = jdInputType === 'text' && form.jobDescription === DEMO_JD
   const hasResume = useDemo || !!resumeFile || !!resumeText.trim()
@@ -578,6 +590,7 @@ export default function InputForm({
 
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
         <button
+          ref={submitRef}
           type="submit"
           disabled={loading}
           className="min-h-[48px] w-full sm:w-auto px-7 py-3 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 disabled:bg-amber-500/30 disabled:cursor-not-allowed text-[#080d1a] font-heading font-semibold text-sm rounded-xl transition-all duration-150 shadow-lg shadow-amber-500/15 hover:shadow-amber-500/25 focus:outline-none focus:ring-2 focus:ring-amber-500/50"
