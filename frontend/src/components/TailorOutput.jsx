@@ -4,7 +4,7 @@ const CATEGORY_LABELS = {
   skills: 'Skills',
   tools: 'Tools',
   responsibilities: 'Responsibilities',
-  seniority_signals: 'Seniority Signals',
+  seniority_signals: 'How senior you sound',
 }
 
 function SwapCard({ swap, index }) {

@@ -280,7 +280,7 @@ export default function BriefOutput({ data, companyName, role }) {
           <div>
             <SectionHeading
               label="What to Expect"
-              subtext="Based on signals in the job description and company stage — not generic advice. Use this to calibrate your preparation."
+              subtext="Based on signals in the job post and what we know about the company. Use it to decide what to prepare."
             />
             <InterviewFormatPanel format={interview_format} />
           </div>
@@ -321,7 +321,7 @@ export default function BriefOutput({ data, companyName, role }) {
         {culture_signals.length > 0 && <div className="animate-fade-in-up" style={{ animationDelay: '300ms' }}>
           <SectionHeading
             label="Culture Fit Signals"
-            subtext="Specific values or working style signals observed in the company research and JD, each paired with evidence from your background that demonstrates alignment."
+            subtext="What the company seems to value, from the job post and our research, each paired with something from your resume that shows it."
           />
           <CultureSignalsPanel signals={culture_signals} />
         </div>}

@@ -308,7 +308,7 @@ export default function App() {
               </span>
             </div>
             <p className="text-xs text-slate-600 hidden sm:block text-right leading-snug max-w-xs">
-              Your data is sent to the Anthropic API and is never stored on our servers.
+              Your resume and the job post are sent to Anthropic (the company behind the Claude AI) to be analysed, and are never stored on our servers.
             </p>
           </div>
         </header>
@@ -501,7 +501,7 @@ export default function App() {
           </div>
 
           <p className="mt-14 text-xs text-slate-500 text-center sm:hidden">
-            Your data is sent to the Anthropic API and is never stored on our servers.
+            Your resume and the job post are sent to Anthropic (the company behind the Claude AI) to be analysed, and are never stored on our servers.
           </p>
         </main>
 
