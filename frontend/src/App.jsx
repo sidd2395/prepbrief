@@ -621,25 +621,29 @@ export default function App() {
         />
 
         <footer className="border-t border-slate-800/50">
-          <div className="w-full px-4 sm:px-8 md:px-16 lg:px-24 py-6 text-xs text-slate-500 text-center sm:text-left leading-relaxed">
-            Built by{' '}
-            <a
-              href="https://linkedin.com/in/siddarth-ramesh"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center min-h-[44px] whitespace-nowrap text-slate-400 hover:text-slate-200 transition-colors"
-            >
-              Siddarth Ramesh
-            </a>
-            {' · '}
-            <a
-              href="https://github.com/sidd2395/prepbrief"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center min-h-[44px] whitespace-nowrap text-slate-400 hover:text-slate-200 transition-colors"
-            >
-              Product decision log on GitHub
-            </a>
+          <div className="w-full px-4 sm:px-8 md:px-16 lg:px-24 py-6 text-sm text-slate-400 text-center sm:text-left leading-relaxed">
+            <p>
+              Built by{' '}
+              <a
+                href="https://linkedin.com/in/siddarth-ramesh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-[44px] text-slate-200 hover:text-white underline underline-offset-4 decoration-slate-600 transition-colors"
+              >
+                Siddarth Ramesh
+              </a>
+              {' '}to explore job-search AI that stays honest about your experience.
+            </p>
+            <p>
+              <a
+                href="https://github.com/sidd2395/prepbrief"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-[44px] text-slate-300 hover:text-white underline underline-offset-4 decoration-slate-600 transition-colors"
+              >
+                Read the product decisions on GitHub
+              </a>
+            </p>
           </div>
         </footer>
       </div>
