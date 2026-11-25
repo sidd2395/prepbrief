@@ -10,6 +10,7 @@ import Tracker from './components/Tracker'
 import DemoBanner from './components/DemoBanner'
 import DemoResumeModal from './components/DemoResumeModal'
 import NextSteps from './components/NextSteps'
+import ResultNav from './components/ResultNav'
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
@@ -387,7 +388,7 @@ export default function App() {
         </header>
 
         <main className="w-full px-4 sm:px-8 md:px-16 lg:px-24 pt-6 sm:pt-10 pb-20">
-          <div className="mb-6 sm:mb-8 relative">
+          {!showOutput && <div className="mb-6 sm:mb-8 relative">
             <div className="hero-dots absolute inset-0 pointer-events-none" aria-hidden="true" />
             <div
               className="absolute inset-0 pointer-events-none"
@@ -432,7 +433,7 @@ export default function App() {
                 </li>
               ))}
             </ol>
-          </div>
+          </div>}
 
           <div ref={modeSelectorRef} className="scroll-mt-20">
             <ModeSelector activeMode={mode} onModeChange={handleModeChange} />
@@ -443,7 +444,7 @@ export default function App() {
               <Tracker />
             </div>
           ) : showOutput ? (
-            <div ref={resultsRef} className="mt-8">
+            <div ref={resultsRef} id="results" className="mt-8 scroll-mt-20">
               {/* Output header bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <div className="flex items-center gap-2 text-xs text-slate-400">
@@ -464,6 +465,8 @@ export default function App() {
                   Start over with a new job
                 </button>
               </div>
+
+              <ResultNav mode={mode} dataKey={currentResult.timestamp?.getTime?.()} />
 
               <p className="mb-6 text-sm text-slate-300 flex gap-2 items-start">
                 <svg className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16" aria-hidden="true">

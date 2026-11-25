@@ -133,7 +133,7 @@ export default function TailorOutput({ data }) {
         </span>
       </div>
 
-      <CheckedNote note={important_note} />
+      <div id="r-checks" className="scroll-mt-32"><CheckedNote note={important_note} /></div>
 
       {totalCount === 0 && (
         <p className="text-sm text-slate-300 p-5 rounded-xl border border-white/8 bg-slate-900/50">
@@ -142,7 +142,7 @@ export default function TailorOutput({ data }) {
         </p>
       )}
 
-      <div className="space-y-8">
+      <div id={totalCount ? 'r-swaps' : undefined} className="space-y-8 scroll-mt-32">
         {categories.map(([key, label]) => (
           <div key={key}>
             <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3 pl-1">{label}</h4>
@@ -156,7 +156,7 @@ export default function TailorOutput({ data }) {
       </div>
 
       {resume_rewrites.length > 0 && (
-        <div className="space-y-4">
+        <div id="r-rewrites" className="space-y-4 scroll-mt-32">
           <div>
             <h3 className="font-heading font-semibold text-white text-base pl-4 border-l-[3px] border-amber-500/50">Suggested Bullet Rewrites</h3>
             <p className="text-sm text-slate-400 mt-2 pl-4 max-w-3xl leading-relaxed">Full rewrites of resume bullet points that are most relevant to this job. Same facts, clearer match. Copy the ones you like and adjust them to sound like you.</p>

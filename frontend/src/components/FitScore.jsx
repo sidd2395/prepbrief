@@ -138,7 +138,7 @@ export default function FitScore({ data }) {
       <p className="text-sm text-slate-400">How well your resume matches what this job post asks for, with the must-haves weighted most.</p>
 
       {/* Score hero card */}
-      <div className={`rounded-2xl border ${cfg.ring} bg-gradient-to-br ${cfg.glow} p-8 sm:p-10`}>
+      <div id="r-score" className={`scroll-mt-32 rounded-2xl border ${cfg.ring} bg-gradient-to-br ${cfg.glow} p-8 sm:p-10`}>
         <div className="flex flex-col sm:flex-row items-center gap-8">
           <div className="flex flex-col items-center gap-2 shrink-0">
             <CircularProgress score={fit_score} cfg={cfg} />
@@ -160,7 +160,7 @@ export default function FitScore({ data }) {
 
       {/* Reasons + Gaps two-col */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div>
+        <div id="r-why" className="scroll-mt-32">
           <h3 className="font-heading font-semibold text-white text-base pl-4 border-l-[3px] border-amber-500/50 mb-2">
             Why this score
           </h3>
@@ -182,7 +182,7 @@ export default function FitScore({ data }) {
         </div>
 
         {gaps && gaps.length > 0 && (
-          <div>
+          <div id="r-gaps" className="scroll-mt-32">
             <h3 className="font-heading font-semibold text-white text-base pl-4 border-l-[3px] border-amber-500/50 mb-2">
               Gaps to address
             </h3>

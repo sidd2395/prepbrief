@@ -270,7 +270,7 @@ export default function BriefOutput({ data, companyName, role }) {
 
         {/* Row 1: Company Context + What to Expect */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start animate-fade-in-up" style={{ animationDelay: '0ms' }}>
-          <div>
+          <div id="r-company" className="scroll-mt-32">
             <SectionHeading
               label="Company Context"
               subtext="This is what we found about the company in the past six months. Use this to speak knowledgeably about their business, direction, and priorities in your interview."
@@ -287,7 +287,7 @@ export default function BriefOutput({ data, companyName, role }) {
         </div>
 
         {/* Row 2: Interview Questions — 3 cols on large screens */}
-        <div className="animate-fade-in-up" style={{ animationDelay: '100ms' }}>
+        <div id="r-questions" className="scroll-mt-32 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
           <SectionHeading
             label="Likely Interview Questions"
             subtext="These questions are generated from this specific job description and your actual resume. Tap a question to see why they might ask it and what from your background to use in your answer."
@@ -301,14 +301,14 @@ export default function BriefOutput({ data, companyName, role }) {
 
         {/* Row 3: Hard Questions + Questions to Ask */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-          {hard_questions.length > 0 && <div>
+          {hard_questions.length > 0 && <div id="r-hard" className="scroll-mt-32">
             <SectionHeading
               label="Questions That Will Be Hard"
               subtext="These target gaps or concerns the interviewer is likely to probe. Read each one and rehearse the suggested approach using your own words."
             />
             <HardQuestionsPanel questions={hard_questions} />
           </div>}
-          <div>
+          <div id="r-ask" className="scroll-mt-32">
             <SectionHeading
               label="Questions to Ask Them"
               subtext="Asking smart questions signals genuine interest and research. These are based on what we found about the company. Pick two or three that feel natural to you."

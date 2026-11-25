@@ -192,6 +192,21 @@ async function deviceRun(dev) {
         check(dev, `${mode}: no horizontal scroll`, a.overflow <= 0 && a.wide === 0, `overflow=${a.overflow} wide=${a.wide}`)
         check(dev, `${mode}: readable (min text >= 12px)`, a.minFont >= 12, `min=${a.minFont} height=${a.height}`)
         await shot(page, dev, `result-${mode}`)
+        const startY = await page.evaluate(() => {
+          const el = document.getElementById('results')
+          return Math.round(el.getBoundingClientRect().top + window.scrollY)
+        })
+        check(dev, `${mode}: result starts near the top (hero collapsed)`, startY < page.viewportSize().height, `y=${startY}`)
+        const chip = page.getByRole('navigation', { name: 'Jump to section' }).getByRole('button').last()
+        if (await chip.count()) {
+          const target = await chip.getAttribute('data-target')
+          const truncated = await page.evaluate(() => [...document.querySelectorAll('[aria-label="Jump to section"] button')].some((b) => b.scrollWidth > b.clientWidth + 1))
+          check(dev, `${mode}: chip labels fit (not cut off)`, !truncated)
+          await tap(chip)
+          await page.waitForTimeout(900)
+          const inView = await page.evaluate((t) => { const r = document.getElementById(t).getBoundingClientRect(); return r.top >= 0 && r.top < window.innerHeight }, target)
+          check(dev, `${mode}: section chips jump to the section`, inView)
+        } else check(dev, `${mode}: section chips shown`, false)
         if (mode === 'fit') {
           const verdict = (await page.locator('text=/strong fit|moderate fit|weak fit/i').first().innerText()).toLowerCase()
           const primary = await page.locator('#next-steps-title').locator('xpath=..').locator('button').first().innerText()

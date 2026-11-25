@@ -45,7 +45,7 @@ export default function NextSteps({ mode, data, onSwitchMode, onStartOver }) {
   const go = (b) => (b.action === 'startOver' ? onStartOver() : onSwitchMode(b.mode, { run: !!b.run }))
 
   return (
-    <section aria-labelledby="next-steps-title" className="mt-10 p-5 sm:p-6 rounded-2xl border border-white/10 bg-slate-900/50">
+    <section id="r-next" aria-labelledby="next-steps-title" className="scroll-mt-32 mt-10 p-5 sm:p-6 rounded-2xl border border-white/10 bg-slate-900/50">
       <h3 id="next-steps-title" className="font-heading font-semibold text-white text-base mb-1.5">What to do next</h3>
       <p className="text-sm text-slate-300 leading-relaxed mb-4 max-w-2xl">{c.advice}</p>
       <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
