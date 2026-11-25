@@ -42,7 +42,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                   aria-controls="mode-help"
                   onClick={() => onModeChange(mode.id)}
                   className={`
-                    w-full min-w-0 relative px-1.5 sm:px-5 py-3 sm:py-4 rounded-xl text-center sm:text-left transition-all duration-300 group
+                    w-full min-w-0 relative px-1.5 sm:px-5 py-3 sm:py-4 rounded-xl text-center sm:text-left transition-all duration-300 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80
                     ${isActive
                       ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-white/15 shadow-lg shadow-black/25'
                       : 'border border-transparent hover:bg-slate-800/50 hover:border-white/10'}
@@ -97,7 +97,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
             aria-controls="mode-help"
             onClick={() => onModeChange(TRACKER.id)}
             className={`
-              h-full px-1.5 sm:px-5 py-3 sm:py-4 rounded-xl text-center sm:text-left transition-all duration-300 group relative
+              h-full px-1.5 sm:px-5 py-3 sm:py-4 rounded-xl text-center sm:text-left transition-all duration-300 group relative focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80
               ${activeMode === TRACKER.id
                 ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-white/15 shadow-lg shadow-black/25'
                 : 'border border-transparent hover:bg-slate-800/50 hover:border-white/10'}

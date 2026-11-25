@@ -340,6 +340,8 @@ export default function App() {
 
       setTimeout(() => {
         resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        // keyboard and screen-reader users land on the new result
+        resultsRef.current?.focus({ preventScroll: true })
       }, 100)
     } catch (err) {
       const e = describeError(err)
@@ -444,7 +446,7 @@ export default function App() {
               <Tracker />
             </div>
           ) : showOutput ? (
-            <div ref={resultsRef} id="results" className="mt-8 scroll-mt-20">
+            <div ref={resultsRef} id="results" tabIndex={-1} aria-label="Your result" className="mt-8 scroll-mt-20 focus:outline-none">
               {/* Output header bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <div className="flex items-center gap-2 text-xs text-slate-400">
