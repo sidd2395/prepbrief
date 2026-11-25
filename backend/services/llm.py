@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Callable, Iterable, List, Optional
 
 import anthropic
+from anthropic._models import construct_type
 from anthropic.types import Message
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -108,7 +109,9 @@ def load_cached(key: str) -> Optional[Message]:
     if not p.exists():
         return None
     data = json.loads(p.read_text(encoding="utf-8"))
-    return Message.model_validate(data["response"])
+    # Build it the way the SDK builds live responses (lenient), so block types newer than the
+    # pinned SDK (e.g. web search results) load instead of failing validation.
+    return construct_type(type_=Message, value=data["response"])
 
 
 def store(key: str, step: str, params: dict, message: Message, batch: bool = False) -> None:
