@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p3",
+  "job": "B",
+  "mode": "fit",
+  "group": "c",
+  "est_usd": 0.009
+ },
+ "id": "p3-B-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 3,
+  "verdict": "weak fit",
+  "summary": "Aisha is a recent business graduate with marketing and finance operations internship experience — she meets none of the technical or seniority requirements for this Senior Backend Engineer role. The job demands 6+ years of backend engineering in Go or Java, deep Kafka and Kubernetes expertise, and regulatory compliance ownership in a financial institution, none of which appear anywhere in her resume. This is a near-total mismatch in both discipline and experience level.",
+  "top_reasons": [
+   "Zero backend engineering experience: the role requires 6+ years of Go or Java development and Aisha's resume contains no software engineering experience whatsoever, only marketing and finance operations internships.",
+   "No technical infrastructure skills: the JD requires hands-on Kafka, Kubernetes, PostgreSQL, and event-driven architecture experience; Aisha lists only Excel, PowerPoint, basic Python, and basic SQL.",
+   "Seniority and domain gap is absolute: the role requires at least 2 years in a senior or lead engineering capacity with regulatory compliance ownership; Aisha is a 2026 graduate with two short internships in unrelated functions."
+  ],
+  "gaps": [
+   {
+    "gap": "No backend engineering skills or experience in Go, Java, or any programming language beyond basic Python and SQL",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The Skills section lists only 'basic Python' and 'basic SQL', while the JD requires strong proficiency in Go or Java and proven production engineering experience — this gap is critical and cannot be bridged without years of dedicated software engineering work. Aisha would need to retrain as a software engineer before this role becomes reachable."
+   },
+   {
+    "gap": "No experience with Kafka, Kubernetes, PostgreSQL, or any distributed systems technology",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD lists Kafka event-driven architecture, Kubernetes cluster operations, and PostgreSQL as required skills; none of these tools appear anywhere in Aisha's resume, including projects or coursework. This is a critical gap — these are core day-one requirements, not nice-to-haves."
+   },
+   {
+    "gap": "Ownership and leadership language reflects junior support tasks, not engineering seniority",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "Bullets such as 'assisted the finance team' and 'reviewed and approved by the marketing executive' in the Experience section signal a junior support role, whereas the JD requires someone who owns architecture decisions and leads a pod of 4-6 engineers. Even reframing these bullets cannot compensate for the absence of engineering leadership experience entirely."
+   }
+  ],
+  "recommendation": "Do not apply — this role requires a senior software engineer with deep backend, infrastructure, and fintech compliance expertise that Aisha does not yet have at any level."
+ },
+ "seconds": 0.0
+}

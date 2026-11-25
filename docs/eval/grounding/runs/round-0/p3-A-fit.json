@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p3",
+  "job": "A",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p3-A-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 34,
+  "verdict": "weak fit",
+  "summary": "Aisha is a soon-to-graduate student with two short internships, neither of which maps closely to the cross-functional coordination, process ownership, or product operations work this role demands. She demonstrates solid foundational spreadsheet and data skills but lacks the 2-4 years of relevant operations experience, any track record of rolling out tools or processes to frontline teams, and the SaaS or product context the JD explicitly requires. The gap between her current profile and the role's expectations is substantial enough that she is unlikely to clear a recruiter screen.",
+  "top_reasons": [
+   "Excel and basic SQL skills align with the JD's spreadsheet and data requirements, and her F&B internship at Kopitiam gives her marginal industry adjacency in a sector the JD values.",
+   "Her finance operations internship shows she can execute structured, process-driven tasks such as invoice reconciliation and tracker maintenance, which partially echoes the operational rigour the role needs.",
+   "Multilingual ability in English, Malay, and conversational Mandarin is a genuine asset for a Southeast Asia-focused product team coordinating with outlet managers across Singapore and Malaysia."
+  ],
+  "gaps": [
+   {
+    "gap": "No demonstrated experience rolling out a tool, system, or process to frontline teams — a stated required qualification",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical gap: the JD explicitly requires 'experience rolling out a new tool, system or process to frontline teams,' and neither internship contains any evidence of this. If Aisha has any involvement in training staff, deploying a new tracker, or coordinating a process change — even informally — she must surface it explicitly in her Kopitiam or Placeholder Capital bullets."
+   },
+   {
+    "gap": "Internship bullets use passive, task-execution language rather than ownership or impact language, signalling a junior contributor rather than an associate-level operator",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "Bullets like 'Assisted with market research' and 'Assisted the finance team with month-end closing' (both internship sections) frame her as a helper, not an owner. The JD expects someone who can 'map and improve processes' and 'coordinate rollouts'; she should rewrite at least two bullets to show initiative, a problem she identified, and a measurable outcome she drove."
+   },
+   {
+    "gap": "No experience with Jira, internal wikis, SOPs, or BI tooling — tools and artefacts central to the day-to-day of this role",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "Her Skills section lists 'Excel, PowerPoint, survey design, basic Python, basic SQL' but omits any mention of Jira, Confluence, Notion, or similar tools the JD names directly. If she has used any project-tracking or documentation tool in coursework or club activities, she should name it explicitly; otherwise this signals a meaningful tooling gap for a product operations function."
+   }
+  ],
+  "recommendation": "Do not apply to this role now; Aisha should target entry-level or junior operations roles first, build 12-18 months of experience owning a process end-to-end, and revisit this type of position once she has a concrete rollout or process-improvement story to tell."
+ },
+ "seconds": 0.0
+}

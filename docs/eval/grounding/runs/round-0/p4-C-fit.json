@@ -1,0 +1,41 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "C",
+  "mode": "fit",
+  "group": "calibrate"
+ },
+ "id": "p4-C-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 52,
+  "verdict": "moderate fit",
+  "summary": "Jordan has strong healthtech and regulated-industry credentials, and the readmission risk-scoring work shows genuine proximity to AI/ML product management. However, the role's core requirements — MAS/financial regulatory experience, insurance or fintech domain knowledge, enterprise B2B sales support, and people management of PMs — are either absent or only weakly evidenced, creating meaningful gaps that would likely stall a recruiter screen. The candidate is a credible adjacent hire but not a competitive one without significant reframing.",
+  "top_reasons": [
+   "9+ years of PM experience in a regulated industry (HSA, FDA, MOH) satisfies the seniority and regulated-industry requirements, and healthcare is explicitly listed as a nice-to-have domain.",
+   "The readmission risk-scoring feature at MedNova demonstrates hands-on collaboration with data science on model requirements and clinician-facing output, directly mapping to the JD's requirement for shipping AI/ML-powered products.",
+   "Documented growth metrics (WAC from 1,200 to 2,000; referral time cut from 3 days to 1 day) show comfort defining and reporting outcome-based success metrics, which the JD explicitly requires."
+  ],
+  "gaps": [
+   {
+    "gap": "No MAS regulatory experience and no insurance or fintech domain knowledge",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD lists 'experience working with MAS or a comparable financial regulator' as a hard requirement, and Jordan's resume shows only HSA, FDA, and MOH exposure with zero mention of MAS, FEAT principles, or TRM Guidelines — this is a critical gap that will likely trigger a recruiter screen-out. Jordan should explicitly address whether any prior work touched financial data governance or cross-border regulatory frameworks that are structurally comparable to MAS oversight."
+   },
+   {
+    "gap": "People management limited to designers; no evidence of managing product managers",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD requires managing a team of 2 PMs and 3 designers, but the MedNova bullet only states 'mentored 2 junior designers' — mentoring is not the same as direct line management, and there is no PM management experience anywhere on the resume. Jordan should rewrite that bullet to clarify the reporting relationship and add any PM coaching or acting-lead responsibilities if they exist, or acknowledge this as a step-up role."
+   },
+   {
+    "gap": "Enterprise B2B sales support framed as internal presentations only",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "The resume says 'presented the product roadmap at internal quarterly business reviews and at 2 internal board meetings,' but the JD requires presenting to C-suite executives at enterprise clients and supporting late-stage sales deals — an external, revenue-linked activity. Jordan should reframe any external-facing work (e.g., clinic partner roadmap sessions, vendor negotiations) using language like 'presented roadmap to external partner stakeholders' to close the gap between 'internal board meetings' and 'enterprise client executives.'"
+   }
+  ],
+  "recommendation": "Apply, but only after materially reframing the resume to surface any MAS-adjacent regulatory work and external stakeholder engagement — without those changes, the application is unlikely to pass an initial recruiter screen for this role."
+ },
+ "seconds": 0.0
+}

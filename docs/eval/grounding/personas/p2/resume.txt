@@ -1,0 +1,34 @@
+WEI MING EXAMPLE
+Backend Engineer | Singapore | weiming.example@example.com
+
+SUMMARY
+Backend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.
+Currently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.
+
+EXPERIENCE
+Backend Engineer, Lion City Fakepay, Singapore (Jan 2024 - Present)
+- Built and maintained 3 Java/Spring Boot microservices for merchant payouts, processing about 50,000 transactions a day
+- Used Kafka on one project to publish payout status events to the notifications service
+- Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python
+- Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures
+- Reduced p95 latency of the payout status API from 800ms to 300ms by adding Redis caching and query indexes
+- Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline
+- Took part in the on-call rotation for payout services, one week in every five
+- Reviewed pull requests from 4 teammates on the payouts squad
+
+Software Engineer, Startcase Labs, Singapore (Jul 2022 - Dec 2023)
+- Developed REST APIs in Java and Spring Boot for an invoicing product used by 300 SME customers
+- Wrote unit and integration tests with JUnit, raising test coverage from 45% to 70%
+- Automated a monthly billing report with Python scripts, saving the finance team 6 hours a month
+- Fixed production bugs reported through Jira as part of a 5-person engineering team
+
+Software Engineering Intern, Startcase Labs, Singapore (May 2021 - Aug 2021)
+- Built an internal admin page for viewing customer invoices
+
+EDUCATION
+Bachelor of Engineering (Computer Engineering), Fictional University of Singapore (2022)
+
+SKILLS
+Languages: Java, Python, SQL
+Frameworks and tools: Spring Boot, JUnit, MySQL, PostgreSQL, Redis, Kafka (one project), Docker, Helm, Git, Jira
+Practices: REST API design, code review, on-call support

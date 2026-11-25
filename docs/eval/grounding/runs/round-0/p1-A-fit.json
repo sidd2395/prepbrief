@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p1",
+  "job": "A",
+  "mode": "fit",
+  "group": "c",
+  "est_usd": 0.009
+ },
+ "id": "p1-A-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 68,
+  "verdict": "moderate fit",
+  "summary": "Priya brings directly relevant F&B operations experience and has demonstrably done several things the role requires — POS rollout, SOP writing, vendor management, and spreadsheet-based reporting — which makes her a credible candidate for a first product ops hire. However, she has never worked inside a software or SaaS company, has no exposure to product tooling like Jira or BI dashboards, and her experience sits firmly on the operator side of the table rather than the product-facing side. The transition is plausible but not proven, and a recruiter screen will hinge on how well she can articulate the bridge.",
+  "top_reasons": [
+   "Led a multi-outlet POS rollout including go-live coordination and training 40 staff across 8 sessions — this maps directly to the JD requirement for rolling out new tools or systems to frontline teams.",
+   "Wrote 20 SOPs and built Google Sheets rostering and reporting templates with measurable outcomes (15% overtime reduction, food wastage from 9% to 6%), satisfying the JD's requirements for SOP writing, spreadsheet skills, and process improvement with measured results.",
+   "Nine years in F&B operations across multi-outlet environments gives her domain credibility with the exact customer base TableTurn serves, which the JD explicitly values ('We welcome applicants switching in from operations-heavy industries')."
+  ],
+  "gaps": [
+   {
+    "gap": "No demonstrated experience working with product or engineering teams, translating field issues into tickets, or operating inside a software development workflow",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical gap: the JD explicitly requires running feedback loops that produce 'clear, prioritised tickets in Jira' and coordinating feature launches — none of Priya's bullets reference any product-side collaboration or issue triage. She should add a bullet or cover note describing any instance where she escalated a POS bug or vendor system issue to a technical team and tracked its resolution, even informally."
+   },
+   {
+    "gap": "Resume lists 'Excel (pivot tables, VLOOKUP)' and 'Google Sheets' but does not mention dashboards, adoption tracking, or BI tools, which the JD treats as a core ongoing responsibility",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "The resume phrase 'tracked daily sales and labour costs in Excel and sent weekly summaries' should be reframed in the Kopitiam role to explicitly reference building operational dashboards or trackers, not just sending summaries, to map to the JD's requirement to 'build and maintain operational dashboards and trackers for adoption, support volume and launch health.'"
+   },
+   {
+    "gap": "Ownership language in several bullets positions Priya as an executor rather than the decision-maker driving cross-functional coordination without formal authority",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The bullet 'coordinating go-live dates with the vendor and outlet managers' understates her role — reframe it to show she owned the rollout plan, resolved blockers, and held stakeholders accountable, which directly addresses the JD requirement to 'coordinate across teams without formal authority.'"
+   }
+  ],
+  "recommendation": "Apply, but only with a targeted cover letter that explicitly bridges her POS rollout and SOP experience to product operations workflows and addresses the absence of any SaaS or product-team exposure — without that framing, her resume is likely to be screened out before a human reads it carefully."
+ },
+ "seconds": 0.0
+}

@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p1",
+  "job": "C",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p1-C-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 4,
+  "verdict": "weak fit",
+  "summary": "Priya's background is entirely in F&B operations management with no product management experience, no exposure to AI/ML, and no work in any regulated financial or insurance context. Every mandatory qualification for this Senior PM role — product management experience, AI/ML product delivery, MAS regulatory familiarity, enterprise executive engagement, and people management of PMs/designers — is absent from the resume. This is not a near-miss; the candidate is applying from a fundamentally different career track.",
+  "top_reasons": [
+   "Zero product management experience: the resume contains no PM titles, no product roadmap ownership, no feature delivery, and no mention of working with engineering or data science teams — the core of this role.",
+   "No AI/ML or data science exposure: the JD requires a track record of shipping ML-powered products to production; the resume's most technical entry is a 2024 online Excel short course.",
+   "No regulated industry or financial services background: the JD requires 8+ years in PM including 3+ in a regulated industry and MAS experience; Priya's entire career is in Singapore F&B with no financial, insurance, or regulatory context whatsoever."
+  ],
+  "gaps": [
+   {
+    "gap": "No product management experience of any kind",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD requires 8+ years of product management experience as a hard baseline; Priya's resume lists only operations management roles in F&B with no PM titles, no roadmap ownership, and no cross-functional product delivery. This gap is critical and cannot be bridged without first transitioning into an entry-level or associate PM role in a relevant industry."
+   },
+   {
+    "gap": "No AI/ML product delivery or data science collaboration",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD explicitly requires a track record of shipping AI/ML-powered products and working with data scientists on model requirements and monitoring; the resume's only data-adjacent entry is 'Data Analysis with Excel (2024)' under Education. This gap is critical — Priya would need substantial upskilling and hands-on ML product experience before this requirement could be met."
+   },
+   {
+    "gap": "Ownership language understates scope but misrepresents seniority for this role",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The bullet 'Ran a team of 6 floor staff' in the Kopitiam Fictional Group entry frames people leadership in a supervisory, task-execution register rather than strategic ownership; the JD requires managing and growing a team of PMs and designers with C-suite-level communication. Reframing alone cannot close this gap — the resume needs substantively different experience, not just stronger language."
+   }
+  ],
+  "recommendation": "Do not apply to this role; Priya should first pursue an entry-level product operations or associate PM role in a tech or fintech company to begin building the foundational PM experience this senior position requires."
+ },
+ "seconds": 0.0
+}

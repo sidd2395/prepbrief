@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p2",
+  "job": "D",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p2-D-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 22,
+  "verdict": "weak fit",
+  "summary": "Wei Ming is a mid-level backend engineer with 4 years of specialised fintech experience, which is almost entirely misaligned with a graduate management rotational programme designed for fresh or near-fresh graduates entering retail, F&B and logistics. The role requires business acumen, leadership in non-technical contexts, and cross-functional generalist skills; the resume demonstrates deep technical specialisation with no evidence of commercial, operational or people-leadership experience outside engineering. The candidate also exceeds the eligibility window of 0-2 years of work experience by roughly 2 years, making them ineligible under the stated criteria.",
+  "top_reasons": [
+   "Wei Ming has approximately 4 years of post-graduation work experience, directly outside the JD's hard eligibility cap of 0-2 years for recent graduates, which alone disqualifies the application at the screening stage.",
+   "The resume contains zero evidence of the business skills the programme explicitly requires: no pricing analysis, store or operations exposure, market research, supplier work, or commercial project delivery — the core of all three rotation types described in the JD.",
+   "Technical skills (Java, Spring Boot, Kafka, Kubernetes) are highly specialised and have no stated relevance to this programme; the JD's 'nice to have' of SQL or Python is present but is vastly outweighed by the absence of every other required and preferred qualification."
+  ],
+  "gaps": [
+   {
+    "gap": "Exceeds the 0-2 years post-graduation experience eligibility requirement by approximately 2 years",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD explicitly states '0-2 years of work experience' as a hard requirement; Wei Ming graduated in 2022 and has been employed continuously since, accumulating roughly 4 years of experience. This is a critical disqualifying gap that cannot be addressed through reframing — the candidate should seek mid-career or experienced-hire roles instead."
+   },
+   {
+    "gap": "No demonstrated leadership or initiative in CCAs, student organisations, volunteering or community work",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD lists 'demonstrated leadership or initiative in CCAs, student organisations, volunteering or community work' as a required qualification, and the resume's Education and Experience sections contain no mention of any such activity. This is a critical gap; if any such involvement exists, Wei Ming should add a dedicated Activities or Leadership section referencing specific roles and outcomes."
+   },
+   {
+    "gap": "Resume title and framing as 'Backend Engineer' signals a specialist technical career track, not a generalist management associate profile",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The headline 'Backend Engineer | Lion City Fakepay' and the summary's emphasis on microservices and payment infrastructure position Wei Ming as a senior individual contributor, which conflicts with the JD's expectation of a curious, rotational generalist open to retail, F&B and logistics postings. If applying, the summary should be rewritten to foreground business curiosity, cross-functional adaptability and any commercial exposure rather than leading with engineering specialisation."
+   }
+  ],
+  "recommendation": "Do not apply to this role; Wei Ming is ineligible on the stated experience cap and lacks the business, leadership and generalist profile the programme is designed for — a mid-level or senior engineering role at a fintech or technology company would be a far more appropriate target."
+ },
+ "seconds": 0.0
+}

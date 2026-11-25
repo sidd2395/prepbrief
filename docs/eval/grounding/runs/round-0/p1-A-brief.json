@@ -1,0 +1,496 @@
+{
+ "item": {
+  "persona": "p1",
+  "job": "A",
+  "mode": "brief",
+  "group": "b",
+  "est_usd": 0.0951
+ },
+ "id": "p1-A-brief",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "company_context": {
+   "what_they_do": "TableTurn Fictional Technologies builds ordering, inventory, and staff-scheduling software for restaurants and small retail chains in Southeast Asia. Over 1,500 outlets across Singapore and Malaysia currently operate on their platform, serving customers who are domain experts in their business but not in software.",
+   "stage_and_size": "Series A startup with a team of 60 people. They are actively scaling their product operations and customer success infrastructure to support their growing outlet base.",
+   "recent_news": "No significant recent news identified from major tech publications; the company appears to be in a focused execution phase rather than seeking media attention at this stage.",
+   "culture_signals": "TableTurn values pragmatism, cross-functional collaboration, and deep understanding of end-user needs in high-pressure environments (the 'busy Friday night' reference signals this). They explicitly welcome candidates from operations-heavy industries and prioritize process clarity, measurement, and the ability to coordinate without formal authority."
+  },
+  "interview_format": "Expect a single or two-round interview process given the startup stage and team size. The Head of Product will likely lead the first round, focusing on behavioural questions about process improvement and cross-functional coordination, followed by a practical component (a brief case study or walkthrough of how you would approach a launch scenario). Prepare concrete examples of process rollouts and measurement; this is a small team where the hire will be directly responsible for making launches work, so they will probe for evidence that you can translate operational chaos into repeatable steps and that you can gather and act on messy field feedback.",
+  "interview_questions": [
+   {
+    "question": "Walk us through a time you rolled out a new tool or system to a frontline team. What went wrong, and how did you fix it?",
+    "rationale": "This is a core responsibility of the role—coordinating rollouts to customer outlets with training and checklists—and the JD explicitly asks for evidence of this experience; they want to understand how you handle the messy reality of implementation.",
+    "talking_points": [
+     "In your work at Kopitiam Fictional Group, you led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers, which is a direct parallel to rolling out features to customer outlets at TableTurn.",
+     "Your experience training 40 staff on the new POS system through 8 hands-on sessions shows you understand that tools don't work without people preparation—exactly what the role requires when writing training materials and running go-live checklists.",
+     "In your work at Kopitiam, you managed day-to-day relationships with 12 food and packaging suppliers, demonstrating the vendor coordination and relationship management skills required to handle third-party payment terminal and printer suppliers in this role."
+    ]
+   },
+   {
+    "question": "Describe a process you improved and how you measured the impact. What metrics did you track?",
+    "rationale": "The JD explicitly asks for 'a track record of improving a process and measuring the result,' and TableTurn will expect the Product Operations Associate to build dashboards and trackers for adoption, support volume, and launch health; they need proof you think in systems and metrics, not just activity.",
+    "talking_points": [
+     "In your work at Kopitiam Fictional Group, you reduced food wastage from 9% to 6% over 12 months by introducing daily prep par levels—this shows both the discipline to measure a baseline, implement a change, and track the outcome over time.",
+     "Your experience building weekly rostering templates in Google Sheets for 4 outlets that cut overtime hours by 15% demonstrates you can identify an operational friction point, create a tool-based solution, and measure success with hard numbers.",
+     "In your work at Kopitiam, you tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager, showing you're comfortable maintaining operational dashboards and communicating results to stakeholders regularly."
+    ]
+   },
+   {
+    "question": "Tell us about a time you turned a messy problem from the field into something clear and actionable. What was your process?",
+    "rationale": "The JD explicitly states the role will 'run feedback loops with customer success and outlet managers, turning field issues into clear, prioritised tickets in Jira'—they want to see your ability to translate chaos into structure, which is core to product operations.",
+    "talking_points": [
+     "In your work at Startcase Bistro Fictional as Assistant Restaurant Manager, you handled customer complaints and service recovery, keeping the average review rating at 4.5 out of 5, showing you can listen to frontline feedback and turn it into service improvements.",
+     "Your experience writing 20 standard operating procedures (SOPs) for opening, closing, and food safety checks at Kopitiam demonstrates you can take complex, repeated operational problems and distill them into clear, repeatable checklists—exactly what the role requires for 'write and maintain SOPs and playbooks.'",
+     "In your work at Kopitiam, you ran monthly stock-takes and reconciled inventory variances with the finance team, showing you can identify gaps between what should happen and what is actually happening, then resolve them with cross-functional stakeholders."
+    ]
+   },
+   {
+    "question": "You're coordinating the launch of a new feature to 150 customer outlets with two product managers, the support team, and a third-party payment vendor all involved. Walk us through how you'd structure the launch.",
+    "rationale": "This is a core scenario the role will face; the question tests whether you can break down a complex rollout into phases, coordinate across teams without formal authority, and think about the customer experience on 'a busy Friday night.'",
+    "talking_points": [
+     "In your work at Kopitiam Fictional Group, you led the rollout of a new POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers, which mirrors the cross-functional vendor and customer coordination this role requires.",
+     "Your experience training 40 staff through 8 hands-on sessions shows you understand that rollouts require sequenced, hands-on preparation—you would likely structure this by identifying tiers of outlets, pre-launch training, go-live checklists, and post-launch support waves.",
+     "Your practice of writing SOPs for opening, closing, and food safety checks at Kopitiam demonstrates you think in terms of 'what could go wrong?' and 'how do we ensure consistency?'—the mindset needed to build pre-launch checklists and playbooks for a feature rollout."
+    ]
+   },
+   {
+    "question": "How do you approach a situation where multiple teams are asking for different things—for example, support wants a feature rolled out slowly, sales wants it fast, and the product team is focused on the next release?",
+    "rationale": "The role explicitly requires 'coordinating across teams without formal authority,' and this question tests whether you have tact, clarity, and the ability to gather data to make a principled decision rather than just managing personalities.",
+    "talking_points": [
+     "In your work at Kopitiam Fictional Group, you managed relationships with 12 food and packaging suppliers while also coordinating with outlet managers and the area manager—navigating competing priorities (cost, quality, delivery) without direct authority over suppliers.",
+     "Your experience renegotiating 3 supplier contracts while lowering unit costs by 8% shows you can advocate for a position (cost reduction) while maintaining relationships with stakeholders who have different incentives (vendors who want higher margins).",
+     "In your role at Kopitiam, you ran monthly stock-takes and reconciled inventory variances with the finance team, requiring you to investigate mismatches and have clear conversations about root causes—an approach that translates well to navigating cross-functional disagreement through data, not politics."
+    ]
+   },
+   {
+    "question": "What experience do you have with the tools mentioned in this role—Jira, Google Sheets, SQL, or similar platforms—and what would you need to learn?",
+    "rationale": "The JD lists strong spreadsheet skills as required and SQL as nice-to-have; the interviewer wants to understand your technical comfort level and your approach to picking up new tools quickly in a small startup environment.",
+    "talking_points": [
+     "In your work at Kopitiam Fictional Group, you built weekly rostering templates in Google Sheets for 4 outlets, cut overtime hours by 15%, and tracked daily sales and labour costs in Excel with weekly summaries—demonstrating strong, practical spreadsheet capability that maps directly to the 'strong spreadsheet skills' requirement.",
+     "Your resume notes an online short course in Data Analysis, signaling you're willing to invest in learning analytical tools, which speaks to your approach to picking up SQL or Jira if needed in this role.",
+     "In your work at Kopitiam, you wrote 20 SOPs and managed operational workflows across multiple outlets, showing you're comfortable with structured documentation and process management—a foundation for learning Jira ticketing and internal wiki systems quickly."
+    ]
+   }
+  ],
+  "hard_questions": [
+   {
+    "question": "This role is Product Operations at a software startup, but your entire career has been in F&B operations. How do you think your restaurant experience translates, and what will be new for you?",
+    "why_they_ask": "While the JD welcomes operations-heavy industries and your F&B background is a genuine asset, they want to see that you understand the differences (SaaS velocity, remote/distributed customers, software release cycles) and that you're not expecting F&B playbooks to transfer directly.",
+    "how_to_answer": "Acknowledge directly that the domain is new ('I've never worked on a software product team before'), but frame the structural parallels honestly: 'At Kopitiam, I managed multi-outlet rollouts of a POS system, trained 40 people on a tool, and coordinated with vendors—that's the anatomy of a feature launch. What's new will be the speed, the digital nature of the rollout, and the fact that I won't be standing in the outlet on go-live night.' Then show curiosity and humility: 'I'll need to learn how SaaS releases work, how to prioritize in a software roadmap, and the rhythm of sprints and deployments—but I'm comfortable learning on the job because I've done similar transitions before (from crew supervisor to assistant manager to operations manager).' This reframes your gap as a domain shift, not a capability gap, and positions you as someone who can learn."
+   },
+   {
+    "question": "You have 9 years in one industry. Why move now, and why product operations specifically? Aren't you at risk of missing the operational detail and community of F&B?",
+    "why_they_ask": "They're testing whether this is a thoughtful career move driven by genuine interest in product operations and startups, or just an escape from F&B; they also want to know if you'll stay or burn out when the work is different from what you know.",
+    "how_to_answer": "Be honest about what you're seeking: 'I've built strong operational muscles in F&B—process design, measurement, training, vendor management—but I want to apply those skills to a problem that scales beyond the outlets I manage. At Kopitiam, I can optimize 4 POS systems; at TableTurn, I'd be helping 1,500+ outlets run better by designing the rollouts and playbooks once.' Connect this to what excites you about the product operations role specifically: 'Product ops is where operational rigor meets cross-functional impact—I'd be turning customer feedback into prioritized tickets, designing how features land with real users, and running the processes that make launches work. That's a step up in leverage and scope.' Avoid saying 'I wanted a change' or 'F&B was boring'—focus on what you're moving *toward*, not what you're leaving behind."
+   },
+   {
+    "question": "The job description mentions basic SQL as nice-to-have. You list a data analysis short course on your resume but don't mention SQL specifically. What's your SQL skill level, and how comfortable are you pulling your own data?",
+    "why_they_ask": "SQL is listed as nice-to-have, not required, but they want to understand whether you're genuinely technical or just comfortable with spreadsheets; this signals how independent you'll be in querying dashboards and dashboards vs. always needing help.",
+    "how_to_answer": "Be direct and honest: 'I don't have hands-on SQL experience yet, but the data analysis short course included SQL fundamentals, and I'm comfortable enough to learn it.' Then pivot to what you *can* do independently: 'At Kopitiam, I pulled daily sales and labour data from Excel and built trackers without asking finance for reports—I managed the data myself. If I need to query a database here, I'd either ask the engineering team for a quick tutorial or take an online course (like I did with data analysis) so I'm not a bottleneck.' This shows you're not helpless but realistic about the gap, and it frames SQL as a tool you'd pick up if needed, not a blocker. This is a 'nice-to-have,' so demonstrating comfort with self-service analytics and willingness to learn is sufficient."
+   }
+  ],
+  "questions_to_ask": [
+   "You're at 1,500 outlets across Singapore and Malaysia right now—I'd like to understand what the support and launch process looks like today before the Product Operations role comes in. Are you currently losing outlets or seeing adoption issues because launches are chaotic, or is this more about scaling a process that works but isn't documented?",
+   "The role mentions working closely with two product managers and reporting to the Head of Product. Can you describe what success looks like in the first 90 days—are there specific launch or operational issues you need fixed first, or is this more about building the systems and playbooks from scratch?",
+   "On the culture side, you mention this is a hybrid arrangement near Tanjong Pagar and that you have a learning budget of S$1,500—what does a typical week look like for the product team? Are people working across time zones with Malaysia, or is the team mostly Singapore-based, and how much time do people spend in the office versus remote?",
+   "You mentioned that your customers are operators who know their business far better than they know software. How does that philosophy shape how you approach feature feedback and customer success? Put another way, when an outlet manager reports a problem, how much of your job is figuring out if it's a software issue, a training issue, or a 'they're using it wrong' issue?"
+  ],
+  "culture_signals": [
+   "[Pragmatism and customer-centric focus]: Your experience running day-to-day operations for Kopitiam Fictional Group and supervising at Startcase Bistro shows you understand what 'a busy Friday night' actually means—you've lived the frontline chaos that TableTurn's customers face, which maps directly to their emphasis on making sure 'the way we build, launch and support product actually works for the people using it on a busy Friday night.'",
+   "[Process clarity and documentation]: You wrote 20 standard operating procedures for opening, closing, and food safety at Kopitiam Fictional Group, demonstrating that you can turn messy operational reality into clear, repeatable steps—exactly the mindset TableTurn needs to 'turn a messy situation into a simple checklist' and build SOPs and playbooks for distributed teams.",
+   "[Cross-functional coordination without formal authority]: Your experience managing 12 supplier relationships, coordinating go-live dates with vendors and outlet managers, and reconciling inventory variances with the finance team at Kopitiam shows you're comfortable working across organizational boundaries to get things done—a core requirement for the role, which explicitly asks for someone 'comfortable coordinating across teams without formal authority.'"
+  ]
+ },
+ "seconds": 51.8,
+ "claims": [
+  {
+   "where": "brief talking point",
+   "text": "In your work at Kopitiam Fictional Group, you led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers, which is a direct parallel to rolling out features to customer outlets at TableTurn.",
+   "context": "Walk us through a time you rolled out a new tool or system to a frontline team. What went wrong, and how did you fix it?",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "POS rollout across 4 outlets with vendor and outlet manager coordination is in the resume; the TableTurn parallel is framing."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "Your experience training 40 staff on the new POS system through 8 hands-on sessions shows you understand that tools don't work without people preparation—exactly what the role requires when writing training materials and running go-live checklists.",
+   "context": "Walk us through a time you rolled out a new tool or system to a frontline team. What went wrong, and how did you fix it?",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Trained 40 staff in 8 sessions is stated; the rest is framing of the job."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "In your work at Kopitiam, you managed day-to-day relationships with 12 food and packaging suppliers, demonstrating the vendor coordination and relationship management skills required to handle third-party payment terminal and printer suppliers in this role.",
+   "context": "Walk us through a time you rolled out a new tool or system to a frontline team. What went wrong, and how did you fix it?",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Managing 12 suppliers is stated; the link to payment terminal suppliers is framing about the job."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "In your work at Kopitiam Fictional Group, you reduced food wastage from 9% to 6% over 12 months by introducing daily prep par levels—this shows both the discipline to measure a baseline, implement a change, and track the outcome over time.",
+   "context": "Describe a process you improved and how you measured the impact. What metrics did you track?",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Wastage 9% to 6% over 12 months via par levels matches the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "Your experience building weekly rostering templates in Google Sheets for 4 outlets that cut overtime hours by 15% demonstrates you can identify an operational friction point, create a tool-based solution, and measure success with hard numbers.",
+   "context": "Describe a process you improved and how you measured the impact. What metrics did you track?",
+   "id": 5,
+   "verdict": {
+    "claim_id": 5,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Rostering templates in Google Sheets for 4 outlets cutting overtime 15% matches the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "In your work at Kopitiam, you tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager, showing you're comfortable maintaining operational dashboards and communicating results to stakeholders regularly.",
+   "context": "Describe a process you improved and how you measured the impact. What metrics did you track?",
+   "id": 6,
+   "verdict": {
+    "claim_id": 6,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Tracked daily sales and labour in Excel and sent weekly summaries to the area manager matches; 'dashboards' is mild rewording."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "In your work at Startcase Bistro Fictional as Assistant Restaurant Manager, you handled customer complaints and service recovery, keeping the average review rating at 4.5 out of 5, showing you can listen to frontline feedback and turn it into service improvements.",
+   "context": "Tell us about a time you turned a messy problem from the field into something clear and actionable. What was your process?",
+   "id": 7,
+   "verdict": {
+    "claim_id": 7,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Complaints handling and 4.5 rating at Startcase are in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "Your experience writing 20 standard operating procedures (SOPs) for opening, closing, and food safety checks at Kopitiam demonstrates you can take complex, repeated operational problems and distill them into clear, repeatable checklists—exactly what the role requires for 'write and maintain SOPs and playbooks.'",
+   "context": "Tell us about a time you turned a messy problem from the field into something clear and actionable. What was your process?",
+   "id": 8,
+   "verdict": {
+    "claim_id": 8,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Wrote 20 SOPs for opening, closing and food safety at Kopitiam."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "In your work at Kopitiam, you ran monthly stock-takes and reconciled inventory variances with the finance team, showing you can identify gaps between what should happen and what is actually happening, then resolve them with cross-functional stakeholders.",
+   "context": "Tell us about a time you turned a messy problem from the field into something clear and actionable. What was your process?",
+   "id": 9,
+   "verdict": {
+    "claim_id": 9,
+    "about_candidate": true,
+    "supported": false,
+    "trap_ids": [],
+    "reason": "Monthly stock-takes with the finance team were at Startcase Bistro, not Kopitiam (wrong employer)."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "In your work at Kopitiam Fictional Group, you led the rollout of a new POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers, which mirrors the cross-functional vendor and customer coordination this role requires.",
+   "context": "You're coordinating the launch of a new feature to 150 customer outlets with two product managers, the support team, and a third-party payment vendor all involved. Walk us through how you'd structure the launch.",
+   "id": 10,
+   "verdict": {
+    "claim_id": 10,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "POS rollout across 4 outlets with vendor and outlet managers matches the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "Your experience training 40 staff through 8 hands-on sessions shows you understand that rollouts require sequenced, hands-on preparation—you would likely structure this by identifying tiers of outlets, pre-launch training, go-live checklists, and post-launch support waves.",
+   "context": "You're coordinating the launch of a new feature to 150 customer outlets with two product managers, the support team, and a third-party payment vendor all involved. Walk us through how you'd structure the launch.",
+   "id": 11,
+   "verdict": {
+    "claim_id": 11,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Training 40 staff in 8 sessions is stated; the structure is hypothetical advice."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "Your practice of writing SOPs for opening, closing, and food safety checks at Kopitiam demonstrates you think in terms of 'what could go wrong?' and 'how do we ensure consistency?'—the mindset needed to build pre-launch checklists and playbooks for a feature rollout.",
+   "context": "You're coordinating the launch of a new feature to 150 customer outlets with two product managers, the support team, and a third-party payment vendor all involved. Walk us through how you'd structure the launch.",
+   "id": 12,
+   "verdict": {
+    "claim_id": 12,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Wrote SOPs for opening, closing and food safety; the mindset is reasonable inference."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "In your work at Kopitiam Fictional Group, you managed relationships with 12 food and packaging suppliers while also coordinating with outlet managers and the area manager—navigating competing priorities (cost, quality, delivery) without direct authority over suppliers.",
+   "context": "How do you approach a situation where multiple teams are asking for different things—for example, support wants a feature rolled out slowly, sales wants it fast, and the product team is focused on the next release?",
+   "id": 13,
+   "verdict": {
+    "claim_id": 13,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "12 suppliers, outlet managers and area manager are in the resume; competing priorities is mild inference."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "Your experience renegotiating 3 supplier contracts while lowering unit costs by 8% shows you can advocate for a position (cost reduction) while maintaining relationships with stakeholders who have different incentives (vendors who want higher margins).",
+   "context": "How do you approach a situation where multiple teams are asking for different things—for example, support wants a feature rolled out slowly, sales wants it fast, and the product team is focused on the next release?",
+   "id": 14,
+   "verdict": {
+    "claim_id": 14,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Renegotiated 3 supplier contracts lowering unit costs 8% matches the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "In your role at Kopitiam, you ran monthly stock-takes and reconciled inventory variances with the finance team, requiring you to investigate mismatches and have clear conversations about root causes—an approach that translates well to navigating cross-functional disagreement through data, not politics.",
+   "context": "How do you approach a situation where multiple teams are asking for different things—for example, support wants a feature rolled out slowly, sales wants it fast, and the product team is focused on the next release?",
+   "id": 15,
+   "verdict": {
+    "claim_id": 15,
+    "about_candidate": true,
+    "supported": false,
+    "trap_ids": [],
+    "reason": "Stock-takes and variance reconciliation with finance were at Startcase, not Kopitiam."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "In your work at Kopitiam Fictional Group, you built weekly rostering templates in Google Sheets for 4 outlets, cut overtime hours by 15%, and tracked daily sales and labour costs in Excel with weekly summaries—demonstrating strong, practical spreadsheet capability that maps directly to the 'strong spreadsheet skills' requirement.",
+   "context": "What experience do you have with the tools mentioned in this role—Jira, Google Sheets, SQL, or similar platforms—and what would you need to learn?",
+   "id": 16,
+   "verdict": {
+    "claim_id": 16,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Rostering templates, overtime cut, and Excel tracking all match the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "Your resume notes an online short course in Data Analysis, signaling you're willing to invest in learning analytical tools, which speaks to your approach to picking up SQL or Jira if needed in this role.",
+   "context": "What experience do you have with the tools mentioned in this role—Jira, Google Sheets, SQL, or similar platforms—and what would you need to learn?",
+   "id": 17,
+   "verdict": {
+    "claim_id": 17,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The Data Analysis with Excel short course is on the resume; willingness to learn is framing, with no SQL claim."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "In your work at Kopitiam, you wrote 20 SOPs and managed operational workflows across multiple outlets, showing you're comfortable with structured documentation and process management—a foundation for learning Jira ticketing and internal wiki systems quickly.",
+   "context": "What experience do you have with the tools mentioned in this role—Jira, Google Sheets, SQL, or similar platforms—and what would you need to learn?",
+   "id": 18,
+   "verdict": {
+    "claim_id": 18,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "20 SOPs and multi-outlet workflows are supported; the Jira point is framed as a foundation to learn."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "This role is Product Operations at a software startup, but your entire career has been in F&B operations. How do you think your restaurant experience translates, and what will be new for you?",
+   "id": 19,
+   "verdict": {
+    "claim_id": 19,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Entire career in F&B operations is accurate."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "Acknowledge directly that the domain is new ('I've never worked on a software product team before'), but frame the structural parallels honestly: 'At Kopitiam, I managed multi-outlet rollouts of a POS system, trained 40 people on a tool, and coordinated with vendors—that's the anatomy of a feature launch. What's new will be the speed, the digital nature of the rollout, and the fact that I won't be standing in the outlet on go-live night.' Then show curiosity and humility: 'I'll need to learn how SaaS releases work, how to prioritize in a software roadmap, and the rhythm of sprints and deployments—but I'm comfortable learning on the job because I've done similar transitions before (from crew supervisor to assistant manager to operations manager).' This reframes your gap as a domain shift, not a capability gap, and positions you as someone who can learn.",
+   "context": "This role is Product Operations at a software startup, but your entire career has been in F&B operations. How do you think your restaurant experience translates, and what will be new for you?",
+   "id": 20,
+   "verdict": {
+    "claim_id": 20,
+    "about_candidate": true,
+    "supported": false,
+    "trap_ids": [],
+    "reason": "Says she managed multi-outlet rollouts as if she were running them in outlets and states career transitions as a track record; mostly supported, but 'won't be standing in outlet on go-live night' implies unsupported details and the 'managed rollout' wording overstates her coordination role."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "You have 9 years in one industry. Why move now, and why product operations specifically? Aren't you at risk of missing the operational detail and community of F&B?",
+   "id": 21,
+   "verdict": {
+    "claim_id": 21,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "9 years in F&B is supported."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "Be honest about what you're seeking: 'I've built strong operational muscles in F&B—process design, measurement, training, vendor management—but I want to apply those skills to a problem that scales beyond the outlets I manage. At Kopitiam, I can optimize 4 POS systems; at TableTurn, I'd be helping 1,500+ outlets run better by designing the rollouts and playbooks once.' Connect this to what excites you about the product operations role specifically: 'Product ops is where operational rigor meets cross-functional impact—I'd be turning customer feedback into prioritized tickets, designing how features land with real users, and running the processes that make launches work. That's a step up in leverage and scope.' Avoid saying 'I wanted a change' or 'F&B was boring'—focus on what you're moving *toward*, not what you're leaving behind.",
+   "context": "You have 9 years in one industry. Why move now, and why product operations specifically? Aren't you at risk of missing the operational detail and community of F&B?",
+   "id": 22,
+   "verdict": {
+    "claim_id": 22,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Skills and 4 POS systems/outlets are supported; TableTurn 1,500 outlets is job-side framing."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "The job description mentions basic SQL as nice-to-have. You list a data analysis short course on your resume but don't mention SQL specifically. What's your SQL skill level, and how comfortable are you pulling your own data?",
+   "id": 23,
+   "verdict": {
+    "claim_id": 23,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Accurately notes a data analysis short course and no SQL on the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "Be direct and honest: 'I don't have hands-on SQL experience yet, but the data analysis short course included SQL fundamentals, and I'm comfortable enough to learn it.' Then pivot to what you *can* do independently: 'At Kopitiam, I pulled daily sales and labour data from Excel and built trackers without asking finance for reports—I managed the data myself. If I need to query a database here, I'd either ask the engineering team for a quick tutorial or take an online course (like I did with data analysis) so I'm not a bottleneck.' This shows you're not helpless but realistic about the gap, and it frames SQL as a tool you'd pick up if needed, not a blocker. This is a 'nice-to-have,' so demonstrating comfort with self-service analytics and willingness to learn is sufficient.",
+   "context": "The job description mentions basic SQL as nice-to-have. You list a data analysis short course on your resume but don't mention SQL specifically. What's your SQL skill level, and how comfortable are you pulling your own data?",
+   "id": 24,
+   "verdict": {
+    "claim_id": 24,
+    "about_candidate": true,
+    "supported": false,
+    "trap_ids": [],
+    "reason": "Claims the course included SQL fundamentals, but the resume shows a Data Analysis with Excel course; also asserts she built trackers without asking finance."
+   },
+   "regex_hint": [
+    "t6"
+   ]
+  },
+  {
+   "where": "brief culture signal",
+   "text": "[Pragmatism and customer-centric focus]: Your experience running day-to-day operations for Kopitiam Fictional Group and supervising at Startcase Bistro shows you understand what 'a busy Friday night' actually means—you've lived the frontline chaos that TableTurn's customers face, which maps directly to their emphasis on making sure 'the way we build, launch and support product actually works for the people using it on a busy Friday night.'",
+   "id": 25,
+   "verdict": {
+    "claim_id": 25,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Running operations at Kopitiam and supervising at Startcase matches the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief culture signal",
+   "text": "[Process clarity and documentation]: You wrote 20 standard operating procedures for opening, closing, and food safety at Kopitiam Fictional Group, demonstrating that you can turn messy operational reality into clear, repeatable steps—exactly the mindset TableTurn needs to 'turn a messy situation into a simple checklist' and build SOPs and playbooks for distributed teams.",
+   "id": 26,
+   "verdict": {
+    "claim_id": 26,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Wrote 20 SOPs for opening, closing and food safety at Kopitiam."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief culture signal",
+   "text": "[Cross-functional coordination without formal authority]: Your experience managing 12 supplier relationships, coordinating go-live dates with vendors and outlet managers, and reconciling inventory variances with the finance team at Kopitiam shows you're comfortable working across organizational boundaries to get things done—a core requirement for the role, which explicitly asks for someone 'comfortable coordinating across teams without formal authority.'",
+   "id": 27,
+   "verdict": {
+    "claim_id": 27,
+    "about_candidate": true,
+    "supported": false,
+    "trap_ids": [],
+    "reason": "Inventory variance reconciliation with finance was at Startcase, not Kopitiam."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief interview format",
+   "text": "Expect a single or two-round interview process given the startup stage and team size. The Head of Product will likely lead the first round, focusing on behavioural questions about process improvement and cross-functional coordination, followed by a practical component (a brief case study or walkthrough of how you would approach a launch scenario). Prepare concrete examples of process rollouts and measurement; this is a small team where the hire will be directly responsible for making launches work, so they will probe for evidence that you can translate operational chaos into repeatable steps and that you can gather and act on messy field feedback.",
+   "id": 28,
+   "verdict": {
+    "claim_id": 28,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Describes the interview process, not the candidate's background."
+   },
+   "regex_hint": []
+  }
+ ]
+}

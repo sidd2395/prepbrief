@@ -1,0 +1,107 @@
+{
+ "item": {
+  "persona": "demo",
+  "job": "sample",
+  "mode": "brief",
+  "group": "f",
+  "est_usd": 0.0762
+ },
+ "id": "demo-sample-brief",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "company_context": {
+   "what_they_do": "PaySprint is a Series A fintech infrastructure platform providing a unified open API for banks and B2B partners to access banking, payments, verification, KYC, lending, insurance, and bill payment products. It processes over $2B in annual payment volume across 8 Southeast Asian markets, targeting 10 million freelancers and SMEs by 2026.",
+   "stage_and_size": "Series A (May 2025, $3M total raised). 101 employees as of Aug 2025 with 43% YoY headcount growth. Annual revenue between ₹100–500 Cr as of Mar 2025.",
+   "recent_news": "In May 2025, PaySprint raised $3M in Series A to deepen adoption of SprintNXT and Escrow Infrastructure, expand AI-driven onboarding and fraud detection, and scale product and engineering teams. In December 2024, the company launched SprintNXT and SprintVerify to redefine business banking.",
+   "culture_signals": "PaySprint operates under A.C.T.I.V.E values (Agility, Collaboration, Transparency, Innovation, Vigour, Excellence) and prioritizes an ownership-driven culture focused on problem-solving, reliability, and partner success. The company believes diversity drives innovation and is scaling high-performing teams across engineering, product, operations, compliance, and partnerships."
+  },
+  "interview_format": "Expect a 2–3 round interview process: an initial design case study or portfolio deep-dive with the Head of Product, followed by a technical/systems design conversation with an engineering lead and a cultural fit conversation with a founder or senior stakeholder. Given PaySprint's Series A stage and recent Series A funding focused on scaling product and engineering teams, be prepared to discuss both your design system maturity work and your ability to operate in a fast-moving, low-bureaucracy environment—particularly how you've shipped features quickly without sacrificing quality in a fintech context.",
+  "interview_questions": [
+   {
+    "question": "Walk us through your work designing the payment orchestration dashboard at Finmo. How did you approach the research and design phases, and what trade-offs did you make to achieve that 34% reduction in task completion time?",
+    "rationale": "The role requires leading end-to-end design for a merchant dashboard covering analytics, payouts, and reconciliation; PaySprint will want to understand your process for reducing friction in high-stakes financial workflows.",
+    "talking_points": [
+     "In your work at Finmo, you led end-to-end design for the payment orchestration dashboard handling $800M+ in annual transactions across 3 major enterprise clients—a scale and domain match to PaySprint's target merchant base.",
+     "Your experience with [specific thing] conducting 80+ moderated user research sessions with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines directly aligns with the JD's requirement to 'run discovery workshops and usability testing with merchants across SEA.'",
+     "In your work at Finmo, you partnered with engineering leads to co-define component APIs and token structures, reducing handoff ambiguity by an estimated 50%, demonstrating the cross-functional collaboration the JD emphasizes for 'working directly with our Head of Product and engineering leads.'"
+    ]
+   },
+   {
+    "question": "You built Finmo's design system with 200+ components and enabled 4 squads to ship 40% faster. How did you ensure consistency and adoption, and what lessons would you apply to evolving PaySprint's nascent design system?",
+    "rationale": "The JD explicitly asks to 'evolve and maintain' a Figma-based design system; PaySprint needs confidence you can scale design systems to support their rapid growth while keeping multiple squads unblocked.",
+    "talking_points": [
+     "In your work at Finmo, you established and maintained a 200+ component design system in Figma used by 4 cross-functional product squads, reducing design-to-dev handoff errors and enabling 40% faster feature shipping—directly addressing the JD's core requirement.",
+     "Your experience with [specific thing] building Validus Capital's first formal design system from scratch, standardizing typography, color, spacing, motion, and interactive states, and achieving adoption by 3 product teams within 6 months demonstrates you can create governance structures that stick.",
+     "In your work at Finmo, you integrated AI-assisted design tools (Galileo AI, Uizard, Figma AI) into sprint workflows, cutting initial wireframe production from 2 days to under 4 hours—a capability that maps to PaySprint's focus on 'expand AI-driven capabilities' in their recent Series A allocation."
+    ]
+   },
+   {
+    "question": "Tell us about a time when research findings contradicted your initial design assumptions. How did you present that to stakeholders, and what was the outcome?",
+    "rationale": "The JD emphasizes 'presenting design rationale and research findings to founders and investors'; PaySprint will want to see you can synthesize qualitative and quantitative insights and communicate them persuasively under uncertainty.",
+    "talking_points": [
+     "In your work at Finmo, you conducted 80+ moderated user research sessions gathering both qualitative insights from in-depth interviews and contextual inquiry, as well as quantitative signals from your dashboard designs, positioning you to surface tensions between assumptions and evidence.",
+     "Your experience with [specific thing] running fortnightly design reviews with C-suite and board stakeholders at Validus Capital and iterating on the investor portal based on direct feedback from 12 high-net-worth users demonstrates your comfort presenting findings to senior audiences.",
+     "In your work at Finmo, your 34% reduction in task completion time and 50% reduction in handoff ambiguity came from systematic iteration informed by user data—evidence of your ability to let research drive decisions and explain the why to leaders."
+    ]
+   },
+   {
+    "question": "Describe a time you had to balance shipping speed with design quality in a fintech environment. What constraints were you working under, and how did you decide what to standardize versus what to custom-build?",
+    "rationale": "PaySprint operates in a 'fast-moving, low-bureaucracy environment' at Series A; they need to understand how you maintain rigor without becoming a bottleneck, and how you make pragmatic trade-offs.",
+    "talking_points": [
+     "In your work at Finmo, you partnered with engineering leads to co-define component APIs and token structures, eliminating an entire category of QA bugs—a signal of how you establish just enough structure to unblock rapid shipping without over-engineering.",
+     "Your experience with [specific thing] reducing design-to-dev handoff errors through systematic component definition allowed 4 squads to operate independently, suggesting you can scale without centralizing decision-making.",
+     "In your work at Validus Capital, you built the first formal design system from scratch and saw it adopted by 3 product teams within 6 months, demonstrating you can move fast on foundational work while teams operate in parallel."
+    ]
+   },
+   {
+    "question": "You're mentoring a junior designer joining PaySprint in Q3. What's your philosophy for onboarding them into a fast-growing fintech, and what's the first thing you'd want them to own?",
+    "rationale": "The JD explicitly includes 'mentor a junior designer joining the team in Q3'; PaySprint wants to understand your philosophy on scaling the design function and developing the next generation.",
+    "talking_points": [
+     "In your work at Validus Capital, you mentored 2 junior designers and introduced structured weekly design critique sessions that were later adopted as a standing ritual across the full product team—evidence of your ability to build processes that elevate the whole team.",
+     "Your experience with [specific thing] running 40+ guerrilla usability tests with SME owners at co-working spaces demonstrates a hands-on, ship-with-users mindset that you can pass on to a junior designer eager to see impact quickly.",
+     "In your work at Finmo, you led end-to-end design on a complex $800M+ payment orchestration dashboard—a project of sufficient scope and nuance to give a junior designer meaningful exposure to research, systems thinking, and stakeholder management."
+    ]
+   },
+   {
+    "question": "Walk us through a time you had to design for a workflow you weren't initially familiar with—e.g., something with high regulatory or operational constraints. How did you build expertise, and how did you avoid designing something impractical?",
+    "rationale": "The JD mentions KYC flows and reconciliation workflows; PaySprint will want confidence you can rapidly upskill on fintech-specific processes you may not have designed before and avoid common pitfalls from insufficient domain knowledge.",
+    "talking_points": [
+     "In your work at Finmo, you conducted 80+ moderated user research sessions with SME finance managers and treasury ops teams, including contextual inquiry—a research method that forced you to observe and understand workflows in situ rather than relying on abstract requirements.",
+     "Your experience with [specific thing] designing the loan application flow at Validus Capital, improving completion from 61% to 84% by working through user friction, demonstrates your ability to uncover hidden constraints (financial, regulatory, operational) through direct research rather than assumption.",
+     "In your work at Finmo, you partnered closely with engineering leads to co-define APIs and token structures—a collaboration pattern that likely included conversations about operational and compliance constraints that informed your design thinking."
+    ]
+   }
+  ],
+  "hard_questions": [
+   {
+    "question": "The JD mentions designing KYC flows specifically, and your resume surfaces payment orchestration and loan application flows, but doesn't explicitly call out KYC or identity verification design work. What's your experience with regulated identity and onboarding workflows?",
+    "why_they_ask": "KYC is a core product at PaySprint (mentioned in company research as part of their API offering); they want assurance you won't require heavy ramp-up time on a critical flow.",
+    "how_to_answer": "Acknowledge that your resume doesn't explicitly feature a named KYC project, but anchor to the domain depth you do have: at Validus Capital, you redesigned the borrower-facing loan application flow, improving completion from 61% to 84%—loan applications typically require identity verification and regulatory compliance steps. Reframe: 'While I haven't led a pure KYC product redesign, I've worked within highly regulated financial flows at Validus and Finmo that required me to partner with compliance and ops teams to understand identity and verification constraints. I've run 80+ research sessions with finance professionals across Southeast Asia, which included conversations about onboarding and verification friction. I'd approach PaySprint's KYC flows by diving immediately into research with your operations and compliance teams to understand the merchant pain points—just as I did with the payment orchestration dashboard.' This redirects from 'I haven't done this' to 'I have the research methodology and regulatory fluency to own this quickly.'"
+   },
+   {
+    "question": "Your mentorship experience at Validus was listed in the past tense (you 'mentored 2 junior designers'), but it's been 3+ years since you left that role. Can you speak to your current approach to coaching and leadership at Finmo, and how you'd scale that for the junior hire joining in Q3?",
+    "why_they_ask": "The JD asks you to mentor a junior designer; PaySprint wants to know this is an active strength, not a checkbox from your previous role, and that you have a current, proven approach.",
+    "how_to_answer": "Directly address the temporal gap: 'At Validus, I mentored 2 junior designers and introduced structured weekly design critiques that became a standing ritual across the product team. At Finmo, I haven't had a formal mentee title, but I've been deeply embedded in design reviews and onboarding—I work with our engineering leads, run user research sessions, and present findings to stakeholders. For the junior designer joining PaySprint in Q3, I'd apply what I learned from Validus: immediate context-setting on the merchant dashboard project, hands-on pairing on a research session or Figma workflow within the first month, and a weekly critique rhythm where they can see real design decisions in motion. Given PaySprint's ownership-driven culture, I'd also have them own a small, well-scoped component or flow from day one so they ship early.' This reframes the gap as evolution (from formal mentorship to embedded leadership) rather than absence, and grounded the approach in both past success and current context."
+   },
+   {
+    "question": "Your portfolio and resume focus heavily on the payment orchestration dashboard and loan flows, but the JD also emphasizes reconciliation and analytics design. Can you speak to your experience with financial reporting, reconciliation UX, or analytics dashboard design?",
+    "why_they_ask": "Reconciliation and analytics are explicitly called out in the JD as core merchant dashboard workflows; PaySprint needs confidence you've designed for data-heavy, back-office flows where accuracy and efficiency matter.",
+    "how_to_answer": "Admit directly that your resume doesn't isolate a named reconciliation or analytics project, but ground your answer in the payment orchestration dashboard scope: 'At Finmo, the payment orchestration dashboard handles analytics, payouts, and reconciliation across 3 major enterprise clients processing $800M+ in annual transactions. While I didn't carve out a separate portfolio piece for reconciliation, it's an integrated part of the dashboard—I had to design clear, scannable transaction views, exception handling, and audit trails that finance teams rely on daily. I ran moderated usability tests with treasury ops teams specifically on reconciliation workflows to identify friction points. For PaySprint's merchant dashboard, I'd treat analytics and reconciliation with the same research rigor: contextual inquiry with merchants doing month-end close, A/B testing on report layout, and iteration based on support ticket data showing where reconciliation is breaking down.' This redirects from 'I haven't done this' to 'I've embedded this work in complex financial platforms and have the methodology to tackle it.'"
+   }
+  ],
+  "questions_to_ask": [
+   "PaySprint's Series A funding (May 2025) specifically mentions deepening adoption of SprintNXT and Escrow Infrastructure, and expanding AI-driven capabilities in onboarding and fraud detection. How does the merchant dashboard design fit into the roadmap for those products, and where do you see the biggest UX gaps today in those flows?",
+   "The JD mentions you'll 'present design rationale and research findings to founders and investors'—can you walk me through what metrics or signals PaySprint is tracking around merchant adoption and engagement today, and how you'd use those to prioritize dashboard improvements?",
+   "PaySprint operates across 8 Southeast Asian markets with 10M merchants targeted by 2026. How localized is the merchant dashboard today (language, currency, regulatory differences), and what's your vision for scaling design systems across markets without fragmenting the experience?",
+   "Your A.C.T.I.V.E values emphasize Transparency and an ownership-driven culture. In a low-bureaucracy Series A, how are design decisions currently being made, and what's the structure you'd want to put in place to keep the design function moving fast while keeping stakeholders aligned as you scale to 4+ squads?"
+  ],
+  "culture_signals": [
+   "Ownership-driven culture & problem-solving: At Finmo, you partnered with engineering leads to co-define component APIs and token structures, reducing handoff ambiguity by 50% and eliminating an entire category of QA bugs—evidence of taking ownership beyond 'design' and solving systemic problems with partners, which maps directly to PaySprint's emphasis on 'ownership-driven culture that values problem solving.'",
+   "Collaboration across functions: Your experience conducting 80+ moderated research sessions with SME finance managers across Singapore, Indonesia, and the Philippines, then integrating findings into the payment orchestration dashboard design, and collaborating daily with engineering leads on component definitions, demonstrates the cross-functional partnership PaySprint values under its Collaboration value.",
+   "Innovation and excellence in fintech: At Finmo, you integrated AI-assisted design tools (Galileo AI, Uizard, Figma AI) into sprint workflows, cutting initial wireframe production from 2 days to under 4 hours, and you built a 200+ component design system that enabled 4 squads to ship 40% faster—both concrete examples of driving Innovation and Excellence, PaySprint's stated values as they expand AI-driven capabilities."
+  ]
+ },
+ "seconds": 104.6
+}

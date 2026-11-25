@@ -1,0 +1,64 @@
+{
+  "errors": [
+    {
+      "name": "unreadable-file",
+      "alert": [
+        "We couldn't read text from that resume file. If it's a scanned PDF or an image, paste your resume text instead."
+      ],
+      "inlineFieldErrors": [
+        "We couldn't read text from that resume file. If it's a scanned PDF or an image, paste your resume text instead."
+      ],
+      "controlsInsideMessage": []
+    },
+    {
+      "name": "jd-too-short",
+      "alert": [],
+      "inlineFieldErrors": [
+        "⚠\nPlease paste a job description (minimum 50 characters)"
+      ],
+      "controlsInsideMessage": []
+    },
+    {
+      "name": "rate-limit",
+      "alert": [
+        "You've hit the limit of 10 fit scores per hour. Please try again a little later."
+      ],
+      "inlineFieldErrors": [
+        "You've hit the limit of 10 fit scores per hour. Please try again a little later."
+      ],
+      "controlsInsideMessage": []
+    },
+    {
+      "name": "ai-failure",
+      "alert": [
+        "Our AI service had a hiccup and could not finish. Please try again in a moment."
+      ],
+      "inlineFieldErrors": [
+        "Our AI service had a hiccup and could not finish. Please try again in a moment."
+      ],
+      "controlsInsideMessage": []
+    },
+    {
+      "name": "network-down",
+      "alert": [
+        "We could not reach our servers. Check your connection and try again."
+      ],
+      "inlineFieldErrors": [
+        "We could not reach our servers. Check your connection and try again."
+      ],
+      "controlsInsideMessage": []
+    }
+  ],
+  "keyboard": {
+    "totalTabPresses": 49,
+    "flow": [
+      "sample job: ok",
+      "demo preview: opened=true closedWithEsc=true focusReturnedTo=\"Preview demo resume\"",
+      "try demo: ok",
+      "fit result: ok",
+      "tailor result via next-step: ok"
+    ],
+    "focusStops": 48,
+    "stopsWithoutVisibleFocus": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "demo",
+  "job": "sample",
+  "mode": "fit",
+  "group": "f",
+  "est_usd": 0.018
+ },
+ "id": "demo-sample-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 91,
+  "verdict": "strong fit",
+  "summary": "Sarah is an exceptionally well-matched candidate who checks virtually every required and preferred qualification for this role. Her current position at Finmo is a near-direct analogue to PaySprint — fintech payment orchestration dashboard, enterprise-scale design system, cross-SEA research, and AI-assisted tooling — making her immediately credible without a ramp-up period. The only meaningful gaps are minor and coachable, not disqualifying.",
+  "top_reasons": [
+   "Direct fintech payments domain match: Sarah's current role at Finmo involves designing a payment orchestration dashboard handling $800M+ in annual transactions, mapping precisely to PaySprint's merchant dashboard covering analytics, payouts, and reconciliation flows.",
+   "Design system ownership at scale: She built Finmo's 200+ component Figma design system used by 4 cross-functional squads, directly satisfying the JD's requirement to 'evolve and maintain' a Figma-based design system — and she has a prior ground-up build at Validus Capital to demonstrate range.",
+   "Quantitative and qualitative research depth across SEA: 80+ moderated research sessions with SME finance managers across Singapore, Indonesia, and the Philippines aligns precisely with the JD's requirement to 'run discovery workshops and usability testing with merchants across SEA.'"
+  ],
+  "gaps": [
+   {
+    "gap": "No explicit mention of KYC flow design experience",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD explicitly calls out KYC flows as a core design responsibility, but no resume bullet addresses identity verification or onboarding compliance flows. This is a moderate gap — Sarah should add a bullet under Finmo or Validus if she touched KYC/AML onboarding, or acknowledge it as an adjacent skill via her regulatory compliance work at Holmusk."
+   },
+   {
+    "gap": "Mentorship framed as past experience, not current leadership signal",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The JD requires mentoring a junior designer joining in Q3, but Sarah's mentorship bullet under Validus (2019–2021) reads as historical rather than an active capability she exercises today. The Finmo section has no mentorship bullet — she should add one if she currently coaches anyone, to signal readiness for the explicit Q3 hire responsibility."
+   },
+   {
+    "gap": "Reconciliation workflow design not surfaced as a distinct competency",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "The JD names 'reconciliation' as a specific dashboard domain alongside analytics and payouts, but Sarah's resume uses 'payment orchestration dashboard' without calling out reconciliation explicitly. If her Finmo work includes reconciliation views or exception-handling flows, she should name it directly to avoid a keyword gap during recruiter screening."
+   }
+  ],
+  "recommendation": "Apply with high confidence — Sarah is a genuinely competitive candidate who should expect to pass a recruiter screen and is well-positioned to advance to final rounds with minor resume refinements."
+ },
+ "seconds": 17.8
+}

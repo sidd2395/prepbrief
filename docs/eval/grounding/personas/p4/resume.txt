@@ -1,0 +1,34 @@
+JORDAN TESTCASE
+Senior Product Manager | Singapore | jordan.testcase@example.com
+
+SUMMARY
+Product manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.
+Experienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.
+
+EXPERIENCE
+Senior Product Manager, MedNova Imaginary Health, Singapore (Apr 2022 - Present)
+- Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics
+- Lead discovery and delivery with a squad of 6 engineers and 2 designers, reporting to the Head of Product
+- Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display
+- Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team
+- Prepared product requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team
+- Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings
+- Mentored 2 junior designers on user research and usability testing methods
+- Grew weekly active clinicians from 1,200 to 2,000 over 18 months
+- Cut referral processing time from 3 days to 1 day by redesigning the referral intake flow
+
+Product Manager, Healthbridge Fictional, Singapore (Jan 2020 - Mar 2022)
+- Launched a patient appointment booking app adopted by 30 clinics within its first year
+- Worked within MOH guidelines on patient data handling when designing the patient records export feature
+- Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog
+
+Associate Product Manager, Startcase Labs, Singapore (Jun 2017 - Dec 2019)
+- Managed the backlog for an e-commerce checkout product, writing user stories in Jira
+- Ran A/B tests on the checkout flow that improved conversion by 4%
+
+EDUCATION
+Bachelor of Science (Information Systems), Fictional University of Singapore (2017)
+
+SKILLS
+Product discovery, roadmapping, user research, A/B testing, Jira, Figma, basic SQL
+Healthcare regulatory documentation (HSA, FDA), MOH patient data guidelines

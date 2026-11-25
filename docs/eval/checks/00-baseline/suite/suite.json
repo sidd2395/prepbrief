@@ -1,0 +1,876 @@
+{
+  "base": "http://localhost:3010",
+  "aiSource": "mock (saved real responses)",
+  "devices": {
+    "laptop-1440": {
+      "checks": {
+        "landing: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0"
+        },
+        "landing: tap targets >= 44px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: inputs >= 16px": {
+          "ok": true,
+          "detail": "textarea#jd-text 14px; input#company-optional 14px; input#job-title 14px; textarea#resume-text 14px"
+        },
+        "landing: sample job button visible without scrolling": {
+          "ok": true,
+          "detail": "y=640 vh=900"
+        },
+        "tooltip opens on tap": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "fit: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=2662"
+        },
+        "fit: next step matches verdict": {
+          "ok": true,
+          "detail": "verdict=\"strong fit\" primary=\"Next: tailor my resume to this job →\""
+        },
+        "tailor: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "tailor: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=4517"
+        },
+        "brief: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "brief: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "brief: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=4410"
+        },
+        "tracker: one row per job (no Unknown split)": {
+          "ok": true,
+          "detail": "PaySprint mentions=1"
+        },
+        "tracker: no horizontal scroll": {
+          "ok": true,
+          "detail": ""
+        },
+        "start over clears every tab": {
+          "ok": false,
+          "detail": "still showing: fit,tailor"
+        },
+        "pasted resume: fit result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "error unreadable-file: message shown": {
+          "ok": true,
+          "detail": "We couldn't read text from that resume file. If it's a scanned PDF or an image, paste your"
+        },
+        "error unreadable-file: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error unreadable-file: can paste text right away": {
+          "ok": false,
+          "detail": ""
+        },
+        "error jd-too-short: message shown": {
+          "ok": true,
+          "detail": "⚠\nPlease paste a job description (minimum 50 characters)"
+        },
+        "error rate-limit: message shown": {
+          "ok": true,
+          "detail": "You've hit the limit of 10 fit scores per hour. Please try again in about an hour. You've "
+        },
+        "error rate-limit: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error ai-failure: message shown": {
+          "ok": true,
+          "detail": "Our AI service had a hiccup and could not finish. Please try again in a moment. Our AI ser"
+        },
+        "error ai-failure: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error network-down: message shown": {
+          "ok": true,
+          "detail": "We could not reach our servers. Check your connection and try again. We could not reach ou"
+        },
+        "error network-down: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "no console errors": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "audits": {
+        "landing": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [
+            "textarea#jd-text 14px",
+            "input#company-optional 14px",
+            "input#job-title 14px",
+            "textarea#resume-text 14px"
+          ],
+          "minFont": 12,
+          "wide": 0,
+          "height": 1821
+        },
+        "result-fit": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 2662
+        },
+        "result-tailor": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 4517
+        },
+        "result-brief": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 4410
+        },
+        "tracker": {
+          "overflow": 0,
+          "small": [
+            "select \"Researching Applied Interview \" 150x26"
+          ],
+          "smallInputs": [
+            "select#? 12px"
+          ],
+          "minFont": 12,
+          "wide": 0,
+          "height": 1106
+        }
+      },
+      "consoleErrors": [],
+      "consoleErrorCount": 0
+    },
+    "laptop-1024": {
+      "checks": {
+        "landing: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0"
+        },
+        "landing: tap targets >= 44px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: inputs >= 16px": {
+          "ok": true,
+          "detail": "textarea#jd-text 14px; input#company-optional 14px; input#job-title 14px; textarea#resume-text 14px"
+        },
+        "landing: sample job button visible without scrolling": {
+          "ok": true,
+          "detail": "y=640 vh=768"
+        },
+        "tooltip opens on tap": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "fit: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=2908"
+        },
+        "fit: next step matches verdict": {
+          "ok": true,
+          "detail": "verdict=\"strong fit\" primary=\"Next: tailor my resume to this job →\""
+        },
+        "tailor: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "tailor: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=5077"
+        },
+        "brief: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "brief: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "brief: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=5724"
+        },
+        "tracker: one row per job (no Unknown split)": {
+          "ok": true,
+          "detail": "PaySprint mentions=1"
+        },
+        "tracker: no horizontal scroll": {
+          "ok": true,
+          "detail": ""
+        },
+        "start over clears every tab": {
+          "ok": false,
+          "detail": "still showing: fit,tailor"
+        },
+        "pasted resume: fit result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "error unreadable-file: message shown": {
+          "ok": true,
+          "detail": "We couldn't read text from that resume file. If it's a scanned PDF or an image, paste your"
+        },
+        "error unreadable-file: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error unreadable-file: can paste text right away": {
+          "ok": false,
+          "detail": ""
+        },
+        "error jd-too-short: message shown": {
+          "ok": true,
+          "detail": "⚠\nPlease paste a job description (minimum 50 characters)"
+        },
+        "error rate-limit: message shown": {
+          "ok": true,
+          "detail": "You've hit the limit of 10 fit scores per hour. Please try again in about an hour. You've "
+        },
+        "error rate-limit: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error ai-failure: message shown": {
+          "ok": true,
+          "detail": "Our AI service had a hiccup and could not finish. Please try again in a moment. Our AI ser"
+        },
+        "error ai-failure: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error network-down: message shown": {
+          "ok": true,
+          "detail": "We could not reach our servers. Check your connection and try again. We could not reach ou"
+        },
+        "error network-down: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "no console errors": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "audits": {
+        "landing": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [
+            "textarea#jd-text 14px",
+            "input#company-optional 14px",
+            "input#job-title 14px",
+            "textarea#resume-text 14px"
+          ],
+          "minFont": 12,
+          "wide": 0,
+          "height": 1821
+        },
+        "result-fit": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 2908
+        },
+        "result-tailor": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 5077
+        },
+        "result-brief": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 5724
+        },
+        "tracker": {
+          "overflow": 0,
+          "small": [
+            "select \"Researching Applied Interview \" 150x26"
+          ],
+          "smallInputs": [
+            "select#? 12px"
+          ],
+          "minFont": 12,
+          "wide": 0,
+          "height": 1106
+        }
+      },
+      "consoleErrors": [],
+      "consoleErrorCount": 0
+    },
+    "iphone-se": {
+      "checks": {
+        "landing: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0"
+        },
+        "landing: tap targets >= 44px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: inputs >= 16px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: sample job button visible without scrolling": {
+          "ok": false,
+          "detail": "y=959 vh=568"
+        },
+        "tooltip opens on tap": {
+          "ok": true,
+          "detail": ""
+        },
+        "keyboard does not cover active input (emulated)": {
+          "ok": true,
+          "detail": "{\"top\":70,\"headerBottom\":61,\"vh\":312,\"ok\":true}"
+        },
+        "fit: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "fit: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=5613"
+        },
+        "fit: next step matches verdict": {
+          "ok": true,
+          "detail": "verdict=\"strong fit\" primary=\"Next: tailor my resume to this job →\""
+        },
+        "tailor: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "tailor: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=9228"
+        },
+        "brief: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "brief: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "brief: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=10230"
+        },
+        "tracker: one row per job (no Unknown split)": {
+          "ok": true,
+          "detail": "PaySprint mentions=1"
+        },
+        "tracker: no horizontal scroll": {
+          "ok": true,
+          "detail": ""
+        },
+        "start over clears every tab": {
+          "ok": false,
+          "detail": "still showing: fit,tailor"
+        },
+        "pasted resume: fit result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "error unreadable-file: message shown": {
+          "ok": true,
+          "detail": "We couldn't read text from that resume file. If it's a scanned PDF or an image, paste your"
+        },
+        "error unreadable-file: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error unreadable-file: can paste text right away": {
+          "ok": false,
+          "detail": ""
+        },
+        "error jd-too-short: message shown": {
+          "ok": true,
+          "detail": "⚠\nPlease paste a job description (minimum 50 characters)"
+        },
+        "error rate-limit: message shown": {
+          "ok": true,
+          "detail": "You've hit the limit of 10 fit scores per hour. Please try again in about an hour.\n You've"
+        },
+        "error rate-limit: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error ai-failure: message shown": {
+          "ok": true,
+          "detail": "Our AI service had a hiccup and could not finish. Please try again in a moment.\n Our AI se"
+        },
+        "error ai-failure: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error network-down: message shown": {
+          "ok": true,
+          "detail": "We could not reach our servers. Check your connection and try again.\n We could not reach o"
+        },
+        "error network-down: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "no console errors": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "audits": {
+        "landing": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 2602
+        },
+        "result-fit": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 5613
+        },
+        "result-tailor": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 9228
+        },
+        "result-brief": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 10230
+        },
+        "tracker": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 1489
+        }
+      },
+      "consoleErrors": [],
+      "consoleErrorCount": 0
+    },
+    "iphone-14": {
+      "checks": {
+        "landing: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0"
+        },
+        "landing: tap targets >= 44px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: inputs >= 16px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: sample job button visible without scrolling": {
+          "ok": false,
+          "detail": "y=873 vh=664"
+        },
+        "tooltip opens on tap": {
+          "ok": true,
+          "detail": ""
+        },
+        "keyboard does not cover active input (emulated)": {
+          "ok": true,
+          "detail": "{\"top\":123,\"headerBottom\":61,\"vh\":365,\"ok\":true}"
+        },
+        "fit: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "fit: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=4924"
+        },
+        "fit: next step matches verdict": {
+          "ok": true,
+          "detail": "verdict=\"strong fit\" primary=\"Next: tailor my resume to this job →\""
+        },
+        "tailor: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "tailor: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=8149"
+        },
+        "brief: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "brief: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "brief: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=8627"
+        },
+        "tracker: one row per job (no Unknown split)": {
+          "ok": true,
+          "detail": "PaySprint mentions=1"
+        },
+        "tracker: no horizontal scroll": {
+          "ok": true,
+          "detail": ""
+        },
+        "start over clears every tab": {
+          "ok": false,
+          "detail": "still showing: fit,tailor"
+        },
+        "pasted resume: fit result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "error unreadable-file: message shown": {
+          "ok": true,
+          "detail": "We couldn't read text from that resume file. If it's a scanned PDF or an image, paste your"
+        },
+        "error unreadable-file: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error unreadable-file: can paste text right away": {
+          "ok": false,
+          "detail": ""
+        },
+        "error jd-too-short: message shown": {
+          "ok": true,
+          "detail": "⚠\nPlease paste a job description (minimum 50 characters)"
+        },
+        "error rate-limit: message shown": {
+          "ok": true,
+          "detail": "You've hit the limit of 10 fit scores per hour. Please try again in about an hour.\n You've"
+        },
+        "error rate-limit: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error ai-failure: message shown": {
+          "ok": true,
+          "detail": "Our AI service had a hiccup and could not finish. Please try again in a moment.\n Our AI se"
+        },
+        "error ai-failure: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error network-down: message shown": {
+          "ok": true,
+          "detail": "We could not reach our servers. Check your connection and try again.\n We could not reach o"
+        },
+        "error network-down: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "no console errors": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "audits": {
+        "landing": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 2397
+        },
+        "result-fit": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 4924
+        },
+        "result-tailor": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 8149
+        },
+        "result-brief": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 8627
+        },
+        "tracker": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 1333
+        }
+      },
+      "consoleErrors": [],
+      "consoleErrorCount": 0
+    },
+    "pixel-7": {
+      "checks": {
+        "landing: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0"
+        },
+        "landing: tap targets >= 44px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: inputs >= 16px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: sample job button visible without scrolling": {
+          "ok": false,
+          "detail": "y=833 vh=839"
+        },
+        "tooltip opens on tap": {
+          "ok": true,
+          "detail": ""
+        },
+        "keyboard does not cover active input (emulated)": {
+          "ok": true,
+          "detail": "{\"top\":219,\"headerBottom\":61,\"vh\":461,\"ok\":true}"
+        },
+        "fit: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "fit: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=4787"
+        },
+        "fit: next step matches verdict": {
+          "ok": true,
+          "detail": "verdict=\"strong fit\" primary=\"Next: tailor my resume to this job →\""
+        },
+        "tailor: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "tailor: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=8008"
+        },
+        "brief: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "brief: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "brief: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=8375"
+        },
+        "tracker: one row per job (no Unknown split)": {
+          "ok": true,
+          "detail": "PaySprint mentions=1"
+        },
+        "tracker: no horizontal scroll": {
+          "ok": true,
+          "detail": ""
+        },
+        "start over clears every tab": {
+          "ok": false,
+          "detail": "still showing: fit,tailor"
+        },
+        "pasted resume: fit result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "error unreadable-file: message shown": {
+          "ok": true,
+          "detail": "We couldn't read text from that resume file. If it's a scanned PDF or an image, paste your"
+        },
+        "error unreadable-file: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error unreadable-file: can paste text right away": {
+          "ok": false,
+          "detail": ""
+        },
+        "error jd-too-short: message shown": {
+          "ok": true,
+          "detail": "⚠\nPlease paste a job description (minimum 50 characters)"
+        },
+        "error rate-limit: message shown": {
+          "ok": true,
+          "detail": "You've hit the limit of 10 fit scores per hour. Please try again in about an hour. You've "
+        },
+        "error rate-limit: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error ai-failure: message shown": {
+          "ok": true,
+          "detail": "Our AI service had a hiccup and could not finish. Please try again in a moment. Our AI ser"
+        },
+        "error ai-failure: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "error network-down: message shown": {
+          "ok": true,
+          "detail": "We could not reach our servers. Check your connection and try again. We could not reach ou"
+        },
+        "error network-down: \"Try again\" inside the message": {
+          "ok": false,
+          "detail": ""
+        },
+        "no console errors": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "audits": {
+        "landing": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 2340
+        },
+        "result-fit": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 4787
+        },
+        "result-tailor": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 8008
+        },
+        "result-brief": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 8375
+        },
+        "tracker": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 1339
+        }
+      },
+      "consoleErrors": [],
+      "consoleErrorCount": 0
+    }
+  }
+}

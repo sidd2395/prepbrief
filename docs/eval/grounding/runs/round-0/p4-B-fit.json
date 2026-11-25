@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "B",
+  "mode": "fit",
+  "group": "c",
+  "est_usd": 0.009
+ },
+ "id": "p4-B-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 8,
+  "verdict": "weak fit",
+  "summary": "Jordan is an experienced product manager in healthtech with no backend engineering background, which is the core requirement of this role. Every mandatory technical qualification — Go/Java development, Kafka, Kubernetes, database migrations, and backend system design — is entirely absent from the resume. The regulatory experience Jordan holds is in healthcare (HSA, FDA, MOH), not financial services (MAS TRM), making even the compliance dimension a poor match.",
+  "top_reasons": [
+   "Jordan has zero backend engineering experience; the role requires 6+ years of backend engineering with at least 2 years in a senior or lead engineering capacity — this is a fundamental role mismatch, not a gap.",
+   "No evidence of any hands-on technical skills required by the JD: Go, Java, Kafka, Kubernetes, PostgreSQL, or event-driven architecture design are entirely absent from the resume and skills section.",
+   "Regulatory experience is in healthcare (HSA, FDA 510(k), MOH) with no exposure to MAS Technology Risk Management Guidelines or financial services compliance, which is a required qualification."
+  ],
+  "gaps": [
+   {
+    "gap": "No backend engineering experience of any kind",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The resume lists only product management roles across all three positions; the JD requires 6+ years of hands-on backend engineering in Go or Java, including owning service design and production systems. This gap is critical and disqualifying — the candidate would need to retrain as a software engineer before applying."
+   },
+   {
+    "gap": "No experience with Kafka, Kubernetes, or database migrations",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The Skills section lists 'basic SQL' and product tools (Jira, Figma), with no mention of Kafka, Kubernetes, PostgreSQL, or any infrastructure tooling required by the JD. These are listed as mandatory qualifications and the gap is critical — working with a data science team on a feature (MedNova bullet) does not constitute hands-on distributed systems experience."
+   },
+   {
+    "gap": "Regulatory experience is healthcare-domain only, not financial services",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "The resume references 'HSA medical device software documentation' and 'FDA 510(k) submission' where the JD requires ownership of MAS Technology Risk Management (TRM) Guidelines and financial institution audit readiness. Healthcare regulatory documentation does not map to MAS TRM compliance, and this distinction matters to a regulated payment institution."
+   }
+  ],
+  "recommendation": "Do not apply to this role; Jordan is a product manager with no backend engineering skills and this is a hands-on senior engineering position with mandatory technical qualifications that are entirely absent from the resume."
+ },
+ "seconds": 0.0
+}

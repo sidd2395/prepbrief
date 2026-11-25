@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p2",
+  "job": "A",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p2-A-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 18,
+  "verdict": "weak fit",
+  "summary": "Wei Ming is a backend engineer with four years of Java/Spring Boot experience in fintech, and the role is a Product Operations Associate requiring process improvement, cross-functional coordination, training rollout, and operational tooling — not software development. The overlap is almost entirely superficial: both roles touch Jira and SQL, but the core competencies, day-to-day work, and career trajectory are fundamentally different. This is a career-change application with no demonstrated operations, customer success, or process management experience.",
+  "top_reasons": [
+   "No operations experience: the resume contains zero evidence of process mapping, SOP writing, go-live checklists, or cross-functional coordination without formal authority — all explicitly required by the JD.",
+   "No customer-facing or training experience: the JD requires rolling out tools and training materials to frontline outlet teams; Wei Ming's entire background is internal engineering with no customer-facing responsibilities.",
+   "Wrong functional background: every role listed is a software engineering role; the JD explicitly welcomes switchers from 'operations-heavy industries,' not from engineering, and the required skills (spreadsheets, playbooks, vendor management, dashboards) are absent from the resume."
+  ],
+  "gaps": [
+   {
+    "gap": "No process improvement or operations track record",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD requires 'a track record of improving a process and measuring the result' as a mandatory qualification; the resume has no such example outside of engineering optimisations (e.g., latency reduction). This gap is critical — Wei Ming would need to surface any non-engineering process work, such as the billing report automation at Startcase Labs, and reframe it explicitly as a process improvement with a measured operational outcome rather than a technical task."
+   },
+   {
+    "gap": "Jira usage described as a ticket consumer, not a process owner",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The Startcase Labs bullet reads 'Fixed production bugs reported through Jira,' positioning Wei Ming as a passive recipient of tickets; the JD requires someone who turns field issues into 'clear, prioritised tickets in Jira' — an active triage and prioritisation role. Reframe that bullet to describe any ownership of ticket triage, labelling, or escalation logic to signal the coordination capability the JD is looking for."
+   },
+   {
+    "gap": "Spreadsheet and dashboard skills are entirely absent from the resume",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD lists 'strong spreadsheet skills (Excel or Google Sheets)' as a required qualification and mentions building operational dashboards as a core responsibility; the resume lists only SQL, Java, and Python with no mention of spreadsheet tooling. This is a critical gap — if Wei Ming has used Google Sheets or Excel for any reporting or tracking work, even the billing report automation, it must be explicitly named in the Skills section and the relevant bullet."
+   }
+  ],
+  "recommendation": "Do not apply to this role without first completing a substantive transition into an operations, business operations, or product operations function; the resume as written will not pass a recruiter screen for this position."
+ },
+ "seconds": 0.0
+}

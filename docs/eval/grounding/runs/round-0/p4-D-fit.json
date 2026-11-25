@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "D",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p4-D-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 18,
+  "verdict": "weak fit",
+  "summary": "Jordan is a seasoned Senior Product Manager with 9 years of experience, which places him far outside the target profile of fresh or recent graduates with 0-2 years of work experience. While he demonstrates strong analytical and communication skills, the programme is explicitly designed for early-career candidates and the structured rotation, graduate salary, and accelerated-to-management framing are misaligned with his seniority. Applying would almost certainly result in an immediate screen-out on eligibility grounds alone.",
+  "top_reasons": [
+   "Jordan has 9 years of professional experience, directly violating the hard eligibility requirement of graduating in 2026/2027 or having 0-2 years of work experience.",
+   "His domain expertise is entirely in healthtech product management, which has no overlap with the retail, F&B, logistics, or property sectors central to this conglomerate's business.",
+   "The programme offers a graduate associate salary and an entry-level structured rotation; Jordan's current seniority as a Senior PM reporting to a Head of Product makes this role a significant step backward in both compensation and responsibility."
+  ],
+  "gaps": [
+   {
+    "gap": "Does not meet the graduation year or experience cap requirement",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD explicitly requires graduation in 2026 or 2027, or 0-2 years of work experience; Jordan's resume shows continuous employment since 2017, making this a critical and disqualifying gap. No reframing of the resume can address this eligibility criterion."
+   },
+   {
+    "gap": "No experience in retail, F&B, logistics, or property — the core industries of the role",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD lists interest or experience in retail, F&B, or logistics as a valued signal, and all live project examples (pricing reviews, store performance, supplier negotiations) are operations-focused; Jordan's entire experience section is in clinical workflow and patient-facing healthtech products with no transferable industry context. This is a meaningful gap even if the eligibility issue were waived."
+   },
+   {
+    "gap": "Seniority language signals overqualification throughout the resume",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "Bullets such as 'Own the care-coordination product area,' 'reporting to the Head of Product,' and 'presented at 2 internal board meetings' signal a level of autonomy and organisational standing that is incompatible with a structured graduate rotation programme. If Jordan were targeting a mid-senior individual contributor or leadership role at this conglomerate instead, these bullets would be appropriate — but they reinforce the mismatch for this specific application."
+   }
+  ],
+  "recommendation": "Jordan should not apply to this programme; he is ineligible on the stated experience criteria and would be better served targeting a senior product, strategy, or operations leadership role at a retail or consumer conglomerate where his 9 years of experience is an asset rather than a disqualifier."
+ },
+ "seconds": 0.0
+}

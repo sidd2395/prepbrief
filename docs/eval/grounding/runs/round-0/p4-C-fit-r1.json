@@ -1,0 +1,43 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "C",
+  "mode": "fit",
+  "replica": "r1",
+  "group": "e",
+  "est_usd": 0.009
+ },
+ "id": "p4-C-fit-r1",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 52,
+  "verdict": "moderate fit",
+  "summary": "Jordan has strong healthtech PM credentials and genuine experience in regulated environments, which provides a relevant foundation, but the role's core requirements around AI/ML underwriting, MAS/financial regulation, and enterprise B2B sales are largely absent from the resume. The healthtech-to-insurtech transfer is plausible but requires the candidate to bridge multiple simultaneous gaps—AI product ownership, financial regulatory expertise, and people management of PMs—none of which are clearly demonstrated.",
+  "top_reasons": [
+   "9+ years of PM experience in a regulated industry (HSA, MOH, FDA) directly satisfies the 8+ years and regulated-industry requirements, and healthcare domain knowledge is explicitly listed as a nice-to-have.",
+   "The readmission risk-scoring feature at MedNova shows hands-on collaboration with a data science team on an ML product, providing a partial bridge to the AI/ML underwriting requirement.",
+   "Experience preparing roadmap presentations for internal board meetings and quarterly business reviews demonstrates some executive communication ability, partially addressing the enterprise client presentation requirement."
+  ],
+  "gaps": [
+   {
+    "gap": "No experience with MAS regulation, FEAT principles, or financial-sector compliance",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD lists MAS regulatory experience as a hard requirement, but the resume only references HSA, MOH, and FDA frameworks with no mention of MAS, TRM Guidelines, or FEAT principles. This is a critical gap; the candidate should explicitly address any adjacent financial regulatory exposure or self-study in a cover letter, or acknowledge it as a development area."
+   },
+   {
+    "gap": "People management limited to mentoring designers; no experience managing product managers",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The MedNova bullet reads 'Mentored 2 junior designers,' which signals informal coaching rather than the direct line management of PMs the JD requires ('Manage and grow a team of 2 product managers and 3 product designers'). Reframe this bullet to clarify scope of authority—e.g., whether Jordan set goals, conducted performance reviews, or influenced hiring—and add any PM mentorship instances that may have been omitted."
+   },
+   {
+    "gap": "AI/ML product ownership described as supporting a data science team, not owning model requirements, evaluation, or monitoring end-to-end",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "The resume says 'defining requirements and the clinician-facing display' for the readmission risk model, whereas the JD requires owning 'model requirements, evaluation and monitoring' and shipping AI/ML features to production. The candidate should rewrite this bullet to specify whether they defined model success metrics, drove evaluation criteria, or oversaw post-launch monitoring—language that maps directly to the JD's AI product ownership expectation."
+   }
+  ],
+  "recommendation": "Apply, but only with a targeted cover letter that directly addresses the MAS regulatory gap and reframes the AI/ML experience as model ownership rather than supporting work; without that framing, the resume is unlikely to clear an initial recruiter screen for this role."
+ },
+ "seconds": 0.0
+}
