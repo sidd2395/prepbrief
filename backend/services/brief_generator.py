@@ -1,4 +1,3 @@
-import os
 import json
 import logging
 import time
@@ -8,124 +7,78 @@ import anthropic
 
 from services import llm
 
-
 logger = logging.getLogger(__name__)
 
-BRIEF_PROMPT = """You are a senior career coach preparing a job candidate for an interview. Using the company research, job description, and candidate resume below, generate a comprehensive interview prep brief.
-
-<company_research>
-{company_research}
-</company_research>
-
-<job_description>
-{job_description}
-</job_description>
-
-<resume>
-{resume}
-</resume>
-
-Generate a thorough prep brief as a JSON object with exactly this structure:
-
-{{
-  "company_context": {{
-    "what_they_do": "<2-3 sentences on their core business, specific and concrete>",
-    "stage_and_size": "<funding stage, team size, traction or revenue signals>",
-    "recent_news": "<2-3 notable recent developments>",
-    "culture_signals": "<2-3 sentences on their values and what they look for in people>"
-  }},
-  "interview_format": "<One paragraph. Based only on signals in the JD and company research — not assumptions. Cover: likely number of rounds, whether to expect behavioural, case study, or technical questions, and one specific thing to prepare given this company's stage and context. If the JD or research gives no signals on a dimension, omit it rather than guess.>",
-  "interview_questions": [
-    {{
-      "question": "<likely interview question based on the role and company>",
-      "rationale": "<one sentence on why they would ask this given the company context and role>",
-      "talking_points": [
-        "<start with 'In your work at [company]...' or 'Your experience with [specific thing]...' and cite a specific project, metric, or achievement directly from the resume>",
-        "<start with 'In your work at [company]...' or 'Your experience with [specific thing]...' and cite a specific project, metric, or achievement directly from the resume>",
-        "<start with 'In your work at [company]...' or 'Your experience with [specific thing]...' and cite a specific project, metric, or achievement directly from the resume>"
-      ]
-    }},
-    {{
-      "question": "...",
-      "rationale": "...",
-      "talking_points": ["...", "..."]
-    }},
-    {{
-      "question": "...",
-      "rationale": "...",
-      "talking_points": ["...", "..."]
-    }},
-    {{
-      "question": "...",
-      "rationale": "...",
-      "talking_points": ["...", "..."]
-    }},
-    {{
-      "question": "...",
-      "rationale": "...",
-      "talking_points": ["...", "..."]
-    }},
-    {{
-      "question": "...",
-      "rationale": "...",
-      "talking_points": ["...", "..."]
-    }}
-  ],
-  "hard_questions": [
-    {{
-      "question": "<a tough question the interviewer is likely to ask based on a gap or risk in the candidate's background relative to this JD>",
-      "why_they_ask": "<one sentence on what concern or signal they are probing for>",
-      "how_to_answer": "<specific guidance on how to address this question using actual experience from the resume — acknowledge the gap honestly, then redirect to the most relevant genuine strength or adjacent experience. Name the specific resume section or role to draw from. Never say 'highlight your experience' or 'be honest about your limitations' without specifics.>"
-    }},
-    {{
-      "question": "...",
-      "why_they_ask": "...",
-      "how_to_answer": "..."
-    }},
-    {{
-      "question": "...",
-      "why_they_ask": "...",
-      "how_to_answer": "..."
-    }}
-  ],
-  "questions_to_ask": [
-    "<smart question grounded in specific company research>",
-    "<smart question grounded in the specific role and team context>",
-    "<smart question about culture and how success is measured>",
-    "<smart question that signals strategic thinking about the company's direction>"
-  ],
-  "culture_signals": [
-    "<A specific value or working style signal from the JD or company research, followed by a concrete story or example from the resume that demonstrates alignment with it. Format: '[Signal observed]: [Resume evidence that maps to it]'>",
-    "<same format>",
-    "<same format>"
-  ]
-}}
-
-Requirements:
-- interview_format: one paragraph, grounded only in JD language and company research — no invented assumptions
-- interview_questions: exactly 6 items, each with 2-3 talking_points drawn directly from the resume — each talking point must start with "In your work at [company]..." or "Your experience with [specific thing]..." and reference a real project name, metric, or phrase from the resume; never use generic phrases like "highlight your experience" or "discuss your background"
-- hard_questions: exactly 3 items targeting real gaps or risks visible in the resume relative to this JD — each with a specific, honest how_to_answer grounded in actual resume content
-- questions_to_ask: exactly 4 items, each demonstrating knowledge of this specific company
-- culture_signals: exactly 3 items in the format "[Signal observed]: [Resume evidence]"
-- Do not fabricate experience. All talking points and how_to_answer guidance must come from what is actually on the resume.
-
-Return only valid JSON. No markdown fences, no extra text."""
-
-
-def _extract_json(text: str) -> dict:
-    text = text.strip()
-    if "```json" in text:
-        start = text.index("```json") + 7
-        end = text.index("```", start)
-        text = text[start:end].strip()
-    elif "```" in text:
-        start = text.index("```") + 3
-        end = text.index("```", start)
-        text = text[start:end].strip()
-    return json.loads(text)
-
-
 BRIEF_MODEL = "claude-haiku-4-5-20251001"
+# The full brief is long; 4096 tokens cut it off mid-JSON (the "substring not found" failures).
+BRIEF_MAX_TOKENS = 8000
+FULL_ATTEMPTS = 2
+
+BRIEF_SYSTEM = """You are a senior career coach preparing a candidate for an interview. You will get company research, the job post and the candidate's full resume. Write an interview prep brief addressed to the candidate as "you".
+
+Sections:
+- company_context: what_they_do (2-3 specific sentences), stage_and_size (funding, team size, traction), recent_news (2-3 developments, or say plainly that none were found), culture_signals (2-3 sentences). Use only the research and the job post; if something isn't known, say so instead of guessing.
+- interview_format: one paragraph based only on signals in the job post and research: likely rounds, behavioural/case/technical, and one specific thing to prepare. Leave out anything with no signal.
+- interview_questions: 6 likely questions. Each has a one-sentence rationale and 2-3 talking_points. Every talking point is about your own background and must quote resume_line: the one line of the resume it draws on, copied exactly, character for character.
+- hard_questions: 3 tough questions about real gaps or risks in your background for this job post. how_to_answer: acknowledge the gap honestly, then point to the closest real experience, and quote that experience's resume_line exactly.
+- questions_to_ask: 4 questions that show knowledge of this company and role.
+- culture_signals: 3 items: a value or working-style signal from the job post or research, evidence from your resume that matches it, and the resume_line it comes from.
+
+Accuracy rules (strict):
+- Everything you say about the candidate must come from the resume line you quote. Do not raise seniority or ownership (assisted, contributed, supported and mentored stay as they are; junior stays junior), do not add or change numbers, do not widen scope, and do not move experience into another industry, regulator or audience (for example, health regulators are not financial regulators, and internal reviews are not customer meetings).
+- Never use the company's or job post's numbers as if they were the candidate's. Work out tenure from the dates on the resume.
+- Before saying the resume doesn't show something, check every role in the resume.
+- Write in plain English. Say "job post", not "JD". Spell out abbreviations."""
+
+_SOURCED_TEXT = {"type": "object", "properties": {"text": {"type": "string"}, "resume_line": {"type": "string"}},
+                 "required": ["text", "resume_line"], "additionalProperties": False}
+BRIEF_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "company_context": {"type": "object", "properties": {
+            "what_they_do": {"type": "string"}, "stage_and_size": {"type": "string"},
+            "recent_news": {"type": "string"}, "culture_signals": {"type": "string"}},
+            "required": ["what_they_do", "stage_and_size", "recent_news", "culture_signals"], "additionalProperties": False},
+        "interview_format": {"type": "string"},
+        "interview_questions": {"type": "array", "items": {"type": "object", "properties": {
+            "question": {"type": "string"}, "rationale": {"type": "string"},
+            "talking_points": {"type": "array", "items": _SOURCED_TEXT}},
+            "required": ["question", "rationale", "talking_points"], "additionalProperties": False}},
+        "hard_questions": {"type": "array", "items": {"type": "object", "properties": {
+            "question": {"type": "string"}, "why_they_ask": {"type": "string"},
+            "how_to_answer": {"type": "string"}, "resume_line": {"type": "string"}},
+            "required": ["question", "why_they_ask", "how_to_answer", "resume_line"], "additionalProperties": False}},
+        "questions_to_ask": {"type": "array", "items": {"type": "string"}},
+        "culture_signals": {"type": "array", "items": {"type": "object", "properties": {
+            "signal": {"type": "string"}, "evidence": {"type": "string"}, "resume_line": {"type": "string"}},
+            "required": ["signal", "evidence", "resume_line"], "additionalProperties": False}},
+    },
+    "required": ["company_context", "interview_format", "interview_questions", "hard_questions", "questions_to_ask", "culture_signals"],
+    "additionalProperties": False,
+}
+
+FALLBACK_SYSTEM = """You are a career coach. The full interview brief could not be produced, so write a short one from the job post and company research only. Do not say anything about the candidate's background. Address the reader as "you". Say "job post", not "JD". Plain English.
+- interview_format: one paragraph on what the job post signals about the interview.
+- interview_questions: 5 likely questions, each with a one-sentence rationale.
+- questions_to_ask: 3 questions to ask them."""
+FALLBACK_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "interview_format": {"type": "string"},
+        "interview_questions": {"type": "array", "items": {"type": "object", "properties": {
+            "question": {"type": "string"}, "rationale": {"type": "string"}},
+            "required": ["question", "rationale"], "additionalProperties": False}},
+        "questions_to_ask": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["interview_format", "interview_questions", "questions_to_ask"], "additionalProperties": False,
+}
+
+def _system(text: str) -> list:
+    return [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
+
+
+def _research_block(company_research: dict) -> str:
+    return "<company_research>\n" + json.dumps(company_research, indent=2, ensure_ascii=False) + "\n</company_research>"
 
 
 def build_brief_request(
@@ -134,46 +87,86 @@ def build_brief_request(
     company_research: dict,
     shared_context: Optional[dict] = None,
 ) -> dict:
-    # Truncate inputs to stay within token rate limits; most relevant experience is near the top
-    resume = resume[:2000]
-    job_description = job_description[:3000]
-
-    company_research_str = json.dumps(company_research, indent=2)
-
-    prompt = BRIEF_PROMPT.format(
-        company_research=company_research_str,
-        job_description=job_description,
-        resume=resume,
-    )
-
+    # The whole resume is sent: cutting it at 2,000 characters hid later roles from the brief.
+    user = (_research_block(company_research) + f"\n\n<job_post>\n{job_description[:8000]}\n</job_post>\n\n<resume>\n{resume}\n</resume>")
     if shared_context and (shared_context.get("key_strengths") or shared_context.get("key_gaps")):
-        strengths_str = ", ".join(shared_context.get("key_strengths", []))
-        gaps_str = ", ".join(shared_context.get("key_gaps", []))
-        prompt += f"\n\nFor consistency with the fit analysis, the candidate's key strengths are {strengths_str} and key gaps are {gaps_str}. Use the gaps to inform the hard_questions section and ensure talking points in interview_questions draw on the strengths."
+        user += ("\n\nThe fit check found these strengths: " + "; ".join(shared_context.get("key_strengths", []))
+                 + ". And these gaps: " + "; ".join(shared_context.get("key_gaps", []))
+                 + ". Use the gaps for hard_questions. Talking points still have to come from resume lines.")
     return {
         "model": BRIEF_MODEL,
-        "max_tokens": 4096,
-        "messages": [{"role": "user", "content": prompt}],
+        "max_tokens": BRIEF_MAX_TOKENS,
+        "system": _system(BRIEF_SYSTEM),
+        "messages": [{"role": "user", "content": user}],
+        "output_config": {"format": {"type": "json_schema", "schema": BRIEF_SCHEMA}},
     }
 
 
 def parse_brief(message) -> dict:
-    data = _extract_json(llm.text_of(message))
-
-    assert "company_context" in data
-    ctx = data["company_context"]
-    assert all(k in ctx for k in ("what_they_do", "stage_and_size", "recent_news", "culture_signals"))
-    assert data.get("interview_format")
-    assert isinstance(data.get("interview_questions"), list) and len(data["interview_questions"]) == 6
+    if message.stop_reason == "max_tokens":
+        raise ValueError("brief reply was cut off (max_tokens)")
+    data = json.loads(llm.text_of(message))
+    assert len(data["interview_questions"]) >= 3, "too few interview questions"
     for q in data["interview_questions"]:
-        assert "question" in q and "rationale" in q
-        assert isinstance(q.get("talking_points"), list) and len(q["talking_points"]) >= 2
-    assert isinstance(data.get("hard_questions"), list) and len(data["hard_questions"]) == 3
-    for h in data["hard_questions"]:
-        assert "question" in h and "why_they_ask" in h and "how_to_answer" in h
-    assert isinstance(data.get("questions_to_ask"), list) and len(data["questions_to_ask"]) == 4
-    assert isinstance(data.get("culture_signals"), list) and len(data["culture_signals"]) == 3
+        assert q["question"] and isinstance(q["talking_points"], list)
+    assert len(data["hard_questions"]) >= 1, "no hard questions"
+    assert len(data["questions_to_ask"]) >= 2, "too few questions to ask"
     return data
+
+
+def flatten_brief(data: dict) -> dict:
+    """Turn the structured reply into the response shape the frontend renders."""
+    return {
+        "company_context": data["company_context"],
+        "interview_format": data["interview_format"],
+        "interview_questions": [{"question": q["question"], "rationale": q["rationale"],
+                                 "talking_points": [tp["text"] for tp in q["talking_points"]]}
+                                for q in data["interview_questions"]],
+        "hard_questions": [{"question": h["question"], "why_they_ask": h["why_they_ask"], "how_to_answer": h["how_to_answer"]}
+                           for h in data["hard_questions"]],
+        "questions_to_ask": data["questions_to_ask"],
+        "culture_signals": [f'{c["signal"]}: {c["evidence"]}' for c in data["culture_signals"]],
+        "fallback": False,
+    }
+
+
+def build_fallback_request(job_description: str, company_research: dict) -> dict:
+    return {
+        "model": BRIEF_MODEL,
+        "max_tokens": 3000,
+        "system": _system(FALLBACK_SYSTEM),
+        "messages": [{"role": "user", "content": _research_block(company_research) + f"\n\n<job_post>\n{job_description[:8000]}\n</job_post>"}],
+        "output_config": {"format": {"type": "json_schema", "schema": FALLBACK_SCHEMA}},
+    }
+
+
+def fallback_brief(job_description: str, company_research: dict, reason: str) -> dict:
+    """A shorter brief from the job post alone: no claims about the candidate, so nothing to verify."""
+    params = build_fallback_request(job_description, company_research)
+    last = None
+    for attempt in range(2):
+        try:
+            msg = llm.create_message("brief_fallback", params, attempt=attempt)
+            if msg.stop_reason == "max_tokens":
+                raise ValueError("fallback brief cut off")
+            d = json.loads(llm.text_of(msg))
+            ctx = {k: company_research.get(k) or "Not found." for k in ("what_they_do", "stage_and_size", "recent_news", "culture_signals")}
+            return {
+                "company_context": ctx,
+                "interview_format": d["interview_format"],
+                "interview_questions": [{**q, "talking_points": []} for q in d["interview_questions"]],
+                "hard_questions": [],
+                "questions_to_ask": d["questions_to_ask"],
+                "culture_signals": [],
+                "fallback": True,
+                "fallback_reason": reason,
+            }
+        except llm.LLMControlFlow:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            logger.error("Fallback brief attempt %d failed: %s", attempt + 1, exc)
+    raise RuntimeError(f"Brief and fallback brief both failed: {last}")
 
 
 def generate_brief(
@@ -185,31 +178,29 @@ def generate_brief(
     company_research: dict,
     shared_context: Optional[dict] = None,
 ) -> dict:
-    # Space out from the preceding web research API call to avoid per-minute rate limits
-    if llm.mode() == "live":
-        time.sleep(2)
-
     params = build_brief_request(job_description, resume, company_research, shared_context)
-
     logger.info("Generating brief for: %s", company_name)
     last_error = None
 
-    for attempt in range(3):
+    for attempt in range(FULL_ATTEMPTS):
         try:
             response = llm.create_message("brief", params, attempt=attempt,
                                           alias={"step": "brief", "jd": job_description, "resume": resume, "company": company_name})
-            return parse_brief(response)
+            result = flatten_brief(parse_brief(response))
+            result["company_context"]["news_recency"] = company_research.get("news_recency", "unknown")
+            return result
         except llm.LLMControlFlow:
             raise
         except anthropic.RateLimitError as exc:
             last_error = exc
-            if attempt < 2:
-                logger.warning("Rate limit hit, waiting 60 seconds before retry")
-                time.sleep(60)
-            else:
-                logger.error("Rate limit hit on final attempt, giving up")
+            if attempt < FULL_ATTEMPTS - 1:
+                logger.warning("Rate limit hit, waiting 30 seconds before retry")
+                time.sleep(30)
         except Exception as exc:
             last_error = exc
             logger.error("Brief generation attempt %d failed: %s", attempt + 1, exc)
 
-    raise RuntimeError(f"Brief generation failed after 3 attempts: {last_error}")
+    logger.warning("Full brief failed (%s); building the job-post-only brief", last_error)
+    result = fallback_brief(job_description, company_research, reason=type(last_error).__name__)
+    result["company_context"]["news_recency"] = company_research.get("news_recency", "unknown")
+    return result

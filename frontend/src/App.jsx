@@ -228,9 +228,10 @@ export default function App() {
         }))
       } else if (mode === 'brief') {
         setLoadingStage('researching')
+        // Research usually takes 20-30s (measured); then the brief is written
         stageTimerRef.current = setTimeout(() => {
           setLoadingStage('generating')
-        }, 15000)
+        }, 25000)
         response = await axios.post(`${API_BASE}/api/v1/generate-brief`, buildForm({
           job_description: formData.jobDescription,
           company_name: formData.companyName,
@@ -327,7 +328,7 @@ export default function App() {
               {[
                 ['Add your resume', 'Upload a file, paste the text, or try our demo profile.'],
                 ['Add the job', 'Paste the job posting you are interested in.'],
-                ['Pick a tool', 'Fit score, resume wording or interview prep. Results in about a minute.'],
+                ['Pick a tool', 'Fit score, resume wording or interview prep. Results in under a minute; the interview brief takes about a minute.'],
               ].map(([title, body], i) => (
                 <li key={title} className="flex gap-3 p-3 sm:p-4 rounded-xl bg-slate-900/40 border border-white/8">
                   <span className="w-6 h-6 shrink-0 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-heading font-bold flex items-center justify-center">

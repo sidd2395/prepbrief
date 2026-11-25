@@ -52,16 +52,21 @@ Return only valid JSON. No markdown fences, no extra text."""
 
 
 def _extract_json(text: str) -> dict:
+    """Parse the research JSON, tolerating a sentence before it or an unclosed code fence."""
     text = text.strip()
-    if "```json" in text:
-        start = text.index("```json") + 7
-        end = text.index("```", start)
-        text = text[start:end].strip()
-    elif "```" in text:
+    if "```" in text:
         start = text.index("```") + 3
-        end = text.index("```", start)
-        text = text[start:end].strip()
-    return json.loads(text)
+        if text[start:start + 4] == "json":
+            start += 4
+        end = text.find("```", start)
+        text = text[start:end if end != -1 else len(text)].strip()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        first, last = text.find("{"), text.rfind("}")
+        if first != -1 and last > first:
+            return json.loads(text[first:last + 1])
+        raise
 
 
 def _fallback_result(company_name: str, company_location: str) -> dict:

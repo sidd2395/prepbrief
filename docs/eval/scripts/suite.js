@@ -279,6 +279,36 @@ async function deviceRun(dev) {
     await ctx.close()
   }
 
+  // 5. Prep Brief: job-post-only fallback is labelled; a slow run shows a progress message after 30s
+  {
+    const fb = { ...MOCKS['generate-brief'], hard_questions: [], culture_signals: [], fallback: true, fallback_reason: 'ValueError',
+      interview_questions: MOCKS['generate-brief'].interview_questions.map((q) => ({ ...q, talking_points: [] })) }
+    const { ctx, page, tap } = await newPage(dev, { mock: false })
+    await page.route(/\/api\/v1\/generate-brief/, (r) => r.fulfill({ json: fb }))
+    await page.goto(BASE)
+    await tap(page.getByRole('tab', { name: TAB.brief }).first())
+    await loadDemoInputs(page, tap)
+    await submitBtn(page).scrollIntoViewIfNeeded()
+    await tap(submitBtn(page))
+    const ok = await page.getByText(/Short brief from the job post only/).first().waitFor({ timeout: 15000 }).then(() => true).catch(() => false)
+    check(dev, 'brief fallback is clearly labelled', ok)
+    await shot(page, dev, 'brief-fallback', false)
+    await ctx.close()
+  }
+  if (!DEVICES[dev].ctx.isMobile) {
+    const { ctx, page, tap } = await newPage(dev, { mock: false })
+    await page.clock.install()
+    await page.route(/\/api\/v1\/generate-brief/, () => {}) // never answers
+    await page.goto(BASE)
+    await tap(page.getByRole('tab', { name: TAB.brief }).first())
+    await loadDemoInputs(page, tap)
+    await tap(submitBtn(page))
+    await page.clock.runFor(31000)
+    const ok = await page.getByText(/Still working \(3\ds\)/).first().isVisible().catch(() => false)
+    check(dev, 'progress message after 30s', ok)
+    await ctx.close()
+  }
+
   R.consoleErrorCount = (R.consoleErrors || []).length
   check(dev, 'no console errors', R.consoleErrorCount === 0, (R.consoleErrors || []).slice(0, 2).join(' | '))
 }

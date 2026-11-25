@@ -129,6 +129,9 @@ function InterviewQuestionCard({ question, rationale, talking_points, index, for
           </div>
           <div>
             <div className="text-xs text-slate-600 uppercase tracking-wider mb-2">Your talking points</div>
+            {talking_points.length === 0 && (
+              <p className="text-xs text-slate-400 leading-relaxed">No talking point from your resume for this one. Answer from your own experience.</p>
+            )}
             <ul className="space-y-1.5">
               {talking_points.map((point, i) => (
                 <li key={i} className="flex gap-2 text-xs text-slate-300 leading-relaxed">
@@ -223,9 +226,10 @@ export default function BriefOutput({ data, companyName, role }) {
     company_context,
     interview_format,
     interview_questions,
-    hard_questions,
+    hard_questions = [],
     questions_to_ask,
-    culture_signals,
+    culture_signals = [],
+    fallback,
   } = data
 
   return (
@@ -246,6 +250,13 @@ export default function BriefOutput({ data, companyName, role }) {
             <div style={{ fontSize: '0.85rem', color: '#4b5563', marginTop: '0.15rem' }}>{role}</div>
           )}
         </div>
+
+        {fallback && (
+          <div role="note" className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 text-sm text-amber-100 leading-relaxed">
+            <p className="font-semibold mb-1">Short brief from the job post only</p>
+            <p className="text-amber-100/80">We couldn't finish the full brief with your resume this time, so this version uses only the job post and company research. It has no talking points from your resume. Try again in a minute for the full brief.</p>
+          </div>
+        )}
 
         {/* Row 1: Company Context + What to Expect */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start animate-fade-in-up" style={{ animationDelay: '0ms' }}>
@@ -280,13 +291,13 @@ export default function BriefOutput({ data, companyName, role }) {
 
         {/* Row 3: Hard Questions + Questions to Ask */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-          <div>
+          {hard_questions.length > 0 && <div>
             <SectionHeading
               label="Questions That Will Be Hard"
               subtext="These target gaps or concerns the interviewer is likely to probe. Read each one and rehearse the suggested approach using your own words."
             />
             <HardQuestionsPanel questions={hard_questions} />
-          </div>
+          </div>}
           <div>
             <SectionHeading
               label="Questions to Ask Them"
@@ -297,13 +308,13 @@ export default function BriefOutput({ data, companyName, role }) {
         </div>
 
         {/* Row 4: Culture Fit Signals — 3 cols on large screens */}
-        <div className="animate-fade-in-up" style={{ animationDelay: '300ms' }}>
+        {culture_signals.length > 0 && <div className="animate-fade-in-up" style={{ animationDelay: '300ms' }}>
           <SectionHeading
             label="Culture Fit Signals"
             subtext="Specific values or working style signals observed in the company research and JD, each paired with evidence from your background that demonstrates alignment."
           />
           <CultureSignalsPanel signals={culture_signals} />
-        </div>
+        </div>}
 
         <div className="prepbrief-no-print pt-4 flex flex-col gap-4">
           <div className="section-divider" />

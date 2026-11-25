@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 // backend is doing; Brief's research→writing switch is driven by the real `stage`.
 const STEPS = {
   fit: {
-    estimate: 'Usually takes 10 to 20 seconds.',
+    estimate: 'Usually takes 15 to 25 seconds.',
     steps: [
       { at: 0, label: 'Reading your resume' },
       { at: 3, label: 'Comparing it against the job' },
@@ -12,7 +12,7 @@ const STEPS = {
     ],
   },
   tailor: {
-    estimate: 'Usually takes 20 to 40 seconds.',
+    estimate: 'Usually takes 30 to 45 seconds.',
     steps: [
       { at: 0, label: 'Reading your resume' },
       { at: 3, label: 'Comparing your wording with the job post' },
@@ -20,7 +20,7 @@ const STEPS = {
     ],
   },
   brief: {
-    estimate: 'Usually takes 30 to 60 seconds.',
+    estimate: 'Usually takes about a minute.',
     steps: [
       { stage: 'researching', label: 'Researching the company online' },
       { stage: 'generating', label: 'Writing your interview brief' },
@@ -44,6 +44,9 @@ export default function LoadingState({ mode, stage }) {
   let note = cfg.estimate
   if (seconds >= 90) note = 'Still working. Thanks for your patience, it should finish shortly.'
   else if (seconds >= 60) note = 'This is taking longer than usual, possibly due to high demand. Please keep this page open.'
+  else if (seconds >= 30) note = mode === 'brief'
+    ? `Still working (${seconds}s). The brief is long, so this step often takes a minute. Please keep this page open.`
+    : `Still working (${seconds}s). Checking every suggestion against your resume takes a little longer. Please keep this page open.`
 
   return (
     <div role="status" aria-live="polite" className="flex flex-col items-center gap-6 py-12 animate-fade-in">

@@ -106,6 +106,9 @@ class GenerateBriefResponse(BaseModel):
     company_context: CompanyContext
     interview_format: str
     interview_questions: List[InterviewQuestion]
-    hard_questions: List[HardQuestion]
+    hard_questions: List[HardQuestion] = []
     questions_to_ask: List[str]
-    culture_signals: List[str]
+    culture_signals: List[str] = []
+    # True when the full brief failed and this shorter one was built from the job post alone
+    fallback: bool = False
+    fallback_reason: Optional[str] = None
