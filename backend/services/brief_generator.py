@@ -5,7 +5,7 @@ from typing import Optional
 
 import anthropic
 
-from services import llm
+from services import grounding, llm
 
 logger = logging.getLogger(__name__)
 
@@ -73,6 +73,10 @@ FALLBACK_SCHEMA = {
     "required": ["interview_format", "interview_questions", "questions_to_ask"], "additionalProperties": False,
 }
 
+NO_SOURCE_ANSWER = ("We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from "
+                    "your own experience: name what you have done that comes closest, then how you would close the gap.")
+
+
 def _system(text: str) -> list:
     return [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
 
@@ -114,18 +118,58 @@ def parse_brief(message) -> dict:
     return data
 
 
-def flatten_brief(data: dict) -> dict:
-    """Turn the structured reply into the response shape the frontend renders."""
+def ground_brief(data: dict, resume: str) -> dict:
+    """Check every resume fact in the brief against its quoted resume line; drop what isn't supported."""
+    checks, unsourced = [], 0
+
+    def add(kind, ref, text, cited):
+        nonlocal unsourced
+        src = grounding.find_source_line(cited or "", resume)
+        if not src or grounding.adds_numbers(text, src):
+            unsourced += 1
+            return False
+        checks.append({"id": len(checks), "kind": kind, "ref": ref, "claim": text, "source": src})
+        return True
+
+    for qi, q in enumerate(data["interview_questions"]):
+        for ti, tp in enumerate(q["talking_points"]):
+            add("tp", (qi, ti), tp["text"], tp["resume_line"])
+    for hi, h in enumerate(data["hard_questions"]):
+        if not add("how", hi, h["how_to_answer"], h["resume_line"]):
+            h["how_to_answer"] = NO_SOURCE_ANSWER
+            h["_no_source"] = True
+        add("hq", hi, h["question"], h["resume_line"]) if not h.get("_no_source") else None
+    for ci, c in enumerate(data["culture_signals"]):
+        add("culture", ci, c["evidence"], c["resume_line"])
+
+    verdicts = grounding.verify([{"id": c["id"], "claim": c["claim"], "source": c["source"]} for c in checks], step="brief_verify")
+    bad = {(c["kind"], c["ref"]) for c in checks if not verdicts[c["id"]]["supported"]}
+    unsupported = len(bad)
+
+    questions = []
+    for qi, q in enumerate(data["interview_questions"]):
+        tps = [tp["text"] for ti, tp in enumerate(q["talking_points"])
+               if ("tp", (qi, ti)) in {(c["kind"], c["ref"]) for c in checks} and ("tp", (qi, ti)) not in bad]
+        questions.append({"question": q["question"], "rationale": q["rationale"], "talking_points": tps})
+    hard = []
+    for hi, h in enumerate(data["hard_questions"]):
+        if ("hq", hi) in bad:
+            continue  # the question itself misstates the resume
+        how = NO_SOURCE_ANSWER if ("how", hi) in bad else h["how_to_answer"]
+        hard.append({"question": h["question"], "why_they_ask": h["why_they_ask"], "how_to_answer": how})
+    culture = [f'{c["signal"]}: {c["evidence"]}' for ci, c in enumerate(data["culture_signals"])
+               if ("culture", ci) in {(x["kind"], x["ref"]) for x in checks} and ("culture", ci) not in bad]
+    removed = unsourced + unsupported
     return {
         "company_context": data["company_context"],
         "interview_format": data["interview_format"],
-        "interview_questions": [{"question": q["question"], "rationale": q["rationale"],
-                                 "talking_points": [tp["text"] for tp in q["talking_points"]]}
-                                for q in data["interview_questions"]],
-        "hard_questions": [{"question": h["question"], "why_they_ask": h["why_they_ask"], "how_to_answer": h["how_to_answer"]}
-                           for h in data["hard_questions"]],
+        "interview_questions": questions,
+        "hard_questions": hard,
         "questions_to_ask": data["questions_to_ask"],
-        "culture_signals": [f'{c["signal"]}: {c["evidence"]}' for c in data["culture_signals"]],
+        "culture_signals": culture,
+        "grounding": {"checked": len(checks) + unsourced, "removed_unsourced": unsourced, "removed_unsupported": unsupported,
+                      "note": ("Every talking point and suggested answer is checked against a line in your resume."
+                               + (f" {removed} {'were' if removed != 1 else 'was'} removed because {'they' if removed != 1 else 'it'} went beyond what your resume says." if removed else " Nothing went beyond what your resume says."))},
         "fallback": False,
     }
 
@@ -160,6 +204,8 @@ def fallback_brief(job_description: str, company_research: dict, reason: str) ->
                 "culture_signals": [],
                 "fallback": True,
                 "fallback_reason": reason,
+                "grounding": {"checked": 0, "removed_unsourced": 0, "removed_unsupported": 0,
+                              "note": "This short brief is built from the job post only, so it says nothing about your resume."},
             }
         except llm.LLMControlFlow:
             raise
@@ -186,7 +232,7 @@ def generate_brief(
         try:
             response = llm.create_message("brief", params, attempt=attempt,
                                           alias={"step": "brief", "jd": job_description, "resume": resume, "company": company_name})
-            result = flatten_brief(parse_brief(response))
+            result = ground_brief(parse_brief(response), resume)
             result["company_context"]["news_recency"] = company_research.get("news_recency", "unknown")
             return result
         except llm.LLMControlFlow:

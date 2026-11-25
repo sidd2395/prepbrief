@@ -230,6 +230,7 @@ export default function BriefOutput({ data, companyName, role }) {
     questions_to_ask,
     culture_signals = [],
     fallback,
+    grounding,
   } = data
 
   return (
@@ -255,6 +256,15 @@ export default function BriefOutput({ data, companyName, role }) {
           <div role="note" className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 text-sm text-amber-100 leading-relaxed">
             <p className="font-semibold mb-1">Short brief from the job post only</p>
             <p className="text-amber-100/80">We couldn't finish the full brief with your resume this time, so this version uses only the job post and company research. It has no talking points from your resume. Try again in a minute for the full brief.</p>
+          </div>
+        )}
+
+        {grounding?.note && !fallback && (
+          <div className="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 flex gap-3">
+            <svg className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <p className="text-slate-300 text-sm leading-relaxed">{grounding.note} Still read each one: only say what is true for you.</p>
           </div>
         )}
 

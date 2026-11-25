@@ -36,7 +36,7 @@ function SwapCard({ swap, index }) {
       <div className="px-4 py-3 border-t border-slate-700/40 bg-slate-900/30 space-y-1.5">
         <p className="text-slate-300 text-xs leading-relaxed">{swap.reason}</p>
         {swap.resume_evidence && (
-          <p className="text-slate-400 text-xs italic leading-relaxed">Found in your resume: {swap.resume_evidence}</p>
+          <p className="text-slate-400 text-xs leading-relaxed">From your resume: <span className="italic">“{swap.resume_evidence}”</span></p>
         )}
       </div>
     </div>
@@ -59,7 +59,7 @@ function RewriteCard({ rewrite, index }) {
       style={{ animationDelay: `${index * 40}ms` }}
     >
       <div className="px-5 py-4 bg-slate-900/50 border-b border-slate-700/40">
-        <div className="text-xs text-slate-400 uppercase tracking-wider mb-2">Original</div>
+        <div className="text-xs text-slate-400 uppercase tracking-wider mb-2">Original (from your resume)</div>
         <p className="text-slate-400 text-sm leading-relaxed line-through decoration-rose-500/40 decoration-2">
           {rewrite.original_bullet}
         </p>
@@ -96,6 +96,18 @@ function RewriteCard({ rewrite, index }) {
   )
 }
 
+function CheckedNote({ note }) {
+  if (!note) return null
+  return (
+    <div className="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 flex gap-3">
+      <svg className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <p className="text-slate-300 text-sm leading-relaxed">{note}</p>
+    </div>
+  )
+}
+
 export default function TailorOutput({ data }) {
   const { swaps, resume_rewrites = [], important_note } = data
 
@@ -121,9 +133,12 @@ export default function TailorOutput({ data }) {
         </span>
       </div>
 
+      <CheckedNote note={important_note} />
+
       {totalCount === 0 && (
         <p className="text-sm text-slate-300 p-5 rounded-xl border border-white/8 bg-slate-900/50">
-          No wording swaps needed. Your resume already uses the same language as this job post.
+          No wording changes to suggest for this job post. Either your resume already uses its language, or the
+          differences are things your resume doesn't show (see the gaps in Fit Score).
         </p>
       )}
 
@@ -154,12 +169,6 @@ export default function TailorOutput({ data }) {
         </div>
       )}
 
-      <div className="p-5 rounded-xl border border-white/8 bg-gradient-to-br from-slate-800/30 to-slate-900/50 flex gap-3">
-        <svg className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16">
-          <path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM8 5v3.5M8 10.5v.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-        </svg>
-        <p className="text-slate-400 text-xs leading-relaxed">{important_note}</p>
-      </div>
     </div>
   )
 }

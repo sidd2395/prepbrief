@@ -30,6 +30,10 @@ FALLBACK = {"interview_format": "Expect a case study.", "interview_questions": [
             "questions_to_ask": ["a", "b", "c"]}
 
 
+def all_supported(n=40):
+    return fake_message(json.dumps({"results": [{"id": i, "supported": True, "issue": ""} for i in range(n)]}))
+
+
 def gen():
     return brief_generator.generate_brief(JD, "Shieldwise", "Singapore", "https://x.example", RESUME, RESEARCH)
 
@@ -45,6 +49,7 @@ def test_request_sends_whole_resume_and_enough_tokens():
 def test_cut_off_reply_is_retried(fake_ai):
     fake_ai.push("brief", fake_message(json.dumps(full_brief())[:500], stop_reason="max_tokens"))
     fake_ai.push("brief", fake_message(json.dumps(full_brief())))
+    fake_ai.push("brief_verify", all_supported())
     out = gen()
     assert out["fallback"] is False
     assert len(out["interview_questions"]) == 6
@@ -90,3 +95,24 @@ def test_endpoint_returns_fallback_instead_of_500(fake_ai, monkeypatch):
         "company_url": "https://x.example", "resume_text": RESUME * 3})
     assert r.status_code == 200, r.text
     assert r.json()["fallback"] is True
+
+
+def test_brief_drops_resume_facts_that_are_not_on_the_resume(fake_ai):
+    b = full_brief()
+    b["interview_questions"][0]["talking_points"] = [
+        {"text": "You managed 2 designers.", "resume_line": "Managed a design team of 2"},  # not a resume line
+        {"text": "You mentored 2 junior designers.", "resume_line": "Mentored 2 junior designers on user research"},
+        {"text": "You mentored 5 designers.", "resume_line": "Mentored 2 junior designers on user research"},  # new number
+    ]
+    b["hard_questions"][0] = {**b["hard_questions"][0], "resume_line": "Led the FDA submission"}  # not on resume
+    fake_ai.push("brief", fake_message(json.dumps(b)))
+    # ids follow check order: tp(q0) mentored=0, then q1..q5 tps 1..5, hard questions..., culture...
+    res = [{"id": i, "supported": True, "issue": ""} for i in range(40)]
+    res[0] = {"id": 0, "supported": False, "issue": "x"}
+    fake_ai.push("brief_verify", fake_message(json.dumps({"results": res})))
+    out = gen()
+    assert out["interview_questions"][0]["talking_points"] == []
+    assert out["hard_questions"][0]["how_to_answer"].startswith("We removed the suggested answer")
+    g = out["grounding"]
+    assert g["removed_unsourced"] == 3 and g["removed_unsupported"] == 1
+    assert "removed" in g["note"]

@@ -1,11 +1,14 @@
-import os
 import json
 import logging
+import re
 from typing import Optional
 
-from services import llm
+from services import grounding, llm
 
 logger = logging.getLogger(__name__)
+
+FIT_MODEL = "claude-sonnet-4-6"
+TAILOR_MODEL = "claude-sonnet-4-6"
 
 FIT_SCORE_PROMPT = """You are an experienced recruiter and hiring manager evaluating a candidate's fit for a role.
 
@@ -70,96 +73,71 @@ Be honest and specific. Generic praise is not useful.
 Return only valid JSON. No markdown fences, no extra text."""
 
 
-ATS_PROMPT = """You are an ATS (Applicant Tracking System) specialist helping a candidate align their resume language with a job description.
+TAILOR_SYSTEM = """You help a candidate word their resume in the language of one specific job post, without changing what they did. Many companies filter resumes with software (applicant tracking systems) that looks for the job post's exact phrases, so the same experience described in the job post's words is easier to find.
 
-<job_description>
-{job_description}
-</job_description>
+You will get the job post and the resume. Find places where a resume line describes something the candidate has done in different words from the job post, and suggest the job post's words instead.
 
-<resume>
-{resume}
-</resume>
+Rules (strict):
+- Every suggestion must include resume_line: the one full line from the resume it is based on, copied exactly, character for character. If you can't point to a single line, don't make the suggestion.
+- your_phrase must be an exact part of resume_line. job_post_phrase is the job post's wording for that same thing.
+- The new wording must describe exactly what the line already describes. Do not raise seniority or ownership (assisted, contributed, supported, helped and mentored stay as they are; junior stays junior), do not add or change numbers, do not widen scope, and do not add industries, regulators, audiences, tools, employers or results the line doesn't mention.
+- If the job post asks for something the resume doesn't show, leave it out. Gaps are covered elsewhere.
+- Fewer honest suggestions are better than many. Returning none is fine.
+- Reasons: one plain-English sentence to the candidate ("you"). Say "job post", not "JD". Spell out abbreviations.
 
-Your task is to find places where the candidate's resume uses different terminology from the job description to describe the same activity or experience. Every suggested swap must be a pure language change — the before and after must describe the exact same thing the candidate has already done.
+swaps: each has a category: "skills" (skills and methods), "tools" (software and platforms), "responsibilities" (duties and deliverables) or "seniority" (wording that shows the level the line already supports, never more).
+rewrites: up to 4 resume lines that would read better for this job post. Keep every fact, number and level; change only wording and order."""
 
-Validation gate — apply this check before including any swap:
-1. Read the AFTER phrase (the JD language).
-2. Find explicit evidence in the resume that the candidate has performed exactly this activity.
-3. If you cannot find clear evidence, skip the swap entirely. Do not include it.
-4. If the AFTER phrase describes something the candidate has not done, it is fabrication — exclude it with no exceptions.
+TAILOR_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "swaps": {"type": "array", "items": {
+            "type": "object",
+            "properties": {
+                "category": {"type": "string", "enum": ["skills", "tools", "responsibilities", "seniority"]},
+                "resume_line": {"type": "string"},
+                "your_phrase": {"type": "string"},
+                "job_post_phrase": {"type": "string"},
+                "reason": {"type": "string"},
+            },
+            "required": ["category", "resume_line", "your_phrase", "job_post_phrase", "reason"],
+            "additionalProperties": False}},
+        "rewrites": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"resume_line": {"type": "string"}, "rewritten": {"type": "string"}, "reason": {"type": "string"}},
+            "required": ["resume_line", "rewritten", "reason"],
+            "additionalProperties": False}},
+    },
+    "required": ["swaps", "rewrites"],
+    "additionalProperties": False,
+}
 
-Rules you must follow:
-- A swap is only valid if the before and after describe the exact same activity or experience
-- Never suggest adding skills, tools, or responsibilities not demonstrated in the resume
-- Return only swaps that pass the validation gate — never pad with questionable ones
-- If only 2 honest swaps exist in a category, return 2. Do not force more.
-- Keep each reason to one sentence maximum
-
-Scan the job description section by section — requirements, responsibilities, qualifications, nice-to-haves, and any other sections present — before identifying swaps. Do not stop after scanning one section.
-
-Group every swap into exactly one of these four categories:
-- skills: hard skills, competencies, or methodologies
-- tools: software, platforms, frameworks, or technologies
-- responsibilities: duties, ownership areas, or deliverables
-- seniority_signals: language indicating level, leadership, or scope
-
-Also identify up to 4 resume bullets that would benefit from a full rewrite using JD language. A rewrite is valid only when:
-- The original bullet describes genuine experience the candidate has
-- The rewritten version is clearly stronger for this specific JD, not just different
-- The same facts and achievements are preserved — nothing fabricated or added
-- The tone and voice of the original are maintained
-
-Return a JSON object with exactly this structure:
-{{
-  "swaps": {{
-    "skills": [
-      {{
-        "your_phrase": "<exact phrase currently on resume>",
-        "jd_phrase": "<equivalent phrase from the JD>",
-        "reason": "<one sentence explaining why this swap helps with ATS matching>",
-        "resume_evidence": "<short phrase quoting or paraphrasing the specific resume text that confirms the candidate has done this>"
-      }}
-    ],
-    "tools": [],
-    "responsibilities": [],
-    "seniority_signals": []
-  }},
-  "resume_rewrites": [
-    {{
-      "original_bullet": "<exact bullet or sentence from the resume>",
-      "rewritten_bullet": "<improved version using JD language, same experience, same tone>",
-      "reason": "<one sentence explaining what changed and why it helps for this JD>"
-    }}
-  ],
-  "important_note": "These suggestions only surface language differences for experience you already have. Nothing has been fabricated or added."
-}}
-
-Omit a category key entirely if it has no swaps. Omit resume_rewrites entirely if no bullets meet the bar. Return only valid JSON. No markdown fences, no extra text."""
+CATEGORY_KEYS = {"skills": "skills", "tools": "tools", "responsibilities": "responsibilities", "seniority": "seniority_signals"}
 
 
 def _extract_json(text: str) -> dict:
     text = text.strip()
-    if "```json" in text:
-        start = text.index("```json") + 7
-        end = text.index("```", start)
-        text = text[start:end].strip()
-    elif "```" in text:
+    if "```" in text:
         start = text.index("```") + 3
-        end = text.index("```", start)
-        text = text[start:end].strip()
+        if text[start:start + 4] == "json":
+            start += 4
+        end = text.find("```", start)
+        text = text[start:end if end != -1 else len(text)].strip()
     try:
         return json.loads(text)
     except json.JSONDecodeError:
-        # Fall back to extracting the outermost {...} block
-        first = text.find("{")
-        last = text.rfind("}")
-        if first != -1 and last != -1 and last > first:
+        first, last = text.find("{"), text.rfind("}")
+        if first != -1 and last > first:
             return json.loads(text[first:last + 1])
         raise
 
 
-FIT_MODEL = "claude-sonnet-4-6"
-TAILOR_MODEL = "claude-sonnet-4-6"
+def _user_turn(job_description: str, resume: str, extra: str = "") -> str:
+    return f"<job_post>\n{job_description}\n</job_post>\n\n<resume>\n{resume}\n</resume>{extra}"
+
+
+def _system(text: str) -> list:
+    return [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
 
 
 def build_fit_request(job_description: str, resume: str) -> dict:
@@ -173,6 +151,8 @@ def build_fit_request(job_description: str, resume: str) -> dict:
 
 
 def parse_fit(message) -> dict:
+    if message.stop_reason == "max_tokens":
+        raise ValueError("fit reply was cut off (max_tokens)")
     data = _extract_json(llm.text_of(message))
 
     assert isinstance(data["fit_score"], int), "fit_score must be int"
@@ -207,35 +187,91 @@ def analyse_fit(job_description: str, resume: str) -> dict:
 
 
 def build_tailor_request(job_description: str, resume: str, shared_context: Optional[dict] = None) -> dict:
-    prompt = ATS_PROMPT.format(job_description=job_description, resume=resume)
-
+    extra = ""
     if shared_context and shared_context.get("key_gaps"):
-        gaps_str = ", ".join(shared_context["key_gaps"])
-        prompt += f"\n\nFor consistency, the fit analysis identified these key gaps: {gaps_str}. Prioritise keyword swaps that address these gaps specifically."
+        gaps_str = "; ".join(shared_context["key_gaps"])
+        extra = (f"\n\nThe fit check found these gaps: {gaps_str}. Only suggest wording for one of them if a resume line "
+                 "already shows that experience. Never suggest wording that covers a gap the resume doesn't show.")
     return {
         "model": TAILOR_MODEL,
-        "max_tokens": 6000,
-        "messages": [{"role": "user", "content": prompt}],
+        "max_tokens": 8000,
+        "system": _system(TAILOR_SYSTEM),
+        "messages": [{"role": "user", "content": _user_turn(job_description, resume, extra)}],
+        "output_config": {"format": {"type": "json_schema", "schema": TAILOR_SCHEMA}},
     }
 
 
 def parse_tailor(message) -> dict:
-    data = _extract_json(llm.text_of(message))
-
-    assert "swaps" in data, "missing swaps key"
-    swaps = data["swaps"]
-    assert isinstance(swaps, dict) and len(swaps) >= 1, "swaps must be a non-empty object"
-    for category, items in swaps.items():
-        assert isinstance(items, list), f"swaps.{category} must be a list"
-        for swap in items:
-            assert "your_phrase" in swap and "jd_phrase" in swap and "reason" in swap and "resume_evidence" in swap, \
-                f"swap in {category} missing required fields"
-    rewrites = data.get("resume_rewrites", [])
-    assert isinstance(rewrites, list), "resume_rewrites must be a list"
-    for rw in rewrites:
-        assert "original_bullet" in rw and "rewritten_bullet" in rw and "reason" in rw, \
-            "rewrite missing required fields"
+    if message.stop_reason == "max_tokens":
+        raise ValueError("tailor reply was cut off (max_tokens)")
+    data = json.loads(llm.text_of(message))
+    assert isinstance(data.get("swaps"), list) and isinstance(data.get("rewrites"), list)
     return data
+
+
+def _note(shown: int, unsourced: int, unsupported: int) -> str:
+    removed = unsourced + unsupported
+    lead = "Every suggestion is checked against a line in your resume."
+    if not removed:
+        tail = " None went beyond what your resume says." if shown else " Nothing passed the check for this job post, so there is nothing to change."
+    else:
+        tail = f" {removed} suggestion{'s were' if removed != 1 else ' was'} removed because {'they' if removed != 1 else 'it'} went beyond what your resume says"
+        if unsourced:
+            tail += f" ({unsourced} couldn't be matched to a line in your resume)"
+        tail += "."
+    return lead + tail + " Still read each one: only use wording that is true for you."
+
+
+def ground_tailor(data: dict, resume: str) -> dict:
+    """Keep only suggestions that cite a real resume line and that a verifier says the line supports."""
+    candidates, unsourced, unsupported = [], 0, 0
+    for s in data.get("swaps", []):
+        src = grounding.find_source_line(s.get("resume_line", ""), resume)
+        phrase = (s.get("your_phrase") or "").strip()
+        if not src or not grounding.contains_phrase(src, phrase):
+            unsourced += 1
+            continue
+        new = (s.get("job_post_phrase") or "").strip()
+        if not new or grounding.adds_numbers(new, src) or grounding.model_flagged_unvalidated(s.get("reason", "")):
+            unsupported += 1
+            continue
+        m = re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", src, re.I)
+        claim = src[:m.start()] + new + src[m.end():] if m else f"{src} (with '{phrase}' worded as '{new}')"
+        candidates.append({"kind": "swap", "src": src, "claim": claim, "item": s})
+    for r in data.get("rewrites", []):
+        src = grounding.find_source_line(r.get("resume_line", ""), resume)
+        if not src:
+            unsourced += 1
+            continue
+        new = (r.get("rewritten") or "").strip()
+        if not new or grounding.adds_numbers(new, src) or grounding.model_flagged_unvalidated(r.get("reason", "")):
+            unsupported += 1
+            continue
+        candidates.append({"kind": "rewrite", "src": src, "claim": new, "item": r})
+
+    verdicts = grounding.verify([{"id": i, "claim": c["claim"], "source": c["src"]} for i, c in enumerate(candidates)],
+                                step="tailor_verify")
+    swaps = {"skills": [], "tools": [], "responsibilities": [], "seniority_signals": []}
+    rewrites = []
+    for i, c in enumerate(candidates):
+        if not verdicts[i]["supported"]:
+            unsupported += 1
+            continue
+        it = c["item"]
+        if c["kind"] == "swap":
+            swaps[CATEGORY_KEYS.get(it["category"], "skills")].append({
+                "your_phrase": it["your_phrase"], "jd_phrase": it["job_post_phrase"], "reason": it["reason"],
+                "resume_evidence": c["src"]})
+        else:
+            rewrites.append({"original_bullet": c["src"], "rewritten_bullet": it["rewritten"], "reason": it["reason"]})
+    shown = sum(len(v) for v in swaps.values()) + len(rewrites)
+    return {
+        "swaps": swaps,
+        "resume_rewrites": rewrites,
+        "important_note": _note(shown, unsourced, unsupported),
+        "grounding": {"checked": len(data.get("swaps", [])) + len(data.get("rewrites", [])), "shown": shown,
+                      "removed_unsourced": unsourced, "removed_unsupported": unsupported},
+    }
 
 
 def analyse_ats(job_description: str, resume: str, shared_context: Optional[dict] = None) -> dict:
@@ -243,18 +279,20 @@ def analyse_ats(job_description: str, resume: str, shared_context: Optional[dict
 
     logger.info("Starting ATS analysis")
     last_error = None
+    raw = None
 
     for attempt in range(3):
-        raw = ""
         try:
             response = llm.create_message("tailor", params, attempt=attempt,
                                           alias={"step": "tailor", "jd": job_description, "resume": resume})
-            raw = llm.text_of(response)
-            return parse_tailor(response)
+            raw = parse_tailor(response)
+            break
         except llm.LLMControlFlow:
             raise
         except Exception as exc:
             last_error = exc
-            logger.error("ATS analysis attempt %d failed: %s | raw response: %s", attempt + 1, exc, raw[:500])
-
-    raise RuntimeError(f"ATS analysis failed after 3 attempts: {last_error}")
+            logger.error("ATS analysis attempt %d failed: %s", attempt + 1, exc)
+    if raw is None:
+        raise RuntimeError(f"ATS analysis failed after 3 attempts: {last_error}")
+    # Grounding runs outside the retry loop: if verification can't run, fail closed (show nothing unchecked).
+    return ground_tailor(raw, resume)

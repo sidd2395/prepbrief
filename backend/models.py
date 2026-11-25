@@ -76,10 +76,20 @@ class ResumeRewrite(BaseModel):
     reason: str
 
 
+class GroundingReport(BaseModel):
+    """What the server-side checks did, shown to the user as one honest line."""
+    checked: int = 0
+    shown: Optional[int] = None
+    removed_unsourced: int = 0
+    removed_unsupported: int = 0
+    note: Optional[str] = None
+
+
 class TailorResumeResponse(BaseModel):
     swaps: SwapGroups
     resume_rewrites: List[ResumeRewrite] = []
     important_note: str
+    grounding: Optional[GroundingReport] = None
 
 
 class CompanyContext(BaseModel):
@@ -112,3 +122,4 @@ class GenerateBriefResponse(BaseModel):
     # True when the full brief failed and this shorter one was built from the job post alone
     fallback: bool = False
     fallback_reason: Optional[str] = None
+    grounding: Optional[GroundingReport] = None
