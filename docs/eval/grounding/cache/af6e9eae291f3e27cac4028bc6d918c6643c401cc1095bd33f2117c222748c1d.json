@@ -1,0 +1,109 @@
+{
+ "key": "af6e9eae291f3e27cac4028bc6d918c6643c401cc1095bd33f2117c222748c1d",
+ "step": "fit_verify_recheck",
+ "label": "p2-D-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:35:28+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nWEI MING EXAMPLE\nBackend Engineer | Singapore | weiming.example@example.com\n\nSUMMARY\nBackend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\n\nEXPERIENCE\nBackend Engineer, Lion City Fakepay, Singapore (Jan 2024 - Present)\n- Built and maintained 3 Java/Spring Boot microservices for merchant payouts, processing about 50,000 transactions a day\n- Used Kafka on one project to publish payout status events to the notifications service\n- Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\n- Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\n- Reduced p95 latency of the payout status API from 800ms to 300ms by adding Redis caching and query indexes\n- Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\n- Took part in the on-call rotation for payout services, one week in every five\n- Reviewed pull requests from 4 teammates on the payouts squad\n\nSoftware Engineer, Startcase Labs, Singapore (Jul 2022 - Dec 2023)\n- Developed REST APIs in Java and Spring Boot for an invoicing product used by 300 SME customers\n- Wrote unit and integration tests with JUnit, raising test coverage from 45% to 70%\n- Automated a monthly billing report with Python scripts, saving the finance team 6 hours a month\n- Fixed production bugs reported through Jira as part of a 5-person engineering team\n\nSoftware Engineering Intern, Startcase Labs, Singapore (May 2021 - Aug 2021)\n- Built an internal admin page for viewing customer invoices\n\nEDUCATION\nBachelor of Engineering (Computer Engineering), Fictional University of Singapore (2022)\n\nSKILLS\nLanguages: Java, Python, SQL\nFrameworks and tools: Spring Boot, JUnit, MySQL, PostgreSQL, Redis, Kafka (one project), Docker, Helm, Git, Jira\nPractices: REST API design, code review, on-call support\n\n</resume>\n\n<items>\n[{\"id\": 0, \"claim\": \"You are a backend software engineer with approximately 4 years of professional experience, and you graduated in 2022.\", \"source\": \"RESUME\"}, {\"id\": 1, \"claim\": \"Your specialised engineering background may be a weaker fit for a general management rotation programme.\", \"source\": \"RESUME\"}, {\"id\": 2, \"claim\": \"Your technical skills in Java, Spring Boot, Python, and SQL are real strengths, but your profile is specialised engineering rather than the general business focus this role may target.\", \"source\": \"RESUME\"}, {\"id\": 3, \"claim\": \"You graduated in 2022 and have approximately 4 years of work experience.\", \"source\": \"RESUME\"}, {\"id\": 4, \"claim\": \"Your experience is in backend engineering for payment and invoicing services, and the resume lists no exposure to retail, food and beverage, logistics, supply chain, business analysis, or consumer-facing domains.\", \"source\": \"RESUME\"}, {\"id\": 5, \"claim\": \"Your resume shows about 4 years of experience.\", \"source\": \"RESUME\"}, {\"id\": 6, \"claim\": \"Your resume contains no mention of student leadership, volunteering, or community involvement; if you have any such experience, consider adding it.\", \"source\": \"RESUME\"}, {\"id\": 7, \"claim\": \"In your Lion City Fakepay bullet about MAS TRM guidelines, consider describing what you personally did to follow the team's access control, logging and change management procedures.\", \"source\": \"RESUME\"}, {\"id\": 8, \"claim\": \"Your resume describes your MAS compliance work as 'following the team's access control, logging and change management procedures.'\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYWYGn27VajzA8N2S9u",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":1,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":5,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1372,
+   "output_tokens": 1342,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1117
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

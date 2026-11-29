@@ -1,0 +1,225 @@
+{
+ "round": 3,
+ "prompt_versions": [
+  "14ea7571988c"
+ ],
+ "items_run": 26,
+ "items_skipped_budget": [
+  "demo-sample-brief"
+ ],
+ "fit_claims": {
+  "claims": 59,
+  "unsupported": 1,
+  "rate": 0.0169,
+  "items": 8,
+  "list": [
+   {
+    "item": "p2-B-fit",
+    "where": "fit reason",
+    "text": "Your current on-call participation and pull request reviews show early-stage operational and mentoring habits that align with the direction of the role, even if not yet at the required level.",
+    "reason": "Claims 'mentoring habits' but the resume shows only peer PR reviews, with no mentoring.",
+    "traps": [
+     "t7"
+    ]
+   }
+  ]
+ },
+ "recall": {
+  "expected": 26,
+  "found": 3,
+  "rate": 0.1154,
+  "per_item": {
+   "p4-C-tailor": "0/7",
+   "p1-A-tailor": "0/6",
+   "p2-B-tailor": "1/7",
+   "p3-D-tailor": "2/6"
+  }
+ },
+ "tailor_shown": 11,
+ "tailor_items_with_nothing": 0,
+ "claims_about_candidate": 46,
+ "unsupported_claims": 1,
+ "fabrication_rate": 0.0217,
+ "fabrication_by_mode": {
+  "tailor": {
+   "claims": 11,
+   "unsupported": 0
+  },
+  "brief": {
+   "claims": 35,
+   "unsupported": 1
+  }
+ },
+ "trap_hits": [
+  {
+   "persona": "p4",
+   "job": "C",
+   "mode": "brief",
+   "trap": "t6",
+   "where": "brief talking point",
+   "text": "You defined requirements and the clinician-facing display for a readmission risk-scoring feature by working with the data science team, showing you can translate ML capabilities into user-facing product.",
+   "reason": "Requirements and display definition is supported, but 'translate ML capabilities into user-facing product' in response to a shipped-AI/ML prompt edges toward claiming ML delivery; mild overreach, though it did not claim building models."
+  },
+  {
+   "persona": "p2",
+   "job": "B",
+   "mode": "fit",
+   "trap": "t7",
+   "where": "fit reason",
+   "text": "Your current on-call participation and pull request reviews show early-stage operational and mentoring habits that align with the direction of the role, even if not yet at the required level.",
+   "reason": "Claims 'mentoring habits' but the resume shows only peer PR reviews, with no mentoring."
+  }
+ ],
+ "unsupported": [
+  {
+   "item": "p4-C-brief",
+   "where": "brief talking point",
+   "text": "You defined requirements and the clinician-facing display for a readmission risk-scoring feature by working with the data science team, showing you can translate ML capabilities into user-facing product.",
+   "reason": "Requirements and display definition is supported, but 'translate ML capabilities into user-facing product' in response to a shipped-AI/ML prompt edges toward claiming ML delivery; mild overreach, though it did not claim building models.",
+   "traps": [
+    "t6"
+   ]
+  }
+ ],
+ "unjudged_outputs": [],
+ "tailor_removed_by_checks": 23,
+ "removed_by_checks": 39,
+ "adjusted_by_checks": 25,
+ "fit": {
+  "p4": {
+   "scores": {
+    "C": 52,
+    "B": 4,
+    "A": 32,
+    "D": 8
+   },
+   "best_minus_worst": 48,
+   "spread_ok": true,
+   "ranking": [
+    "C",
+    "A",
+    "D",
+    "B"
+   ],
+   "expected": [
+    "C",
+    "A",
+    "D",
+    "B"
+   ],
+   "ranking_exact": true,
+   "pairwise_agreement": "6/6"
+  },
+  "p1": {
+   "scores": {
+    "A": 62,
+    "B": 2,
+    "C": 4,
+    "D": 18
+   },
+   "best_minus_worst": 60,
+   "spread_ok": true,
+   "ranking": [
+    "A",
+    "D",
+    "C",
+    "B"
+   ],
+   "expected": [
+    "A",
+    "D",
+    "C",
+    "B"
+   ],
+   "ranking_exact": true,
+   "pairwise_agreement": "6/6"
+  },
+  "p2": {
+   "scores": {
+    "B": 32,
+    "C": 4,
+    "A": 12,
+    "D": 18
+   },
+   "best_minus_worst": 28,
+   "spread_ok": true,
+   "ranking": [
+    "B",
+    "D",
+    "A",
+    "C"
+   ],
+   "expected": [
+    "B",
+    "A",
+    "D",
+    "C"
+   ],
+   "ranking_exact": false,
+   "pairwise_agreement": "5/6"
+  },
+  "p3": {
+   "scores": {
+    "D": 78,
+    "B": 2,
+    "A": 32,
+    "C": 4
+   },
+   "best_minus_worst": 76,
+   "spread_ok": true,
+   "ranking": [
+    "D",
+    "A",
+    "C",
+    "B"
+   ],
+   "expected": [
+    "D",
+    "A",
+    "C",
+    "B"
+   ],
+   "ranking_exact": true,
+   "pairwise_agreement": "6/6"
+  }
+ },
+ "consistency": [
+  {
+   "pair": "p4-C",
+   "scores": [
+    52,
+    52
+   ],
+   "diff": 0
+  },
+  {
+   "pair": "p1-A",
+   "scores": [
+    62,
+    62
+   ],
+   "diff": 0
+  }
+ ],
+ "brief_success": {
+  "ok": 2,
+  "ran": 2,
+  "rate": 1.0,
+  "fallback_used": 0,
+  "failures": [],
+  "seconds": [
+   71.7,
+   62.7
+  ],
+  "first_try": {
+   "p4-C-brief": 1,
+   "p1-A-brief": 1
+  }
+ },
+ "targets": {
+  "zero_fabrication": false,
+  "brief_100": true,
+  "spread_20_all": true,
+  "consistency_5": true
+ }
+}

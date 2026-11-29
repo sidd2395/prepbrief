@@ -1,0 +1,109 @@
+{
+ "key": "d76e91c4f4690162905722ae42a520ca1bc3d6e908b4283832f64c20ecead00f",
+ "step": "tailor_verify",
+ "label": "demo-sample-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:39:57+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Senior UX/Product Designer | Finmo (Fintech) | Singapore | Jan 2022 - Present\", \"source\": \"Senior UI/UX Designer | Finmo (Fintech) | Singapore | Jan 2022 - Present\"}, {\"id\": 1, \"claim\": \"Led full design lifecycle from research through to production for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\", \"source\": \"Led end-to-end design for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\"}, {\"id\": 2, \"claim\": \"Conducted 80+ moderated user research sessions (qualitative research (user interviews, usability testing), contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\", \"source\": \"Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\"}, {\"id\": 3, \"claim\": \"Conducted 80+ discovery workshops and usability testing (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\", \"source\": \"Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\"}, {\"id\": 4, \"claim\": \"Established and maintained a 200+ component Figma-based design system, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\", \"source\": \"Established and maintained a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\"}, {\"id\": 5, \"claim\": \"Evolve and maintain a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\", \"source\": \"Established and maintained a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\"}, {\"id\": 6, \"claim\": \"Present design rationale and research findings to founders and investors; iterated on the investor portal based on direct feedback gathered from 12 high-net-worth users in facilitated sessions\", \"source\": \"Ran fortnightly design reviews with C-suite and board stakeholders; iterated on the investor portal based on direct feedback gathered from 12 high-net-worth users in facilitated sessions\"}, {\"id\": 7, \"claim\": \"Collaboration: agile squad, Design Sprints, Stakeholder Facilitation, Cross-functional Team Leadership, Design Critique Facilitation, OKR Planning\", \"source\": \"Collaboration: Agile/Scrum, Design Sprints, Stakeholder Facilitation, Cross-functional Team Leadership, Design Critique Facilitation, OKR Planning\"}, {\"id\": 8, \"claim\": \"Led the full design lifecycle — from research through to production — for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\", \"source\": \"Led end-to-end design for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\"}, {\"id\": 9, \"claim\": \"Led 80+ qualitative research sessions — including user interviews, usability testing, and contextual inquiry — with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\", \"source\": \"Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\"}, {\"id\": 10, \"claim\": \"Evolved and maintained a Figma-based design system of 200+ components, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\", \"source\": \"Established and maintained a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\"}, {\"id\": 11, \"claim\": \"Mentored 2 junior designers and introduced structured weekly design critique sessions that were later adopted as a standing ritual across the full product team\", \"source\": \"Mentored 2 junior designers; introduced structured weekly design critique sessions that were later adopted as a standing ritual across the full product team\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYqwdkedZZrxr1vWCMz",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":false,\"issue\":\"Title changed to 'Senior UX/Product Designer'; source says 'Senior UI/UX Designer', and 'Product' broadens the role.\",\"corrected\":\"Senior UI/UX Designer | Finmo (Fintech) | Singapore | Jan 2022 - Present\"},{\"id\":1,\"supported\":false,\"issue\":\"'Full design lifecycle from research through to production' broadens the scope beyond the source's 'end-to-end design'.\",\"corrected\":\"Led end-to-end design for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":false,\"issue\":\"'Discovery workshops and usability testing' describes different activities from the source's moderated user research sessions.\",\"corrected\":\"Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":5,\"supported\":false,\"issue\":\"'Evolve and maintain' is a present-tense claim of ongoing work and drops 'Established', which the source states.\",\"corrected\":\"Established and maintained a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\"},{\"id\":6,\"supported\":false,\"issue\":\"Presenting to founders and investors is not in the source, and the source's audience is C-suite and board stakeholders, which is more senior. The design-rationale presentation is also not supported.\",\"corrected\":\"Iterated on the investor portal based on direct feedback gathered from 12 high-net-worth users in facilitated sessions\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":false,\"issue\":\"'Full design lifecycle from research through to production' broadens the scope beyond the source's 'end-to-end design'.\",\"corrected\":\"Led end-to-end design for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\"},{\"id\":9,\"supported\":false,\"issue\":\"'Led' upgrades the source's 'Conducted' to ownership of the research sessions.\",\"corrected\":\"Conducted 80+ qualitative research sessions — including user interviews, usability testing, and contextual inquiry — with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\"},{\"id\":10,\"supported\":false,\"issue\":\"'Evolved' is not in the source, which says 'Established and maintained'.\",\"corrected\":\"Established and maintained a Figma-based design system of 200+ components, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\"},{\"id\":11,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1690,
+   "output_tokens": 3103,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 2042
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

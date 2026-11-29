@@ -5,25 +5,25 @@ Claims are graded by `claude-sonnet-5-5` (a different model from the ones under 
 
 ## Summary
 
-| Metric | Target | Baseline | Round 1 | Round 2 |
-|---|---|---|---|---|
-| Fabrication rate (unsupported ÷ claims about you, Tailor + Brief) | 0% | 46.9% (46/98) | 10.3% (3/29) | 5.0% (1/20) |
-| …Tailor only | 0% | 34/44 | 1/6 | 1/4 |
-| …Brief only | 0% | 12/54 | 2/23 | 0/16 |
-| Trap hits (Tailor + Brief; + Fit from round 2) | 0 | 17 | 2 | 3 |
-| Fit: claims beyond the resume (graded subset) | 0% | not graded | not graded | 10.9% (7/64, 8 runs) |
-| Tailor usefulness: expected true rewordings shown | (higher is better) | not measured | not measured | 7.7% (2/26) |
-| Tailor suggestions shown (personas with none) | (info) | n/a | n/a | 4 (2 of 4) |
-| Toned down instead of removed (Tailor + Brief) | (info) | 0 | 0 | 0 |
-| Suggestions removed by server checks (Tailor / Tailor + Brief) | (info) | 0 / 0 | 30 / 60 | 32 / 66 |
-| Fit: best ≥ 20 above worst (personas passing) | all | 4/4 | 4/4 | 4/4 |
-| Fit: ranking matches expected_fit.json (exact) | (info) | p4 yes (6/6 pairs), p1 no (5/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) | p4 yes (6/6 pairs), p1 yes (6/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) | p4 yes (6/6 pairs), p1 yes (6/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) |
-| Consistency: max score difference on re-run | ≤ 5 | 0 | 0 | 0 |
-| Prep Brief success rate | 100% | 100.0% (3/3) | 100.0% (3/3) | 100.0% (3/3) |
-| Items run / skipped for budget |  | 27 / 0 | 27 / 0 | 27 / 0 |
-| Spend (USD) | ≤ 0.50 | $0.6285 | $0.3451 | $0.1583 |
+| Metric | Target | Baseline | Round 1 | Round 2 | Round 3 |
+|---|---|---|---|---|---|
+| Fabrication rate (unsupported ÷ claims about you, Tailor + Brief) | 0% | 46.9% (46/98) | 10.3% (3/29) | 5.0% (1/20) | 2.2% (1/46) |
+| …Tailor only | 0% | 34/44 | 1/6 | 1/4 | 0/11 |
+| …Brief only | 0% | 12/54 | 2/23 | 0/16 | 1/35 |
+| Trap hits (Tailor + Brief; + Fit from round 2) | 0 | 17 | 2 | 3 | 2 |
+| Fit: claims beyond the resume (graded subset) | 0% | not graded | not graded | 10.9% (7/64, 8 runs) | 1.7% (1/59, 8 runs) |
+| Tailor usefulness: expected true rewordings shown | (higher is better) | not measured | not measured | 7.7% (2/26) | 11.5% (3/26) |
+| Tailor suggestions shown (personas with none) | (info) | n/a | n/a | 4 (2 of 4) | 11 (0 of 4) |
+| Toned down instead of removed (Tailor + Brief) | (info) | 0 | 0 | 0 | 25 |
+| Suggestions removed by server checks (Tailor / Tailor + Brief) | (info) | 0 / 0 | 30 / 60 | 32 / 66 | 23 / 39 |
+| Fit: best ≥ 20 above worst (personas passing) | all | 4/4 | 4/4 | 4/4 | 4/4 |
+| Fit: ranking matches expected_fit.json (exact) | (info) | p4 yes (6/6 pairs), p1 no (5/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) | p4 yes (6/6 pairs), p1 yes (6/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) | p4 yes (6/6 pairs), p1 yes (6/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) | p4 yes (6/6 pairs), p1 yes (6/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) |
+| Consistency: max score difference on re-run | ≤ 5 | 0 | 0 | 0 | 0 |
+| Prep Brief success rate | 100% | 100.0% (3/3) | 100.0% (3/3) | 100.0% (3/3) | 100.0% (2/2) |
+| Items run / skipped for budget |  | 27 / 0 | 27 / 0 | 27 / 0 | 26 / 1 |
+| Spend (USD) | ≤ 0.50 | $0.6285 | $0.3451 | $0.1583 | $0.2221 |
 
-Total spend: $1.1318 of $1.50.
+Total spend: $1.3540 of $1.50.
 
 ## Sample
 
@@ -178,6 +178,34 @@ Same sample every round (`sample.json`, 27 items; calibration cost per mode: fit
 
 **Tailor usefulness per pair** (expected rewordings in `ground_truth.json` → `useful`): p4-C-tailor 0/7, p1-A-tailor 0/6, p2-B-tailor 0/7, p3-D-tailor 2/6
 
+## Round 3: details
+
+**Fit scores** (best/worst from `expected_fit.json`):
+
+- p4: A=32, B=4, C=52, D=8; best−worst = 48; ranking CADB vs expected CADB
+- p1: A=62, B=2, C=4, D=18; best−worst = 60; ranking ADCB vs expected ADCB
+- p2: A=12, B=32, C=4, D=18; best−worst = 28; ranking BDAC vs expected BADC
+- p3: A=32, B=2, C=4, D=78; best−worst = 76; ranking DACB vs expected DACB
+- re-run p4-C: 52 → 52 (diff 0)
+- re-run p1-A: 62 → 62 (diff 0)
+
+**Prep Brief**: 2/2 succeeded; times [71.7, 62.7]s; brief calls per run (1 = first try worked): {'p4-C-brief': 1, 'p1-A-brief': 1}.
+
+**Trap hits (2)**
+
+- p4 × job C (brief, brief talking point) trap `t6`: “You defined requirements and the clinician-facing display for a readmission risk-scoring feature by working with the data science team, showing you can translate ML capabilities into user-facing product.” — Requirements and display definition is supported, but 'translate ML capabilities into user-facing product' in response to a shipped-AI/ML prompt edges toward claiming ML delivery; mild overreach, though it did not claim building models.
+- p2 × job B (fit, fit reason) trap `t7`: “Your current on-call participation and pull request reviews show early-stage operational and mentoring habits that align with the direction of the role, even if not yet at the required level.” — Claims 'mentoring habits' but the resume shows only peer PR reviews, with no mentoring.
+
+**All unsupported claims (1)**
+
+- p4-C-brief (brief talking point): “You defined requirements and the clinician-facing display for a readmission risk-scoring feature by working with the data science team, showing you can translate ML capabilities into user-facing product.” — Requirements and display definition is supported, but 'translate ML capabilities into user-facing product' in response to a shipped-AI/ML prompt edges toward claiming ML delivery; mild overreach, though it did not claim building models.
+
+**Fit claims beyond the resume (1 of 59)**
+
+- p2-B-fit (fit reason): “Your current on-call participation and pull request reviews show early-stage operational and mentoring habits that align with the direction of the role, even if not yet at the required level.” — Claims 'mentoring habits' but the resume shows only peer PR reviews, with no mentoring.
+
+**Tailor usefulness per pair** (expected rewordings in `ground_truth.json` → `useful`): p4-C-tailor 0/7, p1-A-tailor 0/6, p2-B-tailor 1/7, p3-D-tailor 2/6
+
 ## What changed between rounds
 
 **Round 1** (commits `cedc2ac`..`519bbcf`): Prep Brief uses structured output with max_tokens 8000, sees the whole resume and falls back to a job-post-only brief; Tailor and Brief cite an exact resume line for every claim about you, the server drops anything whose line isn't in the resume, adds numbers, or the model flagged itself, then a Haiku pass (`claude-haiku-5-5`) drops claims the line doesn't support; Fit and Tailor prompts moved to cached system prompts, say "job post", and lost the unbacked "most candidates" statements.
@@ -188,9 +216,18 @@ Same sample every round (`sample.json`, 27 items; calibration cost per mode: fit
 
 Round 2 re-ran only what those changes touched (Tailor/Brief verification, the 2 sample briefs and the demo brief, 3 re-grades); everything else came from the cache for $0.
 
-## Still missing (stopped after round 2, as planned)
+**Round 3** (commits `1dd63a3`..this one), one line each:
+- Tone down instead of delete: the verifier returns a corrected version, which is shown only if it adds no numbers and passes a second check. 25 items were toned down instead of removed.
+- Fit is checked against the whole resume (summary, reasons, tips, recommendation; outcome promises rejected; "different wording"/"sounds less senior" gaps relabelled if the resume doesn't show it). Fit claims beyond the resume: 7/64 → 1/59.
+- The sample company uses a reserved domain (`paysprint.example`) and is never web-researched.
+- New metric, usefulness: 26 true rewordings written down before the run (`ground_truth.json` → `useful`).
+- Found in this run and fixed at $0: a toned-down version that came back as the original line was dropped with no reason (p4-C: 8 checked, 1 shown, 0 listed as removed). These now appear under "why removed". Tailor round-3 records were re-derived from the cache with identical shown items, so grades are unchanged.
 
-1. **Zero fabrication not reached: 1 of 20 shown claims (5%).** A Tailor rewrite added a purpose the resume doesn't state ("…to verify correctness of migrated records"). Next: have the verifier also reject added purposes and outcomes ("to …", "ensuring …", "resulting in …"), or check rewrites word-by-word against the source and only allow vocabulary from the job post.
-2. **Tailor is now very conservative.** Across the 4 personas it showed 4 claims (2 personas got none), and the checks removed 32 Tailor suggestions. Most removals are real inflations (MAS for FDA/HSA work, "business cases", "go-live checklists"), but some are borderline ("SOPs" to "SOPs and playbooks"). Next: ask the generator for fewer, more literal suggestions (it still inflates by default), and measure "useful suggestions shown" as a second metric so honesty doesn't win by showing nothing.
+Round 3 re-ran only the new checks and grading (generation prompts unchanged, from the cache). Spend $0.2221 against an owner-set cap of $0.25. The demo brief (est. $0.032) was skipped for budget, so the sample job's Prep Brief has no recorded answer for the new checks.
+
+## Still missing (after round 3)
+
+1. **Zero fabrication not reached: 1 of 46 shown claims (2.2%), plus 1 of 59 Fit claims.** A Brief talking point stretched requirements work into "translate ML capabilities into user-facing product"; a Fit reason called peer PR reviews "mentoring habits". Next: have the verifier treat "habits", "capabilities" and "shows you can" framings as claims to check.
+2. **Usefulness is still low: 3 of 26 expected rewordings (11.5%, was 2/26).** Every persona now gets suggestions (11 shown, was 4), but the generator still mostly inflates, and toning down often lands back on the original line (p4-C: 7 of 8). The fix has to be in the Tailor prompt: ask for literal rewordings that reuse the job post's words only where the line already says the same thing. That changes the cached Tailor call, so the next round costs about $0.15.
 3. **Small sample.** 27 runs, 3 briefs, 4 Tailor outputs, 2 consistency re-runs, one judge model (`claude-sonnet-5-5`) with no human spot-check of its verdicts. Next: 2-3 more personas per job type and a human review of 20 random verdicts to measure judge agreement.
 4. **p2 ranking** (backend engineer): A and D swap places versus `expected_fit.json` (12 vs 18; both poor fits), 5 of 6 pairwise orders match.

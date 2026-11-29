@@ -1,0 +1,109 @@
+{
+ "key": "36aab0ec6d8d787819218f5a4e7ae132da53e31d2c85afaff5600e66a7ad5077",
+ "step": "brief_verify_recheck",
+ "label": "p1-A-brief",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:32:07+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"You coordinated go-live dates with the vendor and outlet managers, which shows you can work with external and internal stakeholders.\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 1, \"claim\": \"You trained 40 staff across 8 hands-on sessions, showing you can deliver practical, hands-on training.\", \"source\": \"Trained 40 staff on the new POS system through 8 hands-on sessions\"}, {\"id\": 2, \"claim\": \"You coordinated timelines with an external vendor, which is relevant to the role's requirement to manage third-party vendors such as payment terminal and printer suppliers.\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 3, \"claim\": \"You reduced food wastage from 9% to 6% over 12 months by introducing daily prep par levels, showing you think in terms of metrics.\", \"source\": \"Reduced food wastage from 9% to 6% over 12 months by introducing daily prep par levels\"}, {\"id\": 4, \"claim\": \"This is the kind of process improvement that TableTurn cares about: reducing waste through a practical operational change.\", \"source\": \"Reduced food wastage from 9% to 6% over 12 months by introducing daily prep par levels\"}, {\"id\": 5, \"claim\": \"You built weekly rostering templates in Google Sheets for 4 outlets, cutting overtime hours by 15%, showing you used a spreadsheet to improve a process, not just log data.\", \"source\": \"Built weekly rostering templates in Google Sheets for 4 outlets, cutting overtime hours by 15%\"}, {\"id\": 6, \"claim\": \"You tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager, showing you can report operational data regularly.\", \"source\": \"Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager\"}, {\"id\": 7, \"claim\": \"Managed day-to-day relationships with 12 food and packaging suppliers, showing you can handle multiple vendor touchpoints.\", \"source\": \"Managed day-to-day relationships with 12 food and packaging suppliers\"}, {\"id\": 8, \"claim\": \"You renegotiated 3 supplier contracts, lowering unit costs by 8%, showing you can negotiate terms with suppliers.\", \"source\": \"Renegotiated 3 supplier contracts, lowering unit costs by 8%\"}, {\"id\": 11, \"claim\": \"You completed an online short course in Data Analysis with Excel in 2024, relevant to a data-driven operations role.\", \"source\": \"Online short course: Data Analysis with Excel (2024)\"}, {\"id\": 12, \"claim\": \"Expect a conversation with the Head of Product and likely one or both product managers. Prepare to walk through an example of a process you improved, if you have one: what the problem was, how you solved it, what you measured, and what the result was.\", \"source\": \"NONE\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYFgsnVKB6LvzC9avwd",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":1,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":5,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":11,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":12,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1049,
+   "output_tokens": 1756,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1483
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

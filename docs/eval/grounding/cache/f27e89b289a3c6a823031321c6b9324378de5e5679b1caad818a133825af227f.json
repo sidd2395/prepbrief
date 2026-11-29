@@ -1,0 +1,109 @@
+{
+ "key": "f27e89b289a3c6a823031321c6b9324378de5e5679b1caad818a133825af227f",
+ "step": "fit_verify",
+ "label": "p2-D-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:35:22+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nWEI MING EXAMPLE\nBackend Engineer | Singapore | weiming.example@example.com\n\nSUMMARY\nBackend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\n\nEXPERIENCE\nBackend Engineer, Lion City Fakepay, Singapore (Jan 2024 - Present)\n- Built and maintained 3 Java/Spring Boot microservices for merchant payouts, processing about 50,000 transactions a day\n- Used Kafka on one project to publish payout status events to the notifications service\n- Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\n- Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\n- Reduced p95 latency of the payout status API from 800ms to 300ms by adding Redis caching and query indexes\n- Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\n- Took part in the on-call rotation for payout services, one week in every five\n- Reviewed pull requests from 4 teammates on the payouts squad\n\nSoftware Engineer, Startcase Labs, Singapore (Jul 2022 - Dec 2023)\n- Developed REST APIs in Java and Spring Boot for an invoicing product used by 300 SME customers\n- Wrote unit and integration tests with JUnit, raising test coverage from 45% to 70%\n- Automated a monthly billing report with Python scripts, saving the finance team 6 hours a month\n- Fixed production bugs reported through Jira as part of a 5-person engineering team\n\nSoftware Engineering Intern, Startcase Labs, Singapore (May 2021 - Aug 2021)\n- Built an internal admin page for viewing customer invoices\n\nEDUCATION\nBachelor of Engineering (Computer Engineering), Fictional University of Singapore (2022)\n\nSKILLS\nLanguages: Java, Python, SQL\nFrameworks and tools: Spring Boot, JUnit, MySQL, PostgreSQL, Redis, Kafka (one project), Docker, Helm, Git, Jira\nPractices: REST API design, code review, on-call support\n\n</resume>\n\n<items>\n[{\"id\": 0, \"claim\": \"You are a backend software engineer with approximately 4 years of professional experience, and this role is a graduate management associate programme designed for fresh or recent graduates with 0-2 years of work experience. Your technical profile is strong, but it is fundamentally misaligned with what this programme is looking for: general business acumen, cross-functional rotation readiness, and leadership potential in a consumer-facing conglomerate rather than specialised engineering depth. You also graduated in 2022, which places you outside the 2026-2027 graduation window and above the experience ceiling the job post sets.\", \"source\": \"RESUME\"}, {\"id\": 1, \"claim\": \"You should not apply to this role: you are ineligible based on the graduation year and years-of-experience criteria the job post explicitly sets, and your specialised engineering background is a poor fit for a general management rotation programme.\", \"source\": \"RESUME\"}, {\"id\": 2, \"claim\": \"Your technical skills in Java, Spring Boot, Python, and SQL are real strengths, but this programme explicitly targets business, operations, and leadership generalists, not specialist engineers, making your core profile a poor match for the role's intent.\", \"source\": \"RESUME\"}, {\"id\": 3, \"claim\": \"You graduated in 2022 and have approximately 4 years of work experience, which exceeds the job post's hard eligibility criteria of graduating in 2026 or 2027, or having 0-2 years of work experience.\", \"source\": \"RESUME\"}, {\"id\": 4, \"claim\": \"Your experience is entirely in fintech backend engineering with no demonstrated exposure to retail, food and beverage, logistics, supply chain, business analysis, or the consumer-facing domains that form the backbone of this conglomerate's rotations.\", \"source\": \"RESUME\"}, {\"id\": 5, \"claim\": \"This is a critical, disqualifying gap. The job post sets a hard eligibility ceiling of 0-2 years of experience, and your resume clearly shows you are well beyond it; no amount of reframing will resolve this mismatch.\", \"source\": \"RESUME\"}, {\"id\": 6, \"claim\": \"This is a required criterion for this programme. Your resume's Education section and Summary contain no mention of student leadership, volunteering, or community involvement; if you have any such experience, it would need to be added, though it would not resolve the eligibility issue above.\", \"source\": \"RESUME\"}, {\"id\": 7, \"claim\": \"In your Lion City Fakepay bullet about MAS TRM guidelines, replace 'following the team's procedures' with language that shows what you personally owned or enforced, for example 'ensured payout services met MAS TRM requirements by implementing access controls and audit logging'; this better reflects the ownership a 4-year engineer should demonstrate.\", \"source\": \"RESUME\"}, {\"id\": 8, \"claim\": \"Your resume already shows this experience, only in different words from the job post or at a lower-sounding level than the work it describes: Your resume describes your MAS compliance work as 'following the team's access control, logging and change management procedures,' which understates your agency in a way that weakens your profile even for roles where it would be relevant.\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYVafs5cuQWxwiP1Qex",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":false,\"issue\":\"Claims the job post sets eligibility criteria (a graduate programme for 0-2 years of experience, 2026-2027 graduation window) that are not in the resume, and calls the profile misaligned, which is a judgment the resume does not support.\",\"corrected\":\"You are a backend software engineer with approximately 4 years of professional experience, and you graduated in 2022.\"},{\"id\":1,\"supported\":false,\"issue\":\"Tells the candidate not to apply based on job post criteria that the resume does not contain; this is a hiring judgment, not a fact from the resume.\",\"corrected\":\"Your specialised engineering background may be a weaker fit for a general management rotation programme.\"},{\"id\":2,\"supported\":false,\"issue\":\"The skills are supported, but the claim about what the programme targets comes from the job post, not the resume, and calls the profile a poor match.\",\"corrected\":\"Your technical skills in Java, Spring Boot, Python, and SQL are real strengths, but your profile is specialised engineering rather than the general business focus this role may target.\"},{\"id\":3,\"supported\":false,\"issue\":\"Graduation year and roughly 4 years of experience are supported, but the comparison to the job post's eligibility criteria relies on criteria not in the resume.\",\"corrected\":\"You graduated in 2022 and have approximately 4 years of work experience.\"},{\"id\":4,\"supported\":false,\"issue\":\"Says all experience is in fintech, but the resume describes Startcase Labs' invoicing product without calling it fintech; the list of absent domains is also a claim about the job post's focus.\",\"corrected\":\"Your experience is in backend engineering for payment and invoicing services, and the resume lists no exposure to retail, food and beverage, logistics, supply chain, business analysis, or consumer-facing domains.\"},{\"id\":5,\"supported\":false,\"issue\":\"Calls the candidate disqualified based on a job post experience ceiling that is not in the resume, and makes a prediction about the outcome.\",\"corrected\":\"Your resume shows about 4 years of experience.\"},{\"id\":6,\"supported\":false,\"issue\":\"States the criterion is required by the programme, which the resume cannot establish; the rest is advice that is true.\",\"corrected\":\"Your resume contains no mention of student leadership, volunteering, or community involvement; if you have any such experience, consider adding it.\"},{\"id\":7,\"supported\":false,\"issue\":\"Suggests wording that says the candidate implemented access controls and ensured requirements were met, which upgrades the source's 'following the team's procedures' to ownership.\",\"corrected\":\"In your Lion City Fakepay bullet about MAS TRM guidelines, consider describing what you personally did to follow the team's access control, logging and change management procedures.\"},{\"id\":8,\"supported\":false,\"issue\":\"The source is accurately quoted, but the claim that it understates the candidate's agency and weakens the profile is a judgment that implies more ownership than the resume states.\",\"corrected\":\"Your resume describes your MAS compliance work as 'following the team's access control, logging and change management procedures.'\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1864,
+   "output_tokens": 2873,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1856
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

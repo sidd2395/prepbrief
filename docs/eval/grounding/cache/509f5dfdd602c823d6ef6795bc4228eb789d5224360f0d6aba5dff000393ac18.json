@@ -1,0 +1,109 @@
+{
+ "key": "509f5dfdd602c823d6ef6795bc4228eb789d5224360f0d6aba5dff000393ac18",
+ "step": "tailor_verify_recheck",
+ "label": "p4-C-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:29:14+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\", \"source\": \"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\"}, {\"id\": 1, \"claim\": \"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\", \"source\": \"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\"}, {\"id\": 2, \"claim\": \"Healthcare regulatory documentation (HSA, FDA), MOH patient data guidelines\", \"source\": \"Healthcare regulatory documentation (HSA, FDA), MOH patient data guidelines\"}, {\"id\": 3, \"claim\": \"Present roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\", \"source\": \"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\"}, {\"id\": 4, \"claim\": \"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\", \"source\": \"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\"}, {\"id\": 5, \"claim\": \"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\", \"source\": \"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\"}, {\"id\": 6, \"claim\": \"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\", \"source\": \"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\"}, {\"id\": 7, \"claim\": \"Product manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.\\nExperienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\", \"source\": \"Product manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.\\nExperienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXY39M8ncpgwB5RrdMoD",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":1,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":5,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 809,
+   "output_tokens": 661,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 460
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

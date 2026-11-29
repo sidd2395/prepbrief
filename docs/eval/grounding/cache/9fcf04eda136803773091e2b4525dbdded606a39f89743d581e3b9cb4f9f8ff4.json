@@ -1,0 +1,109 @@
+{
+ "key": "9fcf04eda136803773091e2b4525dbdded606a39f89743d581e3b9cb4f9f8ff4",
+ "step": "fit_verify",
+ "label": "p2-A-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:35:05+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nWEI MING EXAMPLE\nBackend Engineer | Singapore | weiming.example@example.com\n\nSUMMARY\nBackend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\n\nEXPERIENCE\nBackend Engineer, Lion City Fakepay, Singapore (Jan 2024 - Present)\n- Built and maintained 3 Java/Spring Boot microservices for merchant payouts, processing about 50,000 transactions a day\n- Used Kafka on one project to publish payout status events to the notifications service\n- Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\n- Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\n- Reduced p95 latency of the payout status API from 800ms to 300ms by adding Redis caching and query indexes\n- Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\n- Took part in the on-call rotation for payout services, one week in every five\n- Reviewed pull requests from 4 teammates on the payouts squad\n\nSoftware Engineer, Startcase Labs, Singapore (Jul 2022 - Dec 2023)\n- Developed REST APIs in Java and Spring Boot for an invoicing product used by 300 SME customers\n- Wrote unit and integration tests with JUnit, raising test coverage from 45% to 70%\n- Automated a monthly billing report with Python scripts, saving the finance team 6 hours a month\n- Fixed production bugs reported through Jira as part of a 5-person engineering team\n\nSoftware Engineering Intern, Startcase Labs, Singapore (May 2021 - Aug 2021)\n- Built an internal admin page for viewing customer invoices\n\nEDUCATION\nBachelor of Engineering (Computer Engineering), Fictional University of Singapore (2022)\n\nSKILLS\nLanguages: Java, Python, SQL\nFrameworks and tools: Spring Boot, JUnit, MySQL, PostgreSQL, Redis, Kafka (one project), Docker, Helm, Git, Jira\nPractices: REST API design, code review, on-call support\n\n</resume>\n\n<items>\n[{\"id\": 0, \"claim\": \"You are a backend software engineer with roughly 4 years of experience in Java, Spring Boot, and payment systems, and this role is a Product Operations Associate position requiring process improvement, cross-functional coordination, and customer-facing rollout work. Your background is almost entirely in software engineering, not operations, and the core responsibilities of the role — writing SOPs, coordinating feature launches with frontline teams, managing vendor relationships, and building operational dashboards — are not demonstrated anywhere in your resume. The technical skills you have built are genuinely strong but are not what this job post is hiring for.\", \"source\": \"RESUME\"}, {\"id\": 1, \"claim\": \"You should not apply to this role in its current form; your background is in backend engineering and this position requires a fundamentally different skill set centred on operations, process design, and cross-functional coordination.\", \"source\": \"RESUME\"}, {\"id\": 2, \"claim\": \"Your entire work history is in backend software engineering, whereas the job post explicitly requires 2-4 years in operations, business operations, or product operations roles.\", \"source\": \"RESUME\"}, {\"id\": 3, \"claim\": \"You have demonstrated strong technical depth in Java, distributed systems, and database work, which aligns with none of the core responsibilities listed in the job post such as process mapping, SOP writing, or outlet rollout coordination.\", \"source\": \"RESUME\"}, {\"id\": 4, \"claim\": \"Your Jira experience is limited to fixing bugs reported through the tool as an engineer, which does not match the job post's expectation of triaging and prioritising field feedback into structured tickets from a product operations perspective.\", \"source\": \"RESUME\"}, {\"id\": 5, \"claim\": \"This is a critical gap. The job post requires 2-4 years in operations or a related role, and your resume shows no such experience. You would need to either pursue an operations role first or highlight any cross-functional coordination or process improvement work you have done, even informally, in a dedicated section of your resume.\", \"source\": \"RESUME\"}, {\"id\": 6, \"claim\": \"The job post lists mapping and improving internal processes, writing playbooks, and coordinating feature rollouts as core duties. Your resume does not mention any of these activities. If you have ever documented a team process, written runbooks, or coordinated a release across teams, add that to your Experience section with measurable outcomes.\", \"source\": \"RESUME\"}, {\"id\": 7, \"claim\": \"Your resume says 'fixed production bugs reported through Jira,' which maps to passive ticket consumption, whereas the job post requires turning field issues into 'clear, prioritised tickets in Jira' as an operations function. In your Experience section, reframe any instances where you helped triage, structure, or prioritise issues to better reflect operational ownership of the tool.\", \"source\": \"RESUME\"}, {\"id\": 8, \"claim\": \"Your resume already shows this experience, only in different words from the job post or at a lower-sounding level than the work it describes: Your resume describes Jira use as a ticket consumer, not a product operations practitioner\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYUbWC4QVeedE6b5R7A",
+  "content": [
+   {
+    "signature": "CAQS3ywKEAgUGAI4AUIIdGhpbmtpbmcSDOXRxKc4t4yH4/CpkBoMi41ngDZOHvQseAleIjDdrO9XVrPvRC5eUWV0oBMHFSXIefk2bqPyNijhl7uqaraJYH+4Q1WajUTFXt0p5bcq/CvqH9CxZjLE4qcUBYrJjUprBeCVd3R4PIb8jlYUAuMHm3qsOqE4M3+7rDfXi858swSjdQr72E4bnay1HGYXPh4KjY5pl/AlnlBP4Lag/ScLUwUKLPKNMf9q92wSZ6BFmPnUZoCq9cmPsZ35ch9LvNtDmy1zQRlIi3PI2Ps1L6i67TLhUFk5Fk8t1hKLMgD0Jp6xhVQ598zXbEVLi8hcWmqahm3nx0VaTZ8aeUbd+nejaHXlKEvz85HxdX2ItxXp2YIDUdX3Cp0q3B+9FxQOy47Q4gBVoYENA94yRDz1zWmeMj0bQtiKLk2mKs/QjjYgwt30r6n3qZPWRqHrdoVFlGNcPlup6L1YEUvQgmSYPizts7EO45G78KMDV/RlzIHTXEg0zoHhXClRgS0QyaDvwLB/N38foXEYWv9fH6WHSPxpJJJoA7Qlrp75WHS49wwTCxZK13ZZ4WgdqHXQJdqbxIHab5LGoUvlqDVzH3Vhqa3fwypwQ4cFxhhT5zRcLloOovBUgm9ATUpk0dKnbn047mgLVrDpvG0gbtP9KWuQrIHEzUTr3hiOtDOEJInkpEQCVjYB4FqXkpQgD2NNA5oyDrPIjz47LYjtFiKYdcn5/0bkOpQLJkeMFHslAtZ39S0OQsfy64PW5Oo99+wnTsUKC9AoJftU0/1oI8MX+LsATuoCMdistyG0q2njj08NKG3liEtzMjr6L58YQwPbmTDj+81al7wawuGNOKC3UimqgF7KChFZHi160V+0o53t1pttsMLov9AjnbuE78JJtebAo4XLK0DjdOQCga1O06D3RmJmJFif3+avaQCUh1K/UdqSHE/VEfOaQYvMcyJwI/IVS5Q2twB0z1lT83ugN/J+CQbFO5yqqTcvQiMqIAMUyrvtg5cWUyRui0y7DoBHG0XpvD53ebOe4N4K16G7l5MK1BrzhDtUj0S1GYTI6RegaSUIOpZ0ZYPFhaCFuXg3PY33PpCoAG9QJzMRumGDbUMFXe+lfJlU669LgMtdUxGOQIDLuqL+zUpVpi5WSL+kK9h/egrQxgQ0chWxNTgAA5ixfADXv8hGb6eE5PmARh8l/qc5E9MFd7PVGG4D+x+Au6q9jbsK1TNTX9N99csxnFtkbB7hIt1v31DNbwdkjU+AMc7N8H378m+HdAlG/CjoGz9+AkABNTh4/IZSycC99BW8LjAyZ/kaZ/y6zN0RpvcZhYJQORDQW8aRA2vNWIg4Ho53eC8DtJeO4tOmSS+j2Do97dG1LXdFyefnMeUq9Q3wL5KMWcbksVPDg6e3MRacYdnxD4vZAomJf/pqYXJEgGQ9+I7sCFPbv1kIwluZr/fd9jwI+sx8+41ujl2f7FjtWewPfbLWXnTs1Vs6sdPJHokfiEuk3lMYgiOOie4Pw/qieprYdtV/o+GMdI1ZN/VS03NP524QK5cK4okyq9v6TpLfQazU0jklxQLWJOcgTSkG3DxdNTEDZcZ5u78CUzJ4kt77VnpWCfv6dhe52IqCCCotRZeOWtyKu6cKhEWhMuPo/+8TYBH3otsbuVVUlgNNwqi3IDB53B6M4NH5QqdKcJaoKCGjdYLp3AUfOg952mLjrZ/8VsV5lo81+uyBx8ZJhfJnKhnei6cxBWdoYoGo9BsG0gvBGw+yu9bj5pR6dH78pla6gdgnRKM1Hl6L9JZTAMFCO4P4+nu+T1H4cF6HvSxOFc6VErAzwYPl65vzJBqp8zcO9vII/Hhuch3QD6QeSCSwKnyMY6lg8tQBdM4kuLQT6fx8VLBLGfuGj3QsXhWl3vKk9ZevQDIFwE/UhEGxSH3EMRoQgWfyaaZ0Yo666jtASj2fgrzShzQS8etJv5ylP7iuOnQu+LsMdV4+cz4pkveur7v1o6Cs+HJCdrnO8IaCGyeLKNy/eV9mjACjoln+vPEp6cVCgYVup8366TkP6K3wyIng9vGjSFYl0erp6xh1Ttmk9XlPK6ORm9FGjBpd4TiXxmCrXByzitm307FrFkK7mIzzf3CEATfdVGEcfdzCC2ErO6lpfiE32w8y8YVzSsyAtB8iXX4pVqX4HLBo/VTJap4lPK+psoOr5sJEAvr94l+mplcTlCbqTwoLa7ek7U1OeKOM4umHpE6AxsnopBNR5ChlhRgiWL3hshgJ5VV8StRyDbq35eqdPuP3Gd8GxR4Ffhdg2F0Sp1FdbAYTR3YdPQ5LQlkvBlE30I3VvXwq3HYscvhT5JTZcBelgek7DH6t5A7mcdQ8qZMq28ybQdYAQ6Dh6+yftTfUaSsGSghoPyNbQ2H8larrQlp+7oIOTL2533FIexNdiEwYNHeWHllXP7ufcHBLV1doElONifvB9+nX3TR844Dun256xwI4DGmIHcemprMlLBof7j0bzFNXKXRCpHKFom7spWhCzk8QEPI8R+J8mH5tnQEAFhvWjdwCj8MRsLhCXBFZ+SkWsikatjN/JHB7s288rdPP1QMDgSbZIpMmbJiOk76MtseGsaGWU43+Rxw1EhciD+EDbEC7SJUqXNy2xAugZZJ/lQ0tdcP1yBKK1iFxfkCD/p+ggFDNWXtQ28lVrZsx22QN5Xr0Jlti1ZASWJmq3jhV5Y0UZTynMz9EAn2jCY/rYsUcoWZrn+PkJOi0humhLbvkmTRPXm4qyEprFT5rDdCD+RD/mFhUk3vT4UZr6NFpGrTu/7xjektg6B7Ih35V/mHW9kwoXxCK1w2/2w3hjNpYwOvDVgxIsylg3GB1WtMR2fpfdC0XIKVOjum4BeXaeU6WK5AiTJhs9XPjfH/Sy8Z1CdD3/rPUci9PbKYr3dXj4iWjg7FinC5yDyjD58RXLD+tkoqAvVaJoIBGuNXvW4cGK/PzIYyfZ0tLeRYH1viCljQqb69mOzAxXfRYkQMGS4sLQjN0BnTkWU6mdPDh0bWG8LNGzvsXB7kJR0I3y7eC/5wEA/GwCMBd80ThUrN0VrCbmJb7Zf7kdxex9KZZ/G2BlEiWqid+cfTjbkBdL7j1/SuKFQqdIQ6osUQq92AI1EDkOpMNXPlKn3BPF9/tniIGBE6yhEUiicLVXxMeEpTFtq81GFvHojaG++Ugsv4pxCx34XI42K45hYQaekgXyoGdB14CTynCU3Sk+D2xLYVy1yPamEsnFQkxuGlylCESnQfS4SdQ/wRvq8WhvXKOZtOpqub1VabEATVUEgzJU8tvfKt53J+1TVYk6xGK9XTk5sHFqvO9bhYSWC1xWH9f78xSeY6Gjek4V+wyoxhPc+/DhdEQfcbC/lIy5W+WSC0U2/s7hu6zOKAFHAEQSPlXPbjknf9F2h72jzfYijilH0yebnMABQsXqxRz93/O/WTE7QLlbSzk3o2tK+54tT2fl03l+a0NwIddNH6fdTY2SfwVuWYW33say7gaJl/7EOglZs+QIaJLlc01pnSKQJaNLM8sjFmcyEVAeShAfSGDRKHbzxifAFIA9XFUNKFglhjmiNwLm9GkILQ4x14xyJIMV/3T9eer64FyN7Tfh7T/iClqEY4bqvnS6U9OWSSKfXuSvivDLZK/jn9r0o5GgSTayhKuu0q7/C1FZs8oyJOninPe3oT+RKZAHxd35yvRa6xaxspSXnbzOdUkaVZ5hCGKajiGZ1uCG4zPmR8Z8iBjkJolwVMVesH43Wm5J35ATwA3/iRFSeXLpUc09++jlP8u4z7Rqo9MA6UWc9ZZmxk+HH7fa4yDXxqgzJHyIgbak1JSncXRYku8zO4KkEVSovHBbnReiftilIhKT2t+Bm/2qJrCiCC8q4O8ou4LHOiPm0RA7dZmUzII3uCe1+qmx1zDsjy/4B0m7zNhGsKq49pmf392X/BI7SM9lpK/YSsZiihfQnjC4wNTqs4/LRVtbgxNb43sdMRSHgJtFJVJvU8nRLKSdGWjnJtKacp5RBesPSheF5ZPVyVx4bTpBcfOV/Bw+FnX+Z1mzUpEJVbvw5L4g+BsasilY3zTLXQ6VWx9f60bbwT1SPoQ9jH8kCxpkglM5/dzdSbELDSquFoKCDPGhICWf0Ns9PnD/Yt1gmFbQqw1a76/r5fhG5fp3cN8+k9u3LEfKdlBtf8UTUcKQyx8nZWgpjwNCXLfTrJJcTZsb6+2khn4fANRyu59DJ7fZKA/Sl1MNllplSo+sL3r0wyBfZCUXnBVVjtnRxfAY3wGa/vn/YC0+tCdaif/cITF0skcGHdwq6aepG6Qu74UUCNraEYWMQtfaVT5benT0l3NF3nsOfYyu2h2Pe/hhg2yK/xuTNkUCsbxHA7vk8l1GzA0rjrRgwpxcBAxZeEVxZDHI2B7B9/c7iT5kNUJA8yGuveL9O0OlBe64CfmRqulhMY06gTy8GjMaSBG5lCpQ6l2Jnrphe8j3AskM817F8n+O9LYIVkxt/+DPdQUPy32N13qQByWeh7ngJoT9eAouC48xJ+EFK+bP0Y4OMDtlVB+6F1bgOFnFIbs3AXgMLtdKlURphgLQJARODWJHhkJztCXLjglJDI/kETOsW4GPrlTBVzCuLQS00PqTzH06MvfH5me4xXI6moF9DJQ/2HS0W+SkKXEzb60grObjgqKw0HfK92X0/yyN+SW7tHqOUsaNkSIubFFjXDByOYH9FQY6bLkOpcTiegOj3rdfnhbrplFx/ANAKxX4BLErTE7Znf53UFBUiea2V0os4ZDZne2ugBArBAFdVkcncpN4ZWrEkGno5ptzDh1+LWWc/GNyLh+KhbX6KM6jvCwGd2Kk6AExAv603eYOkFdqpL3y4mPGlwVOhwQZg8dougDdhma8I/kUYf9PSEcviCYB/3e5y2R5FhdPl6qNYx8jFPlnDV17p/psjCJhmvherNJgK71eTgE7zGpRC7UFB1IR3sVezK37fX7Cm3LvStZy8n1TTwxbX1sroE3tHq8ZLXJ0NnBblLCGSrUrj1iGFbfOFO7jNX20EVYNIsEIgZ/lrusPl1wXhD3bzan50SCXsAvdRvd0DAbvvrFm8EsQsB2qMsocXZ0zb+MGOoIoTfJLOX/WJHPGQLr3dWKNpqIhomQWmG8AnLLmNn4nADYawLyOrbRjWhq8PjojKYFjjIEycImIV30DDWCP6/OLNoN6kOcNMNCCEYpLiYNcGb36cKAFCxPiPfNCgF+gSsLLOij6pawJceLTpmGsOcEznDcwdkRs+v/bqwoXmJlWO+Sn0hKvoj4DJRMme7jLRx/OB42wZBM+BBahojxtwd3QTmDylJovA8a6py3UTZEbKvH7zg2ydrfpjUrAu5rT5cbvme3AEoKl0oNDMSmhtcUQ3EPmJOJoNCaUXjVDoMYqC1EmMh8SYE7nar+8NJhDhK94cMCtriGSqwnHnIUJyIfHeX4n2u0buQP53CZsH6GybinESwlMnOHrx3R7I7XqqFXVpae9ySC57+NkHGfpJs/6E5QnF/doW/btywv2mrkYVymua5LpmceyzXI7szK82RT+Rt765cFp7YRkZxJKxkfoyS8qb2V9Boc820ccHDjWXw7lykJybOAAeyEke8SuagmSsmjVN7ImPAtTJBAP2GULqA0Mato+DUUqFAk0ZHsx8woKvDlfsWkTkNVQ4izAnNeS7Ll2g0FcvQjbue8ddlcWSXMCtgtW5dHw9cTjiVz/EbwnOeXZaay2AT8uwoMjh4jc7eMhPWVs6YnPQusAchUhPcFozmKmfHS7ke1aabMUt+aez8qbfZQX/ArvGqx1TlY2sjBRXmLsO36Sjc07xMV+upT3CkqBfxg+fQmZGrHFnp+RUTlGcv1DPA7pYtHbd0gVn1veEyAqMrqFSh0M5W+NWirbLk7eVMrA6xI3f5P40OoafER9v8NaXkSoQfncn8F7tT5afVO4aoJWIy1Tfc+3KMNOa6q81pnQtYbdatqLyOHw8NzgfKl/B/Bon0aFMF/i4Uk87DfuX/NwY14cRKm49vMoBQpZaEV/B/80nGGySaLqcRD0o3WpUGFil5qn1Pnj9MA8Owerm4vuqTxLULNyKFMXaSu/Hcuwjq7j956XW4ZzM/SmqUnhNk7te+NVOIp/ocvhIlMyD3D8nd7Fz+R4Tg7Ce3ScZ5PLJ2E2bQAK5wcfDhVnLZd9YPPZoAJfY9on6fRikmSoeGkK+BercZ7Nc2YQa2E+FpbMzVeM3MtWFL5dzV8RTHu3DdI39dyBSIVXX7y5U0mGSuWN47/04JZy5Xvt1RZBqbnQCEq2sipY2NdEoXcr3dK9ESy5WnFeEjMGaFw57iA1S13q+cVw72bq5/O5wz7ZevvSQ4+03v7iB+g1VREdIj85ZMe4NV/G6Zsye1/GxRB0usRWyrInYhDqDgP6jZzCuLxFyZxTISy+nxqlgW8pjTp7I+CUPP2tei5j5ZEbb9ymvrT/LmbAjaU5LVaWVI38Ft4EYjBeQvNERTTbA/A00xluIFV3coNSPlOLXS963uyx7rgLtPpeiG4FU5AuzstgWF2br1sK2Rr/MhuuiSyEQu06hLhDYeTc+PhjAamDY4a3Rb3b0Bk/MRFMk8nLArKqFUxh1tqJZgb92wbW7GeuqE1pMlxMLJIW7x77KKlvtZvImgAbBASsZEgu793FMbMmiqVVW3qsxNjkHLzQWy+qTG5Op+4mwIgAL3/90eLu63rshy4lERsfBdBHv+7uISWkEuDb4CdDAwFPGgnqbI0892tI/jvMyO5NE5vPe5+1N3/WE4Jkwz82vP1u69YeUTTLRVybfHYXFToZ36xYznzVNuE+uF9di5Zoqk0RHTdyA/lzzv9DjmhlhYCyxTZKB4/CczPYpu2kR5XLTIqInW24GPRtduAPug8HybOgb5BjG5hgMxY3CcXtCp9Z1WThR6Ep87TgydLmquL9QF5wAuNPIaJQyOrpifHxuYjtIkuOc6jvinyV4kpxuFgJsL3i+H/Gb2p+NHLS+4fb/Suof1l/rgGhkvO/1oTadCKnMutANKm0Fm2f2GZn6dsvvxfG7RPitTHjCN+y3sjkXItu/I1pg7SEWhyHyO9KGDlsAtFM/xiHS7s67N/tVnmSKlz9i4Rai0MNxbD9LXMcbrAwLeYk5w8vmdJPqEJisj3rbmQs5IDXVQLZuAw96cqLUTuLoXC8t8wPsOZUoYUuZSTcWtVv1jwbtpYIJfcCaDvR34H8UHEljH16htZIUt5EGuv4zmBUDktaWjp/bRQfiJV5ttobcljnYark+8dGEyhLUlwXJrcbw2f9T4fCiVclps1+aMrADSIWPLTDqmWAqehc+575ehL1cVgpjH3s804cUlZZ7qxDmmM8et/t1fhmIIE0nMxQh9uiGjqbYhbTgxsxLybDk+unYTfth6//jlTTgMKZZIjFvXVCEnMBCU2/dCn56FfWIQlunyjyPz1aNxACeXBB9vkh9nXAOTNdAt0QjyuK+vJtkml96P55eYqfKXaPVM8wieiSnNmDp3WR3wQTKWEksj+sxVkuPLHBF17iVLZMBX9Jlb25vt/BddFJaLpvpPJDhnc4ijFpb3tn7KfgTAp0D062V20EOqJ6t/kulYiKFAYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":1,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":false,\"issue\":\"Calls the candidate's technical depth 'strong' and adds 'distributed systems', which the resume does not state; it shows microservices, Kafka, Redis and Kubernetes use, not distributed systems work.\",\"corrected\":\"You have demonstrated technical experience in Java, microservices and database work, which aligns with none of the core responsibilities listed in the job post such as process mapping, SOP writing, or outlet rollout coordination.\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":5,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":false,\"issue\":\"Says the resume already shows the job's required experience, which is false: it shows fixing reported bugs, not triaging field feedback into prioritised tickets. The sentence is also unfinished.\",\"corrected\":\"Your resume describes Jira use as fixing production bugs reported through the tool, not as turning field feedback into prioritised tickets.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1834,
+   "output_tokens": 2159,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1699
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

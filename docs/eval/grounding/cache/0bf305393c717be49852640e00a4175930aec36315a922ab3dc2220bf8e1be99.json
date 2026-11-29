@@ -1,0 +1,109 @@
+{
+ "key": "0bf305393c717be49852640e00a4175930aec36315a922ab3dc2220bf8e1be99",
+ "step": "tailor_verify_recheck",
+ "label": "demo-sample-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:40:01+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Senior UI/UX Designer | Finmo (Fintech) | Singapore | Jan 2022 - Present\", \"source\": \"Senior UI/UX Designer | Finmo (Fintech) | Singapore | Jan 2022 - Present\"}, {\"id\": 1, \"claim\": \"Led end-to-end design for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\", \"source\": \"Led end-to-end design for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\"}, {\"id\": 3, \"claim\": \"Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\", \"source\": \"Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\"}, {\"id\": 5, \"claim\": \"Established and maintained a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\", \"source\": \"Established and maintained a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\"}, {\"id\": 6, \"claim\": \"Iterated on the investor portal based on direct feedback gathered from 12 high-net-worth users in facilitated sessions\", \"source\": \"Ran fortnightly design reviews with C-suite and board stakeholders; iterated on the investor portal based on direct feedback gathered from 12 high-net-worth users in facilitated sessions\"}, {\"id\": 8, \"claim\": \"Led end-to-end design for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\", \"source\": \"Led end-to-end design for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\"}, {\"id\": 9, \"claim\": \"Conducted 80+ qualitative research sessions — including user interviews, usability testing, and contextual inquiry — with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\", \"source\": \"Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\"}, {\"id\": 10, \"claim\": \"Established and maintained a Figma-based design system of 200+ components, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\", \"source\": \"Established and maintained a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYrscwBP9bEcZt8DpAS",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":1,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":5,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":9,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":10,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1102,
+   "output_tokens": 807,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 606
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

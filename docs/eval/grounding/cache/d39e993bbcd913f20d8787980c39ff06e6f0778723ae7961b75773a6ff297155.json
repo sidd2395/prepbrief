@@ -1,0 +1,109 @@
+{
+ "key": "d39e993bbcd913f20d8787980c39ff06e6f0778723ae7961b75773a6ff297155",
+ "step": "fit_verify_recheck",
+ "label": "p3-A-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:35:52+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nAISHA SAMPLE\nBusiness Graduate | Singapore | aisha.sample@example.com\n\nSUMMARY\nRecent NUS Business School graduate (BBA, 2026) specialising in Marketing and Business Analytics.\nTwo internships in marketing and finance operations, with hands-on experience in surveys, Excel reporting and campaign tracking.\n\nEXPERIENCE\nMarketing Intern, Kopitiam Fictional Group, Singapore (May 2025 - Aug 2025)\n- Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\n- Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager\n- Drafted 12 social media posts per month for the brand's accounts, reviewed and approved by the marketing executive\n- Updated the weekly campaign performance tracker in Excel\n\nFinance Operations Intern, Placeholder Capital Partners, Singapore (May 2024 - Jul 2024)\n- Reconciled 300 vendor invoices against purchase orders in Excel\n- Assisted the finance team with month-end closing for 2 months\n- Built a pivot-table summary for tracking department expenses\n- Prepared a weekly accounts payable ageing report for the finance manager\n\nEDUCATION\nBachelor of Business Administration (Honours), National University of Singapore (Aug 2022 - May 2026)\nSpecialisation: Marketing and Business Analytics; GPA 4.1 / 5.0\n\nPROJECTS\n- Consulting project for a fictional SME (module BMA1234): in a team of 5 students, proposed a pricing strategy for a hypothetical bakery chain\n- Coursework project (module BMA5678): built a sales forecast in Excel for a sample retail dataset\n\nCCAS AND LEADERSHIP\n- Treasurer, Fictional Investment Club, NUS (Aug 2023 - Jul 2024): tracked a club budget of S$8,000\n- Orientation group leader, NUS Business School freshman orientation (Jul 2023): guided a group of 15 first-year students through a 4-day programme\n- Volunteer tutor, Fictional Community Centre (2023 - 2025): tutored 3 secondary school students weekly in mathematics\n\nSKILLS\nExcel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL\nLanguages: English, Malay, conversational Mandarin\n\n</resume>\n\n<items>\n[{\"id\": 0, \"claim\": \"You are a recent graduate with two short internships in marketing and finance operations, but the job post requires 2-4 years of experience in a product, business, or product operations role with a demonstrated track record of process improvement and cross-functional rollouts. Your internship work is largely task-execution rather than process ownership, which means you do not currently meet the experience baseline the role is built around. The F&B industry exposure at Kopitiam is a genuine positive, but it is not enough to offset the seniority and scope gap.\", \"source\": \"RESUME\"}, {\"id\": 2, \"claim\": \"Your Kopitiam internship gives you direct F&B industry exposure, which the job post lists as a nice-to-have, and is relevant context for a platform serving restaurant operators.\", \"source\": \"RESUME\"}, {\"id\": 3, \"claim\": \"You demonstrate spreadsheet skills through Excel pivot tables and tracker maintenance across your internships, directly matching the job post's requirement for strong spreadsheet skills.\", \"source\": \"RESUME\"}, {\"id\": 4, \"claim\": \"You list basic SQL as a skill, which aligns with the job post's nice-to-have for pulling your own data.\", \"source\": \"RESUME\"}, {\"id\": 7, \"claim\": \"In your Finance Operations Intern bullet 'Assisted the finance team with month-end closing for 2 months,' 'assisted' is accurate; if you did specific closing tasks, name them, for example 'Prepared and reconciled X entries as part of month-end closing', so recruiters can see what you did.\", \"source\": \"RESUME\"}, {\"id\": 8, \"claim\": \"Your resume describes task assistance rather than process ownership, which may signal a more junior level than the role requires.\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYY7z6DZhkE9cwesKLr",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":false,\"issue\":\"The example 'Prepared and reconciled X entries as part of month-end closing' asserts specific closing tasks the resume does not state; it presumes the candidate did them.\",\"corrected\":\"In your Finance Operations Intern bullet 'Assisted the finance team with month-end closing for 2 months,' 'assisted' is accurate; if you did specific closing tasks, name them so recruiters can see what you did.\"},{\"id\":8,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1450,
+   "output_tokens": 2021,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1743
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

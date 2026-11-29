@@ -1,0 +1,48 @@
+{
+ "item": {
+  "persona": "demo",
+  "job": "sample",
+  "mode": "fit",
+  "group": "f",
+  "est_usd": 0.018
+ },
+ "id": "demo-sample-fit",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 91,
+  "verdict": "strong fit",
+  "summary": "Your background spans two fintech companies with payment and SME-facing product work, a design system track record, and quantified research and outcome data relevant to this role.",
+  "top_reasons": [
+   "Your current role at Finmo includes leading end-to-end design for a payment orchestration dashboard for 3 major enterprise clients handling $800M+ in annual transactions, which relates to parts of this role's dashboard work.",
+   "You have established a 200+ component design system in Figma used by four cross-functional squads, and built an earlier design system from scratch at Validus, which relates to the job post's requirement to evolve and maintain a Figma-based design system.",
+   "You have conducted 80+ moderated research sessions with SME finance managers across Singapore, Indonesia, and the Philippines, which is relevant to the job post's requirement to run discovery and usability testing with merchants across Southeast Asia."
+  ],
+  "gaps": [
+   {
+    "gap": "No explicit mention of KYC flow design experience, which the job post calls out as a specific workflow area alongside analytics, payouts, and reconciliation.",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This gap is moderate but not critical given your adjacent compliance work. In your Finmo bullet or a portfolio note, add whether your payment orchestration dashboard included any identity verification, onboarding compliance, or KYC-adjacent steps, as the job post specifically names KYC flows as a core design area."
+   },
+   {
+    "gap": "Your resume uses 'UI/UX Designer' as your title rather than 'Product Designer', which is the framing the job post uses throughout and may cause a keyword mismatch in applicant tracking system screening.",
+    "gap_type": "missing_experience",
+    "coaching_tip": "Your resume title 'Senior UI/UX Designer' is close to the job post's 'Senior UX/Product Designer' framing, so the headline already aligns with the job post's language."
+   },
+   {
+    "gap": "The mentoring bullet at Validus mentions two junior designers but is framed in past tense with no current mentoring signal, while the job post requires mentoring a junior designer joining in Q3.",
+    "gap_type": "missing_experience",
+    "coaching_tip": "Your Validus bullet says 'Mentored 2 junior designers', which relates to the job post's requirement to mentor a junior designer hired in Q3."
+   }
+  ],
+  "recommendation": "Apply with confidence: your profile aligns with several parts of this role.",
+  "grounding": {
+   "checked": 8,
+   "adjusted": 7,
+   "removed_unsupported": 0,
+   "relabelled": 2
+  }
+ },
+ "seconds": 30.2
+}

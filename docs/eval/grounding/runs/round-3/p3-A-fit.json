@@ -1,0 +1,48 @@
+{
+ "item": {
+  "persona": "p3",
+  "job": "A",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p3-A-fit",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 32,
+  "verdict": "weak fit",
+  "summary": "You are a recent graduate with two short internships in marketing and finance operations, but the job post requires 2-4 years of experience in a product, business, or product operations role with a demonstrated track record of process improvement and cross-functional rollouts. Your internship work is largely task-execution rather than process ownership, which means you do not currently meet the experience baseline the role is built around. The F&B industry exposure at Kopitiam is a genuine positive, but it is not enough to offset the seniority and scope gap.",
+  "top_reasons": [
+   "Your Kopitiam internship gives you direct F&B industry exposure, which the job post lists as a nice-to-have, and is relevant context for a platform serving restaurant operators.",
+   "You demonstrate spreadsheet skills through Excel pivot tables and tracker maintenance across your internships, directly matching the job post's requirement for strong spreadsheet skills.",
+   "You list basic SQL as a skill, which aligns with the job post's nice-to-have for pulling your own data."
+  ],
+  "gaps": [
+   {
+    "gap": "You do not meet the 2-4 years of operations experience requirement; your total internship experience is approximately 5 months across two roles, and you have not yet graduated.",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical gap. The job post explicitly requires 2-4 years in operations, business operations, or product operations. You should consider applying to junior or associate-level roles labelled 'fresh graduate welcome' first, then reapply to roles like this one after 1-2 years of full-time operations experience."
+   },
+   {
+    "gap": "Your resume shows no evidence of rolling out a tool, system, or process to frontline teams, which the job post lists as a required track record.",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical gap. The job post requires demonstrated experience coordinating a rollout to frontline users, including training materials or go-live steps. If any of your internship projects involved introducing a new tracker or process to colleagues, add a bullet in your Experience section describing what you rolled out, who used it, and what changed as a result."
+   },
+   {
+    "gap": "Your resume describes task assistance rather than process ownership, which signals a more junior level than the role requires.",
+    "gap_type": "missing_experience",
+    "coaching_tip": "Compare this part of the job post with your resume, and only describe it as experience if you have done it."
+   }
+  ],
+  "recommendation": "This job is probably not the right one to spend an application on.",
+  "grounding": {
+   "checked": 8,
+   "adjusted": 4,
+   "removed_unsupported": 2,
+   "relabelled": 1
+  }
+ },
+ "seconds": 23.9
+}

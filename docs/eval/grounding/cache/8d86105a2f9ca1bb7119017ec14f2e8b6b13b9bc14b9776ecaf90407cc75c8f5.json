@@ -1,0 +1,109 @@
+{
+ "key": "8d86105a2f9ca1bb7119017ec14f2e8b6b13b9bc14b9776ecaf90407cc75c8f5",
+ "step": "fit_verify_recheck",
+ "label": "p2-C-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:33:22+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nWEI MING EXAMPLE\nBackend Engineer | Singapore | weiming.example@example.com\n\nSUMMARY\nBackend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\n\nEXPERIENCE\nBackend Engineer, Lion City Fakepay, Singapore (Jan 2024 - Present)\n- Built and maintained 3 Java/Spring Boot microservices for merchant payouts, processing about 50,000 transactions a day\n- Used Kafka on one project to publish payout status events to the notifications service\n- Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\n- Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\n- Reduced p95 latency of the payout status API from 800ms to 300ms by adding Redis caching and query indexes\n- Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\n- Took part in the on-call rotation for payout services, one week in every five\n- Reviewed pull requests from 4 teammates on the payouts squad\n\nSoftware Engineer, Startcase Labs, Singapore (Jul 2022 - Dec 2023)\n- Developed REST APIs in Java and Spring Boot for an invoicing product used by 300 SME customers\n- Wrote unit and integration tests with JUnit, raising test coverage from 45% to 70%\n- Automated a monthly billing report with Python scripts, saving the finance team 6 hours a month\n- Fixed production bugs reported through Jira as part of a 5-person engineering team\n\nSoftware Engineering Intern, Startcase Labs, Singapore (May 2021 - Aug 2021)\n- Built an internal admin page for viewing customer invoices\n\nEDUCATION\nBachelor of Engineering (Computer Engineering), Fictional University of Singapore (2022)\n\nSKILLS\nLanguages: Java, Python, SQL\nFrameworks and tools: Spring Boot, JUnit, MySQL, PostgreSQL, Redis, Kafka (one project), Docker, Helm, Git, Jira\nPractices: REST API design, code review, on-call support\n\n</resume>\n\n<items>\n[{\"id\": 1, \"claim\": \"Your background is in backend engineering, and this position requires senior product management leadership in AI and regulated financial services, which your resume does not show.\", \"source\": \"RESUME\"}, {\"id\": 7, \"claim\": \"In your Lion City Fakepay bullet, 'worked within MAS TRM guidelines by following the team's access control, logging and change management procedures' signals execution of others' decisions, whereas the job post requires owning MAS compliance including FEAT principles for responsible AI. This framing is accurate and highlights a seniority and scope gap.\", \"source\": \"RESUME\"}, {\"id\": 8, \"claim\": \"Your resume describes following MAS TRM guidelines, which is related to but not the same as owning compliance strategy.\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYMLLByFzRtvEE6f9DV",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":1,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1071,
+   "output_tokens": 982,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 901
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

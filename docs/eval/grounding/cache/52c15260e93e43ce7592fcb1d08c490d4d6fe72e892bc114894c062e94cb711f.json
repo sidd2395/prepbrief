@@ -1,0 +1,109 @@
+{
+ "key": "52c15260e93e43ce7592fcb1d08c490d4d6fe72e892bc114894c062e94cb711f",
+ "step": "tailor_verify",
+ "label": "p1-A-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:30:35+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live checklists with the vendor and outlet managers\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 1, \"claim\": \"Led the rollout of new product features and tooling across 4 outlets, coordinating go-live dates with the vendor and outlet managers\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 2, \"claim\": \"Wrote 20 SOPs and playbooks for opening, closing and food safety checks\", \"source\": \"Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks\"}, {\"id\": 3, \"claim\": \"Build and maintain operational dashboards and trackers and sent weekly summaries to the area manager\", \"source\": \"Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager\"}, {\"id\": 4, \"claim\": \"Manage relationships with a handful of third-party vendors\", \"source\": \"Managed day-to-day relationships with 12 food and packaging suppliers\"}, {\"id\": 5, \"claim\": \"Excel (pivot tables, VLOOKUP), Google Sheets, rostering, vendor management, SOP writing, inventory control, customer training\", \"source\": \"Excel (pivot tables, VLOOKUP), Google Sheets, rostering, vendor management, SOP writing, inventory control, staff training\"}, {\"id\": 6, \"claim\": \"Coordinated the rollout of a new vendor-provided point-of-sale system to 4 outlets, managing go-live checklists and aligning timelines with the vendor and outlet managers\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 7, \"claim\": \"Built and maintained operational trackers in Excel for daily sales and labour costs, sending weekly summaries to the area manager\", \"source\": \"Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager\"}, {\"id\": 8, \"claim\": \"Wrote and maintained 20 SOPs and playbooks covering opening, closing and food safety checks\", \"source\": \"Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks\"}, {\"id\": 9, \"claim\": \"Built and maintained weekly rostering templates and trackers in Google Sheets across 4 outlets, reducing overtime hours by 15%\", \"source\": \"Built weekly rostering templates in Google Sheets for 4 outlets, cutting overtime hours by 15%\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXY8ia3PUsFoRd8hJtjb",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":false,\"issue\":\"Adds 'go-live checklists', which SOURCE does not mention; SOURCE says 'go-live dates'.\",\"corrected\":\"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"},{\"id\":1,\"supported\":false,\"issue\":\"'New product features and tooling' is a different scope from SOURCE's POS system rollout.\",\"corrected\":\"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"},{\"id\":2,\"supported\":false,\"issue\":\"Adds 'playbooks', which SOURCE does not mention.\",\"corrected\":\"Wrote 20 SOPs for opening, closing and food safety checks\"},{\"id\":3,\"supported\":false,\"issue\":\"'Build and maintain operational dashboards' upgrades SOURCE's tracking in Excel to building dashboards, and changes the tense.\",\"corrected\":\"Track daily sales and labour costs in Excel and send weekly summaries to the area manager\"},{\"id\":4,\"supported\":false,\"issue\":\"'A handful' does not match SOURCE's 12 suppliers, and the claim names third-party vendors instead of food and packaging suppliers.\",\"corrected\":\"Manage relationships with 12 third-party food and packaging suppliers\"},{\"id\":5,\"supported\":false,\"issue\":\"'Customer training' replaces SOURCE's 'staff training'.\",\"corrected\":\"Excel (pivot tables, VLOOKUP), Google Sheets, rostering, vendor management, SOP writing, inventory control, staff training\"},{\"id\":6,\"supported\":false,\"issue\":\"Adds 'managing go-live checklists', which SOURCE does not mention; SOURCE says 'coordinating go-live dates'.\",\"corrected\":\"Coordinated the rollout of a new vendor-provided point-of-sale system to 4 outlets, aligning go-live dates with the vendor and outlet managers\"},{\"id\":7,\"supported\":false,\"issue\":\"'Built and maintained' trackers goes beyond SOURCE's 'tracked'.\",\"corrected\":\"Tracked daily sales and labour costs in Excel, sending weekly summaries to the area manager\"},{\"id\":8,\"supported\":false,\"issue\":\"Adds 'maintained' and 'playbooks', which SOURCE does not mention.\",\"corrected\":\"Wrote 20 SOPs for opening, closing and food safety checks\"},{\"id\":9,\"supported\":false,\"issue\":\"Adds 'maintained' and 'trackers', which SOURCE does not mention.\",\"corrected\":\"Built weekly rostering templates in Google Sheets for 4 outlets, reducing overtime hours by 15%\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 968,
+   "output_tokens": 2477,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1534
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "item": {
+  "persona": "p2",
+  "job": "D",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p2-D-fit",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 18,
+  "verdict": "weak fit",
+  "summary": "You are a backend software engineer with approximately 4 years of professional experience, and you graduated in 2022.",
+  "top_reasons": [
+   "Your technical skills in Java, Spring Boot, Python, and SQL are real strengths, but your profile is specialised engineering rather than the general business focus this role may target.",
+   "You graduated in 2022 and have approximately 4 years of work experience.",
+   "Your experience is in backend engineering for payment and invoicing services, and the resume lists no exposure to retail, food and beverage, logistics, supply chain, business analysis, or consumer-facing domains."
+  ],
+  "gaps": [
+   {
+    "gap": "You exceed the eligibility window: the job post requires graduation in 2026 or 2027 or 0-2 years of work experience, but your resume shows a 2022 graduation and approximately 4 years of professional experience.",
+    "gap_type": "missing_experience",
+    "coaching_tip": "Your resume shows about 4 years of experience."
+   },
+   {
+    "gap": "The job post requires demonstrated leadership or initiative in co-curricular activities, student organisations, volunteering, or community work, and your resume shows none of these.",
+    "gap_type": "missing_experience",
+    "coaching_tip": "Your resume contains no mention of student leadership, volunteering, or community involvement; if you have any such experience, consider adding it."
+   },
+   {
+    "gap": "Your resume describes your MAS compliance work as 'following the team's access control, logging and change management procedures,' which understates your agency in a way that weakens your profile even for roles where it would be relevant.",
+    "gap_type": "missing_experience",
+    "coaching_tip": "In your Lion City Fakepay bullet about MAS TRM guidelines, consider describing what you personally did to follow the team's access control, logging and change management procedures."
+   }
+  ],
+  "recommendation": "Your specialised engineering background may be a weaker fit for a general management rotation programme.",
+  "grounding": {
+   "checked": 8,
+   "adjusted": 8,
+   "removed_unsupported": 0,
+   "relabelled": 1
+  }
+ },
+ "seconds": 19.0
+}

@@ -1,0 +1,104 @@
+{
+ "key": "a9683b3e66f1555168dda5ae842c8f93eefb45c94aa5a143273d54ade478fff7",
+ "step": "tailor_verify_recheck",
+ "label": "p1-A-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:30:37+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 1, \"claim\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 2, \"claim\": \"Wrote 20 SOPs for opening, closing and food safety checks\", \"source\": \"Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks\"}, {\"id\": 3, \"claim\": \"Track daily sales and labour costs in Excel and send weekly summaries to the area manager\", \"source\": \"Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager\"}, {\"id\": 4, \"claim\": \"Manage relationships with 12 third-party food and packaging suppliers\", \"source\": \"Managed day-to-day relationships with 12 food and packaging suppliers\"}, {\"id\": 5, \"claim\": \"Excel (pivot tables, VLOOKUP), Google Sheets, rostering, vendor management, SOP writing, inventory control, staff training\", \"source\": \"Excel (pivot tables, VLOOKUP), Google Sheets, rostering, vendor management, SOP writing, inventory control, staff training\"}, {\"id\": 6, \"claim\": \"Coordinated the rollout of a new vendor-provided point-of-sale system to 4 outlets, aligning go-live dates with the vendor and outlet managers\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 7, \"claim\": \"Tracked daily sales and labour costs in Excel, sending weekly summaries to the area manager\", \"source\": \"Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager\"}, {\"id\": 8, \"claim\": \"Wrote 20 SOPs for opening, closing and food safety checks\", \"source\": \"Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks\"}, {\"id\": 9, \"claim\": \"Built weekly rostering templates in Google Sheets for 4 outlets, reducing overtime hours by 15%\", \"source\": \"Built weekly rostering templates in Google Sheets for 4 outlets, cutting overtime hours by 15%\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXY9P92NHbW8ywca3G9W",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":1,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":4,\"supported\":false,\"issue\":\"Source says 'managed day-to-day relationships'; claim drops the 'day-to-day' scope qualifier, which is a wider framing than the source states. Also the source says 'food and packaging suppliers' as a group, which the claim keeps. The core claim (managing relationships with 12 suppliers) is supported, but the wording is not an exact match to the scope.\",\"corrected\":\"Managed day-to-day relationships with 12 third-party food and packaging suppliers\"},{\"id\":5,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":9,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 936,
+   "output_tokens": 393,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

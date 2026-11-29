@@ -1,0 +1,109 @@
+{
+ "key": "20e4b045744e259b85fbfc88ace08426556f478be7e2953c7ca151e28bb7fba7",
+ "step": "fit_verify_recheck",
+ "label": "p1-D-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:34:55+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nPRIYA PLACEHOLDER\nOperations Manager | Singapore | priya.placeholder@example.com\n\nSUMMARY\nOperations manager with over 9 years in Singapore F&B, currently running day-to-day operations for a multi-outlet restaurant group.\nLooking to move into product operations, bringing hands-on experience in process improvement, vendor coordination, staff training and spreadsheet-based reporting.\n\nEXPERIENCE\nOperations Manager, Kopitiam Fictional Group, Singapore (Mar 2022 - Present)\n- Ran a team of 6 floor staff at the group's flagship outlet, covering front-of-house and kitchen support\n- Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\n- Trained 40 staff on the new POS system through 8 hands-on sessions\n- Reduced food wastage from 9% to 6% over 12 months by introducing daily prep par levels\n- Built weekly rostering templates in Google Sheets for 4 outlets, cutting overtime hours by 15%\n- Managed day-to-day relationships with 12 food and packaging suppliers\n- Renegotiated 3 supplier contracts, lowering unit costs by 8%\n- Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks\n- Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager\n\nAssistant Restaurant Manager, Startcase Bistro Fictional, Singapore (Jan 2019 - Feb 2022)\n- Supervised daily service for a 120-seat restaurant\n- Handled customer complaints and service recovery, keeping the average review rating at 4.5 out of 5\n- Ran monthly stock-takes and reconciled inventory variances with the finance team\n- Coordinated with the landlord and contractors during a 3-week outlet renovation\n\nService Crew Supervisor, Makan Placeholder Cafe, Singapore (Jun 2017 - Dec 2018)\n- Supervised shifts of 4 service crew\n- Prepared cash closing and daily takings reports\n\nEDUCATION\nDiploma in Hospitality and Tourism Management, Fictional Polytechnic, Singapore (2017)\nOnline short course: Data Analysis with Excel (2024)\n\nSKILLS\nExcel (pivot tables, VLOOKUP), Google Sheets, rostering, vendor management, SOP writing, inventory control, staff training\nFood Safety Course Level 1 (certified)\nLanguages: English, Tamil, conversational Malay\n\n</resume>\n\n<items>\n[{\"id\": 2, \"claim\": \"Your 9 years of F&B operations experience, including supplier renegotiation, POS rollouts, and multi-outlet management, demonstrates real-world experience that may be relevant to the business units in this programme.\", \"source\": \"RESUME\"}, {\"id\": 4, \"claim\": \"Your conversational Malay is a nice-to-have asset, and your F&B industry background may match one of the three rotation domains.\", \"source\": \"RESUME\"}, {\"id\": 9, \"claim\": \"No SQL, Python, or business intelligence tool experience is shown on your resume, which the job post lists as a nice-to-have for analytical work across rotations.\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYUEnkt9wTS6p9tqr9Y",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":2,\"supported\":false,\"issue\":\"The resume shows one POS rollout (a single new vendor-provided system across 4 outlets), not multiple rollouts, so plural 'POS rollouts' overstates the experience.\",\"corrected\":\"Your 9 years of F&B operations experience, including supplier renegotiation, a POS rollout, and multi-outlet management, demonstrates real-world experience that may be relevant to the business units in this programme.\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":9,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1137,
+   "output_tokens": 1030,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 825
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

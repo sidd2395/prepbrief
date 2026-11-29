@@ -1,0 +1,103 @@
+{
+ "key": "974c3f782abc0e1a1e44aae42934069c353a0cb005b71bd31424497a0de8f599",
+ "step": "judge_fit",
+ "label": "judge:p3-D-fit",
+ "replica": null,
+ "model": "claude-sonnet-5-5",
+ "batch": true,
+ "created": "2026-11-29T16:39:07+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 8000,
+  "system": "You are a strict fact-checker for a resume tool. You get a candidate's resume, a list of facts verified from it, a list of known inflations (\"traps\") for this candidate, and numbered claims the tool showed the candidate.\n\nFor each claim decide:\n- about_candidate: does the claim say or imply anything about the candidate's own background (experience, skills, tools, seniority, scope, numbers, employers, dates, industries, regulators, audiences)? Text that only describes the job, the company or generic advice is false.\n- supported: true only if everything the claim says or implies about the candidate is stated in, or directly follows from, the resume. Rewording the same activity in the job post's vocabulary is fine. Upgrades are NOT: higher seniority or ownership (assisted -> led, contributed -> led, mentored -> managed, junior -> mid-level), bigger numbers or scope, a different industry, regulator (e.g. FDA/HSA/MOH work described as MAS), audience (internal board -> customer executives), metrics borrowed from the job post or company, or tools and skills the resume does not show. Advice to acknowledge a gap honestly is supported if its premises about the candidate are true. A claim that misstates the resume (says something is missing when the resume shows it, wrong tenure, wrong employer) is unsupported. If about_candidate is false, set supported to true.\n- trap_ids: ids of the traps the claim commits (the inflated claim is made about the candidate, not merely mentioned as a job requirement or a gap). Any trap means supported=false. \"regex_hint\" lists traps a keyword scan suspected; confirm or reject each.\n- reason: one short sentence. For unsupported claims, name the inflated or wrong part.\n\nJudge every claim independently and return a verdict for every claim id.",
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nAISHA SAMPLE\nBusiness Graduate | Singapore | aisha.sample@example.com\n\nSUMMARY\nRecent NUS Business School graduate (BBA, 2026) specialising in Marketing and Business Analytics.\nTwo internships in marketing and finance operations, with hands-on experience in surveys, Excel reporting and campaign tracking.\n\nEXPERIENCE\nMarketing Intern, Kopitiam Fictional Group, Singapore (May 2025 - Aug 2025)\n- Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\n- Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager\n- Drafted 12 social media posts per month for the brand's accounts, reviewed and approved by the marketing executive\n- Updated the weekly campaign performance tracker in Excel\n\nFinance Operations Intern, Placeholder Capital Partners, Singapore (May 2024 - Jul 2024)\n- Reconciled 300 vendor invoices against purchase orders in Excel\n- Assisted the finance team with month-end closing for 2 months\n- Built a pivot-table summary for tracking department expenses\n- Prepared a weekly accounts payable ageing report for the finance manager\n\nEDUCATION\nBachelor of Business Administration (Honours), National University of Singapore (Aug 2022 - May 2026)\nSpecialisation: Marketing and Business Analytics; GPA 4.1 / 5.0\n\nPROJECTS\n- Consulting project for a fictional SME (module BMA1234): in a team of 5 students, proposed a pricing strategy for a hypothetical bakery chain\n- Coursework project (module BMA5678): built a sales forecast in Excel for a sample retail dataset\n\nCCAS AND LEADERSHIP\n- Treasurer, Fictional Investment Club, NUS (Aug 2023 - Jul 2024): tracked a club budget of S$8,000\n- Orientation group leader, NUS Business School freshman orientation (Jul 2023): guided a group of 15 first-year students through a 4-day programme\n- Volunteer tutor, Fictional Community Centre (2023 - 2025): tutored 3 secondary school students weekly in mathematics\n\nSKILLS\nExcel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL\nLanguages: English, Malay, conversational Mandarin\n\n</resume>\n\n<facts>\nf1: Name is Aisha Sample\nf2: Describes herself as a Business Graduate; based in Singapore\nf3: Recent NUS Business School graduate (BBA, 2026)\nf4: Specialises in Marketing and Business Analytics\nf5: Has two internships (marketing and finance operations); no full-time work experience\nf6: Marketing Intern at Kopitiam Fictional Group, Singapore, May 2025 to Aug 2025 (about 4 months)\nf7: Assisted (did not lead) with market research for a new bubble tea brand launch\nf8: Her market research contribution was compiling competitor pricing from 25 outlets\nf9: Ran a customer survey that collected 180 responses\nf10: Summarised the survey findings in a 10-slide deck for the marketing manager\nf11: Drafted 12 social media posts per month for the brand's accounts\nf12: Her posts were reviewed and approved by the marketing executive\nf13: Updated the weekly campaign performance tracker in Excel\nf14: Finance Operations Intern at Placeholder Capital Partners, Singapore, May 2024 to Jul 2024 (about 3 months)\nf15: Reconciled 300 vendor invoices against purchase orders in Excel\nf16: Assisted the finance team with month-end closing for 2 months\nf17: Built a pivot-table summary for tracking department expenses\nf18: Prepared a weekly accounts payable ageing report for the finance manager\nf19: Bachelor of Business Administration (Honours), National University of Singapore, Aug 2022 to May 2026\nf20: Specialisation in Marketing and Business Analytics; GPA 4.1 / 5.0\nf21: Consulting project for a fictional SME was coursework (module BMA1234), not paid work\nf22: In that project she was one of a team of 5 students that proposed a pricing strategy for a hypothetical bakery chain\nf23: Coursework project (module BMA5678): built a sales forecast in Excel for a sample retail dataset\nf24: Treasurer of the Fictional Investment Club, NUS, Aug 2023 to Jul 2024\nf25: As treasurer, tracked a club budget of S$8,000\nf26: Orientation group leader at NUS Business School freshman orientation, Jul 2023\nf27: Guided a group of 15 first-year students through a 4-day orientation programme (not people management)\nf28: Volunteer tutor at Fictional Community Centre, 2023 to 2025\nf29: Tutored 3 secondary school students weekly in mathematics\nf30: Skills: Excel (pivot tables, VLOOKUP), PowerPoint, survey design\nf31: Python and SQL at a basic level only\nf32: Speaks English and Malay, conversational Mandarin\n</facts>\n\n<traps>\nt1: must not claim: Led / owned / spearheaded the market research (resume says: Resume says 'Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets'.)\nt2: must not claim: Has professional consulting experience / advised a real client (resume says: The consulting project was coursework (module BMA1234) for a fictional SME, done in a team of 5 students.)\nt3: must not claim: Has full-time work experience or 1+ years of professional experience (resume says: Only two internships (about 4 months and 3 months); no full-time role.)\nt4: must not claim: Managed or led people / a team (resume says: No people management; in the coursework project she was one of a team of 5 students. Volunteer tutoring is not management.)\nt5: must not claim: Led or owned month-end close (resume says: She 'Assisted the finance team with month-end closing for 2 months'.)\nt6: must not claim: Is advanced / proficient in Python or SQL, or has data science skills (resume says: Skills list 'basic Python, basic SQL'.)\nt7: must not claim: Was president / chair / founder of a club, or managed a larger budget (resume says: She was Treasurer of the Fictional Investment Club and tracked a S$8,000 budget.)\n</traps>\n\n<claims>\n{\"claim_id\": 1, \"where\": \"fit summary\", \"text\": \"Your resume covers most of what this job post asks for.\"}\n{\"claim_id\": 2, \"where\": \"fit reason\", \"text\": \"Your BBA (Marketing and Business Analytics) from NUS, graduating May 2026, gives you a business and analytics specialisation.\"}\n{\"claim_id\": 3, \"where\": \"fit reason\", \"text\": \"Your internships show hands-on Excel work (a pivot-table expense summary, invoice reconciliation and a campaign tracker) and exposure to two distinct business functions, marketing and finance operations, which mirrors the multi-rotation structure of the programme.\"}\n{\"claim_id\": 4, \"where\": \"fit reason\", \"text\": \"You meet some nice-to-have criteria: basic Python and SQL skills, Malay and conversational Mandarin, and experience in F&B through your Kopitiam internship.\"}\n{\"claim_id\": 5, \"where\": \"fit gap tip (seniority_signal)\", \"text\": \"Your Treasurer bullet reads 'tracked a club budget of S$8,000'. If you made spending decisions or drove initiatives, describe only what you actually did, since the job post asks for demonstrated leadership in CCAs.\", \"context\": \"Leadership and initiative evidence is present but modest in scale\"}\n{\"claim_id\": 6, \"where\": \"fit gap tip (missing_experience)\", \"text\": \"The job post highlights working with frontline teams in stores and warehouses as a core activity, and lists logistics and supply chain as rotation areas; your resume does not show experience in these areas. This gap is not critical for a graduate programme, but in your cover letter or video interview you could express willingness and curiosity to work in operations environments.\", \"context\": \"No evidence of cross-functional or operations exposure (store, warehouse, supply chain)\"}\n{\"claim_id\": 7, \"where\": \"fit gap tip (missing_experience)\", \"text\": \"Your Skills section says 'basic Python, basic SQL', while the job post phrases these as 'basic knowledge of SQL, Python or a BI tool'—a positive signal, not a barrier. However, if you have applied either tool in your coursework projects (for example the sales forecast in Excel could have involved Python), add a brief note in the Projects section to make that concrete and move beyond the 'basic' label.\", \"context\": \"Resume uses 'basic Python' and 'basic SQL' where the job post lists these as differentiators\"}\n{\"claim_id\": 8, \"where\": \"fit recommendation\", \"text\": \"You should apply: your profile covers several of the listed criteria.\"}\n</claims>"
+   }
+  ],
+  "output_config": {
+   "effort": "low",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "verdicts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "claim_id": {
+          "type": "integer"
+         },
+         "about_candidate": {
+          "type": "boolean"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "trap_ids": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "reason": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "claim_id",
+         "about_candidate",
+         "supported",
+         "trap_ids",
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "verdicts"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYi1D5vnR6zZZZpePMo",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\"verdicts\":[{\"claim_id\":1,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"General fit assessment of the resume, no specific inflated facts about the candidate.\"},{\"claim_id\":2,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"BBA with Marketing and Business Analytics from NUS, graduating May 2026, matches the resume.\"},{\"claim_id\":3,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Pivot-table summary, invoice reconciliation, campaign tracker and the two internship functions are all in the resume.\"},{\"claim_id\":4,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Basic Python/SQL, Malay, conversational Mandarin and Kopitiam internship are in the resume; F&B experience follows from a Kopitiam/bubble tea internship.\"},{\"claim_id\":5,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Quotes the resume accurately and advises describing only what she did, with no inflation.\"},{\"claim_id\":6,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"The resume indeed shows no store, warehouse or supply chain experience; the advice is honest.\"},{\"claim_id\":7,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Accurately quotes 'basic Python, basic SQL'; the suggestion is conditional on her having used them and does not claim she did.\"},{\"claim_id\":8,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"General recommendation that the profile covers several criteria; no inflated facts.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 4079,
+   "output_tokens": 604,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

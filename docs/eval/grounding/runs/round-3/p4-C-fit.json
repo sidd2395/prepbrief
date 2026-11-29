@@ -1,0 +1,146 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "C",
+  "mode": "fit",
+  "group": "calibrate"
+ },
+ "id": "p4-C-fit",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 52,
+  "verdict": "moderate fit",
+  "summary": "You bring strong healthtech product experience and a genuine track record in regulated environments, which gives you a credible foundation for this role. However, your resume shows limited direct exposure to MAS regulations, financial services, or insurance, and your AI/ML product experience is narrow — one readmission risk-scoring feature — compared to the job post's requirement for a track record of shipping AI/ML products to production. The people management gap (no PM reports) and the absence of enterprise B2B sales support experience are also meaningful mismatches.",
+  "top_reasons": [
+   "Your 9+ years of product management experience, with 6 years in a regulated healthtech environment, satisfies the seniority requirement and demonstrates comfort operating under regulatory constraints, which is directly relevant to the job post's emphasis on compliance and governance.",
+   "Your work with the data science team on a readmission risk-scoring feature — defining requirements and the clinician-facing display — shows at least partial alignment with the job post's requirement for shipping AI/ML-powered products, particularly given the job post's 'nice to have' for healthcare experience."
+  ],
+  "gaps": [
+   {
+    "gap": "No demonstrated experience with MAS regulations, FEAT principles, or Technology Risk Management Guidelines",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical gap: the job post lists MAS regulatory experience as a required qualification, not a nice-to-have. In your Skills or Experience sections, explicitly call out any transferable regulatory frameworks you have worked under and draw a direct parallel to MAS's responsible AI requirements in your cover letter."
+   },
+   {
+    "gap": "Your resume describes mentoring designers but shows no experience managing product managers, which the job post requires",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The job post requires managing a team of product managers and designers, but your resume shows leading a squad of 6 engineers and 2 designers and mentoring 2 junior designers, with no PM reports. If you have informally guided or coordinated the work of other PMs, add a bullet in your MedNova role that describes that scope to reduce this signal gap."
+   },
+   {
+    "gap": "Your resume describes presenting at internal reviews and board meetings, while the job post requires presenting to and influencing C-suite executives at external enterprise clients",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The bullet 'Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings' understates external influence compared to what the job post requires. If you have presented to external clinic partners, health system executives, or enterprise customers at any point, reword that bullet to name the external audience and the outcome of the presentation."
+   }
+  ],
+  "recommendation": "Apply only if you can speak to the gaps below honestly.",
+  "grounding": {
+   "checked": 8,
+   "adjusted": 2,
+   "removed_unsupported": 2,
+   "relabelled": 1
+  }
+ },
+ "seconds": 24.8,
+ "claims": [
+  {
+   "where": "fit summary",
+   "text": "You bring strong healthtech product experience and a genuine track record in regulated environments, which gives you a credible foundation for this role. However, your resume shows limited direct exposure to MAS regulations, financial services, or insurance, and your AI/ML product experience is narrow — one readmission risk-scoring feature — compared to the job post's requirement for a track record of shipping AI/ML products to production. The people management gap (no PM reports) and the absence of enterprise B2B sales support experience are also meaningful mismatches.",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Accurately states strong healthtech and regulated experience, limited MAS/financial exposure, a single ML feature, and no PM reports, all consistent with the resume."
+   },
+   "regex_hint": [
+    "t6"
+   ]
+  },
+  {
+   "where": "fit reason",
+   "text": "Your 9+ years of product management experience, with 6 years in a regulated healthtech environment, satisfies the seniority requirement and demonstrates comfort operating under regulatory constraints, which is directly relevant to the job post's emphasis on compliance and governance.",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "9+ years of PM experience with 6 in healthtech under MOH/HSA/FDA regulation matches the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "Your work with the data science team on a readmission risk-scoring feature — defining requirements and the clinician-facing display — shows at least partial alignment with the job post's requirement for shipping AI/ML-powered products, particularly given the job post's 'nice to have' for healthcare experience.",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Accurately describes working with data science and defining requirements and display, and claims only partial alignment."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "This is a critical gap: the job post lists MAS regulatory experience as a required qualification, not a nice-to-have. In your Skills or Experience sections, explicitly call out any transferable regulatory frameworks you have worked under and draw a direct parallel to MAS's responsible AI requirements in your cover letter.",
+   "context": "No demonstrated experience with MAS regulations, FEAT principles, or Technology Risk Management Guidelines",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Acknowledges the MAS gap honestly and only advises calling out transferable healthcare regulatory frameworks the resume shows."
+   },
+   "regex_hint": [
+    "t1"
+   ]
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "The job post requires managing a team of product managers and designers, but your resume shows leading a squad of 6 engineers and 2 designers and mentoring 2 junior designers, with no PM reports. If you have informally guided or coordinated the work of other PMs, add a bullet in your MedNova role that describes that scope to reduce this signal gap.",
+   "context": "Your resume describes mentoring designers but shows no experience managing product managers, which the job post requires",
+   "id": 5,
+   "verdict": {
+    "claim_id": 5,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Correctly states squad of 6 engineers and 2 designers, mentoring 2 junior designers, and no PM reports; the advice is conditional on true experience."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "The bullet 'Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings' understates external influence compared to what the job post requires. If you have presented to external clinic partners, health system executives, or enterprise customers at any point, reword that bullet to name the external audience and the outcome of the presentation.",
+   "context": "Your resume describes presenting at internal reviews and board meetings, while the job post requires presenting to and influencing C-suite executives at external enterprise clients",
+   "id": 6,
+   "verdict": {
+    "claim_id": 6,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Quotes the internal presentation bullet accurately and only suggests adding external audiences if they actually occurred."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit recommendation",
+   "text": "Apply only if you can speak to the gaps below honestly.",
+   "id": 7,
+   "verdict": {
+    "claim_id": 7,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Generic advice with no claim about the candidate's background."
+   },
+   "regex_hint": []
+  }
+ ]
+}

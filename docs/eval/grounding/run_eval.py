@@ -507,9 +507,11 @@ def judge_recall(rnd, iid, personas, ledger):
 
 
 # ---------------------------------------------------------------- commands
-def cmd_run(rnd):
+def cmd_run(rnd, round_cap=None):
     llm.configure(mode="cache_first", api_key=load_eval_key())
     ledger = Ledger(rnd)
+    base_cap = min(round_cap, ROUND_CAP) if round_cap else ROUND_CAP  # run: a lower owner-set cap only
+    ledger.cap = base_cap
     install_hooks(ledger)
     personas, jobs, expected = load_data()
     print(f"round {rnd}: round spent ${ledger.round_total:.4f}, overall ${ledger.overall:.4f}, prompt version {prompt_version()}")
@@ -558,14 +560,14 @@ def cmd_run(rnd):
     # 5. Demo resume + sample job for the replay cache: Fit, then Tailor and Brief with Fit's context
     if demo_items:
         if rnd == 0:
-            ledger.cap = ROUND_CAP + DEMO_EXTRA
+            ledger.cap = base_cap + DEMO_EXTRA
         fit_rec = None
         for it in demo_items:
             ctx = shared_context_from_fit(fit_rec["output"]) if (fit_rec and fit_rec["output"] and it["mode"] != "fit") else None
             rec = execute(it, personas, jobs, rnd, ctx)
             if it["mode"] == "fit":
                 fit_rec = rec
-        ledger.cap = ROUND_CAP
+        ledger.cap = base_cap
     print(f"round {rnd} generation done: round ${ledger.round_total:.4f}, overall ${ledger.overall:.4f}")
     cmd_score(rnd, ledger)
 
@@ -912,9 +914,9 @@ if __name__ == "__main__":
     ap.add_argument("cmd", choices=["run", "score", "report"])
     ap.add_argument("--round", type=int, default=0)
     ap.add_argument("--round-cap", type=float, default=None,
-                    help="score only: raise this round's cap (owner-approved; round 0 grading used 0.65 on 2026-11-24)")
+                    help="run: lower this round's cap; score: raise it (owner-approved; round 0 grading used 0.65 on 2026-11-24)")
     ap.add_argument("--only", default=None, help="score only: comma list of modes to (re)grade, e.g. fit,recall (backfill)")
     ap.add_argument("--allow-backend-key", action="store_true",
                     help="use backend/.env ANTHROPIC_API_KEY when no ANTHROPIC_API_KEY_EVAL is set (owner-approved only)")
     a = ap.parse_args()
-    {"run": lambda: cmd_run(a.round), "score": lambda: cmd_score(a.round, round_cap=a.round_cap, only=a.only.split(",") if a.only else None), "report": cmd_report}[a.cmd]()
+    {"run": lambda: cmd_run(a.round, round_cap=a.round_cap), "score": lambda: cmd_score(a.round, round_cap=a.round_cap, only=a.only.split(",") if a.only else None), "report": cmd_report}[a.cmd]()

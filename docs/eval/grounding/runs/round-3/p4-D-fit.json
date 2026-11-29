@@ -1,0 +1,46 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "D",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p4-D-fit",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 8,
+  "verdict": "weak fit",
+  "summary": "Your resume shows little of what this job post asks for.",
+  "top_reasons": [
+   "Your current seniority as a Senior Product Manager leading a squad of 6 engineers and 2 designers differs from a graduate associate role that involves learning foundational business operations under senior mentors."
+  ],
+  "gaps": [
+   {
+    "gap": "Work experience far exceeds the 0-2 year maximum stated in the job post",
+    "gap_type": "missing_experience",
+    "coaching_tip": "Compare this part of the job post with your resume, and only describe it as experience if you have done it."
+   },
+   {
+    "gap": "No demonstrated experience or interest in retail, F&B, logistics or consumer conglomerate environments",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The job post lists interest in retail, F&B or logistics as a nice-to-have and structures all rotations around these sectors. Your resume shows no F&B or logistics exposure, and its retail-adjacent experience is limited to e-commerce checkout."
+   },
+   {
+    "gap": "Resume describes leadership and ownership at a level the job post does not expect from associates",
+    "gap_type": "missing_experience",
+    "coaching_tip": "Compare this part of the job post with your resume, and only describe it as experience if you have done it."
+   }
+  ],
+  "recommendation": "This job is probably not the right one to spend an application on.",
+  "grounding": {
+   "checked": 8,
+   "adjusted": 2,
+   "removed_unsupported": 6,
+   "relabelled": 2
+  }
+ },
+ "seconds": 23.8
+}

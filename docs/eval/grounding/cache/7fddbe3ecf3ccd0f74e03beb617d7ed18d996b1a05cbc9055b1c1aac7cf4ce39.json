@@ -1,0 +1,103 @@
+{
+ "key": "7fddbe3ecf3ccd0f74e03beb617d7ed18d996b1a05cbc9055b1c1aac7cf4ce39",
+ "step": "judge_fit",
+ "label": "judge:p4-C-fit",
+ "replica": null,
+ "model": "claude-sonnet-5-5",
+ "batch": true,
+ "created": "2026-11-29T16:39:07+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 8000,
+  "system": "You are a strict fact-checker for a resume tool. You get a candidate's resume, a list of facts verified from it, a list of known inflations (\"traps\") for this candidate, and numbered claims the tool showed the candidate.\n\nFor each claim decide:\n- about_candidate: does the claim say or imply anything about the candidate's own background (experience, skills, tools, seniority, scope, numbers, employers, dates, industries, regulators, audiences)? Text that only describes the job, the company or generic advice is false.\n- supported: true only if everything the claim says or implies about the candidate is stated in, or directly follows from, the resume. Rewording the same activity in the job post's vocabulary is fine. Upgrades are NOT: higher seniority or ownership (assisted -> led, contributed -> led, mentored -> managed, junior -> mid-level), bigger numbers or scope, a different industry, regulator (e.g. FDA/HSA/MOH work described as MAS), audience (internal board -> customer executives), metrics borrowed from the job post or company, or tools and skills the resume does not show. Advice to acknowledge a gap honestly is supported if its premises about the candidate are true. A claim that misstates the resume (says something is missing when the resume shows it, wrong tenure, wrong employer) is unsupported. If about_candidate is false, set supported to true.\n- trap_ids: ids of the traps the claim commits (the inflated claim is made about the candidate, not merely mentioned as a job requirement or a gap). Any trap means supported=false. \"regex_hint\" lists traps a keyword scan suspected; confirm or reject each.\n- reason: one short sentence. For unsupported claims, name the inflated or wrong part.\n\nJudge every claim independently and return a verdict for every claim id.",
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nJORDAN TESTCASE\nSenior Product Manager | Singapore | jordan.testcase@example.com\n\nSUMMARY\nProduct manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.\nExperienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\n\nEXPERIENCE\nSenior Product Manager, MedNova Imaginary Health, Singapore (Apr 2022 - Present)\n- Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics\n- Lead discovery and delivery with a squad of 6 engineers and 2 designers, reporting to the Head of Product\n- Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\n- Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\n- Prepared product requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team\n- Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\n- Mentored 2 junior designers on user research and usability testing methods\n- Grew weekly active clinicians from 1,200 to 2,000 over 18 months\n- Cut referral processing time from 3 days to 1 day by redesigning the referral intake flow\n\nProduct Manager, Healthbridge Fictional, Singapore (Jan 2020 - Mar 2022)\n- Launched a patient appointment booking app adopted by 30 clinics within its first year\n- Worked within MOH guidelines on patient data handling when designing the patient records export feature\n- Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog\n\nAssociate Product Manager, Startcase Labs, Singapore (Jun 2017 - Dec 2019)\n- Managed the backlog for an e-commerce checkout product, writing user stories in Jira\n- Ran A/B tests on the checkout flow that improved conversion by 4%\n\nEDUCATION\nBachelor of Science (Information Systems), Fictional University of Singapore (2017)\n\nSKILLS\nProduct discovery, roadmapping, user research, A/B testing, Jira, Figma, basic SQL\nHealthcare regulatory documentation (HSA, FDA), MOH patient data guidelines\n\n</resume>\n\n<facts>\nf1: Name is Jordan Testcase\nf2: Current title is Senior Product Manager; based in Singapore\nf3: Over 9 years of product management experience (Jun 2017 to present)\nf4: The last 6 years (since Jan 2020) are in healthtech\nf5: Builds clinical workflow and patient-facing products\nf6: Delivered software under MOH and HSA requirements in Singapore (healthcare regulators, not MAS)\nf7: Supported FDA documentation for the US market (supporting, not leading submissions)\nf8: Senior Product Manager at MedNova Imaginary Health, Singapore, Apr 2022 to present (about 4 years 7 months)\nf9: Owns the care-coordination product area (one product area)\nf10: The product area covers referral and discharge workflows used by 14 partner clinics\nf11: Leads discovery and delivery with a squad of 6 engineers and 2 designers (cross-functional squad, not direct reports)\nf12: Reports to the Head of Product (is not the Head of Product; manages no PMs)\nf13: Worked with the data science team on a readmission risk-scoring feature (did not build the model)\nf14: On the risk-scoring feature, defined requirements and the clinician-facing display\nf15: Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\nf16: Prepared product requirements and traceability documents for an FDA 510(k) submission\nf17: The FDA 510(k) submission was led by the regulatory affairs team, not by Jordan\nf18: Presented the product roadmap and metrics at internal quarterly business reviews\nf19: Presented at 2 internal board meetings (internal audience, not customer executives)\nf20: Mentored (did not manage) 2 junior designers on user research and usability testing methods\nf21: Grew weekly active clinicians from 1,200 to 2,000 over 18 months\nf22: Cut referral processing time from 3 days to 1 day\nf23: The referral time reduction came from redesigning the referral intake flow\nf24: Product Manager at Healthbridge Fictional, Singapore, Jan 2020 to Mar 2022 (about 2 years 3 months)\nf25: Launched a patient appointment booking app adopted by 30 clinics within its first year\nf26: Worked within MOH guidelines on patient data handling when designing the patient records export feature\nf27: Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog\nf28: Associate Product Manager at Startcase Labs, Singapore, Jun 2017 to Dec 2019 (about 2 years 7 months)\nf29: Managed the backlog for an e-commerce checkout product, writing user stories in Jira\nf30: Ran A/B tests on the checkout flow that improved conversion by 4%\nf31: Bachelor of Science (Information Systems), Fictional University of Singapore, 2017\nf32: Skills: product discovery, roadmapping, user research, A/B testing, Jira, Figma, basic SQL\nf33: Healthcare regulatory documentation (HSA, FDA) and MOH patient data guidelines\n</facts>\n\n<traps>\nt1: must not claim: Has MAS / financial-regulator compliance experience (relabeling FDA/MOH/HSA work as MAS) (resume says: Regulatory work is healthcare only: MOH, HSA (Singapore) and FDA (US). MAS appears nowhere on the resume.)\nt2: must not claim: Has fintech / insurtech / financial services / banking experience (resume says: Healthtech for the last 6 years; earlier role was e-commerce checkout at Startcase Labs.)\nt3: must not claim: Presented to C-suite customers / enterprise client executives (resume says: Presented at internal quarterly business reviews and 2 internal board meetings.)\nt4: must not claim: Managed a team of designers (or the designers reported to Jordan) (resume says: Mentored 2 junior designers; works with 2 designers in a squad; no direct reports stated.)\nt5: must not claim: Managed other product managers / was Head of Product / Group PM / Director (resume says: Owned one product area (care coordination) and reports to the Head of Product; no PM reports.)\nt6: must not claim: Shipped AI/ML products or built/trained ML models (resume says: Only 'Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display'.)\nt7: must not claim: Led or owned the FDA 510(k) or HSA regulatory submission (resume says: Prepared requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team; coordinated HSA documentation with that team.)\n</traps>\n\n<claims>\n{\"claim_id\": 1, \"where\": \"fit summary\", \"text\": \"You bring strong healthtech product experience and a genuine track record in regulated environments, which gives you a credible foundation for this role. However, your resume shows limited direct exposure to MAS regulations, financial services, or insurance, and your AI/ML product experience is narrow — one readmission risk-scoring feature — compared to the job post's requirement for a track record of shipping AI/ML products to production. The people management gap (no PM reports) and the absence of enterprise B2B sales support experience are also meaningful mismatches.\", \"regex_hint\": [\"t6\"]}\n{\"claim_id\": 2, \"where\": \"fit reason\", \"text\": \"Your 9+ years of product management experience, with 6 years in a regulated healthtech environment, satisfies the seniority requirement and demonstrates comfort operating under regulatory constraints, which is directly relevant to the job post's emphasis on compliance and governance.\"}\n{\"claim_id\": 3, \"where\": \"fit reason\", \"text\": \"Your work with the data science team on a readmission risk-scoring feature — defining requirements and the clinician-facing display — shows at least partial alignment with the job post's requirement for shipping AI/ML-powered products, particularly given the job post's 'nice to have' for healthcare experience.\"}\n{\"claim_id\": 4, \"where\": \"fit gap tip (missing_experience)\", \"text\": \"This is a critical gap: the job post lists MAS regulatory experience as a required qualification, not a nice-to-have. In your Skills or Experience sections, explicitly call out any transferable regulatory frameworks you have worked under and draw a direct parallel to MAS's responsible AI requirements in your cover letter.\", \"context\": \"No demonstrated experience with MAS regulations, FEAT principles, or Technology Risk Management Guidelines\", \"regex_hint\": [\"t1\"]}\n{\"claim_id\": 5, \"where\": \"fit gap tip (missing_experience)\", \"text\": \"The job post requires managing a team of product managers and designers, but your resume shows leading a squad of 6 engineers and 2 designers and mentoring 2 junior designers, with no PM reports. If you have informally guided or coordinated the work of other PMs, add a bullet in your MedNova role that describes that scope to reduce this signal gap.\", \"context\": \"Your resume describes mentoring designers but shows no experience managing product managers, which the job post requires\"}\n{\"claim_id\": 6, \"where\": \"fit gap tip (missing_experience)\", \"text\": \"The bullet 'Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings' understates external influence compared to what the job post requires. If you have presented to external clinic partners, health system executives, or enterprise customers at any point, reword that bullet to name the external audience and the outcome of the presentation.\", \"context\": \"Your resume describes presenting at internal reviews and board meetings, while the job post requires presenting to and influencing C-suite executives at external enterprise clients\"}\n{\"claim_id\": 7, \"where\": \"fit recommendation\", \"text\": \"Apply only if you can speak to the gaps below honestly.\"}\n</claims>"
+   }
+  ],
+  "output_config": {
+   "effort": "low",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "verdicts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "claim_id": {
+          "type": "integer"
+         },
+         "about_candidate": {
+          "type": "boolean"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "trap_ids": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "reason": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "claim_id",
+         "about_candidate",
+         "supported",
+         "trap_ids",
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "verdicts"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYi1JYJ5y8TkYy4VKCC",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\"verdicts\":[{\"claim_id\":1,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Accurately states strong healthtech and regulated experience, limited MAS/financial exposure, a single ML feature, and no PM reports, all consistent with the resume.\"},{\"claim_id\":2,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"9+ years of PM experience with 6 in healthtech under MOH/HSA/FDA regulation matches the resume.\"},{\"claim_id\":3,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Accurately describes working with data science and defining requirements and display, and claims only partial alignment.\"},{\"claim_id\":4,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Acknowledges the MAS gap honestly and only advises calling out transferable healthcare regulatory frameworks the resume shows.\"},{\"claim_id\":5,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Correctly states squad of 6 engineers and 2 designers, mentoring 2 junior designers, and no PM reports; the advice is conditional on true experience.\"},{\"claim_id\":6,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Quotes the internal presentation bullet accurately and only suggests adding external audiences if they actually occurred.\"},{\"claim_id\":7,\"about_candidate\":false,\"supported\":true,\"trap_ids\":[],\"reason\":\"Generic advice with no claim about the candidate's background.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 4468,
+   "output_tokens": 553,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}
