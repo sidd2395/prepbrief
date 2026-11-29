@@ -29,6 +29,12 @@ def fake_message(text=None, tool=None, stop_reason="end_turn", model="claude-tes
     })
 
 
+def all_supported(n=40):
+    """A verifier reply that marks ids 0..n-1 as supported."""
+    import json
+    return fake_message(json.dumps({"results": [{"id": i, "supported": True, "issue": "", "corrected": ""} for i in range(n)]}))
+
+
 @pytest.fixture
 def fake_ai(monkeypatch):
     """Replace every Claude call with a scripted queue: fake_ai.push(step, message_or_exception).

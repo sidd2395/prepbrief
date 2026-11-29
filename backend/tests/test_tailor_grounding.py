@@ -20,7 +20,8 @@ def swap(line, phrase, new, reason="Same work, job post wording.", cat="tools"):
 
 
 def verdicts(*ok):
-    return fake_message(json.dumps({"results": [{"id": i, "supported": v, "issue": "" if v else "upgrade"} for i, v in enumerate(ok)]}))
+    return fake_message(json.dumps({"results": [{"id": i, "supported": v, "issue": "" if v else "upgrade", "corrected": ""}
+                                                for i, v in enumerate(ok)]}))
 
 
 def run(fake_ai, raw, *ok):
@@ -48,7 +49,8 @@ def test_only_sourced_verified_suggestions_are_shown(fake_ai):
     assert len(out["resume_rewrites"]) == 1
     assert out["resume_rewrites"][0]["original_bullet"].startswith("Used Kafka on one project")
     g = out["grounding"]
-    assert g == {"checked": 7, "shown": 2, "removed_unsourced": 2, "removed_unsupported": 3}
+    assert g == {"checked": 7, "shown": 2, "adjusted": 0, "removed_unsourced": 2, "removed_unsupported": 3}
+    assert len(out["removed"]) == 3 and all(r["resume_line"] and r["reason"] for r in out["removed"])
     assert "Nothing has been fabricated" not in out["important_note"]
     assert out["important_note"].startswith("Every suggestion is checked against a line in your resume. 5 suggestions were removed")
 
@@ -104,5 +106,6 @@ def test_phrase_must_match_whole_words():
 
 def test_verifier_prompt_treats_ownership_and_audience_words_as_upgrades():
     s = grounding.VERIFY_SYSTEM
-    for w in ("architecture", "board-level", "leadership", "internal meetings stay internal", "NONE", "When in doubt"):
+    for w in ("architecture", "board-level", "leadership", "internal meetings stay internal", "NONE", "When in doubt",
+              "toned down", "RESUME", "Predictions about hiring outcomes", "level of generality"):
         assert w in s

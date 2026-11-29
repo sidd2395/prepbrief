@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from services import llm
+from services import ats_analyser, llm
 from services.ats_analyser import build_fit_request
 from services.demo_resume import DEMO_RESUME
 from tests.conftest import fake_message
@@ -71,8 +71,9 @@ def test_replay_miss_returns_clear_error(replay_client):
     assert "replay mode" in r.json()["error"]["message"]
 
 
-def test_replay_hit_serves_cached_output(replay_client):
+def test_replay_hit_serves_cached_output(replay_client, monkeypatch):
     client, cache_dir = replay_client
+    monkeypatch.setattr(ats_analyser, "ground_fit", lambda data, resume: data)  # grounding is tested elsewhere
     fit = {"fit_score": 77, "verdict": "strong fit", "summary": "s", "top_reasons": ["a", "b", "c"],
            "gaps": [{"gap": "g", "gap_type": "keyword_mismatch", "coaching_tip": "t"}], "recommendation": "r"}
     params = build_fit_request(JD, DEMO_RESUME)
@@ -91,8 +92,9 @@ def test_replay_never_calls_the_api(replay_client, monkeypatch):
     assert r.status_code == 409
 
 
-def test_crlf_from_browser_forms_matches_cached_lf_request(replay_client):
+def test_crlf_from_browser_forms_matches_cached_lf_request(replay_client, monkeypatch):
     client, _ = replay_client
+    monkeypatch.setattr(ats_analyser, "ground_fit", lambda data, resume: data)
     jd = "Line one of a made-up job post.\nLine two with requirements and more words here."
     fit = {"fit_score": 50, "verdict": "moderate fit", "summary": "s", "top_reasons": ["a", "b", "c"],
            "gaps": [{"gap": "g", "gap_type": "keyword_mismatch", "coaching_tip": "t"}], "recommendation": "r"}

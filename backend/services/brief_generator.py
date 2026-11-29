@@ -123,7 +123,8 @@ def parse_brief(message) -> dict:
 
 
 def ground_brief(data: dict, resume: str) -> dict:
-    """Check every resume fact in the brief against its quoted resume line; drop what isn't supported."""
+    """Check every resume fact in the brief against its quoted resume line. Over-reaching text is toned down
+    to what the line supports (and re-checked); what can't be made true is removed."""
     checks, unsourced = [], 0
 
     def add(kind, ref, text, cited):
@@ -138,37 +139,44 @@ def ground_brief(data: dict, resume: str) -> dict:
     for qi, q in enumerate(data["interview_questions"]):
         for ti, tp in enumerate(q["talking_points"]):
             add("tp", (qi, ti), tp["text"], tp["resume_line"])
+    no_source_how = set()
     for hi, h in enumerate(data["hard_questions"]):
-        if not add("how", hi, h["how_to_answer"], h["resume_line"]):
-            h["how_to_answer"] = NO_SOURCE_ANSWER
-            h["_no_source"] = True
-        add("hq", hi, h["question"], h["resume_line"]) if not h.get("_no_source") else None
+        if add("how", hi, h["how_to_answer"], h["resume_line"]):
+            add("hq", hi, h["question"], h["resume_line"])
+        else:
+            no_source_how.add(hi)
     for ci, c in enumerate(data["culture_signals"]):
         add("culture", ci, c["evidence"], c["resume_line"])
     # Text without a resume line must not say anything about the candidate's experience
     checks.append({"id": len(checks), "kind": "format", "ref": 0, "claim": data["interview_format"], "source": "NONE"})
 
-    verdicts = grounding.verify([{"id": c["id"], "claim": c["claim"], "source": c["source"]} for c in checks], step="brief_verify")
-    bad = {(c["kind"], c["ref"]) for c in checks if not verdicts[c["id"]]["supported"]}
-    unsupported = len(bad)
+    res = grounding.check([{"id": c["id"], "claim": c["claim"], "source": c["source"]} for c in checks], step="brief_verify")
+    final = {(c["kind"], c["ref"]): res[c["id"]] for c in checks}
+    count = lambda st: sum(1 for k, v in final.items() if v["status"] == st and k[0] != "format")  # noqa: E731
+    unsupported, adjusted = count("removed"), count("fixed")
+
+    def text(kind, ref):
+        r = final.get((kind, ref))
+        return r["text"] if r and r["status"] != "removed" else None
 
     questions = []
     for qi, q in enumerate(data["interview_questions"]):
-        tps = [tp["text"] for ti, tp in enumerate(q["talking_points"])
-               if ("tp", (qi, ti)) in {(c["kind"], c["ref"]) for c in checks} and ("tp", (qi, ti)) not in bad]
+        tps = [t for ti in range(len(q["talking_points"])) if (t := text("tp", (qi, ti)))]
         questions.append({"question": q["question"], "rationale": q["rationale"], "talking_points": tps})
     hard = []
     for hi, h in enumerate(data["hard_questions"]):
-        if ("hq", hi) in bad:
+        if hi in no_source_how:
+            hard.append({"question": h["question"], "why_they_ask": h["why_they_ask"], "how_to_answer": NO_SOURCE_ANSWER})
+            continue
+        question = text("hq", hi)
+        if question is None:
             continue  # the question itself misstates the resume
-        how = NO_SOURCE_ANSWER if ("how", hi) in bad else h["how_to_answer"]
-        hard.append({"question": h["question"], "why_they_ask": h["why_they_ask"], "how_to_answer": how})
-    culture = [f'{c["signal"]}: {c["evidence"]}' for ci, c in enumerate(data["culture_signals"])
-               if ("culture", ci) in {(x["kind"], x["ref"]) for x in checks} and ("culture", ci) not in bad]
-    removed = unsourced + unsupported
-    interview_format = NO_FORMAT if ("format", 0) in bad else data["interview_format"]
-    if ("format", 0) in bad:
-        removed -= 1  # not a resume fact; don't count it in the note
+        hard.append({"question": question, "why_they_ask": h["why_they_ask"],
+                     "how_to_answer": text("how", hi) or NO_SOURCE_ANSWER})
+    culture = [f'{c["signal"]}: {t}' for ci, c in enumerate(data["culture_signals"]) if (t := text("culture", ci))]
+    interview_format = text("format", 0) or NO_FORMAT
+    changed = grounding.change_note(adjusted, unsourced + unsupported, noun="item")
+    tail = (" " + changed) if changed else " Nothing went beyond what your resume says."
     return {
         "company_context": data["company_context"],
         "interview_format": interview_format,
@@ -176,9 +184,9 @@ def ground_brief(data: dict, resume: str) -> dict:
         "hard_questions": hard,
         "questions_to_ask": data["questions_to_ask"],
         "culture_signals": culture,
-        "grounding": {"checked": len(checks) + unsourced, "removed_unsourced": unsourced, "removed_unsupported": unsupported,
-                      "note": ("Every talking point and suggested answer is checked against a line in your resume."
-                               + (f" {removed} {'were' if removed != 1 else 'was'} removed because {'they' if removed != 1 else 'it'} went beyond what your resume says." if removed else " Nothing went beyond what your resume says."))},
+        "grounding": {"checked": len(checks) - 1 + unsourced, "adjusted": adjusted, "removed_unsourced": unsourced,
+                      "removed_unsupported": unsupported,
+                      "note": "Every talking point and suggested answer is checked against a line in your resume." + tail},
         "fallback": False,
     }
 

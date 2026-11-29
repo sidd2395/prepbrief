@@ -159,17 +159,78 @@ def analyse_fit(job_description: str, resume: str) -> dict:
     logger.info("Starting fit score analysis")
     last_error = None
 
+    data = None
     for attempt in range(3):
         try:
             response = llm.create_message("fit", params, attempt=attempt)
-            return parse_fit(response)
+            data = parse_fit(response)
+            break
         except llm.LLMControlFlow:
             raise
         except Exception as exc:
             last_error = exc
             logger.error("Fit score attempt %d failed: %s", attempt + 1, exc)
+    if data is None:
+        raise RuntimeError(f"Fit score failed after 3 attempts: {last_error}")
+    # Grounding runs outside the retry loop: if verification can't run, fail closed.
+    return ground_fit(data, resume)
 
-    raise RuntimeError(f"Fit score failed after 3 attempts: {last_error}")
+
+FIT_SUMMARY_FALLBACK = {
+    "strong fit": "Your resume covers most of what this job post asks for.",
+    "moderate fit": "Your resume covers part of what this job post asks for, with some clear gaps.",
+    "weak fit": "Your resume shows little of what this job post asks for.",
+}
+FIT_RECOMMENDATION_FALLBACK = {
+    "strong fit": "Apply, and use the gaps below to prepare.",
+    "moderate fit": "Apply only if you can speak to the gaps below honestly.",
+    "weak fit": "This job is probably not the right one to spend an application on.",
+}
+FIT_TIP_FALLBACK = ("Compare this part of the job post with your resume, and only describe it as experience if "
+                    "you have done it.")
+# A gap labelled as wording or level is only that if the resume already shows the experience.
+_LABEL_CLAIM = ("Your resume already shows this experience, only in different words from the job post or at a "
+                "lower-sounding level than the work it describes: {gap}")
+
+
+def ground_fit(data: dict, resume: str) -> dict:
+    """Check every statement Fit makes about the candidate against the whole resume. Over-reaching text is
+    toned down (and re-checked); what can't be made true falls back to plain wording. Gap labels that say
+    "wording" or "level" are relabelled as missing experience when the resume doesn't show the experience."""
+    items = [("summary", None, data["summary"]), ("recommendation", None, data["recommendation"])]
+    items += [("reason", i, r) for i, r in enumerate(data["top_reasons"])]
+    items += [("tip", i, g["coaching_tip"]) for i, g in enumerate(data["gaps"])]
+    items += [("label", i, _LABEL_CLAIM.format(gap=g["gap"])) for i, g in enumerate(data["gaps"])
+              if g["gap_type"] in ("keyword_mismatch", "seniority_signal")]
+    res = grounding.check([{"id": n, "claim": t, "source": "RESUME"} for n, (_, _, t) in enumerate(items)],
+                          step="fit_verify", resume=resume)
+    got = {(k, i): res[n] for n, (k, i, _) in enumerate(items)}
+
+    def text(k, i=None):
+        r = got[(k, i)]
+        return r["text"] if r["status"] != "removed" else None
+
+    verdict = data["verdict"]
+    out = dict(data)
+    out["summary"] = text("summary") or FIT_SUMMARY_FALLBACK[verdict]
+    out["recommendation"] = text("recommendation") or FIT_RECOMMENDATION_FALLBACK[verdict]
+    out["top_reasons"] = [t for i in range(len(data["top_reasons"])) if (t := text("reason", i))]
+    gaps = []
+    for i, g in enumerate(data["gaps"]):
+        g = dict(g)
+        g["coaching_tip"] = text("tip", i) or FIT_TIP_FALLBACK
+        if ("label", i) in got and got[("label", i)]["status"] != "ok":
+            g["gap_type"] = "missing_experience"
+        gaps.append(g)
+    out["gaps"] = gaps
+    text_items = [v for (k, _), v in got.items() if k != "label"]
+    out["grounding"] = {
+        "checked": len(text_items),
+        "adjusted": sum(1 for v in text_items if v["status"] == "fixed"),
+        "removed_unsupported": sum(1 for v in text_items if v["status"] == "removed"),
+        "relabelled": sum(1 for (k, _), v in got.items() if k == "label" and v["status"] != "ok"),
+    }
+    return out
 
 
 def build_tailor_request(job_description: str, resume: str, shared_context: Optional[dict] = None) -> dict:
@@ -195,22 +256,27 @@ def parse_tailor(message) -> dict:
     return data
 
 
-def _note(shown: int, unsourced: int, unsupported: int) -> str:
-    removed = unsourced + unsupported
+def _note(shown: int, unsourced: int, unsupported: int, adjusted: int = 0) -> str:
     lead = "Every suggestion is checked against a line in your resume."
-    if not removed:
-        tail = " None went beyond what your resume says." if shown else " Nothing passed the check for this job post, so there is nothing to change."
+    changed = grounding.change_note(adjusted, unsourced + unsupported, unsourced=unsourced)
+    if changed:
+        tail = " " + changed
+    elif shown:
+        tail = " None went beyond what your resume says."
     else:
-        tail = f" {removed} suggestion{'s were' if removed != 1 else ' was'} removed because {'they' if removed != 1 else 'it'} went beyond what your resume says"
-        if unsourced:
-            tail += f" ({unsourced} couldn't be matched to a line in your resume)"
-        tail += "."
+        tail = " Nothing passed the check for this job post, so there is nothing to change."
     return lead + tail + " Still read each one: only use wording that is true for you."
 
 
+def _same_words(a: str, b: str) -> bool:
+    return re.sub(r"\W+", "", a.lower()) == re.sub(r"\W+", "", b.lower())
+
+
 def ground_tailor(data: dict, resume: str) -> dict:
-    """Keep only suggestions that cite a real resume line and that a verifier says the line supports."""
+    """Show only suggestions that cite a real resume line and that the line supports.
+    Over-reaching ones are toned down to what the line supports (and re-checked) instead of deleted."""
     candidates, unsourced, unsupported = [], 0, 0
+    removed_items = []
     for s in data.get("swaps", []):
         src = grounding.find_source_line(s.get("resume_line", ""), resume)
         phrase = (s.get("your_phrase") or "").strip()
@@ -220,6 +286,7 @@ def ground_tailor(data: dict, resume: str) -> dict:
         new = (s.get("job_post_phrase") or "").strip()
         if not new or grounding.adds_numbers(new, src) or grounding.model_flagged_unvalidated(s.get("reason", "")):
             unsupported += 1
+            removed_items.append({"resume_line": src, "reason": "It added something your resume line doesn't say."})
             continue
         m = re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", src, re.I)
         claim = src[:m.start()] + new + src[m.end():] if m else f"{src} (with '{phrase}' worded as '{new}')"
@@ -230,33 +297,46 @@ def ground_tailor(data: dict, resume: str) -> dict:
             unsourced += 1
             continue
         new = (r.get("rewritten") or "").strip()
+        if new and _same_words(new, src):
+            continue  # only punctuation changed: nothing worth showing
         if not new or grounding.adds_numbers(new, src) or grounding.model_flagged_unvalidated(r.get("reason", "")):
             unsupported += 1
+            removed_items.append({"resume_line": src, "reason": "It added something your resume line doesn't say."})
             continue
         candidates.append({"kind": "rewrite", "src": src, "claim": new, "item": r})
 
-    verdicts = grounding.verify([{"id": i, "claim": c["claim"], "source": c["src"]} for i, c in enumerate(candidates)],
-                                step="tailor_verify")
+    results = grounding.check([{"id": i, "claim": c["claim"], "source": c["src"]} for i, c in enumerate(candidates)],
+                              step="tailor_verify")
     swaps = {"skills": [], "tools": [], "responsibilities": [], "seniority_signals": []}
-    rewrites = []
+    rewrites, rewritten_lines, adjusted = [], set(), 0
     for i, c in enumerate(candidates):
-        if not verdicts[i]["supported"]:
+        res, it = results[i], c["item"]
+        if res["status"] == "removed":
             unsupported += 1
+            removed_items.append({"resume_line": c["src"], "reason": res["issue"] or "It went beyond what this line says."})
             continue
-        it = c["item"]
-        if c["kind"] == "swap":
+        if c["kind"] == "swap" and res["status"] == "ok":
             swaps[CATEGORY_KEYS.get(it["category"], "skills")].append({
                 "your_phrase": it["your_phrase"], "jd_phrase": it["job_post_phrase"], "reason": it["reason"],
                 "resume_evidence": c["src"]})
-        else:
-            rewrites.append({"original_bullet": c["src"], "rewritten_bullet": it["rewritten"], "reason": it["reason"]})
+            continue
+        key = grounding._norm(c["src"])
+        if key in rewritten_lines or _same_words(res["text"], c["src"]):
+            continue  # one rewrite per resume line
+        rewritten_lines.add(key)
+        fixed = res["status"] == "fixed"
+        adjusted += fixed
+        rewrites.append({"original_bullet": c["src"], "rewritten_bullet": res["text"],
+                         "reason": ("Toned down to match what this line says. " if fixed else "") + it["reason"],
+                         "adjusted": fixed})
     shown = sum(len(v) for v in swaps.values()) + len(rewrites)
     return {
         "swaps": swaps,
         "resume_rewrites": rewrites,
-        "important_note": _note(shown, unsourced, unsupported),
+        "removed": removed_items,
+        "important_note": _note(shown, unsourced, unsupported, adjusted),
         "grounding": {"checked": len(data.get("swaps", [])) + len(data.get("rewrites", [])), "shown": shown,
-                      "removed_unsourced": unsourced, "removed_unsupported": unsupported},
+                      "adjusted": adjusted, "removed_unsourced": unsourced, "removed_unsupported": unsupported},
     }
 
 

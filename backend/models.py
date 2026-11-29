@@ -46,6 +46,14 @@ class FitScoreResponse(BaseModel):
     top_reasons: List[str]
     gaps: List[Gap] = []
     recommendation: str
+    grounding: Optional["FitGrounding"] = None
+
+
+class FitGrounding(BaseModel):
+    checked: int = 0
+    adjusted: int = 0
+    removed_unsupported: int = 0
+    relabelled: int = 0
 
 
 class SharedContext(BaseModel):
@@ -74,12 +82,19 @@ class ResumeRewrite(BaseModel):
     original_bullet: str
     rewritten_bullet: str
     reason: str
+    adjusted: bool = False  # toned down by the grounding check to match the resume line
+
+
+class RemovedSuggestion(BaseModel):
+    resume_line: str
+    reason: str
 
 
 class GroundingReport(BaseModel):
     """What the server-side checks did, shown to the user as one honest line."""
     checked: int = 0
     shown: Optional[int] = None
+    adjusted: int = 0
     removed_unsourced: int = 0
     removed_unsupported: int = 0
     note: Optional[str] = None
@@ -88,6 +103,7 @@ class GroundingReport(BaseModel):
 class TailorResumeResponse(BaseModel):
     swaps: SwapGroups
     resume_rewrites: List[ResumeRewrite] = []
+    removed: List[RemovedSuggestion] = []
     important_note: str
     grounding: Optional[GroundingReport] = None
 
@@ -123,3 +139,5 @@ class GenerateBriefResponse(BaseModel):
     fallback: bool = False
     fallback_reason: Optional[str] = None
     grounding: Optional[GroundingReport] = None
+
+FitScoreResponse.model_rebuild()

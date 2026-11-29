@@ -4,7 +4,8 @@ Two layers, applied to Tailor suggestions and to the resume facts used in Prep B
 1. Source check (free): every item must cite a line of the resume, and that line must exist in the
    resume text (exact or near-exact). Items that add numbers the source line doesn't have are dropped.
 2. Verification (cheap Haiku pass): is the claim fully supported by its source line? No upgraded
-   seniority, numbers, scope, industries, regulators or audiences. Unsupported items are dropped.
+   seniority, numbers, scope, industries, regulators or audiences. An unsupported item is toned down to what
+   the source supports (and the toned-down text is verified again); if nothing true is left, it is dropped.
 If verification can't run, nothing unchecked is shown (fail closed).
 """
 import difflib
@@ -110,48 +111,67 @@ def model_flagged_unvalidated(*texts: str) -> bool:
 
 
 VERIFY_SYSTEM = (
-    "You check suggestions a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully "
-    "supported by SOURCE, a line from the candidate's own resume. Supported means the claim says nothing about the "
-    "candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must "
-    "not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or "
-    "bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. "
-    "Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) "
-    "or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades "
-    "unless SOURCE uses them; internal meetings stay internal. Using the job post's word for the same activity is fine. "
-    "If the claim doesn't read as a sensible sentence, it is not supported. When SOURCE is NONE, the claim must not "
-    "state or assume anything about the candidate's own experience at all. When in doubt, mark it not supported. "
+    "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported "
+    "by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; "
+    "NONE means the text must not state or assume anything about the candidate's own experience at all.\n"
+    "Supported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and "
+    "ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; "
+    "junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, "
+    "regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, "
+    "platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, "
+    "leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay "
+    "internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the "
+    "screen, you will get an interview) are not supported.\n"
+    "Not an upgrade: using the job post's word for the same activity, or describing the same activity at the job "
+    "post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline "
+    "teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is "
+    "supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is "
+    "not supported.\n"
+    "When a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, "
+    "keeping the job post's wording and the advice wherever they are still true, in the same style and language. "
+    "Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, "
+    "corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. "
     "Return a result for every id."
 )
 VERIFY_SCHEMA = {
     "type": "object",
     "properties": {"results": {"type": "array", "items": {
         "type": "object",
-        "properties": {"id": {"type": "integer"}, "supported": {"type": "boolean"}, "issue": {"type": "string"}},
-        "required": ["id", "supported", "issue"], "additionalProperties": False}}},
+        "properties": {"id": {"type": "integer"}, "supported": {"type": "boolean"}, "issue": {"type": "string"},
+                       "corrected": {"type": "string"}},
+        "required": ["id", "supported", "issue", "corrected"], "additionalProperties": False}}},
     "required": ["results"], "additionalProperties": False,
 }
 
 
-def verify(items: List[dict], step: str = "verify") -> Dict[int, dict]:
-    """items: [{"id", "claim", "source"}] -> {id: {"supported": bool, "issue": str}}. Missing ids count as unsupported."""
-    if not items:
-        return {}
-    params = {
+def _verify_params(items: List[dict], resume: Optional[str]) -> dict:
+    body = json.dumps([{"id": i["id"], "claim": i["claim"], "source": i["source"]} for i in items], ensure_ascii=False)
+    if resume is not None:
+        body = f"<resume>\n{resume}\n</resume>\n\n<items>\n{body}\n</items>"
+    return {
         "model": VERIFY_MODEL,
-        "max_tokens": 4000,
+        "max_tokens": 6000,
         "system": [{"type": "text", "text": VERIFY_SYSTEM, "cache_control": {"type": "ephemeral"}}],
-        "messages": [{"role": "user", "content": json.dumps(
-            [{"id": i["id"], "claim": i["claim"], "source": i["source"]} for i in items], ensure_ascii=False)}],
+        "messages": [{"role": "user", "content": body}],
         "output_config": {"effort": "medium", "format": {"type": "json_schema", "schema": VERIFY_SCHEMA}},
     }
+
+
+def verify(items: List[dict], step: str = "verify", resume: Optional[str] = None) -> Dict[int, dict]:
+    """items: [{"id", "claim", "source"}] -> {id: {"supported", "issue", "corrected"}}.
+    Missing ids count as unsupported. Pass `resume` when any source is "RESUME"."""
+    if not items:
+        return {}
+    params = _verify_params(items, resume)
     last = None
     for attempt in range(2):
         try:
             msg = llm.create_message(step, params, attempt=attempt)
             res = json.loads(llm.text_of(msg))["results"]
-            out = {r["id"]: {"supported": bool(r["supported"]), "issue": r.get("issue", "")} for r in res}
+            out = {r["id"]: {"supported": bool(r["supported"]), "issue": r.get("issue", ""),
+                             "corrected": (r.get("corrected") or "").strip()} for r in res}
             for i in items:
-                out.setdefault(i["id"], {"supported": False, "issue": "not checked"})
+                out.setdefault(i["id"], {"supported": False, "issue": "not checked", "corrected": ""})
             return out
         except llm.LLMControlFlow:
             raise
@@ -159,3 +179,48 @@ def verify(items: List[dict], step: str = "verify") -> Dict[int, dict]:
             last = exc
             logger.error("verification attempt %d failed: %s", attempt + 1, exc)
     raise RuntimeError(f"grounding verification failed: {last}")
+
+
+def change_note(adjusted: int, removed: int, noun: str = "suggestion", unsourced: int = 0) -> str:
+    """e.g. "2 suggestions were toned down to match what your resume says, and 1 was removed because it went beyond it." """
+    def n(k):
+        return f"{k} {noun}{'s were' if k != 1 else ' was'}"
+    parts = []
+    if adjusted:
+        parts.append(f"{n(adjusted)} toned down to match what your resume says")
+    if removed:
+        r = (f"{removed} {'were' if removed != 1 else 'was'}" if parts else n(removed))
+        r += f" removed because {'they' if removed != 1 else 'it'} went beyond {'it' if parts else 'what your resume says'}"
+        if unsourced:
+            r += f" ({unsourced} couldn't be matched to a line in your resume)"
+        parts.append(r)
+    return (", and ".join(parts) + ".") if parts else ""
+
+
+def check(items: List[dict], step: str = "verify", resume: Optional[str] = None) -> Dict[int, dict]:
+    """Verify, then tone down instead of deleting: an unsupported claim with a corrected version is shown
+    corrected, but only if the correction passes the free checks and a second, independent verification.
+
+    Returns {id: {"status": "ok" | "fixed" | "removed", "text": str, "issue": str}}.
+    """
+    first = verify(items, step=step, resume=resume)
+    by_id = {i["id"]: i for i in items}
+    out, retry = {}, []
+    for iid, v in first.items():
+        it = by_id.get(iid)
+        if it is None:
+            continue
+        if v["supported"]:
+            out[iid] = {"status": "ok", "text": it["claim"], "issue": ""}
+            continue
+        out[iid] = {"status": "removed", "text": "", "issue": v["issue"]}
+        fix = v["corrected"]
+        basis = resume if it["source"] == "RESUME" else (it["claim"] if it["source"] == "NONE" else it["source"])
+        if fix and _norm(fix) != _norm(it["claim"]) and not adds_numbers(fix, basis or ""):
+            retry.append({"id": iid, "claim": fix, "source": it["source"]})
+    if retry:
+        second = verify(retry, step=step + "_recheck", resume=resume)
+        for r in retry:
+            if second[r["id"]]["supported"]:
+                out[r["id"]].update(status="fixed", text=r["claim"])
+    return out
