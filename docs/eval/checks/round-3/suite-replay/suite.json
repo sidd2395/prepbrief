@@ -1,0 +1,651 @@
+{
+  "base": "http://localhost:3010",
+  "aiSource": "REPLAY_MODE backend",
+  "devices": {
+    "laptop-1440": {
+      "checks": {
+        "landing: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0"
+        },
+        "landing: tap targets >= 44px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: inputs >= 16px": {
+          "ok": true,
+          "detail": "textarea#jd-text 14px; input#company-optional 14px; input#job-title 14px; textarea#resume-text 14px"
+        },
+        "landing: sample job button visible without scrolling": {
+          "ok": true,
+          "detail": "y=364 vh=900"
+        },
+        "tooltip opens on tap": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "fit: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=3196"
+        },
+        "fit: result starts near the top (hero collapsed)": {
+          "ok": true,
+          "detail": "y=257"
+        },
+        "fit: chip labels fit (not cut off)": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: section chips jump to the section": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: next step matches verdict": {
+          "ok": true,
+          "detail": "verdict=\"strong fit\" primary=\"Next: tailor my resume to this job →\""
+        },
+        "tailor: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "tailor: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=3916"
+        },
+        "tailor: result starts near the top (hero collapsed)": {
+          "ok": true,
+          "detail": "y=257"
+        },
+        "tailor: chip labels fit (not cut off)": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: section chips jump to the section": {
+          "ok": true,
+          "detail": ""
+        },
+        "brief: result shown": {
+          "ok": false,
+          "detail": "locator.waitFor: Timeout 20000ms exceeded."
+        },
+        "tracker: one row per job (no Unknown split)": {
+          "ok": true,
+          "detail": "PaySprint mentions=1"
+        },
+        "tracker: no horizontal scroll": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "audits": {
+        "landing": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [
+            "textarea#jd-text 14px",
+            "input#company-optional 14px",
+            "input#job-title 14px",
+            "textarea#resume-text 14px"
+          ],
+          "minFont": 12,
+          "wide": 0,
+          "height": 2646
+        },
+        "result-fit": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 3196
+        },
+        "result-tailor": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 3916
+        },
+        "tracker": {
+          "overflow": 0,
+          "small": [
+            "select \"Researching Applied Interview \" 150x26"
+          ],
+          "smallInputs": [
+            "select#? 12px"
+          ],
+          "minFont": 12,
+          "wide": 0,
+          "height": 1932
+        }
+      },
+      "consoleErrors": []
+    },
+    "laptop-1024": {
+      "checks": {
+        "landing: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0"
+        },
+        "landing: tap targets >= 44px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: inputs >= 16px": {
+          "ok": true,
+          "detail": "textarea#jd-text 14px; input#company-optional 14px; input#job-title 14px; textarea#resume-text 14px"
+        },
+        "landing: sample job button visible without scrolling": {
+          "ok": true,
+          "detail": "y=364 vh=768"
+        },
+        "tooltip opens on tap": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "fit: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=3704"
+        },
+        "fit: result starts near the top (hero collapsed)": {
+          "ok": true,
+          "detail": "y=257"
+        },
+        "fit: chip labels fit (not cut off)": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: section chips jump to the section": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: next step matches verdict": {
+          "ok": true,
+          "detail": "verdict=\"strong fit\" primary=\"Next: tailor my resume to this job →\""
+        },
+        "tailor: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "tailor: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=4327"
+        },
+        "tailor: result starts near the top (hero collapsed)": {
+          "ok": true,
+          "detail": "y=257"
+        },
+        "tailor: chip labels fit (not cut off)": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: section chips jump to the section": {
+          "ok": true,
+          "detail": ""
+        },
+        "brief: result shown": {
+          "ok": false,
+          "detail": "locator.waitFor: Timeout 20000ms exceeded."
+        },
+        "tracker: one row per job (no Unknown split)": {
+          "ok": true,
+          "detail": "PaySprint mentions=1"
+        },
+        "tracker: no horizontal scroll": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "audits": {
+        "landing": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [
+            "textarea#jd-text 14px",
+            "input#company-optional 14px",
+            "input#job-title 14px",
+            "textarea#resume-text 14px"
+          ],
+          "minFont": 12,
+          "wide": 0,
+          "height": 2848
+        },
+        "result-fit": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 3704
+        },
+        "result-tailor": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 4327
+        },
+        "tracker": {
+          "overflow": 0,
+          "small": [
+            "select \"Researching Applied Interview \" 150x26"
+          ],
+          "smallInputs": [
+            "select#? 12px"
+          ],
+          "minFont": 12,
+          "wide": 0,
+          "height": 2134
+        }
+      },
+      "consoleErrors": []
+    },
+    "iphone-se": {
+      "checks": {
+        "landing: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0"
+        },
+        "landing: tap targets >= 44px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: inputs >= 16px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: sample job button visible without scrolling": {
+          "ok": true,
+          "detail": "y=459 vh=568"
+        },
+        "tooltip opens on tap": {
+          "ok": true,
+          "detail": ""
+        },
+        "keyboard does not cover active input (emulated)": {
+          "ok": true,
+          "detail": "{\"top\":70,\"headerBottom\":61,\"vh\":312,\"ok\":true}"
+        },
+        "fit: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "fit: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=5256"
+        },
+        "fit: result starts near the top (hero collapsed)": {
+          "ok": true,
+          "detail": "y=215"
+        },
+        "fit: chip labels fit (not cut off)": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: section chips jump to the section": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: next step matches verdict": {
+          "ok": true,
+          "detail": "verdict=\"strong fit\" primary=\"Next: tailor my resume to this job →\""
+        },
+        "tailor: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "tailor: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=6109"
+        },
+        "tailor: result starts near the top (hero collapsed)": {
+          "ok": true,
+          "detail": "y=215"
+        },
+        "tailor: chip labels fit (not cut off)": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: section chips jump to the section": {
+          "ok": true,
+          "detail": ""
+        },
+        "brief: result shown": {
+          "ok": false,
+          "detail": "locator.waitFor: Timeout 20000ms exceeded."
+        },
+        "tracker: one row per job (no Unknown split)": {
+          "ok": true,
+          "detail": "PaySprint mentions=1"
+        },
+        "tracker: no horizontal scroll": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "audits": {
+        "landing": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 3046
+        },
+        "result-fit": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 5256
+        },
+        "result-tailor": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 6109
+        },
+        "tracker": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 1933
+        }
+      },
+      "consoleErrors": []
+    },
+    "iphone-14": {
+      "checks": {
+        "landing: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0"
+        },
+        "landing: tap targets >= 44px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: inputs >= 16px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: sample job button visible without scrolling": {
+          "ok": true,
+          "detail": "y=411 vh=664"
+        },
+        "tooltip opens on tap": {
+          "ok": true,
+          "detail": ""
+        },
+        "keyboard does not cover active input (emulated)": {
+          "ok": true,
+          "detail": "{\"top\":123,\"headerBottom\":61,\"vh\":365,\"ok\":true}"
+        },
+        "fit: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "fit: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=4613"
+        },
+        "fit: result starts near the top (hero collapsed)": {
+          "ok": true,
+          "detail": "y=215"
+        },
+        "fit: chip labels fit (not cut off)": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: section chips jump to the section": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: next step matches verdict": {
+          "ok": true,
+          "detail": "verdict=\"strong fit\" primary=\"Next: tailor my resume to this job →\""
+        },
+        "tailor: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "tailor: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=5456"
+        },
+        "tailor: result starts near the top (hero collapsed)": {
+          "ok": true,
+          "detail": "y=215"
+        },
+        "tailor: chip labels fit (not cut off)": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: section chips jump to the section": {
+          "ok": true,
+          "detail": ""
+        },
+        "brief: result shown": {
+          "ok": false,
+          "detail": "locator.waitFor: Timeout 20000ms exceeded."
+        },
+        "tracker: one row per job (no Unknown split)": {
+          "ok": true,
+          "detail": "PaySprint mentions=1"
+        },
+        "tracker: no horizontal scroll": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "audits": {
+        "landing": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 2820
+        },
+        "result-fit": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 4613
+        },
+        "result-tailor": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 5456
+        },
+        "tracker": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 1756
+        }
+      },
+      "consoleErrors": []
+    },
+    "pixel-7": {
+      "checks": {
+        "landing: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0"
+        },
+        "landing: tap targets >= 44px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: inputs >= 16px": {
+          "ok": true,
+          "detail": ""
+        },
+        "landing: sample job button visible without scrolling": {
+          "ok": true,
+          "detail": "y=416 vh=839"
+        },
+        "tooltip opens on tap": {
+          "ok": true,
+          "detail": ""
+        },
+        "keyboard does not cover active input (emulated)": {
+          "ok": true,
+          "detail": "{\"top\":219,\"headerBottom\":61,\"vh\":461,\"ok\":true}"
+        },
+        "fit: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "fit: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=4509"
+        },
+        "fit: result starts near the top (hero collapsed)": {
+          "ok": true,
+          "detail": "y=215"
+        },
+        "fit: chip labels fit (not cut off)": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: section chips jump to the section": {
+          "ok": true,
+          "detail": ""
+        },
+        "fit: next step matches verdict": {
+          "ok": true,
+          "detail": "verdict=\"strong fit\" primary=\"Next: tailor my resume to this job →\""
+        },
+        "tailor: result shown": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: no horizontal scroll": {
+          "ok": true,
+          "detail": "overflow=0 wide=0"
+        },
+        "tailor: readable (min text >= 12px)": {
+          "ok": true,
+          "detail": "min=12 height=5343"
+        },
+        "tailor: result starts near the top (hero collapsed)": {
+          "ok": true,
+          "detail": "y=215"
+        },
+        "tailor: chip labels fit (not cut off)": {
+          "ok": true,
+          "detail": ""
+        },
+        "tailor: section chips jump to the section": {
+          "ok": true,
+          "detail": ""
+        },
+        "brief: result shown": {
+          "ok": false,
+          "detail": "locator.waitFor: Timeout 20000ms exceeded."
+        },
+        "tracker: one row per job (no Unknown split)": {
+          "ok": true,
+          "detail": "PaySprint mentions=1"
+        },
+        "tracker: no horizontal scroll": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      "audits": {
+        "landing": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 2751
+        },
+        "result-fit": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 4509
+        },
+        "result-tailor": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 5343
+        },
+        "tracker": {
+          "overflow": 0,
+          "small": [],
+          "smallInputs": [],
+          "minFont": 12,
+          "wide": 0,
+          "height": 1750
+        }
+      },
+      "consoleErrors": []
+    }
+  }
+}
