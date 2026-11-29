@@ -3,6 +3,7 @@ import json
 import logging
 import time
 from datetime import date, datetime
+from urllib.parse import urlparse
 
 import anthropic
 
@@ -79,7 +80,29 @@ def _fallback_result(company_name: str, company_location: str) -> dict:
     }
 
 
+# Reserved for examples and tests (RFC 2606/6761): never a real company, so never search the web for them.
+_RESERVED_TLDS = (".example", ".test", ".invalid", ".localhost")
+
+
+def is_made_up_company(company_url: str) -> bool:
+    host = urlparse(company_url if "://" in (company_url or "") else f"https://{company_url}").hostname or ""
+    return host.endswith(_RESERVED_TLDS) or host in ("example.com", "example.org", "example.net")
+
+
+def made_up_company_result(company_name: str) -> dict:
+    return {
+        "what_they_do": f"{company_name} is a made-up company used for this sample, so there is nothing real to "
+                        "research. Use only what the job post says about it.",
+        "stage_and_size": "Only what the job post says (it is a made-up company).",
+        "recent_news": "None: this is a made-up company.",
+        "culture_signals": "Only what the job post says (it is a made-up company).",
+        "news_recency": "background",
+    }
+
+
 def research_company(company_name: str, company_location: str, company_url: str) -> dict:
+    if is_made_up_company(company_url):
+        return made_up_company_result(company_name)
     key = _cache_key(company_name, company_location)
     cached = _CACHE.get(key)
     if cached and (datetime.utcnow() - cached["ts"]).total_seconds() < _CACHE_TTL_SECONDS:

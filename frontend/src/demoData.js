@@ -35,7 +35,7 @@ What We Offer
 export const DEMO_COMPANY = {
   companyName: 'PaySprint',
   companyLocation: 'Singapore',
-  companyUrl: 'https://paysprint.io',
+  companyUrl: 'https://paysprint.example', // reserved domain: never a real company, so the brief skips web research
   roleTitle: 'Senior UX/Product Designer',
 }
 
