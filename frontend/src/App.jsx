@@ -409,8 +409,9 @@ export default function App() {
               how to word your resume for that job, and how to prepare for the interview. Free, no sign-up.
             </p>
             <p className="relative text-sm text-slate-400 max-w-2xl leading-relaxed mb-6 -mt-3" style={{ zIndex: 1 }}>
-              Unlike pasting into a chatbot, every suggestion about your experience is checked against a line in your
-              resume, and anything that goes beyond it is removed before you see it.
+              Unlike pasting into a chatbot, everything it says about your experience is checked against your
+              resume, and toned down or removed if it goes further. It isn&apos;t perfect yet:{' '}
+              <a href="#accuracy" className="underline underline-offset-2 hover:text-slate-200">see how often something still slips through</a>.
             </p>
 
             <div className="relative flex flex-col sm:flex-row sm:items-center gap-3 mb-6" style={{ zIndex: 1 }}>
@@ -439,7 +440,7 @@ export default function App() {
           </div>}
 
           <div ref={modeSelectorRef} className="scroll-mt-20">
-            <ModeSelector activeMode={mode} onModeChange={handleModeChange} />
+            <ModeSelector activeMode={mode} onModeChange={handleModeChange} compact={!!showOutput && mode !== 'tracker'} />
           </div>
 
           {mode === 'tracker' ? (
@@ -475,14 +476,11 @@ export default function App() {
                 <svg className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16" aria-hidden="true">
                   <path d="M8 1.5l6.5 12H1.5L8 1.5zM8 6v3.5M8 11.5v.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
-                <span><span className="font-semibold text-slate-100">Check before you use it:</span> AI can be wrong. Only use what is true for you.</span>
+                <span>
+                  <span className="font-semibold text-slate-100">Check before you use it:</span> AI can be wrong. Only use what is true for you.
+                  {currentResult.isDemo && ' These results are about the demo profile (Sarah Tan), not you.'}
+                </span>
               </p>
-
-              {currentResult.isDemo && (
-                <div className="mb-6">
-                  <DemoBanner variant="results" onFile={handleResultsUpload} onPreview={openDemoPreview} />
-                </div>
-              )}
 
               {/* Output content */}
               {mode === 'fit' && <FitScore data={currentResult.data} />}
@@ -493,6 +491,12 @@ export default function App() {
                   companyName={currentResult.companyName}
                   role={currentResult.role}
                 />
+              )}
+
+              {currentResult.isDemo && (
+                <div className="mt-8">
+                  <DemoBanner variant="results" onFile={handleResultsUpload} onPreview={openDemoPreview} />
+                </div>
               )}
 
               <NextSteps mode={mode} data={currentResult.data} onSwitchMode={switchModeFromResults} onStartOver={startOver} />
@@ -514,6 +518,7 @@ export default function App() {
                   setUseDemo={setUseDemo}
                   onPreviewDemo={openDemoPreview}
                   sampleRequest={sampleRequest}
+                  onSampleHandled={() => setSampleRequest(0)}
                   resumeFileError={resumeFileError}
                   resumeFocusRequest={resumeFocusRequest}
                   autoRun={autoRunMode === mode}
@@ -582,7 +587,7 @@ export default function App() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {[
                     ['It checks itself against your resume',
-                      'AI tools tend to "improve" your experience: mentoring becomes managing, an internal meeting becomes a client meeting. Here every Tailor suggestion and every talking point in the brief must quote the line of your resume it comes from. The server checks that line exists, then a second AI check removes anything that goes beyond it. You see how many were removed, and we publish how often it still slips (see How we check accuracy).'],
+                      'AI tools tend to "improve" your experience: mentoring becomes managing, an internal meeting becomes a client meeting. Here every Tailor suggestion and every talking point in the brief must quote the line of your resume it comes from, and the server checks that line exists. A second AI check then compares what you are shown (including the reasons and tips in your Fit score) with your resume: anything that goes further is toned down to what your resume supports, or removed. You see how many were changed, and we publish how often something still slips through (see How we check accuracy).'],
                     ['A score you can compare',
                       'Fit Score follows fixed scoring rules. We test that re-running the same resume and job post gives the same score, and that a well-matched job scores clearly above a poor one.'],
                     ['One flow instead of three prompts',

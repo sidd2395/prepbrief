@@ -65,7 +65,14 @@ function RewriteCard({ rewrite, index }) {
         </p>
       </div>
       <div className="px-5 py-4 bg-slate-800/40 border-b border-white/8">
-        <div className="text-xs text-slate-400 uppercase tracking-wider mb-2">Suggested rewrite</div>
+        <div className="flex flex-wrap items-center gap-2 mb-2">
+          <span className="text-xs text-slate-400 uppercase tracking-wider">Suggested rewrite</span>
+          {rewrite.adjusted && (
+            <span className="text-xs px-2 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
+              Toned down to match your resume
+            </span>
+          )}
+        </div>
         <p className="text-slate-100 text-sm leading-relaxed">{rewrite.rewritten_bullet}</p>
       </div>
       <div className="px-5 py-3 bg-slate-900/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -96,6 +103,28 @@ function RewriteCard({ rewrite, index }) {
   )
 }
 
+function RemovedList({ removed }) {
+  if (!removed?.length) return null
+  return (
+    <details className="group rounded-xl border border-white/8 bg-slate-900/40">
+      <summary className="cursor-pointer list-none min-h-[44px] px-4 flex items-center justify-between gap-3 text-sm text-slate-300 hover:text-white">
+        <span>Why {removed.length} {removed.length === 1 ? 'suggestion was' : 'suggestions were'} removed</span>
+        <svg className="w-4 h-4 shrink-0 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </summary>
+      <ul className="px-4 pb-4 space-y-3">
+        {removed.map((r, i) => (
+          <li key={i} className="text-sm leading-relaxed">
+            <p className="text-slate-400">Your line: <span className="text-slate-200">{r.resume_line}</span></p>
+            <p className="text-slate-400">Removed because: <span className="text-slate-300">{r.reason}</span></p>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
 function CheckedNote({ note }) {
   if (!note) return null
   return (
@@ -109,7 +138,7 @@ function CheckedNote({ note }) {
 }
 
 export default function TailorOutput({ data }) {
-  const { swaps, resume_rewrites = [], important_note } = data
+  const { swaps, resume_rewrites = [], removed = [], important_note } = data
 
   const categories = Object.entries(CATEGORY_LABELS).filter(
     ([key]) => swaps[key] && swaps[key].length > 0
@@ -133,12 +162,16 @@ export default function TailorOutput({ data }) {
         </span>
       </div>
 
-      <div id="r-checks" className="scroll-mt-32"><CheckedNote note={important_note} /></div>
+      <div id="r-checks" className="scroll-mt-32 space-y-3">
+        <CheckedNote note={important_note} />
+        <RemovedList removed={removed} />
+      </div>
 
       {totalCount === 0 && (
         <p className="text-sm text-slate-300 p-5 rounded-xl border border-white/8 bg-slate-900/50">
-          No wording changes to suggest for this job post. Either your resume already uses its language, or the
-          differences are things your resume doesn't show (see the gaps in Fit Score).
+          {resume_rewrites.length > 0
+            ? 'No single-phrase swaps for this job post. See the suggested rewrites below.'
+            : "No wording changes to suggest for this job post. Either your resume already uses its language, or the differences are things your resume doesn't show (see the gaps in Fit Score)."}
         </p>
       )}
 

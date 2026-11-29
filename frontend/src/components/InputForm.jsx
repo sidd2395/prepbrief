@@ -46,7 +46,7 @@ const JD_INPUT_TYPES = [
 export default function InputForm({
   mode, onSubmit, loading,
   resumeText, setResumeText, resumeFile, onResumeFile, onClearResumeFile,
-  useDemo, setUseDemo, onPreviewDemo, sampleRequest = 0, autoRun = false, onAutoRunHandled,
+  useDemo, setUseDemo, onPreviewDemo, sampleRequest = 0, onSampleHandled, autoRun = false, onAutoRunHandled,
   resumeFileError = null, resumeFocusRequest = 0,
 }) {
   const [jdInputType, setJdInputType] = useState(
@@ -165,6 +165,8 @@ export default function InputForm({
   const submitRef = useRef(null)
   useEffect(() => {
     if (!sampleRequest) return
+    // Mark the request handled, so a remount (e.g. "Start over") doesn't load the sample again
+    onSampleHandled?.()
     useSampleJob()
     if (!resumeFile) handleUseDemo()
     setTimeout(() => {
@@ -175,8 +177,12 @@ export default function InputForm({
 
   // A "Next:" button on a result runs this tool straight away with the inputs already filled.
   // If something is missing (e.g. company details for the brief), validation shows what to add.
+  // The ref makes it fire once per request, even when React runs effects twice (StrictMode in development).
+  const autoRunFired = useRef(false)
   useEffect(() => {
-    if (!autoRun) return
+    if (!autoRun) { autoRunFired.current = false; return }
+    if (autoRunFired.current) return
+    autoRunFired.current = true
     onAutoRunHandled?.()
     if (validate()) onSubmit({ ...form, resumeText, resumeFile, useDemo, jdImage, jdFile })
   }, [autoRun]) // eslint-disable-line react-hooks/exhaustive-deps

@@ -20,7 +20,14 @@ export default function AccuracySection() {
       `${s.unsupported_shown} of ${s.claims_checked} shown (${pct(s.unsupported_shown, s.claims_checked)}%)`,
       `Before the checks: ${s.baseline_unsupported} of ${s.baseline_claims} (${pct(s.baseline_unsupported, s.baseline_claims)}%)`],
     ['Known exaggerations shown (e.g. "mentored" becoming "managed")', `${s.trap_hits}`, `Before the checks: ${s.baseline_trap_hits}`],
-    ['Suggestions our checks removed before you saw them', `${s.removed_by_checks}`, 'Tailor and interview brief'],
+    ...(s.fit_claims_checked ? [['Fit score reasons and tips that went beyond the resume',
+      `${s.fit_unsupported} of ${s.fit_claims_checked} (${pct(s.fit_unsupported, s.fit_claims_checked)}%)`,
+      `${s.fit_runs_graded} Fit runs graded` + (s.fit_before ? `. Before Fit was checked: ${s.fit_before.unsupported} of ${s.fit_before.claims} (${pct(s.fit_before.unsupported, s.fit_before.claims)}%)` : '')]] : []),
+    ...(s.useful_expected ? [['Useful, true rewordings Tailor showed (out of the ones a good coach would suggest)',
+      `${s.useful_found} of ${s.useful_expected} (${pct(s.useful_found, s.useful_expected)}%)`,
+      s.useful_before ? `When the checks deleted instead of toning down: ${s.useful_before.found} of ${s.useful_before.expected}` : '']] : []),
+    ['Suggestions our checks removed before you saw them', `${s.removed_by_checks}`,
+      'Tailor and interview brief' + (s.adjusted_by_checks ? `. Another ${s.adjusted_by_checks} were toned down to match the resume instead` : '')],
     ['Fit score: good match vs poor match', `${s.fit_spread_ok} of ${s.fit_spread_tested} people`,
       `The well-matched job scored at least ${s.fit_min_spread} points higher`],
     ['Same resume and job, scored again', `${s.rerun_max_diff} points apart`, `${s.reruns} re-runs`],
@@ -43,8 +50,9 @@ export default function AccuracySection() {
           <p className="text-sm text-slate-300 leading-relaxed">
             We test PrepBrief on {s.personas} made-up people (a career switcher, a backend engineer, a new graduate and a
             senior product manager) against {s.jobs} Singapore job posts: {s.pairs} resume and job pairs, {s.runs} runs.
-            For each person we wrote down every fact on their resume and the exaggerations an AI is likely to make. A
-            separate AI model grades every claim about the person that the app would show.
+            For each person we wrote down every fact on their resume, the exaggerations an AI is likely to make, and the
+            true rewordings a good coach would suggest. A separate AI model grades every claim about the person that the
+            app would show, and whether the useful rewordings made it through.
           </p>
           <dl className="mt-4 divide-y divide-white/8 border-y border-white/8">
             {rows.map(([label, value, note]) => (

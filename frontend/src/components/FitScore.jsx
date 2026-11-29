@@ -45,11 +45,11 @@ const GAP_TYPE_HELP = {
   },
   keyword_mismatch: {
     label: 'Different wording',
-    help: 'You probably have this, but your resume uses different words from the job post. An easy fix: Tailor to Apply suggests the wording.',
+    help: 'Your resume shows this, but in different words from the job post. Tailor suggests the job post\'s wording.',
   },
   seniority_signal: {
-    label: 'Undersells your level',
-    help: 'Your resume makes your role sound smaller than it was, for example "helped with" instead of "led". Reword to show ownership.',
+    label: 'Sounds less senior',
+    help: 'Your resume describes this work in smaller words than the line itself shows. Reword it to match what you actually did, never more.',
   },
 }
 
@@ -130,7 +130,7 @@ function CircularProgress({ score, cfg }) {
 }
 
 export default function FitScore({ data }) {
-  const { fit_score, verdict, summary, top_reasons, gaps, recommendation } = data
+  const { fit_score, verdict, summary, top_reasons, gaps, recommendation, grounding } = data
   const cfg = scoreConfig(fit_score)
 
   return (
@@ -142,7 +142,6 @@ export default function FitScore({ data }) {
         <div className="flex flex-col sm:flex-row items-center gap-8">
           <div className="flex flex-col items-center gap-2 shrink-0">
             <CircularProgress score={fit_score} cfg={cfg} />
-            <p className="text-xs text-slate-400 text-center max-w-[180px] leading-snug">Out of 100.</p>
           </div>
           <div className="flex flex-col items-center sm:items-start gap-3 flex-1">
             <span className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border uppercase tracking-widest ${cfg.badge}`}>
@@ -210,7 +209,7 @@ export default function FitScore({ data }) {
                       </span>
                     </div>
                   </div>
-                  <p className="text-xs text-slate-400 leading-relaxed pl-4 border-l border-slate-700/60">{g.coaching_tip}</p>
+                  <p className="text-sm text-slate-300 leading-relaxed pl-4 border-l border-slate-700/60">{g.coaching_tip}</p>
                 </div>
               ))}
             </div>
@@ -228,6 +227,22 @@ export default function FitScore({ data }) {
           <p className="text-slate-100 text-sm leading-relaxed">{recommendation}</p>
         </div>
       </div>
+
+      {grounding && (
+        <p className="text-sm text-slate-400 leading-relaxed">
+          {fitCheckNote(grounding)}
+        </p>
+      )}
     </div>
   )
+}
+
+function fitCheckNote(g) {
+  const parts = []
+  if (g.adjusted) parts.push(`${g.adjusted} ${g.adjusted === 1 ? 'was' : 'were'} toned down to match it`)
+  if (g.removed_unsupported) parts.push(`${g.removed_unsupported} replaced with plainer wording`)
+  if (g.relabelled) parts.push(`${g.relabelled} gap ${g.relabelled === 1 ? 'label was' : 'labels were'} corrected to "Missing experience"`)
+  return 'The reasons, tips and recommendation above were checked against your resume' +
+    (parts.length ? `: ${parts.join('; ')}.` : ', and nothing went beyond it.') +
+    ' Still read them before you use any wording.'
 }

@@ -19,7 +19,7 @@ const TRACKER = {
   when: 'Use it to keep track of where each application stands.',
 }
 
-export default function ModeSelector({ activeMode, onModeChange }) {
+export default function ModeSelector({ activeMode, onModeChange, compact = false }) {
   const activeIndex = STEPS.findIndex((m) => m.id === activeMode)
   const active = STEPS.find((m) => m.id === activeMode) || TRACKER
 
@@ -127,7 +127,8 @@ export default function ModeSelector({ activeMode, onModeChange }) {
       </div>
     </div>
 
-    <div id="mode-help" aria-live="polite" className="mt-3 px-1">
+    {/* Once a result is on screen the tool description is hidden, so the result starts higher (phones) */}
+    {!compact && <div id="mode-help" aria-live="polite" className="mt-3 px-1">
       <p className="text-sm text-slate-200 leading-relaxed">
         <span className="font-heading font-semibold text-white">{active.label}: </span>
         {active.what}
@@ -138,7 +139,7 @@ export default function ModeSelector({ activeMode, onModeChange }) {
           The three tools work in any order. Your job and resume carry over when you switch.
         </p>
       )}
-    </div>
+    </div>}
     </div>
   )
 }
