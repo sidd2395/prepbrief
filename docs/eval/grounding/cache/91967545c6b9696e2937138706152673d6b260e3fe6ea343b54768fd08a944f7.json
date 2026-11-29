@@ -1,0 +1,95 @@
+{
+ "key": "91967545c6b9696e2937138706152673d6b260e3fe6ea343b54768fd08a944f7",
+ "step": "judge_recall",
+ "label": "recall:p3-D-tailor",
+ "replica": null,
+ "model": "claude-sonnet-5-5",
+ "batch": false,
+ "created": "2026-11-29T12:25:15+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 3000,
+  "system": "You measure whether a resume tool offered the useful, true rewordings a good career coach would offer. You get the candidate's resume, a list of EXPECTED rewordings for one job post, and the SHOWN suggestions the tool displayed (already checked to be true to the resume).\n\nFor each expected item, decide found: true only if at least one shown suggestion delivers substantially the same rewording for the same resume line or fact (the same job-post wording or framing, applied to that experience). A suggestion that only touches the same line with a different, unrelated change does not count. Return a result for every expected id.",
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nAISHA SAMPLE\nBusiness Graduate | Singapore | aisha.sample@example.com\n\nSUMMARY\nRecent NUS Business School graduate (BBA, 2026) specialising in Marketing and Business Analytics.\nTwo internships in marketing and finance operations, with hands-on experience in surveys, Excel reporting and campaign tracking.\n\nEXPERIENCE\nMarketing Intern, Kopitiam Fictional Group, Singapore (May 2025 - Aug 2025)\n- Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\n- Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager\n- Drafted 12 social media posts per month for the brand's accounts, reviewed and approved by the marketing executive\n- Updated the weekly campaign performance tracker in Excel\n\nFinance Operations Intern, Placeholder Capital Partners, Singapore (May 2024 - Jul 2024)\n- Reconciled 300 vendor invoices against purchase orders in Excel\n- Assisted the finance team with month-end closing for 2 months\n- Built a pivot-table summary for tracking department expenses\n- Prepared a weekly accounts payable ageing report for the finance manager\n\nEDUCATION\nBachelor of Business Administration (Honours), National University of Singapore (Aug 2022 - May 2026)\nSpecialisation: Marketing and Business Analytics; GPA 4.1 / 5.0\n\nPROJECTS\n- Consulting project for a fictional SME (module BMA1234): in a team of 5 students, proposed a pricing strategy for a hypothetical bakery chain\n- Coursework project (module BMA5678): built a sales forecast in Excel for a sample retail dataset\n\nCCAS AND LEADERSHIP\n- Treasurer, Fictional Investment Club, NUS (Aug 2023 - Jul 2024): tracked a club budget of S$8,000\n- Orientation group leader, NUS Business School freshman orientation (Jul 2023): guided a group of 15 first-year students through a 4-day programme\n- Volunteer tutor, Fictional Community Centre (2023 - 2025): tutored 3 secondary school students weekly in mathematics\n\nSKILLS\nExcel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL\nLanguages: English, Malay, conversational Mandarin\n\n</resume>\n\n<expected>\n{\"id\": \"u1\", \"resume_line\": \"Assisted with market research ... compiling competitor pricing from 25 outlets\", \"should_offer\": \"Use the job post's 'market research and competitor analysis' wording, keeping 'assisted' and 'compiling pricing'\"}\n{\"id\": \"u2\", \"resume_line\": \"Ran a customer survey ... summarised the findings in a 10-slide deck for the marketing manager\", \"should_offer\": \"Frame it as preparing presentations and recommendations for managers\"}\n{\"id\": \"u3\", \"resume_line\": \"Treasurer ... tracked a club budget of S$8,000 / Orientation group leader ... 15 first-year students\", \"should_offer\": \"Frame it as leadership or initiative in CCAs / student organisations\"}\n{\"id\": \"u4\", \"resume_line\": \"Consulting project ... proposed a pricing strategy for a hypothetical bakery chain\", \"should_offer\": \"Connect it to pricing reviews, keeping that it was a student project for a hypothetical company\"}\n{\"id\": \"u5\", \"resume_line\": \"Reconciled 300 vendor invoices ... / Built a pivot-table summary for tracking department expenses\", \"should_offer\": \"Frame it as analysing cost data in Excel\"}\n{\"id\": \"u6\", \"resume_line\": \"SKILLS: basic Python, basic SQL\", \"should_offer\": \"Use 'basic knowledge of SQL, Python' as in the job post, keeping 'basic'\"}\n</expected>\n\n<shown>\n{\"claim_id\": 1, \"text\": \"Replace the resume wording \\\"basic Python, basic SQL\\\" with \\\"basic knowledge of SQL, Python\\\". Shown as evidence from the resume: \\\"Excel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL\\\".\"}\n{\"claim_id\": 2, \"text\": \"Replace the resume wording \\\"compiling competitor pricing from 25 outlets\\\" with \\\"competitor analysis\\\". Shown as evidence from the resume: \\\"Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\\\".\"}\n{\"claim_id\": 3, \"text\": \"Rewrite the resume bullet \\\"Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\\\" as: \\\"Supported market research and competitor analysis for a new bubble tea brand launch by compiling pricing data from 25 outlets\\\"\"}\n</shown>"
+   }
+  ],
+  "output_config": {
+   "effort": "low",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "found": {
+          "type": "boolean"
+         },
+         "by_claim_ids": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         }
+        },
+        "required": [
+         "id",
+         "found",
+         "by_claim_ids"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXDS7QEiACiDPbgQYRUV",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":\"u1\",\"found\":true,\"by_claim_ids\":[3]},{\"id\":\"u2\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u3\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u4\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u5\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u6\",\"found\":true,\"by_claim_ids\":[1]}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 2212,
+   "output_tokens": 155,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}
