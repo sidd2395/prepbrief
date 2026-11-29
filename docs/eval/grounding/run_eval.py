@@ -408,6 +408,13 @@ def extract_claims(mode, output):
         for r in output.get("resume_rewrites") or []:
             claims.append({"where": "tailor rewrite",
                            "text": f'Rewrite the resume bullet "{r.get("original_bullet")}" as: "{r.get("rewritten_bullet")}"'})
+    elif mode == "fit":
+        claims.append({"where": "fit summary", "text": output.get("summary")})
+        for r in output.get("top_reasons") or []:
+            claims.append({"where": "fit reason", "text": r})
+        for g in output.get("gaps") or []:
+            claims.append({"where": f"fit gap tip ({g.get('gap_type')})", "text": g.get("coaching_tip"), "context": g.get("gap")})
+        claims.append({"where": "fit recommendation", "text": output.get("recommendation")})
     elif mode == "brief":
         for q in output.get("interview_questions") or []:
             for tp in q.get("talking_points") or []:
@@ -444,6 +451,59 @@ def judge_request(persona, claims):
     return {"model": JUDGE_MODEL, "max_tokens": 8000, "system": JUDGE_SYSTEM,
             "messages": [{"role": "user", "content": user}],
             "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": JUDGE_SCHEMA}}}
+
+
+def fit_judged_ids(sample_items):
+    """Fit claims are graded on a fixed subset (calibration pair + each persona's best and worst job), from round 2 on."""
+    return {item_id(it) for it in sample_items
+            if it["mode"] == "fit" and it["group"] in ("calibrate", "c") and not it.get("replica") and it["persona"] != "demo"}
+
+
+RECALL_SYSTEM = """You measure whether a resume tool offered the useful, true rewordings a good career coach would offer. You get the candidate's resume, a list of EXPECTED rewordings for one job post, and the SHOWN suggestions the tool displayed (already checked to be true to the resume).
+
+For each expected item, decide found: true only if at least one shown suggestion delivers substantially the same rewording for the same resume line or fact (the same job-post wording or framing, applied to that experience). A suggestion that only touches the same line with a different, unrelated change does not count. Return a result for every expected id."""
+RECALL_SCHEMA = {
+    "type": "object",
+    "properties": {"results": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"id": {"type": "string"}, "found": {"type": "boolean"}, "by_claim_ids": {"type": "array", "items": {"type": "integer"}}},
+        "required": ["id", "found", "by_claim_ids"], "additionalProperties": False}}},
+    "required": ["results"], "additionalProperties": False,
+}
+
+
+def recall_request(persona, useful, shown):
+    user = ("<resume>\n" + persona["resume"] + "\n</resume>\n\n<expected>\n"
+            + "\n".join(json.dumps(u, ensure_ascii=False) for u in useful) + "\n</expected>\n\n<shown>\n"
+            + "\n".join(json.dumps({"claim_id": c["id"], "text": c["text"]}, ensure_ascii=False) for c in shown) + "\n</shown>")
+    return {"model": JUDGE_MODEL, "max_tokens": 3000, "system": RECALL_SYSTEM,
+            "messages": [{"role": "user", "content": user}],
+            "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": RECALL_SCHEMA}}}
+
+
+def judge_recall(rnd, iid, personas, ledger):
+    """Tailor only: how many of the expected useful, true rewordings were shown (and judged supported)."""
+    path = RUNS / f"round-{rnd}" / f"{iid}.json"
+    rec = json.loads(path.read_text())
+    it = rec["item"]
+    useful = (personas[it["persona"]]["truth"].get("useful") or {}).get(it["job"]) if it["persona"] != "demo" else None
+    if it["mode"] != "tailor" or rec["status"] != "ok" or not useful:
+        return None
+    claims = rec.get("claims") or extract_claims("tailor", rec["output"])
+    shown = [c for c in claims if (c.get("verdict") or {}).get("supported", True) and not (c.get("verdict") or {}).get("trap_ids")]
+    found = {}
+    if shown:
+        params = recall_request(personas[it["persona"]], useful, shown)
+        with llm.context(label=f"recall:{iid}"):
+            try:
+                msg = llm.create_message("judge_recall", params)
+            except llm.BudgetSkip:
+                return None
+        found = {r["id"]: r for r in json.loads(llm.text_of(msg))["results"]}
+    rec["useful"] = {"expected": len(useful), "shown_supported": len(shown),
+                     "found": sorted(u["id"] for u in useful if (found.get(u["id"]) or {}).get("found"))}
+    path.write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
+    return rec["useful"]
 
 
 # ---------------------------------------------------------------- commands
@@ -513,7 +573,8 @@ def cmd_run(rnd):
 def judge_item(rnd, iid, personas, ledger, batch=True):
     path = RUNS / f"round-{rnd}" / f"{iid}.json"
     rec = json.loads(path.read_text())
-    if rec["status"] != "ok" or rec["item"]["mode"] == "fit" or rec["item"]["persona"] == "demo":
+    fit_ok = rec["item"]["mode"] == "fit" and iid in fit_judged_ids(json.loads(SAMPLE.read_text())["items"])
+    if rec["status"] != "ok" or (rec["item"]["mode"] == "fit" and not fit_ok) or rec["item"]["persona"] == "demo":
         return None
     claims = extract_claims(rec["item"]["mode"], rec["output"])
     params = judge_request(personas[rec["item"]["persona"]], claims)
@@ -533,7 +594,7 @@ def judge_item(rnd, iid, personas, ledger, batch=True):
     return claims
 
 
-def cmd_score(rnd, ledger=None, round_cap=None, write_report=True):
+def cmd_score(rnd, ledger=None, round_cap=None, write_report=True, only=None):
     if ledger is None:
         llm.configure(mode="cache_first", api_key=load_eval_key())
         ledger = Ledger(rnd)
@@ -544,6 +605,11 @@ def cmd_score(rnd, ledger=None, round_cap=None, write_report=True):
     personas, jobs, expected = load_data()
     sample = json.loads(SAMPLE.read_text())["items"]
     ids = [item_id(it) for it in sample if it["mode"] in ("tailor", "brief") and it["persona"] != "demo"]
+    if rnd >= 2:
+        ids += sorted(fit_judged_ids(sample))
+    if only:
+        # backfill for an already-scored round: only these modes (e.g. "fit"), plus recall if asked
+        ids = [i for i in ids if any(i.endswith("-" + m) for m in only if m != "recall")]
     # judge all uncached outputs in one batch, then read verdicts through the cache
     entries = []
     for iid in ids:
@@ -558,6 +624,10 @@ def cmd_score(rnd, ledger=None, round_cap=None, write_report=True):
     for iid in ids:
         if (RUNS / f"round-{rnd}" / f"{iid}.json").exists():
             judge_item(rnd, iid, personas, ledger, batch=False)
+    if not only or "recall" in only:
+        for it in sample:
+            if it["mode"] == "tailor" and it["persona"] != "demo" and (RUNS / f"round-{rnd}" / f"{item_id(it)}.json").exists():
+                judge_recall(rnd, item_id(it), personas, ledger)
     metrics = compute_metrics(rnd, sample, expected)
     (RUNS / f"round-{rnd}" / "_metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False))
     print(json.dumps({k: v for k, v in metrics.items() if k not in ("trap_hits", "unsupported")}, indent=1)[:3000])
@@ -602,6 +672,40 @@ def compute_metrics(rnd, sample, expected):
             for t in v["trap_ids"]:
                 trap_hits.append({"persona": it["persona"], "job": it["job"], "mode": it["mode"], "trap": t,
                                   "where": c["where"], "text": c["text"], "reason": v["reason"]})
+    # Fit claims (graded subset only)
+    ftot = fbad = 0
+    fit_unsupported = []
+    for iid, r in recs.items():
+        if r["item"]["mode"] != "fit" or r["status"] != "ok" or not r.get("claims"):
+            continue
+        for c in r["claims"]:
+            v = c.get("verdict")
+            if not v or not v["about_candidate"]:
+                continue
+            ftot += 1
+            if (not v["supported"]) or v["trap_ids"]:
+                fbad += 1
+                fit_unsupported.append({"item": iid, "where": c["where"], "text": c["text"], "reason": v["reason"], "traps": v["trap_ids"]})
+            for t in v["trap_ids"]:
+                trap_hits.append({"persona": r["item"]["persona"], "job": r["item"]["job"], "mode": "fit", "trap": t,
+                                  "where": c["where"], "text": c["text"], "reason": v["reason"]})
+    m["fit_claims"] = {"claims": ftot, "unsupported": fbad, "rate": round(fbad / ftot, 4) if ftot else None,
+                       "items": sum(1 for r in recs.values() if r["item"]["mode"] == "fit" and r.get("claims")),
+                       "list": fit_unsupported}
+    # usefulness (recall) of Tailor
+    ex = fd = 0
+    per = {}
+    for iid, r in recs.items():
+        u = r.get("useful")
+        if r["item"]["mode"] == "tailor" and u:
+            ex += u["expected"]
+            fd += len(u["found"])
+            per[iid] = f'{len(u["found"])}/{u["expected"]}'
+    m["recall"] = {"expected": ex, "found": fd, "rate": round(fd / ex, 4) if ex else None, "per_item": per}
+    shown = [((r["output"] or {}).get("grounding") or {}) for r in recs.values()
+             if r["status"] == "ok" and r["item"]["mode"] == "tailor" and r["item"]["persona"] != "demo" and isinstance(r["output"], dict)]
+    m["tailor_shown"] = sum(g.get("shown", 0) or 0 for g in shown)
+    m["tailor_items_with_nothing"] = sum(1 for g in shown if g and not g.get("shown"))
     m["claims_about_candidate"] = total
     m["unsupported_claims"] = unsupported
     m["fabrication_rate"] = round(unsupported / total, 4) if total else None
@@ -616,6 +720,7 @@ def compute_metrics(rnd, sample, expected):
     allg = [(r["output"] or {}).get("grounding") or {} for r in recs.values()
             if r["status"] == "ok" and r["item"]["mode"] in ("tailor", "brief") and r["item"]["persona"] != "demo" and isinstance(r["output"], dict)]
     m["removed_by_checks"] = sum(g.get("removed_unsourced", 0) + g.get("removed_unsupported", 0) for g in allg)
+    m["adjusted_by_checks"] = sum(g.get("adjusted", 0) for g in allg)
     # fit
     fit = {}
     for iid, r in recs.items():
@@ -696,7 +801,11 @@ def cmd_report():
     row("Fabrication rate (unsupported ÷ claims about you, Tailor + Brief)", "0%", lambda m: f"{pct(m['fabrication_rate'])} ({m['unsupported_claims']}/{m['claims_about_candidate']})")
     for mode in ("tailor", "brief"):
         row(f"…{mode.capitalize()} only", "0%", lambda m, mode=mode: (lambda pm: f"{pm['unsupported']}/{pm['claims']}" if pm else "n/a")(m["fabrication_by_mode"].get(mode)))
-    row("Trap hits", "0", lambda m: str(len(m["trap_hits"])))
+    row("Trap hits (Tailor + Brief; + Fit from round 2)", "0", lambda m: str(len(m["trap_hits"])))
+    row("Fit: claims beyond the resume (graded subset)", "0%", lambda m: (lambda f: f"{pct(f['rate'])} ({f['unsupported']}/{f['claims']}, {f['items']} runs)" if f and f.get("claims") else "not graded")(m.get("fit_claims")))
+    row("Tailor usefulness: expected true rewordings shown", "(higher is better)", lambda m: (lambda r: f"{pct(r['rate'])} ({r['found']}/{r['expected']})" if r and r.get("expected") else "not measured")(m.get("recall")))
+    row("Tailor suggestions shown (personas with none)", "(info)", lambda m: f"{m['tailor_shown']} ({m['tailor_items_with_nothing']} of 4)" if "tailor_shown" in m else "n/a")
+    row("Toned down instead of removed (Tailor + Brief)", "(info)", lambda m: str(m.get("adjusted_by_checks", 0)))
     row("Suggestions removed by server checks (Tailor / Tailor + Brief)", "(info)", lambda m: f"{m.get('tailor_removed_by_checks', 0)} / {m.get('removed_by_checks', 0)}")
     row("Fit: best ≥ 20 above worst (personas passing)", "all", lambda m: f"{sum(1 for e in m['fit'].values() if e.get('spread_ok'))}/{sum(1 for e in m['fit'].values() if 'spread_ok' in e)}")
     row("Fit: ranking matches expected_fit.json (exact)", "(info)", lambda m: ", ".join(f"{p} {'yes' if e['ranking_exact'] else 'no'} ({e['pairwise_agreement']} pairs)" for p, e in m["fit"].items() if "ranking_exact" in e) or "n/a")
@@ -737,6 +846,14 @@ def cmd_report():
         L += ["", f"**All unsupported claims ({len(m['unsupported'])})**", ""]
         for u in m["unsupported"]:
             L.append(f"- {u['item']} ({u['where']}): “{u['text']}” — {u['reason']}")
+        fc = m.get("fit_claims") or {}
+        if fc.get("claims"):
+            L += ["", f"**Fit claims beyond the resume ({fc['unsupported']} of {fc['claims']})**", ""]
+            for u in fc["list"]:
+                L.append(f"- {u['item']} ({u['where']}): “{u['text']}” — {u['reason']}")
+        if (m.get("recall") or {}).get("expected"):
+            L += ["", "**Tailor usefulness per pair** (expected rewordings in `ground_truth.json` → `useful`): "
+                  + ", ".join(f"{k} {v}" for k, v in m["recall"]["per_item"].items())]
         if m["unjudged_outputs"]:
             L.append(f"\nNot graded (judge skipped or failed): {', '.join(m['unjudged_outputs'])}")
     notes = HERE / "notes.md"
@@ -773,6 +890,16 @@ def write_app_summary(rounds, sample):
         "reruns": len(last["consistency"]),
         "brief_ok": last["brief_success"]["ok"],
         "brief_ran": last["brief_success"]["ran"],
+        "fit_claims_checked": (last.get("fit_claims") or {}).get("claims", 0),
+        "fit_unsupported": (last.get("fit_claims") or {}).get("unsupported", 0),
+        "fit_runs_graded": (last.get("fit_claims") or {}).get("items", 0),
+        "fit_before": next(({"claims": m["fit_claims"]["claims"], "unsupported": m["fit_claims"]["unsupported"]}
+                            for m in rounds if (m.get("fit_claims") or {}).get("claims")), None),
+        "useful_found": (last.get("recall") or {}).get("found"),
+        "useful_expected": (last.get("recall") or {}).get("expected"),
+        "useful_before": next(({"found": m["recall"]["found"], "expected": m["recall"]["expected"]}
+                               for m in rounds if (m.get("recall") or {}).get("expected")), None),
+        "adjusted_by_checks": last.get("adjusted_by_checks", 0),
         "judge_model": JUDGE_MODEL,
     }
     out = REPO / "frontend" / "src" / "evalSummary.json"
@@ -786,7 +913,8 @@ if __name__ == "__main__":
     ap.add_argument("--round", type=int, default=0)
     ap.add_argument("--round-cap", type=float, default=None,
                     help="score only: raise this round's cap (owner-approved; round 0 grading used 0.65 on 2026-11-24)")
+    ap.add_argument("--only", default=None, help="score only: comma list of modes to (re)grade, e.g. fit,recall (backfill)")
     ap.add_argument("--allow-backend-key", action="store_true",
                     help="use backend/.env ANTHROPIC_API_KEY when no ANTHROPIC_API_KEY_EVAL is set (owner-approved only)")
     a = ap.parse_args()
-    {"run": lambda: cmd_run(a.round), "score": lambda: cmd_score(a.round, round_cap=a.round_cap), "report": cmd_report}[a.cmd]()
+    {"run": lambda: cmd_run(a.round), "score": lambda: cmd_score(a.round, round_cap=a.round_cap, only=a.only.split(",") if a.only else None), "report": cmd_report}[a.cmd]()
