@@ -73,6 +73,21 @@ def test_punctuation_only_rewrite_is_not_shown(fake_ai):
     assert out["resume_rewrites"] == [] and [c[0] for c in fake_ai.calls] == ["tailor"]
 
 
+
+def test_tone_down_back_to_the_original_line_is_listed_as_removed(fake_ai):
+    """Real round-3 case: the toned-down text was just the original line. It used to vanish with no reason."""
+    raw = {"swaps": [{"category": "responsibilities", "resume_line": POS, "your_phrase": "Led the rollout",
+                      "job_post_phrase": "Owned the rollout strategy", "reason": "Job post wording."}], "rewrites": []}
+    fake_ai.push("tailor", fake_message(json.dumps(raw)))
+    fake_ai.push("tailor_verify", fake_message(json.dumps({"results": [
+        {"id": 0, "supported": False, "issue": "'Owned' is an ownership upgrade.", "corrected": POS}]})))
+    fake_ai.push("tailor_verify_recheck", reply((0, True, "")))
+    out = ats_analyser.analyse_ats(JD, RESUME)
+    assert out["resume_rewrites"] == [] and sum(len(v) for v in out["swaps"].values()) == 0
+    assert out["grounding"]["removed_unsupported"] == 1
+    assert out["removed"] == [{"resume_line": POS, "reason": "'Owned' is an ownership upgrade. " + ats_analyser.REVERTED_REASON}]
+    assert "1 was removed" in out["important_note"] or "1 suggestion was removed" in out["important_note"]
+
 FIT = {"fit_score": 62, "verdict": "moderate fit", "summary": "You rolled out a POS system.",
        "top_reasons": ["You led a POS rollout across 4 outlets.", "You delivered a renovation on schedule.", "You mentored designers."],
        "gaps": [{"gap": "No Jira experience", "gap_type": "keyword_mismatch", "coaching_tip": "Say you used Jira."},

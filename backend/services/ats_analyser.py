@@ -272,6 +272,10 @@ def _same_words(a: str, b: str) -> bool:
     return re.sub(r"\W+", "", a.lower()) == re.sub(r"\W+", "", b.lower())
 
 
+REVERTED_REASON = "Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+TONED_DOWN_REASON = "Toned down to match what this line says. The original suggestion claimed more than your resume shows."
+
+
 def ground_tailor(data: dict, resume: str) -> dict:
     """Show only suggestions that cite a real resume line and that the line supports.
     Over-reaching ones are toned down to what the line supports (and re-checked) instead of deleted."""
@@ -321,13 +325,19 @@ def ground_tailor(data: dict, resume: str) -> dict:
                 "resume_evidence": c["src"]})
             continue
         key = grounding._norm(c["src"])
-        if key in rewritten_lines or _same_words(res["text"], c["src"]):
+        if _same_words(res["text"], c["src"]):
+            # toning it down left the line as it already is: say so instead of dropping it silently
+            unsupported += 1
+            removed_items.append({"resume_line": c["src"], "reason": (f"{res['issue']} " if res.get("issue") else "") + REVERTED_REASON})
+            continue
+        if key in rewritten_lines:
             continue  # one rewrite per resume line
         rewritten_lines.add(key)
         fixed = res["status"] == "fixed"
         adjusted += fixed
         rewrites.append({"original_bullet": c["src"], "rewritten_bullet": res["text"],
-                         "reason": ("Toned down to match what this line says. " if fixed else "") + it["reason"],
+                         # the model's reason explains wording that toning down took out, so it isn't reused
+                         "reason": TONED_DOWN_REASON if fixed else it["reason"],
                          "adjusted": fixed})
     shown = sum(len(v) for v in swaps.values()) + len(rewrites)
     return {
