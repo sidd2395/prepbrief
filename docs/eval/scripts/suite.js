@@ -239,6 +239,12 @@ async function deviceRun(dev) {
       if (await page.getByText(DONE[mode]).first().isVisible().catch(() => false)) leftovers.push(mode)
     }
     check(dev, 'start over clears every tab', leftovers.length === 0, leftovers.length ? `still showing: ${leftovers.join(',')}` : '')
+    // ...and doesn't put the sample job back (a remounted form used to re-run the sample request)
+    await tap(page.getByRole('tab', { name: TAB.fit }).first())
+    await page.waitForTimeout(300)
+    const jdLeft = await page.locator('#jd-text').inputValue().catch(() => '')
+    const sampleBanner = await page.getByText(/Sample job loaded/).first().isVisible().catch(() => false)
+    check(dev, 'start over: sample job is not loaded again', !jdLeft && !sampleBanner, `jd chars=${jdLeft.length} banner=${sampleBanner}`)
     await ctx.close()
   }
 
@@ -325,6 +331,29 @@ async function deviceRun(dev) {
     await tap(next)
     const ok = await page.getByText(DONE.tailor).first().waitFor({ timeout: 15000 }).then(() => true).catch(() => false)
     check(dev, '"Next: tailor" runs Tailor directly', ok)
+    // One tap = one run in the Tracker (the dev server runs effects twice, which used to submit twice)
+    await tap(page.getByRole('tab', { name: TAB.tracker }).first())
+    await page.waitForTimeout(400)
+    const runsLine = ((await page.locator('main').innerText()).match(/(\d+) roles?, (\d+) runs?/) || [])[0] || ''
+    check(dev, 'tracker: one Fit + one "Next: tailor" = 2 runs', /^1 role, 2 runs/.test(runsLine), runsLine)
+    await ctx.close()
+  }
+
+  // 4b2. Hero sample -> result -> "Start over" must not load the sample again (persona review, round 2)
+  {
+    const { ctx, page, tap } = await newPage(dev)
+    await page.goto(BASE)
+    await tap(heroBtn(page))
+    await page.waitForTimeout(500)
+    await tap(submitBtn(page))
+    await page.getByText(DONE.fit).first().waitFor({ timeout: 15000 }).catch(() => {})
+    const so = page.getByRole('button', { name: /start over/i }).first()
+    await so.scrollIntoViewIfNeeded()
+    await tap(so)
+    await page.waitForTimeout(600)
+    const jdLeft = await page.locator('#jd-text').inputValue().catch(() => '')
+    const banner = await page.getByText(/Sample job loaded/).first().isVisible().catch(() => false)
+    check(dev, 'start over after the hero sample: job post is cleared', !jdLeft && !banner, `jd chars=${jdLeft.length} banner=${banner}`)
     await ctx.close()
   }
 

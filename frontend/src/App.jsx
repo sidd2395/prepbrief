@@ -409,9 +409,9 @@ export default function App() {
               how to word your resume for that job, and how to prepare for the interview. Free, no sign-up.
             </p>
             <p className="relative text-sm text-slate-400 max-w-2xl leading-relaxed mb-6 -mt-3" style={{ zIndex: 1 }}>
-              Unlike pasting into a chatbot, everything it says about your experience is checked against your
-              resume, and toned down or removed if it goes further. It isn&apos;t perfect yet:{' '}
-              <a href="#accuracy" className="underline underline-offset-2 hover:text-slate-200">see how often something still slips through</a>.
+              Unlike pasting into a chatbot, what it says about your experience is checked against your resume, and
+              toned down or removed if it goes further. It isn&apos;t perfect yet:{' '}
+              <a href="#accuracy" className="inline-flex items-center min-h-[44px] -my-3 underline underline-offset-2 hover:text-slate-200">how often it slips</a>.
             </p>
 
             <div className="relative flex flex-col sm:flex-row sm:items-center gap-3 mb-6" style={{ zIndex: 1 }}>
