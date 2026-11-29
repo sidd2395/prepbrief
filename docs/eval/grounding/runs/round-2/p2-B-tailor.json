@@ -47,5 +47,10 @@
    },
    "regex_hint": []
   }
- ]
+ ],
+ "useful": {
+  "expected": 7,
+  "shown_supported": 0,
+  "found": []
+ }
 }

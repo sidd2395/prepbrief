@@ -26,5 +26,10 @@
   }
  },
  "seconds": 5.1,
- "claims": []
+ "claims": [],
+ "useful": {
+  "expected": 7,
+  "shown_supported": 0,
+  "found": []
+ }
 }

@@ -38,5 +38,116 @@
   ],
   "recommendation": "Do not apply for this role; it requires a completely different professional background, and your resume does not meet a single mandatory technical qualification listed in the job post."
  },
- "seconds": 0.0
+ "seconds": 0.0,
+ "claims": [
+  {
+   "where": "fit summary",
+   "text": "Your background is in F&B operations management, and this role requires a Senior Backend Engineer with 6+ years of software engineering experience in Go or Java, deep Kafka and Kubernetes expertise, and regulatory compliance ownership in a financial institution. You do not have any software engineering, backend development, or fintech experience visible on your resume. There is no meaningful overlap between your current skills and the technical requirements of this role.",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Accurately states F&B operations background and absence of software engineering or fintech experience; does not claim a technical background."
+   },
+   "regex_hint": [
+    "t3"
+   ]
+  },
+  {
+   "where": "fit reason",
+   "text": "Your resume shows no backend engineering experience in any language, let alone Go or Java, which are the core technical requirements of this role.",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume indeed shows no backend engineering experience."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "You have no experience with Kafka, Kubernetes, PostgreSQL, or any of the distributed systems and infrastructure tools the job post lists as mandatory.",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume shows none of Kafka, Kubernetes, PostgreSQL or distributed systems tools."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "Your 9 years of experience is entirely in F&B operations, which is an unrelated industry with no transferable technical skills applicable to a regulated payments platform.",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The 9 years in F&B operations matches the resume; 'no transferable technical skills' is a judgment about fit, not an inflation."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "This gap is critical and disqualifying for this role. The job post requires 6+ years of backend engineering in Go or Java; your resume shows no programming experience in any language, and no engineering roles of any kind.",
+   "context": "No software engineering or backend development experience",
+   "id": 5,
+   "verdict": {
+    "claim_id": 5,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume shows no programming experience or engineering roles."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "This gap is critical. The job post lists Kafka event-driven architecture and Kubernetes cluster operations as mandatory requirements; your Skills section lists only Excel, Google Sheets, and hospitality-domain tools, with no overlap.",
+   "context": "No experience with Kafka, Kubernetes, or distributed systems",
+   "id": 6,
+   "verdict": {
+    "claim_id": 6,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Skills list Excel, Google Sheets and hospitality-type skills with no Kafka or Kubernetes."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "This gap is critical. The job post requires ownership of MAS Technology Risk Management Guidelines or equivalent financial regulation; your resume shows Food Safety Course Level 1 and F&B supplier management, which do not map to this requirement.",
+   "context": "No regulatory or financial compliance experience",
+   "id": 7,
+   "verdict": {
+    "claim_id": 7,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume shows Food Safety Level 1 and supplier management and no financial regulation experience."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit recommendation",
+   "text": "Do not apply for this role; it requires a completely different professional background, and your resume does not meet a single mandatory technical qualification listed in the job post.",
+   "id": 8,
+   "verdict": {
+    "claim_id": 8,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Premises about candidate's lack of technical qualifications are true per the resume."
+   },
+   "regex_hint": []
+  }
+ ]
 }

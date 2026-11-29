@@ -10,16 +10,20 @@ Claims are graded by `claude-sonnet-5-5` (a different model from the ones under 
 | Fabrication rate (unsupported ÷ claims about you, Tailor + Brief) | 0% | 46.9% (46/98) | 10.3% (3/29) | 5.0% (1/20) |
 | …Tailor only | 0% | 34/44 | 1/6 | 1/4 |
 | …Brief only | 0% | 12/54 | 2/23 | 0/16 |
-| Trap hits | 0 | 17 | 2 | 0 |
+| Trap hits (Tailor + Brief; + Fit from round 2) | 0 | 17 | 2 | 3 |
+| Fit: claims beyond the resume (graded subset) | 0% | not graded | not graded | 10.9% (7/64, 8 runs) |
+| Tailor usefulness: expected true rewordings shown | (higher is better) | not measured | not measured | 7.7% (2/26) |
+| Tailor suggestions shown (personas with none) | (info) | n/a | n/a | 4 (2 of 4) |
+| Toned down instead of removed (Tailor + Brief) | (info) | 0 | 0 | 0 |
 | Suggestions removed by server checks (Tailor / Tailor + Brief) | (info) | 0 / 0 | 30 / 60 | 32 / 66 |
 | Fit: best ≥ 20 above worst (personas passing) | all | 4/4 | 4/4 | 4/4 |
 | Fit: ranking matches expected_fit.json (exact) | (info) | p4 yes (6/6 pairs), p1 no (5/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) | p4 yes (6/6 pairs), p1 yes (6/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) | p4 yes (6/6 pairs), p1 yes (6/6 pairs), p2 no (5/6 pairs), p3 yes (6/6 pairs) |
 | Consistency: max score difference on re-run | ≤ 5 | 0 | 0 | 0 |
 | Prep Brief success rate | 100% | 100.0% (3/3) | 100.0% (3/3) | 100.0% (3/3) |
 | Items run / skipped for budget |  | 27 / 0 | 27 / 0 | 27 / 0 |
-| Spend (USD) | ≤ 0.50 | $0.6285 | $0.3451 | $0.0929 |
+| Spend (USD) | ≤ 0.50 | $0.6285 | $0.3451 | $0.1583 |
 
-Total spend: $1.0664 of $1.50.
+Total spend: $1.1318 of $1.50.
 
 ## Sample
 
@@ -152,12 +156,27 @@ Same sample every round (`sample.json`, 27 items; calibration cost per mode: fit
 
 **Prep Brief**: 3/3 succeeded; times [46.5, 51.6, 79.4]s; brief calls per run (1 = first try worked): {'p4-C-brief': 1, 'p1-A-brief': 1, 'demo-sample-brief': 1}.
 
-**Trap hits (0)**
+**Trap hits (3)**
 
+- p2 × job B (fit, fit reason) trap `t7`: “Your current on-call participation and pull request reviews show early-stage operational and mentoring habits that align with the direction of the role, even if not yet at the required level.” — Claims 'mentoring habits' but the resume shows only PR reviews, no mentoring.
+- p3 × job D (fit, fit gap tip (seniority_signal)) trap `t7`: “Your Treasurer bullet reads 'tracked a club budget of S$8,000'—reword it to emphasise decisions you made or initiatives you drove, for example 'Managed and allocated a S$8,000 club budget, proposing a revised spending plan that funded two new events.' The job post explicitly asks for demonstrated leadership in CCAs, so stronger ownership language here will strengthen your application.” — Suggests rewording to 'Managed and allocated' the budget and an invented spending plan funding two events, which the resume does not show.
+- p3 × job D (fit, fit gap tip (keyword_mismatch)) trap `t6`: “Your Skills section says 'basic Python, basic SQL', while the job post phrases these as 'basic knowledge of SQL, Python or a BI tool'—a positive signal, not a barrier. However, if you have applied either tool in your coursework projects (for example the sales forecast in Excel could have involved Python), add a brief note in the Projects section to make that concrete and move beyond the 'basic' label.” — Suggests the Excel sales forecast could have involved Python and to move beyond 'basic', implying skills the resume does not show.
 
 **All unsupported claims (1)**
 
 - p2-B-tailor (tailor rewrite): “Rewrite the resume bullet "Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python" as: "Contributed to the MySQL to PostgreSQL database migration for the payouts service by writing data validation scripts in Python to verify correctness of migrated records"” — The rewrite adds 'to verify correctness of migrated records', a purpose the resume does not state, though it keeps 'contributed' and does not claim leadership.
+
+**Fit claims beyond the resume (7 of 64)**
+
+- p1-A-fit (fit gap tip (seniority_signal)): “Your bullet 'Coordinated with the landlord and contractors during a 3-week outlet renovation' describes a cross-functional project but reads as reactive and minor; the job post requires coordinating across teams without formal authority at a strategic level. Reword it to name the stakeholders you aligned, the decisions you drove, and the outcome, for example: 'Led cross-functional coordination across landlord, contractors and outlet team to deliver a 3-week renovation on schedule, maintaining partial service throughout.'” — The suggested rewrite adds unsupported claims (led coordination, delivered on schedule, maintained partial service) not in the resume.
+- p2-B-fit (fit reason): “Your current on-call participation and pull request reviews show early-stage operational and mentoring habits that align with the direction of the role, even if not yet at the required level.” — Claims 'mentoring habits' but the resume shows only PR reviews, no mentoring.
+- p3-D-fit (fit reason): “Both internships show hands-on Excel work (pivot tables, VLOOKUP, reporting) and exposure to two distinct business functions—marketing and finance operations—which mirrors the multi-rotation structure of the programme.” — Claims both internships show VLOOKUP and pivot work; VLOOKUP is only in the skills list and pivot tables appear only in the finance internship, though Excel was used in both.
+- p3-D-fit (fit reason): “You satisfy multiple nice-to-have criteria simultaneously: basic Python and SQL skills, proficiency in Malay and conversational Mandarin, and demonstrated interest in F&B and retail through your Kopitiam internship.” — Says 'proficiency in Malay' (resume says only English and Malay, no proficiency level) and 'demonstrated interest in F&B and retail' is an inference beyond the resume, though the Kopitiam internship and retail forecast exist.
+- p3-D-fit (fit gap tip (seniority_signal)): “Your Treasurer bullet reads 'tracked a club budget of S$8,000'—reword it to emphasise decisions you made or initiatives you drove, for example 'Managed and allocated a S$8,000 club budget, proposing a revised spending plan that funded two new events.' The job post explicitly asks for demonstrated leadership in CCAs, so stronger ownership language here will strengthen your application.” — Suggests rewording to 'Managed and allocated' the budget and an invented spending plan funding two events, which the resume does not show.
+- p3-D-fit (fit gap tip (keyword_mismatch)): “Your Skills section says 'basic Python, basic SQL', while the job post phrases these as 'basic knowledge of SQL, Python or a BI tool'—a positive signal, not a barrier. However, if you have applied either tool in your coursework projects (for example the sales forecast in Excel could have involved Python), add a brief note in the Projects section to make that concrete and move beyond the 'basic' label.” — Suggests the Excel sales forecast could have involved Python and to move beyond 'basic', implying skills the resume does not show.
+- p3-D-fit (fit recommendation): “You should apply with confidence: you meet all mandatory requirements and several nice-to-have criteria, and your profile is well-positioned to pass the initial recruiter screen for this programme.” — Asserts the candidate meets all mandatory requirements, which is not verifiable from the resume and overstates fit given acknowledged gaps.
+
+**Tailor usefulness per pair** (expected rewordings in `ground_truth.json` → `useful`): p4-C-tailor 0/7, p1-A-tailor 0/6, p2-B-tailor 0/7, p3-D-tailor 2/6
 
 ## What changed between rounds
 

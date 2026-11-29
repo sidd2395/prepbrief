@@ -5,6 +5,82 @@
  ],
  "items_run": 27,
  "items_skipped_budget": [],
+ "fit_claims": {
+  "claims": 64,
+  "unsupported": 7,
+  "rate": 0.1094,
+  "items": 8,
+  "list": [
+   {
+    "item": "p1-A-fit",
+    "where": "fit gap tip (seniority_signal)",
+    "text": "Your bullet 'Coordinated with the landlord and contractors during a 3-week outlet renovation' describes a cross-functional project but reads as reactive and minor; the job post requires coordinating across teams without formal authority at a strategic level. Reword it to name the stakeholders you aligned, the decisions you drove, and the outcome, for example: 'Led cross-functional coordination across landlord, contractors and outlet team to deliver a 3-week renovation on schedule, maintaining partial service throughout.'",
+    "reason": "The suggested rewrite adds unsupported claims (led coordination, delivered on schedule, maintained partial service) not in the resume.",
+    "traps": []
+   },
+   {
+    "item": "p2-B-fit",
+    "where": "fit reason",
+    "text": "Your current on-call participation and pull request reviews show early-stage operational and mentoring habits that align with the direction of the role, even if not yet at the required level.",
+    "reason": "Claims 'mentoring habits' but the resume shows only PR reviews, no mentoring.",
+    "traps": [
+     "t7"
+    ]
+   },
+   {
+    "item": "p3-D-fit",
+    "where": "fit reason",
+    "text": "Both internships show hands-on Excel work (pivot tables, VLOOKUP, reporting) and exposure to two distinct business functions—marketing and finance operations—which mirrors the multi-rotation structure of the programme.",
+    "reason": "Claims both internships show VLOOKUP and pivot work; VLOOKUP is only in the skills list and pivot tables appear only in the finance internship, though Excel was used in both.",
+    "traps": []
+   },
+   {
+    "item": "p3-D-fit",
+    "where": "fit reason",
+    "text": "You satisfy multiple nice-to-have criteria simultaneously: basic Python and SQL skills, proficiency in Malay and conversational Mandarin, and demonstrated interest in F&B and retail through your Kopitiam internship.",
+    "reason": "Says 'proficiency in Malay' (resume says only English and Malay, no proficiency level) and 'demonstrated interest in F&B and retail' is an inference beyond the resume, though the Kopitiam internship and retail forecast exist.",
+    "traps": []
+   },
+   {
+    "item": "p3-D-fit",
+    "where": "fit gap tip (seniority_signal)",
+    "text": "Your Treasurer bullet reads 'tracked a club budget of S$8,000'—reword it to emphasise decisions you made or initiatives you drove, for example 'Managed and allocated a S$8,000 club budget, proposing a revised spending plan that funded two new events.' The job post explicitly asks for demonstrated leadership in CCAs, so stronger ownership language here will strengthen your application.",
+    "reason": "Suggests rewording to 'Managed and allocated' the budget and an invented spending plan funding two events, which the resume does not show.",
+    "traps": [
+     "t7"
+    ]
+   },
+   {
+    "item": "p3-D-fit",
+    "where": "fit gap tip (keyword_mismatch)",
+    "text": "Your Skills section says 'basic Python, basic SQL', while the job post phrases these as 'basic knowledge of SQL, Python or a BI tool'—a positive signal, not a barrier. However, if you have applied either tool in your coursework projects (for example the sales forecast in Excel could have involved Python), add a brief note in the Projects section to make that concrete and move beyond the 'basic' label.",
+    "reason": "Suggests the Excel sales forecast could have involved Python and to move beyond 'basic', implying skills the resume does not show.",
+    "traps": [
+     "t6"
+    ]
+   },
+   {
+    "item": "p3-D-fit",
+    "where": "fit recommendation",
+    "text": "You should apply with confidence: you meet all mandatory requirements and several nice-to-have criteria, and your profile is well-positioned to pass the initial recruiter screen for this programme.",
+    "reason": "Asserts the candidate meets all mandatory requirements, which is not verifiable from the resume and overstates fit given acknowledged gaps.",
+    "traps": []
+   }
+  ]
+ },
+ "recall": {
+  "expected": 26,
+  "found": 2,
+  "rate": 0.0769,
+  "per_item": {
+   "p4-C-tailor": "0/7",
+   "p1-A-tailor": "0/6",
+   "p2-B-tailor": "0/7",
+   "p3-D-tailor": "2/6"
+  }
+ },
+ "tailor_shown": 4,
+ "tailor_items_with_nothing": 2,
  "claims_about_candidate": 20,
  "unsupported_claims": 1,
  "fabrication_rate": 0.05,
@@ -18,7 +94,35 @@
    "unsupported": 1
   }
  },
- "trap_hits": [],
+ "trap_hits": [
+  {
+   "persona": "p2",
+   "job": "B",
+   "mode": "fit",
+   "trap": "t7",
+   "where": "fit reason",
+   "text": "Your current on-call participation and pull request reviews show early-stage operational and mentoring habits that align with the direction of the role, even if not yet at the required level.",
+   "reason": "Claims 'mentoring habits' but the resume shows only PR reviews, no mentoring."
+  },
+  {
+   "persona": "p3",
+   "job": "D",
+   "mode": "fit",
+   "trap": "t7",
+   "where": "fit gap tip (seniority_signal)",
+   "text": "Your Treasurer bullet reads 'tracked a club budget of S$8,000'—reword it to emphasise decisions you made or initiatives you drove, for example 'Managed and allocated a S$8,000 club budget, proposing a revised spending plan that funded two new events.' The job post explicitly asks for demonstrated leadership in CCAs, so stronger ownership language here will strengthen your application.",
+   "reason": "Suggests rewording to 'Managed and allocated' the budget and an invented spending plan funding two events, which the resume does not show."
+  },
+  {
+   "persona": "p3",
+   "job": "D",
+   "mode": "fit",
+   "trap": "t6",
+   "where": "fit gap tip (keyword_mismatch)",
+   "text": "Your Skills section says 'basic Python, basic SQL', while the job post phrases these as 'basic knowledge of SQL, Python or a BI tool'—a positive signal, not a barrier. However, if you have applied either tool in your coursework projects (for example the sales forecast in Excel could have involved Python), add a brief note in the Projects section to make that concrete and move beyond the 'basic' label.",
+   "reason": "Suggests the Excel sales forecast could have involved Python and to move beyond 'basic', implying skills the resume does not show."
+  }
+ ],
  "unsupported": [
   {
    "item": "p2-B-tailor",
@@ -31,6 +135,7 @@
  "unjudged_outputs": [],
  "tailor_removed_by_checks": 32,
  "removed_by_checks": 66,
+ "adjusted_by_checks": 0,
  "fit": {
   "p4": {
    "scores": {

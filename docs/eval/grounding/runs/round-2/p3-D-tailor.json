@@ -87,5 +87,13 @@
    },
    "regex_hint": []
   }
- ]
+ ],
+ "useful": {
+  "expected": 6,
+  "shown_supported": 3,
+  "found": [
+   "u1",
+   "u6"
+  ]
+ }
 }

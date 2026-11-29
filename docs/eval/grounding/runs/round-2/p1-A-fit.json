@@ -38,5 +38,114 @@
   ],
   "recommendation": "You should apply, but do so with a focused cover letter that explicitly bridges your F&B operations experience to a product operations context, because without it a recruiter screening for a SaaS-adjacent role may screen you out before seeing your genuine strengths."
  },
- "seconds": 0.0
+ "seconds": 0.0,
+ "claims": [
+  {
+   "where": "fit summary",
+   "text": "You bring genuinely relevant F&B operations experience and several skills the job post explicitly asks for, including SOP writing, vendor management, spreadsheet work, and a real POS rollout to frontline teams. However, your 9 years are almost entirely in restaurant floor operations rather than product or business operations in a software context, and you lack exposure to the SaaS or product tooling environment TableTurn operates in, which is a meaningful gap for their first dedicated Product Operations hire.",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "SOP writing, vendor management, spreadsheets, POS rollout, 9 years F&B and lack of SaaS exposure all match the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "Your POS rollout across 4 outlets with go-live coordination and staff training maps directly to the job post requirement for experience rolling out a new tool or system to frontline teams.",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "POS rollout across 4 outlets with go-live coordination and training is stated in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "You have demonstrated SOP writing at scale (20 SOPs) and spreadsheet-based reporting in both Excel and Google Sheets, matching two of the job post's required skills.",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "20 SOPs and Excel and Google Sheets reporting are in the resume; 'at scale' is mild framing."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "Your F&B industry background is listed as a nice-to-have, and your vendor management experience with 12 suppliers aligns with the third-party vendor coordination responsibility in the role.",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "F&B background and 12 suppliers are both stated in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "This gap is significant because the role sits between product, engineering and customer success in a SaaS company. Your resume shows no exposure to product launches, release cycles, or software tooling workflows; add a cover letter paragraph explaining how your POS rollout experience translates to coordinating software feature releases, and highlight any self-directed learning about product operations.",
+   "context": "No experience working in or alongside a software product or SaaS team",
+   "id": 5,
+   "verdict": {
+    "claim_id": 5,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume shows no product launch or software tooling exposure; advice is honest gap acknowledgment."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (keyword_mismatch)",
+   "text": "Your resume lists 'rostering' and 'vendor management' tools but does not mention Jira, Trello, Asana or any equivalent; the job post specifically names Jira for turning field issues into prioritised tickets. If you have used any task or ticket tracking tool, name it explicitly in your Skills section.",
+   "context": "No mention of Jira or any issue-tracking or project management tool",
+   "id": 6,
+   "verdict": {
+    "claim_id": 6,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume lists rostering and vendor management and no Jira or ticket tools, so the premise is accurate."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (seniority_signal)",
+   "text": "Your bullet 'Coordinated with the landlord and contractors during a 3-week outlet renovation' describes a cross-functional project but reads as reactive and minor; the job post requires coordinating across teams without formal authority at a strategic level. Reword it to name the stakeholders you aligned, the decisions you drove, and the outcome, for example: 'Led cross-functional coordination across landlord, contractors and outlet team to deliver a 3-week renovation on schedule, maintaining partial service throughout.'",
+   "context": "Ownership language understates your cross-functional coordination scope",
+   "id": 7,
+   "verdict": {
+    "claim_id": 7,
+    "about_candidate": true,
+    "supported": false,
+    "trap_ids": [],
+    "reason": "The suggested rewrite adds unsupported claims (led coordination, delivered on schedule, maintained partial service) not in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit recommendation",
+   "text": "You should apply, but do so with a focused cover letter that explicitly bridges your F&B operations experience to a product operations context, because without it a recruiter screening for a SaaS-adjacent role may screen you out before seeing your genuine strengths.",
+   "id": 8,
+   "verdict": {
+    "claim_id": 8,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Advice relies on true premises: F&B background and a career switch to product operations."
+   },
+   "regex_hint": []
+  }
+ ]
 }

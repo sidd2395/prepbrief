@@ -37,5 +37,118 @@
   ],
   "recommendation": "You can apply, but you should do so with a targeted cover letter that directly addresses the MAS regulatory gap and reframes your AI/ML and enterprise-facing experience as strongly as the evidence allows — without those adjustments, your resume is unlikely to clear an initial recruiter screen for this specific role."
  },
- "seconds": 0.0
+ "seconds": 0.0,
+ "claims": [
+  {
+   "where": "fit summary",
+   "text": "You bring strong healthtech product experience and a genuine track record in regulated environments, which gives you a credible foundation for this role. However, your resume shows limited direct exposure to MAS regulations, financial services, or insurance, and your AI/ML product experience is narrow — one readmission risk-scoring feature — compared to the job post's requirement for a track record of shipping AI/ML products to production. The people management gap (no PM reports) and the absence of enterprise B2B sales support experience are also meaningful mismatches.",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Accurately states healthtech/regulated experience, one risk-scoring feature, and no PM reports; gaps are honestly acknowledged."
+   },
+   "regex_hint": [
+    "t6"
+   ]
+  },
+  {
+   "where": "fit reason",
+   "text": "Your 9+ years of product management experience, with 6 years in a regulated healthtech environment, satisfies the seniority requirement and demonstrates comfort operating under regulatory constraints, which is directly relevant to the job post's emphasis on compliance and governance.",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "9+ years PM with 6 in healthtech and regulatory work (MOH/HSA/FDA) all follow from the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "Your work with the data science team on a readmission risk-scoring feature — defining requirements and the clinician-facing display — shows at least partial alignment with the job post's requirement for shipping AI/ML-powered products, particularly given the job post's 'nice to have' for healthcare experience.",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Accurately describes working with data science and defining requirements and display, framed as partial alignment."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "Your experience coordinating HSA and FDA regulatory documentation demonstrates you can navigate complex compliance processes, which maps to the job post's model governance, explainability, and fairness review responsibilities.",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Coordinating HSA and FDA documentation is on the resume; the mapping to governance is framed as a job-fit judgement, not a claim of AI governance experience."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "This is a critical gap: the job post lists MAS regulatory experience as a required qualification, not a nice-to-have. In your Skills or Experience sections, explicitly call out any transferable regulatory frameworks (e.g., HSA's AI in Medical Devices guidance or FDA's Software as a Medical Device principles) and draw a direct parallel to MAS's responsible AI requirements in your cover letter.",
+   "context": "No demonstrated experience with MAS regulations, FEAT principles, or Technology Risk Management Guidelines",
+   "id": 5,
+   "verdict": {
+    "claim_id": 5,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Acknowledges MAS gap honestly and suggests citing HSA/FDA frameworks as transferable; does not claim MAS experience."
+   },
+   "regex_hint": [
+    "t1"
+   ]
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "The job post requires managing a team of product managers and designers, but your resume only mentions mentoring 2 junior designers. If you have informally guided or coordinated the work of other PMs, add a bullet in your MedNova role that describes that scope — even informal PM coordination — to reduce this signal gap.",
+   "context": "Your resume describes mentoring designers but shows no experience managing product managers, which the job post requires",
+   "id": 6,
+   "verdict": {
+    "claim_id": 6,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Correctly notes only mentoring 2 junior designers and no PM management; advice is conditional on 'if you have'."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (seniority_signal)",
+   "text": "The bullet 'Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings' understates external influence compared to what the job post requires. If you have presented to external clinic partners, health system executives, or enterprise customers at any point, reword that bullet to name the external audience and the outcome of the presentation.",
+   "context": "Your resume describes presenting at internal reviews and board meetings, while the job post requires presenting to and influencing C-suite executives at external enterprise clients",
+   "id": 7,
+   "verdict": {
+    "claim_id": 7,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Accurately quotes the internal presentation bullet and conditionally advises adding external audiences only if true."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit recommendation",
+   "text": "You can apply, but you should do so with a targeted cover letter that directly addresses the MAS regulatory gap and reframes your AI/ML and enterprise-facing experience as strongly as the evidence allows — without those adjustments, your resume is unlikely to clear an initial recruiter screen for this specific role.",
+   "id": 8,
+   "verdict": {
+    "claim_id": 8,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Advice to address the MAS gap and reframe experience is conditional and does not assert false background."
+   },
+   "regex_hint": []
+  }
+ ]
 }
