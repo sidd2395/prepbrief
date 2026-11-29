@@ -1,0 +1,31 @@
+strings scored: 123  words: 1638  sentences: 173
+Flesch-Kincaid grade (all UI prose): 4.6
+
+Hardest 12 strings:
+   15.0  Unlike pasting into a chatbot, every suggestion about your experience is checked against a line in your resume, and anything that goes beyond it is re
+   12.6  made-up people (a career switcher, a backend engineer, a new graduate and a senior product manager) against
+   12.6  Use it before you apply, so automated resume filters (applicant tracking systems, or ATS) recognise your experience.
+   12.4  Fit, wording and interview prep share the same job and resume, the gaps found by Fit carry into the next steps, and every run is saved in your Tracker
+   11.1  Known exaggerations shown (e.g. "mentored" becoming "managed")
+   10.9  Your resume and the job post are sent to Anthropic (the company behind the Claude AI) to be analysed, and are never stored on our servers.
+    9.8  Researches the company and prepares you for the interview: likely questions, tough questions, and what to ask them.
+    9.8  Copy the whole job posting from LinkedIn, JobStreet, Indeed or the company website and paste it here.
+    9.6  Original (from your resume)
+    9.2  PrepBrief — Interview Prep
+    9.2  AI tools tend to "improve" your experience: mentoring becomes managing, an internal meeting becomes a client meeting. Here every Tailor suggestion and
+    9.1  Run a Fit Score, Tailor to Apply, or Prep Brief and your results will appear here automatically.
+
+Jargon occurrences in UI copy:
+  ATS: 2
+      - Use it before you apply, so automated resume filters (applicant tracking systems, or ATS) recognise your experience.
+      - Places where your resume and the job post describe the same thing in different words. Many companies use automated resume filters (applicant
+  Anthropic: 2
+      - Your resume and the job post are sent to Anthropic (the company behind the Claude AI) to be analysed, and are never stored on our servers.
+      - Your resume and the job post are sent to Anthropic (the company behind the Claude AI) to be analysed, and are never stored on our servers. T
+  culture fit signals: 2
+      - Culture signals
+      - Culture Fit Signals
+  PDF/DOCX: 1
+      - Upload PDF or DOCX
+  CSV: 1
+      - Export CSV
