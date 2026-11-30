@@ -32,7 +32,7 @@ Paste a JD and your resume. Get an honest 0 to 100 score with specific reasoning
 
 **Mode 2: Tailor to Apply**
 
-Finds the language gaps between your resume and the JD and shows you exactly what to change. Only surfaces rewording for experience you already have. Nothing is fabricated. Every suggestion includes the specific resume evidence that justifies it. Also rewrites your strongest matching bullets to use JD language directly.
+Finds the language gaps between your resume and the JD and shows you exactly what to change. Only surfaces rewording for experience you already have. Every suggestion has to point to a line in your resume, and a second check tones down or removes anything that claims more than that line says. You can see what was removed and why. Also rewrites your strongest matching bullets to use JD language directly.
 
 **Mode 3: Prep Brief**
 
@@ -48,7 +48,7 @@ Saves every analysis automatically, grouped by role, with full run history. Slid
 
 **Three modes rather than one flow.** A fit score is useful before you apply. ATS optimisation is useful the day you apply. Interview prep is useful the night before the interview. Collapsing them creates overwhelm or wasted output at every stage. Separating them makes each feel fast and purposeful.
 
-**ATS analysis that never fabricates.** Every keyword tool on the market will suggest skills to add regardless of whether the candidate has them. PrepBrief only surfaces language differences between what the candidate actually has and what the JD is scanning for. The constraint is called out explicitly on every output card. It is a product decision, not a technical limitation, and it matters because the candidate's credibility in an interview depends on the resume being true.
+**ATS analysis that does not inflate your resume.** Every keyword tool on the market will suggest skills to add regardless of whether the candidate has them. PrepBrief only surfaces language differences between what the candidate actually has and what the JD is scanning for. The constraint is called out explicitly on every output card. It is a product decision, not a technical limitation, and it matters because the candidate's credibility in an interview depends on the resume being true. A prompt alone does not hold this line (the first version inflated almost half of its claims), so it is enforced by checks on the server and measured, below.
 
 **Coaching on gaps, not just listing them.** PrepBrief classifies every gap as a missing experience, a keyword mismatch, or a seniority signal, and each type gets different coaching. The coaching references your specific resume by name, not a template.
 
@@ -57,6 +57,30 @@ Saves every analysis automatically, grouped by role, with full run history. Slid
 **Coherence across modes.** When Mode 1 completes, the key strengths and gaps are stored in the session and passed as context to Modes 2 and 3. All three modes tell a consistent story about the same candidate.
 
 **Stateless by design.** PrepBrief has no database and no user accounts. Job search information is some of the most private professional data a person shares. A stateless architecture means there is nothing to breach and nothing to explain.
+
+---
+
+## How I tested it
+
+AI writing about a person's experience tends to round up: "mentored" becomes "managed", "presented at 2 internal board meetings" becomes "presented to the C-suite". I built an eval to measure that instead of trusting the prompt.
+
+Four made-up candidates (a career switcher, a backend engineer, a new graduate and a senior product manager), each with every true fact on their resume written down, plus the exaggerations an AI is likely to make. Four Singapore job posts. A separate AI model grades every claim the app would show about the candidate against those facts. Before the last round I also wrote down the true rewordings a good coach would suggest, so the app cannot score well just by showing nothing.
+
+| | First version | Now |
+|---|---|---|
+| Claims about the candidate that went beyond the resume (Tailor and Prep Brief) | 46 of 98 (47%) | 1 of 46 (2%) |
+| Known exaggerations shown | 17 | 2 |
+| Fit score reasons and tips that went beyond the resume | 7 of 64 (11%, before Fit was checked) | 1 of 59 (2%) |
+| Useful true rewordings shown | 2 of 26 (before toning down instead of deleting) | 3 of 26 |
+| Same resume and job, scored again | 0 points apart | 0 points apart |
+
+What this says: the checks work, and the app now rarely claims more than the resume shows, but it is not at zero and Tailor is still too cautious to be very useful. The next fix is in the Tailor prompt itself. The test set is small (16 resume and job pairs), so it is a check, not a guarantee.
+
+Every call was logged with a hard budget cap: the whole eval cost USD 1.35. Details, every graded claim and the round-by-round changes: [docs/eval/grounding/results.md](docs/eval/grounding/results.md). The app shows the same numbers to users under "How we check accuracy".
+
+| Sample job result | Tailor to Apply | How we check accuracy |
+|---|---|---|
+| ![Fit score result](docs/screenshots/laptop-1440-result-fit.jpg) | ![Tailor suggestions, some toned down](docs/screenshots/laptop-1440-result-tailor.jpg) | ![Accuracy section on a phone](docs/screenshots/accuracy-round3.jpg) |
 
 ---
 
