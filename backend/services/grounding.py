@@ -9,7 +9,9 @@ Two layers, applied to Tailor suggestions and to the resume facts used in Prep B
 If verification can't run, nothing unchecked is shown (fail closed).
 """
 import difflib
+import contextvars
 import json
+from concurrent.futures import ThreadPoolExecutor
 import logging
 import re
 from typing import Dict, List, Optional
@@ -157,19 +159,21 @@ def _verify_params(items: List[dict], resume: Optional[str]) -> dict:
     }
 
 
-def verify(items: List[dict], step: str = "verify", resume: Optional[str] = None) -> Dict[int, dict]:
-    """items: [{"id", "claim", "source"}] -> {id: {"supported", "issue", "corrected"}}.
-    Missing ids count as unsupported. Pass `resume` when any source is "RESUME"."""
-    if not items:
-        return {}
+VERIFY_CHUNK = 12  # items per verification call: a longer reply (with corrections) gets cut off
+
+
+def _verify_chunk(items: List[dict], step: str, resume: Optional[str]) -> Dict[int, dict]:
     params = _verify_params(items, resume)
     last = None
     for attempt in range(2):
         try:
             msg = llm.create_message(step, params, attempt=attempt)
+            if msg.stop_reason == "max_tokens":
+                raise ValueError("verification reply was cut off (max_tokens)")
             res = json.loads(llm.text_of(msg))["results"]
+            ids = {i["id"] for i in items}
             out = {r["id"]: {"supported": bool(r["supported"]), "issue": r.get("issue", ""),
-                             "corrected": (r.get("corrected") or "").strip()} for r in res}
+                             "corrected": (r.get("corrected") or "").strip()} for r in res if r["id"] in ids}
             for i in items:
                 out.setdefault(i["id"], {"supported": False, "issue": "not checked", "corrected": ""})
             return out
@@ -179,6 +183,23 @@ def verify(items: List[dict], step: str = "verify", resume: Optional[str] = None
             last = exc
             logger.error("verification attempt %d failed: %s", attempt + 1, exc)
     raise RuntimeError(f"grounding verification failed: {last}")
+
+
+def verify(items: List[dict], step: str = "verify", resume: Optional[str] = None) -> Dict[int, dict]:
+    """items: [{"id", "claim", "source"}] -> {id: {"supported", "issue", "corrected"}}.
+    Missing ids count as unsupported. Pass `resume` when any source is "RESUME".
+    More than VERIFY_CHUNK items are checked in parallel chunks (a batch this size or smaller is one call, as before)."""
+    if not items:
+        return {}
+    chunks = [items[i:i + VERIFY_CHUNK] for i in range(0, len(items), VERIFY_CHUNK)]
+    if len(chunks) == 1:
+        return _verify_chunk(items, step, resume)
+    with ThreadPoolExecutor(max_workers=len(chunks)) as pool:
+        futures = [pool.submit(contextvars.copy_context().run, _verify_chunk, c, step, resume) for c in chunks]
+        out = {}
+        for f in futures:
+            out.update(f.result())  # any chunk failing fails the whole check (fail closed)
+    return out
 
 
 def change_note(adjusted: int, removed: int, noun: str = "suggestion", unsourced: int = 0) -> str:

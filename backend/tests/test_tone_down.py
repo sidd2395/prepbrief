@@ -158,3 +158,25 @@ def test_change_note_wording():
     assert grounding.change_note(2, 3) == ("2 suggestions were toned down to match what your resume says, and 3 were "
                                           "removed because they went beyond it.")
     assert grounding.change_note(0, 0) == ""
+
+
+def test_large_batches_are_checked_in_chunks_that_only_accept_their_own_ids(fake_ai):
+    items = [{"id": i, "claim": f"claim {i}", "source": "NONE"} for i in range(25)]
+    # every reply covers all 25 ids plus a stray id 99: each chunk keeps only its own ids
+    reply_all = {"results": [{"id": i, "supported": True, "issue": "", "corrected": ""} for i in range(25)]
+                 + [{"id": 99, "supported": False, "issue": "stray", "corrected": ""}]}
+    for _ in range(3):
+        fake_ai.push("verify", fake_message(json.dumps(reply_all)))
+    out = grounding.verify(items)
+    sizes = sorted(len(json.loads(p["messages"][0]["content"])) for _, p in fake_ai.calls)
+    assert sizes == [1, 12, 12] and len(out) == 25 and all(v["supported"] for v in out.values())
+
+
+def test_cut_off_verification_reply_is_an_error_not_a_parse_failure(fake_ai):
+    for _ in range(2):
+        fake_ai.push("verify", fake_message('{"results": [', stop_reason="max_tokens"))
+    try:
+        grounding.verify([{"id": 0, "claim": "x", "source": "NONE"}])
+        raise AssertionError("should fail closed")
+    except RuntimeError as e:
+        assert "cut off" in str(e)

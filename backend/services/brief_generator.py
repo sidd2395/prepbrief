@@ -244,14 +244,14 @@ def generate_brief(
     params = build_brief_request(job_description, resume, company_research, shared_context)
     logger.info("Generating brief for: %s", company_name)
     last_error = None
+    parsed = None
 
     for attempt in range(FULL_ATTEMPTS):
         try:
             response = llm.create_message("brief", params, attempt=attempt,
                                           alias={"step": "brief", "jd": job_description, "resume": resume, "company": company_name})
-            result = ground_brief(parse_brief(response), resume)
-            result["company_context"]["news_recency"] = company_research.get("news_recency", "unknown")
-            return result
+            parsed = parse_brief(response)
+            break
         except llm.LLMControlFlow:
             raise
         except anthropic.RateLimitError as exc:
@@ -262,6 +262,18 @@ def generate_brief(
         except Exception as exc:
             last_error = exc
             logger.error("Brief generation attempt %d failed: %s", attempt + 1, exc)
+
+    if parsed is not None:
+        # Checked once, outside the retry loop: a failed check falls back instead of paying for a new brief.
+        try:
+            result = ground_brief(parsed, resume)
+            result["company_context"]["news_recency"] = company_research.get("news_recency", "unknown")
+            return result
+        except llm.LLMControlFlow:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            last_error = exc
+            logger.error("Brief check failed: %s", exc)
 
     logger.warning("Full brief failed (%s); building the job-post-only brief", last_error)
     result = fallback_brief(job_description, company_research, reason=type(last_error).__name__)

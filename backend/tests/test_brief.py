@@ -49,7 +49,8 @@ def test_request_sends_whole_resume_and_enough_tokens():
 def test_cut_off_reply_is_retried(fake_ai):
     fake_ai.push("brief", fake_message(json.dumps(full_brief())[:500], stop_reason="max_tokens"))
     fake_ai.push("brief", fake_message(json.dumps(full_brief())))
-    fake_ai.push("brief_verify", all_supported())
+    for _ in range(2):  # 16 checks: two verification chunks
+        fake_ai.push("brief_verify", all_supported())
     out = gen()
     assert out["fallback"] is False
     assert len(out["interview_questions"]) == 6
@@ -109,7 +110,8 @@ def test_brief_drops_resume_facts_that_are_not_on_the_resume(fake_ai):
     # ids follow check order: tp(q0) mentored=0, then q1..q5 tps 1..5, hard questions..., culture...
     res = [{"id": i, "supported": True, "issue": ""} for i in range(40)]
     res[0] = {"id": 0, "supported": False, "issue": "x"}
-    fake_ai.push("brief_verify", fake_message(json.dumps({"results": res})))
+    for _ in range(2):  # 16 checks: two verification chunks, each takes only its own ids
+        fake_ai.push("brief_verify", fake_message(json.dumps({"results": res})))
     out = gen()
     assert out["interview_questions"][0]["talking_points"] == []
     assert out["hard_questions"][0]["how_to_answer"].startswith("We removed the suggested answer")
@@ -124,9 +126,21 @@ def test_interview_format_that_assumes_experience_is_replaced(fake_ai):
     fake_ai.push("brief", fake_message(json.dumps(b)))
     # 15 sourced checks (6 talking points, 3 answers, 3 hard questions, 3 culture) pass; the format check (id 15) fails
     res = [{"id": i, "supported": True, "issue": ""} for i in range(15)] + [{"id": 15, "supported": False, "issue": "assumes a shipped AI product"}]
-    fake_ai.push("brief_verify", fake_message(json.dumps({"results": res})))
+    for _ in range(2):  # 16 checks: two verification chunks, each takes only its own ids
+        fake_ai.push("brief_verify", fake_message(json.dumps({"results": res})))
     out = gen()
-    _, params = fake_ai.calls[-1]
-    items = json.loads(params["messages"][0]["content"])
-    assert items[-1]["source"] == "NONE" and "AI product you shipped" in items[-1]["claim"]
+    items = [i for step, params in fake_ai.calls if step == "brief_verify" for i in json.loads(params["messages"][0]["content"])]
+    fmt = [i for i in items if i["source"] == "NONE"]
+    assert len(items) == 16 and len(fmt) == 1 and "AI product you shipped" in fmt[0]["claim"]
     assert out["interview_format"] == brief_generator.NO_FORMAT
+
+
+def test_failed_check_falls_back_without_paying_for_a_new_brief(fake_ai):
+    """Live 2026-11-30: the check's reply was cut off twice, and each failure re-generated the whole brief."""
+    fake_ai.push("brief", fake_message(json.dumps(full_brief())))
+    for _ in range(4):
+        fake_ai.push("brief_verify", fake_message('{"results": [{"id": 0, "supp', stop_reason="max_tokens"))
+    fake_ai.push("brief_fallback", fake_message(json.dumps(FALLBACK)))
+    out = gen()
+    assert out["fallback"] is True
+    assert [c[0] for c in fake_ai.calls].count("brief") == 1
