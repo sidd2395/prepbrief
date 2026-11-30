@@ -19,3 +19,13 @@ frontend/.DS_Store
 **/.env.local
 .env.*.local
 **/.env.*.local
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Eval screenshots and raw Lighthouse runs stay local (curated copies live in docs/screenshots)
+docs/eval/**/*.png
+docs/eval/**/*.jpg
+docs/eval/baseline/lighthouse/
+docs/eval/checks/round-2/lighthouse/
