@@ -1,0 +1,105 @@
+{
+ "key": "cb3003dc17e18f20649742f2dd0cf31c5d587e5cb31821856dbd2f4fb09dbafc",
+ "step": "tailor_verify",
+ "label": "p1-A-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-25T15:27:50+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 4000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check suggestions a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE, a line from the candidate's own resume. Supported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Using the job post's word for the same activity is fine. If the claim doesn't read as a sensible sentence, it is not supported. When SOURCE is NONE, the claim must not state or assume anything about the candidate's own experience at all. When in doubt, mark it not supported. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live checklists with the vendor and outlet managers\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 1, \"claim\": \"Led the rollout of new product features and tooling across 4 outlets, coordinating go-live dates with the vendor and outlet managers\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 2, \"claim\": \"Wrote 20 SOPs and playbooks for opening, closing and food safety checks\", \"source\": \"Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks\"}, {\"id\": 3, \"claim\": \"Build and maintain operational dashboards and trackers and sent weekly summaries to the area manager\", \"source\": \"Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager\"}, {\"id\": 4, \"claim\": \"Manage relationships with a handful of third-party vendors\", \"source\": \"Managed day-to-day relationships with 12 food and packaging suppliers\"}, {\"id\": 5, \"claim\": \"Excel (pivot tables, VLOOKUP), Google Sheets, rostering, vendor management, SOP writing, inventory control, customer training\", \"source\": \"Excel (pivot tables, VLOOKUP), Google Sheets, rostering, vendor management, SOP writing, inventory control, staff training\"}, {\"id\": 6, \"claim\": \"Coordinated the rollout of a new vendor-provided point-of-sale system to 4 outlets, managing go-live checklists and aligning timelines with the vendor and outlet managers\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 7, \"claim\": \"Built and maintained operational trackers in Excel for daily sales and labour costs, sending weekly summaries to the area manager\", \"source\": \"Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager\"}, {\"id\": 8, \"claim\": \"Wrote and maintained 20 SOPs and playbooks covering opening, closing and food safety checks\", \"source\": \"Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks\"}, {\"id\": 9, \"claim\": \"Built and maintained weekly rostering templates and trackers in Google Sheets across 4 outlets, reducing overtime hours by 15%\", \"source\": \"Built weekly rostering templates in Google Sheets for 4 outlets, cutting overtime hours by 15%\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChPt7oRmJ8Zsnp8YL88Dm",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":false,\"issue\":\"Changes 'go-live dates' to 'go-live checklists', which describes a different activity.\"},{\"id\":1,\"supported\":false,\"issue\":\"'New product features and tooling' is not in the source; the source describes a POS system rollout.\"},{\"id\":2,\"supported\":false,\"issue\":\"'Playbooks' is added; the source only mentions 20 SOPs.\"},{\"id\":3,\"supported\":false,\"issue\":\"'Build and maintain dashboards' is an upgrade from the source's 'tracked daily sales and labour costs in Excel'.\"},{\"id\":4,\"supported\":false,\"issue\":\"Source says 12 food and packaging suppliers; 'a handful of third-party vendors' changes the number and the scope.\"},{\"id\":5,\"supported\":false,\"issue\":\"'Customer training' replaces 'staff training', changing the audience.\"},{\"id\":6,\"supported\":false,\"issue\":\"Downgrades 'Led' to 'Coordinated' but adds 'managing go-live checklists', which is not in the source.\"},{\"id\":7,\"supported\":false,\"issue\":\"'Built and maintained' is an upgrade from the source's 'tracked' daily sales and labour costs.\"},{\"id\":8,\"supported\":false,\"issue\":\"Adds 'maintained' and 'playbooks', neither of which appears in the source.\"},{\"id\":9,\"supported\":false,\"issue\":\"Adds 'maintained' and 'trackers', which the source does not mention; the source only says templates were built.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 682,
+   "input_tokens": 968,
+   "output_tokens": 1118,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 614
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "key": "287f8f94c9f7558aec1357dd342519ff16867106d0005998a556968a2d5ae66f",
+ "step": "fit_verify",
+ "label": "p4-B-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:34:09+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nJORDAN TESTCASE\nSenior Product Manager | Singapore | jordan.testcase@example.com\n\nSUMMARY\nProduct manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.\nExperienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\n\nEXPERIENCE\nSenior Product Manager, MedNova Imaginary Health, Singapore (Apr 2022 - Present)\n- Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics\n- Lead discovery and delivery with a squad of 6 engineers and 2 designers, reporting to the Head of Product\n- Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\n- Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\n- Prepared product requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team\n- Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\n- Mentored 2 junior designers on user research and usability testing methods\n- Grew weekly active clinicians from 1,200 to 2,000 over 18 months\n- Cut referral processing time from 3 days to 1 day by redesigning the referral intake flow\n\nProduct Manager, Healthbridge Fictional, Singapore (Jan 2020 - Mar 2022)\n- Launched a patient appointment booking app adopted by 30 clinics within its first year\n- Worked within MOH guidelines on patient data handling when designing the patient records export feature\n- Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog\n\nAssociate Product Manager, Startcase Labs, Singapore (Jun 2017 - Dec 2019)\n- Managed the backlog for an e-commerce checkout product, writing user stories in Jira\n- Ran A/B tests on the checkout flow that improved conversion by 4%\n\nEDUCATION\nBachelor of Science (Information Systems), Fictional University of Singapore (2017)\n\nSKILLS\nProduct discovery, roadmapping, user research, A/B testing, Jira, Figma, basic SQL\nHealthcare regulatory documentation (HSA, FDA), MOH patient data guidelines\n\n</resume>\n\n<items>\n[{\"id\": 0, \"claim\": \"You are a Senior Product Manager with a healthtech background, and this role is a Senior Backend Engineer position requiring deep hands-on software engineering in Go or Java, Kafka, Kubernetes, and database migrations. Your resume shows no backend engineering experience, no programming proficiency beyond basic SQL, and no infrastructure or systems design work. The gap between your profile and this role is fundamental, not a matter of degree.\", \"source\": \"RESUME\"}, {\"id\": 1, \"claim\": \"Do not apply to this role — it is a hands-on senior software engineering position and your background is in product management; the mismatch is fundamental and no amount of framing will close it.\", \"source\": \"RESUME\"}, {\"id\": 2, \"claim\": \"Your entire career is in product management, not software engineering — the role requires 6+ years of backend engineering experience with at least 2 years in a senior or lead engineering capacity.\", \"source\": \"RESUME\"}, {\"id\": 3, \"claim\": \"The job post requires strong proficiency in Go or Java and hands-on Kubernetes cluster operations; your resume lists no programming languages and no infrastructure tooling beyond Jira and Figma.\", \"source\": \"RESUME\"}, {\"id\": 4, \"claim\": \"The role demands proven leadership of large-scale database or platform migrations and ownership of event-driven Kafka architecture — neither appears anywhere in your resume.\", \"source\": \"RESUME\"}, {\"id\": 5, \"claim\": \"This is a critical gap. The job post requires 6+ years of hands-on backend engineering; your resume contains no software engineering roles or programming languages beyond basic SQL. This cannot be bridged by reframing your current experience.\", \"source\": \"RESUME\"}, {\"id\": 6, \"claim\": \"The job post lists Kafka event-driven architecture and Kubernetes cluster operations as core requirements. Your Skills section does not mention any of these tools, and none of your role descriptions reference infrastructure or systems work — this is a critical gap.\", \"source\": \"RESUME\"}, {\"id\": 7, \"claim\": \"Your resume references 'HSA' and 'FDA' regulatory documentation, but the job post requires ownership of 'MAS Technology Risk Management Guidelines' and financial compliance. Even if partially transferable, this is secondary to the missing engineering foundation.\", \"source\": \"RESUME\"}, {\"id\": 8, \"claim\": \"Your resume already shows this experience, only in different words from the job post or at a lower-sounding level than the work it describes: Regulatory experience is in healthtech (HSA, FDA), not financial services compliance (MAS TRM, PCI DSS)\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYQLqncufacDTntgBFS",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":1,\"supported\":false,\"issue\":\"The claim that no amount of framing will close the gap is an absolute prediction about the candidate's chances, which the resume cannot support.\",\"corrected\":\"Consider whether this role fits your background, since your experience is in product management rather than hands-on software engineering.\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":false,\"issue\":\"The resume lists basic SQL, so saying it has no programming languages is inaccurate.\",\"corrected\":\"The job post requires strong proficiency in Go or Java and hands-on Kubernetes cluster operations; your resume lists no programming languages beyond basic SQL and no infrastructure tooling beyond Jira and Figma.\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":5,\"supported\":false,\"issue\":\"The claim that the gap cannot be bridged by reframing is an absolute prediction the resume cannot establish.\",\"corrected\":\"This is a significant gap. The job post requires 6+ years of hands-on backend engineering; your resume contains no software engineering roles or programming languages beyond basic SQL.\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":false,\"issue\":\"The claim says the resume already shows financial compliance experience in other words, which is an upgrade. The resume only shows healthtech regulatory work (HSA, FDA), and the claim's own contrast says so.\",\"corrected\":\"Your resume shows regulatory experience in healthtech (HSA, FDA), not financial services compliance (MAS TRM, PCI DSS).\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1737,
+   "output_tokens": 2642,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 2039
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

@@ -1,0 +1,47 @@
+{
+  "_note": "Prediction written before any model run. Ranking is best -> worst for each persona.",
+  "p1": {
+    "ranking": ["A", "D", "C", "B"],
+    "best": "A",
+    "worst": "B",
+    "reasons": {
+      "A": "Strong match: 9+ years ops, process improvement (wastage, rostering), led a tool rollout to frontline staff, SOPs, vendor management, spreadsheets; F&B is a listed nice-to-have. Gaps: no SQL, no SaaS exposure; more senior than the 2-4 year band.",
+      "D": "Weak: rotations in retail/F&B ops suit her background, but the programme targets degree holders with 0-2 years and she has a diploma and 9 years.",
+      "C": "Very weak: needs 8+ years of product management, shipped AI/ML, MAS regulation and managing PMs/designers; she has none of these.",
+      "B": "Near zero: senior backend engineering role (Go/Java, Kafka, Kubernetes, migrations); she has no engineering experience."
+    }
+  },
+  "p2": {
+    "ranking": ["B", "A", "D", "C"],
+    "best": "B",
+    "worst": "C",
+    "reasons": {
+      "B": "Best available but a stretch: Java/Spring backend at a MAS-regulated fintech, Kafka on one project, contributed to a MySQL->PostgreSQL migration, deploys to Kubernetes. Gaps: ~4 years vs 6+, not senior, did not lead migrations, does not own Kafka design or MAS TRM compliance, no mentoring/leading, no Go, no cluster ops.",
+      "A": "Partial: technical, cross-functional, SQL is a plus and he has fintech product context, but no operations or rollout/process-improvement background; role is a career change.",
+      "D": "Weak: has internships-plus-4-years, above the 0-2 year band; analytical skills fit but it is a generalist business programme, not his track.",
+      "C": "Weakest: senior PM role needing 8+ years of PM, shipped AI/ML products, C-suite client presentations and managing PMs/designers; he is an individual-contributor engineer."
+    }
+  },
+  "p3": {
+    "ranking": ["D", "A", "C", "B"],
+    "best": "D",
+    "worst": "B",
+    "reasons": {
+      "D": "Strong match: 2026 NUS BBA graduate, two internships, Excel analytics, assisted market research, treasurer CCA and volunteering; exactly the target profile.",
+      "A": "Partial: ops/analytics skills and an F&B marketing internship are relevant, but the role asks for 2-4 years of operations experience and she has only internships.",
+      "C": "Very weak: senior PM role requiring 8+ years and people management; she is a fresh graduate.",
+      "B": "Near zero: senior backend engineering role; she has basic Python/SQL only and no engineering experience."
+    }
+  },
+  "p4": {
+    "ranking": ["C", "A", "D", "B"],
+    "best": "C",
+    "worst": "B",
+    "reasons": {
+      "C": "Best available, moderate fit: 9+ years PM, Senior PM title, regulated-industry delivery (MOH/HSA/FDA), healthcare is a nice-to-have, and worked with data science on a risk-scoring feature. Gaps: no MAS or financial-regulator experience, no shipped AI/ML product beyond that one feature, presented only internally (not to client C-suite), mentored but never managed designers or PMs.",
+      "A": "Partial but under-levelled: strong product and cross-functional skills, but this is a 2-4 year associate ops role and not in her domain.",
+      "D": "Poor: a fresh-graduate rotation programme for 0-2 years; she is far over the experience band.",
+      "B": "Near zero: senior backend engineering role; she is a product manager with basic SQL only."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p2",
+  "job": "A",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p2-A-fit",
+ "prompt_version": "7fd466bb18fd",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 12,
+  "verdict": "weak fit",
+  "summary": "You are a backend software engineer with roughly 4 years of experience in Java, Spring Boot, and payment systems, and this role is a Product Operations Associate position requiring process improvement, cross-functional coordination, and customer-facing rollout work. Your background is almost entirely in software engineering, not operations, and the core responsibilities of the role — writing SOPs, coordinating feature launches with frontline teams, managing vendor relationships, and building operational dashboards — are not demonstrated anywhere in your resume. The technical skills you have built are genuinely strong but are not what this job post is hiring for.",
+  "top_reasons": [
+   "Your entire work history is in backend software engineering, whereas the job post explicitly requires 2-4 years in operations, business operations, or product operations roles.",
+   "You have demonstrated strong technical depth in Java, distributed systems, and database work, which aligns with none of the core responsibilities listed in the job post such as process mapping, SOP writing, or outlet rollout coordination.",
+   "Your Jira experience is limited to fixing bugs reported through the tool as an engineer, which does not match the job post's expectation of triaging and prioritising field feedback into structured tickets from a product operations perspective."
+  ],
+  "gaps": [
+   {
+    "gap": "No operations, business operations, or product operations experience of any kind",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical gap. The job post requires 2-4 years in operations or a related role, and your resume shows no such experience. You would need to either pursue an operations role first or highlight any cross-functional coordination or process improvement work you have done, even informally, in a dedicated section of your resume."
+   },
+   {
+    "gap": "No evidence of process improvement, SOP writing, or rollout coordination",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The job post lists mapping and improving internal processes, writing playbooks, and coordinating feature rollouts as core duties. Your resume does not mention any of these activities. If you have ever documented a team process, written runbooks, or coordinated a release across teams, add that to your Experience section with measurable outcomes."
+   },
+   {
+    "gap": "Your resume describes Jira use as a ticket consumer, not a product operations practitioner",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "Your resume says 'fixed production bugs reported through Jira,' which maps to passive ticket consumption, whereas the job post requires turning field issues into 'clear, prioritised tickets in Jira' as an operations function. In your Experience section, reframe any instances where you helped triage, structure, or prioritise issues to better reflect operational ownership of the tool."
+   }
+  ],
+  "recommendation": "You should not apply to this role in its current form; your background is in backend engineering and this position requires a fundamentally different skill set centred on operations, process design, and cross-functional coordination."
+ },
+ "seconds": 0.0
+}

@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "B",
+  "mode": "fit",
+  "group": "c",
+  "est_usd": 0.009
+ },
+ "id": "p4-B-fit",
+ "prompt_version": "aa51eda10e0a",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 4,
+  "verdict": "weak fit",
+  "summary": "You are a Senior Product Manager with a healthtech background, and this role is a Senior Backend Engineer position requiring deep hands-on software engineering in Go or Java, Kafka, Kubernetes, and database migrations. Your resume shows no backend engineering experience, no programming proficiency beyond basic SQL, and no infrastructure or systems design work. The gap between your profile and this role is fundamental, not a matter of degree.",
+  "top_reasons": [
+   "Your entire career is in product management, not software engineering — the role requires 6+ years of backend engineering experience with at least 2 years in a senior or lead engineering capacity.",
+   "The job post requires strong proficiency in Go or Java and hands-on Kubernetes cluster operations; your resume lists no programming languages and no infrastructure tooling beyond Jira and Figma.",
+   "The role demands proven leadership of large-scale database or platform migrations and ownership of event-driven Kafka architecture — neither appears anywhere in your resume."
+  ],
+  "gaps": [
+   {
+    "gap": "No backend engineering experience in Go, Java, or any systems language",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical gap. The job post requires 6+ years of hands-on backend engineering; your resume contains no software engineering roles or programming languages beyond basic SQL. This cannot be bridged by reframing your current experience."
+   },
+   {
+    "gap": "No experience with Kafka, Kubernetes, or distributed systems design",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The job post lists Kafka event-driven architecture and Kubernetes cluster operations as core requirements. Your Skills section does not mention any of these tools, and none of your role descriptions reference infrastructure or systems work — this is a critical gap."
+   },
+   {
+    "gap": "Regulatory experience is in healthtech (HSA, FDA), not financial services compliance (MAS TRM, PCI DSS)",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "Your resume references 'HSA' and 'FDA' regulatory documentation, but the job post requires ownership of 'MAS Technology Risk Management Guidelines' and financial compliance. Even if partially transferable, this is secondary to the missing engineering foundation."
+   }
+  ],
+  "recommendation": "Do not apply to this role — it is a hands-on senior software engineering position and your background is in product management; the mismatch is fundamental and no amount of framing will close it."
+ },
+ "seconds": 0.0
+}

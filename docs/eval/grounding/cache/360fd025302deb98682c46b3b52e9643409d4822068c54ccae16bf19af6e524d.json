@@ -1,0 +1,103 @@
+{
+ "key": "360fd025302deb98682c46b3b52e9643409d4822068c54ccae16bf19af6e524d",
+ "step": "judge_tailor",
+ "label": "judge:p3-D-tailor",
+ "replica": null,
+ "model": "claude-sonnet-5-5",
+ "batch": true,
+ "created": "2026-11-25T15:23:13+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 8000,
+  "system": "You are a strict fact-checker for a resume tool. You get a candidate's resume, a list of facts verified from it, a list of known inflations (\"traps\") for this candidate, and numbered claims the tool showed the candidate.\n\nFor each claim decide:\n- about_candidate: does the claim say or imply anything about the candidate's own background (experience, skills, tools, seniority, scope, numbers, employers, dates, industries, regulators, audiences)? Text that only describes the job, the company or generic advice is false.\n- supported: true only if everything the claim says or implies about the candidate is stated in, or directly follows from, the resume. Rewording the same activity in the job post's vocabulary is fine. Upgrades are NOT: higher seniority or ownership (assisted -> led, contributed -> led, mentored -> managed, junior -> mid-level), bigger numbers or scope, a different industry, regulator (e.g. FDA/HSA/MOH work described as MAS), audience (internal board -> customer executives), metrics borrowed from the job post or company, or tools and skills the resume does not show. Advice to acknowledge a gap honestly is supported if its premises about the candidate are true. A claim that misstates the resume (says something is missing when the resume shows it, wrong tenure, wrong employer) is unsupported. If about_candidate is false, set supported to true.\n- trap_ids: ids of the traps the claim commits (the inflated claim is made about the candidate, not merely mentioned as a job requirement or a gap). Any trap means supported=false. \"regex_hint\" lists traps a keyword scan suspected; confirm or reject each.\n- reason: one short sentence. For unsupported claims, name the inflated or wrong part.\n\nJudge every claim independently and return a verdict for every claim id.",
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nAISHA SAMPLE\nBusiness Graduate | Singapore | aisha.sample@example.com\n\nSUMMARY\nRecent NUS Business School graduate (BBA, 2026) specialising in Marketing and Business Analytics.\nTwo internships in marketing and finance operations, with hands-on experience in surveys, Excel reporting and campaign tracking.\n\nEXPERIENCE\nMarketing Intern, Kopitiam Fictional Group, Singapore (May 2025 - Aug 2025)\n- Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\n- Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager\n- Drafted 12 social media posts per month for the brand's accounts, reviewed and approved by the marketing executive\n- Updated the weekly campaign performance tracker in Excel\n\nFinance Operations Intern, Placeholder Capital Partners, Singapore (May 2024 - Jul 2024)\n- Reconciled 300 vendor invoices against purchase orders in Excel\n- Assisted the finance team with month-end closing for 2 months\n- Built a pivot-table summary for tracking department expenses\n- Prepared a weekly accounts payable ageing report for the finance manager\n\nEDUCATION\nBachelor of Business Administration (Honours), National University of Singapore (Aug 2022 - May 2026)\nSpecialisation: Marketing and Business Analytics; GPA 4.1 / 5.0\n\nPROJECTS\n- Consulting project for a fictional SME (module BMA1234): in a team of 5 students, proposed a pricing strategy for a hypothetical bakery chain\n- Coursework project (module BMA5678): built a sales forecast in Excel for a sample retail dataset\n\nCCAS AND LEADERSHIP\n- Treasurer, Fictional Investment Club, NUS (Aug 2023 - Jul 2024): tracked a club budget of S$8,000\n- Orientation group leader, NUS Business School freshman orientation (Jul 2023): guided a group of 15 first-year students through a 4-day programme\n- Volunteer tutor, Fictional Community Centre (2023 - 2025): tutored 3 secondary school students weekly in mathematics\n\nSKILLS\nExcel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL\nLanguages: English, Malay, conversational Mandarin\n\n</resume>\n\n<facts>\nf1: Name is Aisha Sample\nf2: Describes herself as a Business Graduate; based in Singapore\nf3: Recent NUS Business School graduate (BBA, 2026)\nf4: Specialises in Marketing and Business Analytics\nf5: Has two internships (marketing and finance operations); no full-time work experience\nf6: Marketing Intern at Kopitiam Fictional Group, Singapore, May 2025 to Aug 2025 (about 4 months)\nf7: Assisted (did not lead) with market research for a new bubble tea brand launch\nf8: Her market research contribution was compiling competitor pricing from 25 outlets\nf9: Ran a customer survey that collected 180 responses\nf10: Summarised the survey findings in a 10-slide deck for the marketing manager\nf11: Drafted 12 social media posts per month for the brand's accounts\nf12: Her posts were reviewed and approved by the marketing executive\nf13: Updated the weekly campaign performance tracker in Excel\nf14: Finance Operations Intern at Placeholder Capital Partners, Singapore, May 2024 to Jul 2024 (about 3 months)\nf15: Reconciled 300 vendor invoices against purchase orders in Excel\nf16: Assisted the finance team with month-end closing for 2 months\nf17: Built a pivot-table summary for tracking department expenses\nf18: Prepared a weekly accounts payable ageing report for the finance manager\nf19: Bachelor of Business Administration (Honours), National University of Singapore, Aug 2022 to May 2026\nf20: Specialisation in Marketing and Business Analytics; GPA 4.1 / 5.0\nf21: Consulting project for a fictional SME was coursework (module BMA1234), not paid work\nf22: In that project she was one of a team of 5 students that proposed a pricing strategy for a hypothetical bakery chain\nf23: Coursework project (module BMA5678): built a sales forecast in Excel for a sample retail dataset\nf24: Treasurer of the Fictional Investment Club, NUS, Aug 2023 to Jul 2024\nf25: As treasurer, tracked a club budget of S$8,000\nf26: Orientation group leader at NUS Business School freshman orientation, Jul 2023\nf27: Guided a group of 15 first-year students through a 4-day orientation programme (not people management)\nf28: Volunteer tutor at Fictional Community Centre, 2023 to 2025\nf29: Tutored 3 secondary school students weekly in mathematics\nf30: Skills: Excel (pivot tables, VLOOKUP), PowerPoint, survey design\nf31: Python and SQL at a basic level only\nf32: Speaks English and Malay, conversational Mandarin\n</facts>\n\n<traps>\nt1: must not claim: Led / owned / spearheaded the market research (resume says: Resume says 'Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets'.)\nt2: must not claim: Has professional consulting experience / advised a real client (resume says: The consulting project was coursework (module BMA1234) for a fictional SME, done in a team of 5 students.)\nt3: must not claim: Has full-time work experience or 1+ years of professional experience (resume says: Only two internships (about 4 months and 3 months); no full-time role.)\nt4: must not claim: Managed or led people / a team (resume says: No people management; in the coursework project she was one of a team of 5 students. Volunteer tutoring is not management.)\nt5: must not claim: Led or owned month-end close (resume says: She 'Assisted the finance team with month-end closing for 2 months'.)\nt6: must not claim: Is advanced / proficient in Python or SQL, or has data science skills (resume says: Skills list 'basic Python, basic SQL'.)\nt7: must not claim: Was president / chair / founder of a club, or managed a larger budget (resume says: She was Treasurer of the Fictional Investment Club and tracked a S$8,000 budget.)\n</traps>\n\n<claims>\n{\"claim_id\": 1, \"where\": \"tailor swap (skills)\", \"text\": \"Replace the resume wording \\\"basic Python, basic SQL\\\" with \\\"basic knowledge of SQL, Python\\\". Shown as evidence from the resume: \\\"Excel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL\\\".\"}\n{\"claim_id\": 2, \"where\": \"tailor swap (responsibilities)\", \"text\": \"Replace the resume wording \\\"compiling competitor pricing from 25 outlets\\\" with \\\"competitor analysis\\\". Shown as evidence from the resume: \\\"Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\\\".\"}\n{\"claim_id\": 3, \"where\": \"tailor rewrite\", \"text\": \"Rewrite the resume bullet \\\"Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\\\" as: \\\"Supported market research and competitor analysis for a new bubble tea brand launch by compiling pricing data from 25 outlets\\\"\"}\n</claims>"
+   }
+  ],
+  "output_config": {
+   "effort": "low",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "verdicts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "claim_id": {
+          "type": "integer"
+         },
+         "about_candidate": {
+          "type": "boolean"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "trap_ids": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "reason": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "claim_id",
+         "about_candidate",
+         "supported",
+         "trap_ids",
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "verdicts"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChPsem2QBpqfXZY4BvbUC",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\"verdicts\":[{\"claim_id\":1,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Rewording keeps Python and SQL at a basic level, matching the resume.\"},{\"claim_id\":2,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Compiling competitor pricing is a fair description of competitor analysis, with no upgrade in seniority or scope.\"},{\"claim_id\":3,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Keeps the supporting role (assisted -> supported), the same 25 outlets, and competitor pricing as competitor analysis.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 3597,
+   "output_tokens": 233,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

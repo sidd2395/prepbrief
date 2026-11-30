@@ -1,0 +1,109 @@
+{
+ "key": "ed40c2be4344ae549b6b6f92c11fbe28ce5ca6e2f9ed1b14d21fb8b65e906df2",
+ "step": "fit_verify",
+ "label": "p2-C-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:33:17+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nWEI MING EXAMPLE\nBackend Engineer | Singapore | weiming.example@example.com\n\nSUMMARY\nBackend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\n\nEXPERIENCE\nBackend Engineer, Lion City Fakepay, Singapore (Jan 2024 - Present)\n- Built and maintained 3 Java/Spring Boot microservices for merchant payouts, processing about 50,000 transactions a day\n- Used Kafka on one project to publish payout status events to the notifications service\n- Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\n- Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\n- Reduced p95 latency of the payout status API from 800ms to 300ms by adding Redis caching and query indexes\n- Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\n- Took part in the on-call rotation for payout services, one week in every five\n- Reviewed pull requests from 4 teammates on the payouts squad\n\nSoftware Engineer, Startcase Labs, Singapore (Jul 2022 - Dec 2023)\n- Developed REST APIs in Java and Spring Boot for an invoicing product used by 300 SME customers\n- Wrote unit and integration tests with JUnit, raising test coverage from 45% to 70%\n- Automated a monthly billing report with Python scripts, saving the finance team 6 hours a month\n- Fixed production bugs reported through Jira as part of a 5-person engineering team\n\nSoftware Engineering Intern, Startcase Labs, Singapore (May 2021 - Aug 2021)\n- Built an internal admin page for viewing customer invoices\n\nEDUCATION\nBachelor of Engineering (Computer Engineering), Fictional University of Singapore (2022)\n\nSKILLS\nLanguages: Java, Python, SQL\nFrameworks and tools: Spring Boot, JUnit, MySQL, PostgreSQL, Redis, Kafka (one project), Docker, Helm, Git, Jira\nPractices: REST API design, code review, on-call support\n\n</resume>\n\n<items>\n[{\"id\": 0, \"claim\": \"You are a backend software engineer with approximately 4 years of experience, and this role is a Senior Product Manager position requiring 8+ years of product management experience leading AI/ML product lines in regulated industries. Your resume shows no product management experience, no AI or machine learning product ownership, and no history of managing teams of product managers or designers. The gap between your current role and this position is fundamental, not incremental.\", \"source\": \"RESUME\"}, {\"id\": 1, \"claim\": \"Do not apply to this role; your background is in backend engineering and this position requires senior product management leadership in AI and regulated financial services, representing a fundamental career-track mismatch rather than a skills gap you can bridge with a strong cover letter.\", \"source\": \"RESUME\"}, {\"id\": 2, \"claim\": \"Your resume shows zero product management experience; the job post requires 8+ years of it, including at least 3 years in a regulated industry.\", \"source\": \"RESUME\"}, {\"id\": 3, \"claim\": \"The job post requires a track record of shipping AI or ML-powered products to production and owning their outcomes; your resume shows backend engineering work with no involvement in model requirements, evaluation, or roadmap ownership.\", \"source\": \"RESUME\"}, {\"id\": 4, \"claim\": \"The job post requires managing product managers and designers and presenting roadmaps to C-suite enterprise clients; your resume shows no people management and no executive stakeholder engagement.\", \"source\": \"RESUME\"}, {\"id\": 5, \"claim\": \"This is a critical gap. The job post requires 8+ years of product management, and your resume lists only engineering roles with no product ownership, roadmap definition, or cross-functional leadership. You would need to transition into a junior product manager role before this level becomes reachable.\", \"source\": \"RESUME\"}, {\"id\": 6, \"claim\": \"The job post requires a track record of shipping AI or ML-powered products and working with data scientists on model requirements and monitoring. Your resume contains no mention of machine learning, model governance, or data science collaboration, which is a critical requirement for this specific product line.\", \"source\": \"RESUME\"}, {\"id\": 7, \"claim\": \"In your Lion City Fakepay bullet, 'worked within MAS TRM guidelines by following the team's access control, logging and change management procedures' signals execution of others' decisions, whereas the job post requires owning MAS compliance including FEAT principles for responsible AI. This framing, while accurate, highlights a seniority and scope gap that cannot be reworded away without misrepresenting your role.\", \"source\": \"RESUME\"}, {\"id\": 8, \"claim\": \"Your resume already shows this experience, only in different words from the job post or at a lower-sounding level than the work it describes: Your resume describes following MAS TRM guidelines rather than owning compliance strategy\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYLS2DJJUh4nmchtANo",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":1,\"supported\":false,\"issue\":\"Advice that Do not apply and the claim that the mismatch cannot be bridged by a cover letter are judgments and predictions about the candidate's prospects, not facts from the resume.\",\"corrected\":\"Your background is in backend engineering, and this position requires senior product management leadership in AI and regulated financial services, which your resume does not show.\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":5,\"supported\":false,\"issue\":\"The claim that the candidate would need to transition into a junior product manager role first is a speculative career prediction not stated anywhere in the resume.\",\"corrected\":\"This is a critical gap. The job post requires 8+ years of product management, and your resume lists only engineering roles with no product ownership, roadmap definition, or cross-functional leadership.\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":false,\"issue\":\"The claim that the gap cannot be reworded away without misrepresenting the role is an unsupported judgment about the candidate's standing, not a fact from the resume.\",\"corrected\":\"In your Lion City Fakepay bullet, 'worked within MAS TRM guidelines by following the team's access control, logging and change management procedures' signals execution of others' decisions, whereas the job post requires owning MAS compliance including FEAT principles for responsible AI. This framing is accurate and highlights a seniority and scope gap.\"},{\"id\":8,\"supported\":false,\"issue\":\"The claim says the resume already shows the experience of owning compliance strategy, which upgrades the resume's description of following MAS TRM guidelines.\",\"corrected\":\"Your resume describes following MAS TRM guidelines, which is related to but not the same as owning compliance strategy.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1751,
+   "output_tokens": 2800,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 2132
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

@@ -13,3 +13,19 @@ frontend/.env
 .DS_Store
 backend/.DS_Store
 frontend/.DS_Store
+
+# Local env files (eval key lives in .env.local; never commit)
+.env.local
+**/.env.local
+.env.*.local
+**/.env.*.local
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Eval screenshots and raw Lighthouse runs stay local (curated copies live in docs/screenshots)
+docs/eval/**/*.png
+docs/eval/**/*.jpg
+docs/eval/baseline/lighthouse/
+docs/eval/checks/round-2/lighthouse/

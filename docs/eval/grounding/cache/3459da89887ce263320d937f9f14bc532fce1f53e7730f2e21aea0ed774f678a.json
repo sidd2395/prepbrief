@@ -1,0 +1,109 @@
+{
+ "key": "3459da89887ce263320d937f9f14bc532fce1f53e7730f2e21aea0ed774f678a",
+ "step": "fit_verify_recheck",
+ "label": "p4-C-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:29:00+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nJORDAN TESTCASE\nSenior Product Manager | Singapore | jordan.testcase@example.com\n\nSUMMARY\nProduct manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.\nExperienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\n\nEXPERIENCE\nSenior Product Manager, MedNova Imaginary Health, Singapore (Apr 2022 - Present)\n- Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics\n- Lead discovery and delivery with a squad of 6 engineers and 2 designers, reporting to the Head of Product\n- Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\n- Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\n- Prepared product requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team\n- Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\n- Mentored 2 junior designers on user research and usability testing methods\n- Grew weekly active clinicians from 1,200 to 2,000 over 18 months\n- Cut referral processing time from 3 days to 1 day by redesigning the referral intake flow\n\nProduct Manager, Healthbridge Fictional, Singapore (Jan 2020 - Mar 2022)\n- Launched a patient appointment booking app adopted by 30 clinics within its first year\n- Worked within MOH guidelines on patient data handling when designing the patient records export feature\n- Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog\n\nAssociate Product Manager, Startcase Labs, Singapore (Jun 2017 - Dec 2019)\n- Managed the backlog for an e-commerce checkout product, writing user stories in Jira\n- Ran A/B tests on the checkout flow that improved conversion by 4%\n\nEDUCATION\nBachelor of Science (Information Systems), Fictional University of Singapore (2017)\n\nSKILLS\nProduct discovery, roadmapping, user research, A/B testing, Jira, Figma, basic SQL\nHealthcare regulatory documentation (HSA, FDA), MOH patient data guidelines\n\n</resume>\n\n<items>\n[{\"id\": 1, \"claim\": \"You can apply, but you should do so with a targeted cover letter that directly addresses the MAS regulatory gap and reframes your AI/ML and enterprise-facing experience as strongly as the evidence allows.\", \"source\": \"RESUME\"}, {\"id\": 4, \"claim\": \"Your experience coordinating HSA and FDA regulatory documentation demonstrates you can navigate complex compliance processes, which is relevant to the job post's compliance requirements.\", \"source\": \"RESUME\"}, {\"id\": 5, \"claim\": \"This is a critical gap: the job post lists MAS regulatory experience as a required qualification, not a nice-to-have. In your Skills or Experience sections, explicitly call out any transferable regulatory frameworks you have worked under and draw a direct parallel to MAS's responsible AI requirements in your cover letter.\", \"source\": \"RESUME\"}, {\"id\": 6, \"claim\": \"The job post requires managing a team of product managers and designers, but your resume shows leading a squad of 6 engineers and 2 designers and mentoring 2 junior designers, with no PM reports. If you have informally guided or coordinated the work of other PMs, add a bullet in your MedNova role that describes that scope to reduce this signal gap.\", \"source\": \"RESUME\"}, {\"id\": 8, \"claim\": \"Your resume shows presenting at internal quarterly business reviews and 2 internal board meetings, but it does not show presenting to external enterprise clients.\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXY1qkT3HdWsuMGzX3HC",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":1,\"supported\":false,\"issue\":\"Claims the candidate has AI/ML and enterprise-facing experience, which the resume does not show. It only mentions a readmission risk-scoring feature built with the data science team and no enterprise or client work.\",\"corrected\":\"You can apply, but you should do so with a targeted cover letter that directly addresses the MAS regulatory gap and presents your experience as strongly as the evidence allows.\"},{\"id\":4,\"supported\":false,\"issue\":\"Overstates the FDA work: the resume says the candidate prepared requirements and traceability documents for an FDA 510(k) submission led by regulatory affairs, not that they coordinated FDA documentation. 'Demonstrates you can navigate complex compliance processes' is also a stronger claim than the evidence shows.\",\"corrected\":\"Your experience supporting HSA and FDA regulatory documentation shows you can work within complex compliance processes, which is relevant to the job post's compliance requirements.\"},{\"id\":5,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1343,
+   "output_tokens": 1677,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1275
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

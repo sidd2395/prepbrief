@@ -1,0 +1,43 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "C",
+  "mode": "fit",
+  "replica": "r1",
+  "group": "e",
+  "est_usd": 0.009
+ },
+ "id": "p4-C-fit-r1",
+ "prompt_version": "7fd466bb18fd",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 52,
+  "verdict": "moderate fit",
+  "summary": "You bring strong healthtech product experience and genuine exposure to regulated environments, which gives you a credible foundation for parts of this role. However, the job post centres on AI/ML underwriting, MAS regulatory compliance, enterprise B2B sales support, and people management of product managers — areas where your resume shows limited or no direct evidence. The gap between clinical workflow products and insurance AI underwriting is significant enough that you would likely face a tough recruiter screen.",
+  "top_reasons": [
+   "Your 9+ years of product management experience, including 6 years in a regulated healthtech environment, meets the seniority threshold and demonstrates comfort operating under formal regulatory frameworks.",
+   "Your collaboration with a data science team on a readmission risk-scoring feature shows at least some hands-on experience defining requirements for an ML-powered product, which is directly relevant to the AI underwriting mandate.",
+   "Your background in health products is listed as a 'nice to have' in the job post, and your deep experience in clinical workflows and patient-facing products gives you genuine domain adjacency to health insurance underwriting."
+  ],
+  "gaps": [
+   {
+    "gap": "No experience with MAS, FEAT principles, or Technology Risk Management Guidelines",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical gap — the job post lists MAS regulatory experience as a required qualification, not a nice-to-have. Your resume covers HSA and MOH frameworks, which are health-sector regulators, not financial services regulators. In your summary or a cover letter, explicitly address whether you have any exposure to MAS requirements or model governance frameworks, and if not, name the steps you are taking to close that gap."
+   },
+   {
+    "gap": "No evidence of managing product managers; mentorship of designers is a weaker signal",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The job post requires experience managing product managers and/or designers, but your resume says 'mentored 2 junior designers on user research and usability testing methods.' Mentoring is not the same as managing. If you have had any formal line-management or performance-review responsibility over those designers or any other product staff, reword that bullet to say 'managed' and specify the reporting relationship, so it maps to the job post's people-management requirement."
+   },
+   {
+    "gap": "SQL described as 'basic' and no mention of experiment design beyond A/B testing on e-commerce",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "The job post requires being 'comfortable with SQL and experiment design,' but your skills section uses the phrase 'basic SQL,' which signals a level below what is expected. Replace 'basic SQL' with a concrete example of how you have used SQL — for example, to pull cohort data or define success metrics — so it maps to the job post's 'strong analytical skills' requirement."
+   }
+  ],
+  "recommendation": "You can apply, but you should do so with a targeted cover letter that directly addresses the MAS regulatory gap and reframes your ML and health insurance adjacency as a strength — without those adjustments, your resume is unlikely to clear an initial recruiter screen for this role."
+ },
+ "seconds": 0.0
+}

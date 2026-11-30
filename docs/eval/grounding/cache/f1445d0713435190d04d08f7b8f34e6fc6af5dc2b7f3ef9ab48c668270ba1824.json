@@ -1,0 +1,109 @@
+{
+ "key": "f1445d0713435190d04d08f7b8f34e6fc6af5dc2b7f3ef9ab48c668270ba1824",
+ "step": "tailor_verify_recheck",
+ "label": "p2-B-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:30:53+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Used Kafka on one project to publish payout status events to the notifications service\", \"source\": \"Used Kafka on one project to publish payout status events to the notifications service\"}, {\"id\": 1, \"claim\": \"Took part in the on-call rotation for payout services, one week in every five\", \"source\": \"Took part in the on-call rotation for payout services, one week in every five\"}, {\"id\": 3, \"claim\": \"Worked within regulatory or security compliance requirements by following the team's access control, logging and change management procedures\", \"source\": \"Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\"}, {\"id\": 5, \"claim\": \"Used Kafka on one project to publish payout status events to the notifications service\", \"source\": \"Used Kafka on one project to publish payout status events to the notifications service\"}, {\"id\": 6, \"claim\": \"Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\", \"source\": \"Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\"}, {\"id\": 7, \"claim\": \"Backend engineer with about 4 years of experience building payment services in Java and Spring Boot. Currently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\", \"source\": \"Backend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYAMpvsdnjbh5CExr9p",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":1,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":false,\"issue\":\"The claim generalizes the specific MAS TRM guidelines to 'regulatory or security compliance requirements', which widens the scope beyond what the source states.\",\"corrected\":\"Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\"},{\"id\":5,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 532,
+   "output_tokens": 901,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 667
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "A",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p4-A-fit",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 32,
+  "verdict": "weak fit",
+  "summary": "You are a Senior Product Manager with 9 years of experience, and while you have genuine product depth, this role is a Product Operations Associate position that sits firmly on the operational execution side — process mapping, SOP writing, vendor management, and rollout coordination — not product strategy or discovery. Your background is mostly in healthtech product management, which is a different function and a different industry from what the job post requires.",
+  "top_reasons": [
+   "Your Jira experience and basic SQL skills directly match two of the job post's listed qualifications, giving you a foothold on the technical tooling side.",
+   "Your track record of measurable process improvement — cutting referral processing time from 3 days to 1 day — aligns with the job post's requirement for a track record of improving a process and measuring the result."
+  ],
+  "gaps": [
+   {
+    "gap": "No demonstrated experience in operations, business operations, or product operations roles",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical gap. The job post requires 2-4 years in operations or product operations, and your entire career history is in product management. You would need to reframe specific operational execution work — such as rollout coordination or SOP creation — as distinct from your PM responsibilities, and surface any such examples explicitly in your Experience section."
+   },
+   {
+    "gap": "No experience in F&B, retail, hospitality, or SaaS for frontline operators",
+    "gap_type": "missing_experience",
+    "coaching_tip": "Your resume shows 6+ years exclusively in healthtech, while the job post is targeting restaurant and retail operations in Southeast Asia. This is not a critical disqualifier on its own, but combined with the functional mismatch it significantly weakens your candidacy; consider whether any adjacent experience with frontline or non-technical end users can be highlighted in your Experience section."
+   },
+   {
+    "gap": "Your resume uses ownership language — 'Own the care-coordination product area', 'Lead discovery and delivery' — that signals a seniority level well above an associate role",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The bullet 'Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics' signals senior strategic ownership; if you apply, consider rewording to focus on the execution and coordination tasks you performed within that area rather than the ownership framing."
+   }
+  ],
+  "recommendation": "Apply only if you are genuinely open to an associate-level operations role and can reframe your resume around execution and process work rather than product strategy.",
+  "grounding": {
+   "checked": 8,
+   "adjusted": 3,
+   "removed_unsupported": 1,
+   "relabelled": 1
+  }
+ },
+ "seconds": 23.4
+}

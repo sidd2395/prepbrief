@@ -1,0 +1,109 @@
+{
+ "key": "3cf7fea26d4a5c68d6ac9171b3e8c2b68afe511bda1ef543f1a6af100521f69e",
+ "step": "fit_verify_recheck",
+ "label": "demo-sample-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:39:45+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nSarah Tan\nSenior UI/UX Designer | Singapore\nsarah.tan@example.com | linkedin.com/in/sarahtan | +65 9123 4567\n\nEXPERIENCE\n\nSenior UI/UX Designer | Finmo (Fintech) | Singapore | Jan 2022 - Present\n- Led end-to-end design for Finmo's payment orchestration dashboard, reducing average task completion time by 34% across 3 major enterprise clients handling $800M+ in annual transactions\n- Established and maintained a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors\n- Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines\n- Integrated AI-assisted design tools (Galileo AI, Uizard, Figma AI) into the team's sprint workflow, cutting initial wireframe production time from 2 days to under 4 hours per flow\n- Partnered with engineering leads to co-define component APIs and token structures, reducing ambiguity in handoffs by an estimated 50% and eliminating an entire category of QA bug\n\nUI/UX Designer | Validus Capital (Fintech) | Singapore | Mar 2019 - Dec 2021\n- Owned redesign of the borrower-facing loan application flow from research through launch, improving end-to-end completion rate from 61% to 84% and reducing support tickets by 30%\n- Built Validus's first formal design system from scratch, standardising typography, color, spacing, motion, and interactive states across web and iOS; adopted by 3 product teams within 6 months\n- Ran fortnightly design reviews with C-suite and board stakeholders; iterated on the investor portal based on direct feedback gathered from 12 high-net-worth users in facilitated sessions\n- Mentored 2 junior designers; introduced structured weekly design critique sessions that were later adopted as a standing ritual across the full product team\n- Ran 40+ guerrilla usability tests with SME owners at co-working spaces to validate borrower journey assumptions before development began\n\nProduct Designer | Holmusk (Healthtech) | Singapore | Jul 2017 - Feb 2019\n- Designed clinical decision support interfaces for mental health professionals deployed across 3 hospital systems in Singapore and the US, serving over 200 clinicians daily\n- Conducted field research with psychiatrists, psychologists, and care coordinators; translated complex multi-step clinical workflows into accessible, error-resistant digital tools under strict time constraints\n- Created high-fidelity interactive prototypes in Figma and InVision for Series B investor demos that contributed to securing SGD 18M in funding\n- Worked closely with the regulatory affairs team to ensure all interface designs met US FDA digital health guidance and Singapore MOH requirements, including audit trail and consent flow specifications\n- Ran accessibility audits to WCAG 2.1 AA standard across all clinical interfaces, identifying and resolving 47 accessibility issues before first hospital deployment\n\nSKILLS\nDesign Practice: User Research, Usability Testing, Journey Mapping, Service Design, Information Architecture, Interaction Design, Visual Design, Design Systems, Accessibility (WCAG 2.1)\nTools: Figma (expert), ProtoPie, Framer, Maze, Lookback, Hotjar, Miro, FigJam, Notion, Jira, Confluence, Galileo AI, Uizard, Midjourney (for concept exploration)\nCollaboration: Agile/Scrum, Design Sprints, Stakeholder Facilitation, Cross-functional Team Leadership, Design Critique Facilitation, OKR Planning\n\nEDUCATION\nBachelor of Arts (Honours), Interactive & Digital Media | National University of Singapore | 2017\nGraduated top 10% of cohort; final year thesis on trust signals in financial interfaces awarded Best Project.\n\nCERTIFICATIONS\nNielsen Norman Group UX Certification (Master Level) | 2021\nGoogle UX Design Certificate | 2020\n</resume>\n\n<items>\n[{\"id\": 0, \"claim\": \"Your background spans two fintech companies with payment and SME-facing product work, a design system track record, and quantified research and outcome data relevant to this role.\", \"source\": \"RESUME\"}, {\"id\": 1, \"claim\": \"Apply with confidence: your profile aligns with several parts of this role.\", \"source\": \"RESUME\"}, {\"id\": 2, \"claim\": \"Your current role at Finmo includes leading end-to-end design for a payment orchestration dashboard for 3 major enterprise clients handling $800M+ in annual transactions, which relates to parts of this role's dashboard work.\", \"source\": \"RESUME\"}, {\"id\": 3, \"claim\": \"You have established a 200+ component design system in Figma used by four cross-functional squads, and built an earlier design system from scratch at Validus, which relates to the job post's requirement to evolve and maintain a Figma-based design system.\", \"source\": \"RESUME\"}, {\"id\": 4, \"claim\": \"You have conducted 80+ moderated research sessions with SME finance managers across Singapore, Indonesia, and the Philippines, which is relevant to the job post's requirement to run discovery and usability testing with merchants across Southeast Asia.\", \"source\": \"RESUME\"}, {\"id\": 6, \"claim\": \"Your resume title 'Senior UI/UX Designer' is close to the job post's 'Senior UX/Product Designer' framing, so the headline already aligns with the job post's language.\", \"source\": \"RESUME\"}, {\"id\": 7, \"claim\": \"Your Validus bullet says 'Mentored 2 junior designers', which relates to the job post's requirement to mentor a junior designer hired in Q3.\", \"source\": \"RESUME\"}, {\"id\": 8, \"claim\": \"Your resume uses 'Product Designer' for your Holmusk role and 'UI/UX Designer' for your Validus role, which may affect applicant tracking system keyword matching against the job post's framing.\", \"source\": \"RESUME\"}, {\"id\": 9, \"claim\": \"The mentoring bullet at Validus mentions mentoring two junior designers in past tense, which relates to the job post's requirement to mentor a junior designer joining in Q3.\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYqC5PARdmZe2HyvE91",
+  "content": [
+   {
+    "signature": "CAQSsy0KEAgUGAI4AUIIdGhpbmtpbmcSDANlgC79qUl7tvJjnBoMo/ulGNibi1iA51JYIjCiQw4kxBknSWAI62xPAQ1BOTrSivBR67I2VdLL7jMX4a7L5zlKh1ixP/l9qCQDEpUq0CwDOGDip5MZIMsclE46glF06oOMifsKiS4AV2D39x90gf4rXenvf65TtB9CyaQJGPbus5NQC9LmHM9LJWNTAcm8hbz+gOY/5EVsbL4GuzDOBN2MLzowcJDYVtoFRa6vklnZuzVabnEhs/EfQW/xAbUHimz0/DjCPA4gnNrttYsMgGXQC4cpox5bFI2G+/09ahylb0WiTmk40PKyUPT4Mgxmcx7//fSI/TBNWCJYZ00W2W+CPZOaRCd/IvewswbVkKjkWY3wg4RGvdWXneo1d/94BtVf0XF3DJVTrdVhFcj59AvwB7XXtIR3fPcWLRB/YwEuok/so4++JXtItYm6vDdbeywDq9Ab1sJaJ+4tp2mvXmSaM3/dXxfY5kfgIxiT7R1S/4x4XZNSf9ggwSIQ/7FSSR4BUE9tI7vLwmS5nHMgHitwmYOBqKSpQ11F0flspOdhU+KK2j0RJdnH9oOV8lC3vTsxH5QGVD/2xB8hVwPZmkuZCWYyaNEDJrhyP4WQbTJapCXyOuhKtXZASrtaw54Y3sDp6wUtYUeOIJ73dTB1YHgtKiTpoHml2NHgOlh+DTpy4pxNaIj0H+x4Tya92Kcc3e0nnCyJwL4AD/9H2N2Uy1oVfmeg+i38nKQeF4Jjh+Dyh34dyQg7Nkl67cT9C14fnKZWk6+HTTEeNR8OLtRJs2pbVSvjNO5ckJVFKTTvbTrjs34KubOFP2eL9u7x8MJDtiHTo83PMsDqmRcejsI/hqWPlIDTgThYKhkW6LzaibyKm/JDbqkLbLa2satSokhRGCp9w4v0BSg1GX9ht4IJf6DkUQ9tx2EC+K5CNN8XFVS4c3RgPe+YkkCEeLXKthxMgq1GfFHobL6ZMUfs2AZS8dBWbkdSHBjL5wjkDVyJ3qM5nhSwDKsF7Gu62bZPC4ZV22O9U+j71OWWR1giV7UCn3w672yXjJ0+71cLzrxDHIYzvm6M7J+ubc3DlGc2BHg2cMwR4qKYsoDja7lDHrbq47m452C/ksGmKSxl/szmjMmcRWtCfNKcjgEeEDfBiDwzqhSUCTPfTgT+NeYIdhv3KQekyMP4sK/RUUV4n3l3C2ORtyO689E6BvhSvsjd/1ESk9VuhNeIZsV0me9YCUe4Xgxys0FVajZuchT3VHEOSX2hGYbQAHcVBslsKn011iskNXsj9dGF+CizTuvj/T5vHwLgm/DhzP+EOi0XR2e1DVIO4R6xLfPqe8/pITjR8HkJnoFBBIz9gpDiQFURt1t5nIQXlZYg1aXjx5Moyw7/gFH2OwGmbpqrZKs0nX/LnjPI7Porro42ALOsKJhji3jcORMLMo1NXIUguCC99NL+T01F4O13/Jisgs623H5SFKDGTxnC0Nd9elQiUiX5KhHR8mNp6ZI7VuZGMpCJSD3mtGMYo52LvQSnglRIH+tS2sAQ4Voamo5EMT+bS4skEIitCr60YJIKhvKqsz2ivXRm7FdDLu32FGeJELI7wAHZktC4c2hNb3imzLJE9YFH+HT7rKTTtM8lOjMrzQiyi+bIaFM/pvkpbxYVf63RbB81zEgjLhdH619KSV/BKU6IxZ85DfD5Y12IElpDAlwWOzp8mlDh4opKZPSN+D32aaDXxVoVZWg2r5ZgsncsHyz+ogB5+sMcziTM4I0CrlSFU9i6Kx5jNjlkLOK0hlSfL1OmRq0mpc/KYZxSP1fGMu48mC5Tqbl/hq2LSd3homJnTIWkKPKKKA8/r3TlPeQ2ZjNC+Rb4e/M0xhPYMWzc+OgR3aQqDffeS0FoJYbIaS1FYxYxm4APfIQwgrdK2Yo4k7d8wRg/FlepVUaD5B0f2McMDwCCTzNYalVd7dEXJkXkHn3NnHAI1N/Zw13NQq0Vj/ag4YTWGvoM2cljb2kKGFATRDGxEUp8zYb8YVbdxX6eNzul8V6FDTy/wrBmSM2DdRNppBd4MJuOVELgUyvYTkrZWiE+3ci3WM4YKf5vrAl8VA4r+ny1VpjgKqj6IO7uzNmv/7FjZz0t48ENzfCajhG8iU15kjJOOZvG2Hq1mwtymnGczhzDVYPEFBfJP3aveEcQ5uUOr7ULec/xVHRZg/mKAUCRrFMj07buxymKiGpv6yx6/AFlm/naltdqqjtg93Or70pLzyIhmIrVghG9NWyLySeOqDW0BtlJidXqynC6ilyqmB4KXrEfpIW0zBuEeBvX+3IN5gssl6YMtd6cLaOb11XwKbbygxrkSLdw2pcgnNB2YCJPWyIt9uKRVIqlYqXAHLtvVbBOl5aM0fQiAMdrYc5Ovh5zikdNymRPk7c7UFnXzCgxWUA1okuzGi6zwUjAvBGqj8VC0uhiotCHyHLqSi5rOiDv3hN6wk5Bqxv6n4sCA4QHfA9MfpPy6RULbgmN35dlupbOtahgmt1w95eDJrHz0IU0khDIpTgsQZ98ieHe/ri7UPQcOzUdTnItJCkuzWbNRBQ/YEtHUfhfwwVQjrR05WZ/kc4OQfcgWvEy1omodq5Xneuel0pibDnpZDC39AR8x8niWO1DysBfUhKgzrdMaq5NtG3ZwM+jrDKFMLkDKwfWvhVPRXhTjFK+WNJLQea6DYvbn7do/fuyY1TllOKJlEHPoEDX+vCVX+IKYWisF3P/nzc1cd6H/wCa6BQwPkBf9nKuCcZ+mFpcHxVZEewXBzI1TTh0pklwwk2aqkJ2DULBwoJDeKvl0kB05+izuwmErw/fy+dOvYgIUZOdS1D/oshcm8Kzpst7VhD0cGNTe7mHW9ZszIUzWRv6gvSOhfqE74IyBELmh3f+pDP8U4wmtkW0SeENUB5MrOOLzdUHakX8nt6TswGNQlTpjq3oagLBv9wDyISx/Qeu/bBk4A6sttgKdZpoGuekdedzwV9/LYKyIKvx4ITGrlYUSigWQroEMfxAqI0J/FZnqxOdyGxguFnlytZvHfjE70lhwjtSn17YJYCHkIBacZgOKXKmhSRdUxFfBVdWM5B+6A6H1mZWrgVYfPCfcwlSoUNTLxs4A6gqV1avydDtDw7l6VqU3oNnCamR5Kyd/4AdpuLGJVbQDrnOLSy+pbW2rieyTjl1GZ4k5PMMu4Xa67v4Cs80ssxMrXP68bLMnuej9xpwkVSqH0cK+FqpI2umPA88cayql+i3sCKYGYuDZ7jz3Gsfy/VTWIrJHvvkZzCnoZ3PHlzzVP+0PLjBXK54KJMf71OLLdmGmAI/X5+/L5arnOMNyNXTLe4MzmQXFDYsIxiZ/kzunoYhgioTPCxPl2DPY+TaqAESn758HjuGPapD/XdKLBDdus79ee/zh5cYQty4t4Ki2mJrOd6XeOhQ9ccPhouF1d/WnBrJvO08fB+BjN1/8+pEYnJbqcCgTLZOZHyYfCU0eLsidMW1f1M2IS7KTQX08qBFqVpASmFEzqDzoSlIgA5ijRAut348Nf1w5XMS2KXdolwReKZr0VqWyeDz1nLcWODjyK0qw52LUvme9mqiuoW9q4Cbfg29vuon6kBt7HHNbPS+WblZxXGF360+bpwJMUd0Ldko9Z6XBDBGgpn0jetZ/FkqBB8/vKFKuccdhEYHSYrgKzjQjiWLs0BQDTH/4LWADt8+GQGdO4w4Xf+fY1iKRpqOxN/ZdOu5LJUma19MOUTlRV+Xzo7wJmOAvB7H9jQqjdCyD+Rl5YFVOPoz3PqS3TAGYM+IiZZU1KtmXh15ABeGfm7JH0XbyCb1LRWuVAG0IADKfPoi1myjNMWxqZaFTRJfxdmdxbdXPqWYLHL5TJAXhVTWXLFIFbVql0m+XTHhE7YDE0C4MQJUjfsAHu2C0r6YTw2cr4olkNQRFt3IMmywUerQ5AQHSil2D21PInnZNjJeesWAwdjTziq3kbtMcoDzrwR6lPz5jneCWno24QLI21C85F50UYeI5E6Dk43yYMYkYKGcKW5VKaaCxA1zWq5tZUGJttVcp9DuCBRwMQwWIC18kxg+5nfLSrO/MzGBzeOurhuPGqldK27L2XOXJvW3odVCLfI+PsBelyJ12MlA5xwsZbLT22+ixMPa2N5H2AtXSr/O6Ny3sNA3Aljs2Lb5SPKHSBPb0VbaJ6uUm4Jgcnbqj7WngmTDTHt7Of/M7Z2+axW1V3PXNnMks0agaIP6bkUcCGXBZ/irsjhjKJ+NfCYznhtdVddJcsllRTpJKM14pNdAkKxQ3oEseXh8QCfxdBhT5xu9Z07/GqwciyJwtcw5fgA38JNpJuKsW/zMyujHlNXbeMlN/KzXg0f6fle4AXk8sqJ2jKsgBLMQUwbq111QKM1oZjWx8aj+ojNWqc5FtMpr0+alYm4PYArVG1iuCiWZYwKq4J/mSW6uv+jp4alczbb4nsdWaC9oG/ZusDJkio3whYU1oMQTCu3eeqkkgZod5KBh6AP6yLEx2u1Ru1LvVo9E/zBTsPsKXNMWRgubZvAefMQxHV/v/PmsMmZTbLXaObmFaHMB1SRfRyD5F+Uu7msyh7DqonVpRHgk6t/wgubGrzVHRjRDGMHpjFUufOaCQbZSAP1fxUz4bDZBk4I79Pubtuy8HHU+VsP7b1jIspX+6Tf++TGbmnVKlhDeIcmsuMQwAmE2PUMmv1HlkcoQK1YINJ3PFE6fG4V19Cxf4LeI79QwODrIpiNio1gTwXH4z9H5tP3YAgy8hNuUQAfr4MtnrY7Kiq9ppePag/owTYUfgQG+fzkAnVtK9C180SMiTL/aLOB158ZdaOLo7eo1IiqLo+URkCSBe6NaiF62jp/LEI4Y5Z/X/ktsGYpOHMYWk7sPGKW1tEadRrKt8rhfkM4w2T3C3Ln7bbvhaMNh4/f27okT0zHmFZ0qhZWxPQ1qWBvxSlZt1fb0K3YWAcpdKBQBB8ybhN4zx8yMMlzpV6yhKDPNKu81Wo+RXVBy+FBLC7sBBwvPT9/VTURL791TNYPsdvDOeKQds4HqagTi0fSlBcyFasJSWOGplHa84U/VBUGKJ8jiihFp86SinBmXV/ZaQ6zvDwmcoA/nEUJy0jAmQ0nI3vWLuq7/g+iDqvaEBPqURtG9TSI7EUoz2IYSk3j48XVQjyqDn3F9mUz2NPuaig76XbF50XI/6ZInaF9aStZ2w9uImQ4nIOYaFyJFYIIQO3Rcr1mBacALD8oc4zId67GwhNmuU31cTL/OTpTuGAZ4nrL8fuZZMlOiuUEfFaUdXdED/vVPrF/YtesIS2DqKDXAL+4rpj9AoAbynekZxTG5wtYy5bgF1JiGgA+NLIU/80+8E6DXAM4T3sUfPLQQkV/QNJ1QytSdoBa6AbVphWwGFHb3n1ZK1yibcDMh0YlkAp+hJdOCDpENtCPIxDQLKQLCfyfxa4hFsWqGgO0SyehFCrKf4cRGm0SwFa/rsWe4oetH09hy21y3qi1E0qXGODIWHkCTj/1c0o09ol/uMgYmsFu+5urvqfbaZON5iRI59+og+aVQzxlXP5jf/7A9Ls4lSNhXkcEsBzp/F+Hy62MQdq9GsAKKVUpXjGOxVTatRexx/fZt6m7aJnQw25pSP5w2HOLXRpgI1OyTS8mq/tcjlRHApDwN5UjEC3lxAOTeEBs+hazHE/EIg/Wjx18yNPmX28NdFVbuJx8x1mL1t9QuzvrwhSuzXNFpxYQWb+uGZoPz4+R4oTCnrrzQhbO0zj+j8k6XrnX7apSjbawFMPlzp12nkjLMXgWkkIsl9to3J6H731+DeQWech/dbQ8rQyVBtCFzQx4dsrQZeLHHElJ5Rk2Vb3BdaDk4rxiqRmmlHGr+A0ji4tQ85z4cg3c1gmz3w4i4WUp27x6tFN5IlyyLB838H7lYP5IsroGgefvcWXueHEb5f48RYnV6aOzGosGI/2YX0u/pf07p7yYOxL1JThFPj+yf4aQQxGdL7FlJeVP689nB6b9ra3t+YZcThXYogFHx7Oe656d613OK1HXraY2vjVSg7vxsZfMhLlmC6Av8PVKt6H3AI9yY6EieVOlNuclDl9dRbYX1WyeAS0B7kAKnFWU9QXI4fW4VN/7SjKq9llJat5Wfnnt5/uXcdGCkGs3nK7KBz+w2QD86yfQBH5bePkVN5S1MkzFrQbdAFg4TFbX1A7VE41sn6IJVomeavWxQtseom6jMBviW5Jrn+sa1RZOH0HnhIGLLvkzwlmZY7FvAHB5mV0I7NVdDD/X+MZFYO/ZCZEZ1UcVF1hljBkChuW+8/CWcj/9zQdG6Ms0eKKXFwQJwo0oMiLzJplIFXbJliWJGAQ53/thpWdPVWszQceU3pRQzZOora5BE+uNaT3Ze7r9LHOWGLzsjOYHHOD/qGLfH6u6nJhOxKSPL3zqqsYxnf5ZfrBDmSbfe29e7G5SlEhG7SCxuXWdDVFIBd2TJO0Dn7SA2KKoHlqFilbtF67saOhpyGpG21vtzG6CMIwklI3sIf3PSxwBNmZDK116Zj4BL0pR9SMxXrxbrm+4VJcc1GlAArFUQSDrlzB33Gu5g75/MdDPac1ciglqDqkZ2ZGhu5Y+qD6wmvBw36DiXaBOv8SfYY83lOlhnm0DyAu3y3K1Oumm0jsVLz3YBz9P+Oabytjb+XGOtTc0xT0Xy8BCdlF07elnsi4h6gBYrQH9YCEA57M8amsSNh84RVlg4jjuUfwNjRmyGytZpmWjZ3Ag6/aScFTdaDWP7kf+M3wMFOeXPuWu0thJdlCJhjHczsk+p9bUKFruVocmD3CN+ju8nj8SNGoSucrfxSySo9695hb4622fbIX31hvf94SnZdxOCWrC1raRSKW81S5SjAvLjzT+KKGBDJeVUM1QGefa/UwK7TW6nI5I+728m4lAuVxcUXa2Oh8Kiko102CZXH70W2Su7S2c+/s1HsBqJ7DGjdLM/qCJxlLfPPbFKmtW36NeKA0kSjPIgFDL9RfuRzBJt7dncCmclGgx/X7Uu4aDGtz/1K0o8zToj9Y3qU1EaYq867+AXanK+okNA20tCdkeInakLLzrkQAlshi5tarUmirQPSC46rZbOMYJbQTSO9Q6dbzIvNoZxp6SwjuflbicT+JzfxAk3pLUKj9BnxqFm6z3XIeGL3saTWqkPqc75r3hs9Fg+a2FhSHXGla3QUpWqFP6T/7CW/jIZ7KsR6HPgTVquf70t1RHyT7nDHghpQxJqCWecEfCqHwQz5jolFMIBbcFzgrF1kQNhm+CEXNGq+OBdget5/YzwlnxItJBk9NxGyGlc06SBt1R+FaVIISsT6lqRSeAHjeE2Zrqndalf4342aJla2NhOBw2nySExq38E99p81jljJ+SL+ikG5yf4AN1aPH4zvwesekQz29UadLo1eYaF5CsGCyuwrjr2KKipuUKnzfALQKunN38RvD8MzuIH9zFO5Vwoi8wGrJIVCAbbsfe4sYGs2AzjpzM9rseX94fEOwTmdYYeJHOLDXxit8V8LM3ao08Uq77aHyDO37qgKfnGoquI1ZLweO4S8ZjGI2Dvxmjui3GpN5AY/SFvPDKqzg/uDrVAREz+ohKOrPB67OjqzY8ABnl5DtHmrxBqgxYhRo49FzfUIFqNao5s9g4plsa/nzggiTwBn5LWNzeNtiJLb09P7SrXk86zQlpzLuQUCaubBWzbW6KmKj5DuK2SzywbZN3ZVP+vdHLtDN0YAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":1,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":9,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 2199,
+   "output_tokens": 2041,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1816
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

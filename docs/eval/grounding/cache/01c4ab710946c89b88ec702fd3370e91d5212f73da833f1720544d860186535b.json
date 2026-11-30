@@ -1,0 +1,109 @@
+{
+ "key": "01c4ab710946c89b88ec702fd3370e91d5212f73da833f1720544d860186535b",
+ "step": "fit_verify_recheck",
+ "label": "p2-A-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:35:09+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nWEI MING EXAMPLE\nBackend Engineer | Singapore | weiming.example@example.com\n\nSUMMARY\nBackend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\n\nEXPERIENCE\nBackend Engineer, Lion City Fakepay, Singapore (Jan 2024 - Present)\n- Built and maintained 3 Java/Spring Boot microservices for merchant payouts, processing about 50,000 transactions a day\n- Used Kafka on one project to publish payout status events to the notifications service\n- Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\n- Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\n- Reduced p95 latency of the payout status API from 800ms to 300ms by adding Redis caching and query indexes\n- Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\n- Took part in the on-call rotation for payout services, one week in every five\n- Reviewed pull requests from 4 teammates on the payouts squad\n\nSoftware Engineer, Startcase Labs, Singapore (Jul 2022 - Dec 2023)\n- Developed REST APIs in Java and Spring Boot for an invoicing product used by 300 SME customers\n- Wrote unit and integration tests with JUnit, raising test coverage from 45% to 70%\n- Automated a monthly billing report with Python scripts, saving the finance team 6 hours a month\n- Fixed production bugs reported through Jira as part of a 5-person engineering team\n\nSoftware Engineering Intern, Startcase Labs, Singapore (May 2021 - Aug 2021)\n- Built an internal admin page for viewing customer invoices\n\nEDUCATION\nBachelor of Engineering (Computer Engineering), Fictional University of Singapore (2022)\n\nSKILLS\nLanguages: Java, Python, SQL\nFrameworks and tools: Spring Boot, JUnit, MySQL, PostgreSQL, Redis, Kafka (one project), Docker, Helm, Git, Jira\nPractices: REST API design, code review, on-call support\n\n</resume>\n\n<items>\n[{\"id\": 3, \"claim\": \"You have demonstrated technical experience in Java, microservices and database work, which aligns with none of the core responsibilities listed in the job post such as process mapping, SOP writing, or outlet rollout coordination.\", \"source\": \"RESUME\"}, {\"id\": 8, \"claim\": \"Your resume describes Jira use as fixing production bugs reported through the tool, not as turning field feedback into prioritised tickets.\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYVJkuitYqRN2wZhV8k",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":3,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 968,
+   "output_tokens": 668,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 611
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

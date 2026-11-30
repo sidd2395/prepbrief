@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p3",
+  "job": "D",
+  "mode": "fit",
+  "group": "c",
+  "est_usd": 0.009
+ },
+ "id": "p3-D-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 74,
+  "verdict": "strong fit",
+  "summary": "Aisha is a well-matched candidate for this graduate programme: she meets every hard requirement, holds a relevant NUS BBA with analytics specialisation, and brings two internships directly touching the programme's core rotation areas of F&B operations and finance. Her profile is not exceptional — project scope is modest and leadership roles are mid-tier — but for a structured graduate intake targeting 0–2 years of experience, she is genuinely competitive and likely to clear a recruiter screen.",
+  "top_reasons": [
+   "Meets all mandatory qualifications: 2026 BBA graduate within the eligible window, strong Excel proficiency demonstrated across both internships (pivot tables, VLOOKUP, reconciliation, reporting), and clear written communication evidenced by decks and reports prepared for managers.",
+   "Industry relevance is a direct match: the Kopitiam Fictional Group internship sits squarely in F&B retail, covering competitor pricing research and campaign tracking — activities that mirror the JD's pricing reviews and store performance analysis responsibilities.",
+   "Nice-to-have stack is well covered: business/analytics degree, basic Python and SQL, and bilingual in Malay with conversational Mandarin — all explicitly listed as differentiators for Asian-market operations."
+  ],
+  "gaps": [
+   {
+    "gap": "Ownership language is consistently passive across both internship roles, understating her actual contribution.",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The Kopitiam bullet 'Assisted with market research' and the Finance bullet 'Assisted the finance team with month-end closing' both dilute impact; the JD asks for associates who 'contribute to live projects' and 'support business decisions' with agency. Reframe to lead with the action and outcome, e.g. 'Conducted competitor pricing analysis across 25 outlets to inform launch positioning, presenting findings to the marketing manager.'"
+   },
+   {
+    "gap": "No demonstrated experience working with frontline or operational teams (stores, warehouses), which the JD explicitly lists as a responsibility.",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This gap is moderate but not critical for a graduate role; however, the resume has no signal of cross-functional or ground-level operational exposure. If Aisha had any shadowing, part-time retail work, or warehouse-adjacent activity during her studies, she should surface it — even in a brief additional experience line — to address the JD's 'work with frontline teams' requirement directly."
+   },
+   {
+    "gap": "The resume describes 'basic Python' and 'basic SQL' but uses neither term in the context of an actual work or project output, making the claim unsubstantiated.",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "The Skills section lists 'basic Python, basic SQL' as standalone items, while the JD's nice-to-have asks for 'basic knowledge of SQL, Python or a BI tool' applied to data work. Aisha should anchor these skills to a concrete output — for example, noting in the BMA5678 project bullet that Python or SQL was used to clean or query the retail dataset — so the claim is credible rather than decorative."
+   }
+  ],
+  "recommendation": "Apply with confidence: Aisha meets all hard requirements and her profile is a genuine fit for this intake, though she should revise passive ownership language and ground her technical skills in specific outputs before submitting."
+ },
+ "seconds": 0.0
+}

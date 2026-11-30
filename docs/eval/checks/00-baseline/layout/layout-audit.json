@@ -1,0 +1,373 @@
+{
+  "375": {
+    "states": {
+      "landing": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 2410
+      },
+      "result-Fit": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 5043
+      },
+      "result-Tailor": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 8437
+      },
+      "result-Brief": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 8980
+      },
+      "tracker": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 1365
+      }
+    },
+    "tapsToFirstResult": {
+      "Fit": {
+        "taps": 3,
+        "steps": [
+          "Use a sample job posting",
+          "Try with demo resume",
+          "submit"
+        ]
+      },
+      "Tailor": {
+        "taps": 4,
+        "steps": [
+          "tab Tailor",
+          "Use a sample job posting",
+          "Try with demo resume",
+          "submit"
+        ]
+      },
+      "Brief": {
+        "taps": 4,
+        "steps": [
+          "tab Brief",
+          "Use a sample job posting",
+          "Try with demo resume",
+          "submit"
+        ]
+      }
+    },
+    "aboveFold": {
+      "interactiveInFirstViewport": [
+        "1 Fit",
+        "2 Tailor",
+        "3 Brief",
+        "Track"
+      ],
+      "submitTop": 1956,
+      "viewportHeight": 844
+    },
+    "consoleErrors": []
+  },
+  "390": {
+    "states": {
+      "landing": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 2406
+      },
+      "result-Fit": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 4974
+      },
+      "result-Tailor": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 8244
+      },
+      "result-Brief": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 8753
+      },
+      "tracker": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 1339
+      }
+    },
+    "tapsToFirstResult": {
+      "Fit": {
+        "taps": 3,
+        "steps": [
+          "Use a sample job posting",
+          "Try with demo resume",
+          "submit"
+        ]
+      },
+      "Tailor": {
+        "taps": 4,
+        "steps": [
+          "tab Tailor",
+          "Use a sample job posting",
+          "Try with demo resume",
+          "submit"
+        ]
+      },
+      "Brief": {
+        "taps": 4,
+        "steps": [
+          "tab Brief",
+          "Use a sample job posting",
+          "Try with demo resume",
+          "submit"
+        ]
+      }
+    },
+    "aboveFold": {
+      "interactiveInFirstViewport": [
+        "1 Fit",
+        "2 Tailor",
+        "3 Brief",
+        "Track"
+      ],
+      "submitTop": 1956,
+      "viewportHeight": 844
+    },
+    "consoleErrors": []
+  },
+  "768": {
+    "states": {
+      "landing": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 1916
+      },
+      "result-Fit": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 3295
+      },
+      "result-Tailor": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 5577
+      },
+      "result-Brief": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 5918
+      },
+      "tracker": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 1094
+      }
+    },
+    "tapsToFirstResult": {
+      "Fit": {
+        "taps": 3,
+        "steps": [
+          "Use a sample job posting",
+          "Try with demo resume",
+          "submit"
+        ]
+      },
+      "Tailor": {
+        "taps": 4,
+        "steps": [
+          "tab Tailor",
+          "Use a sample job posting",
+          "Try with demo resume",
+          "submit"
+        ]
+      },
+      "Brief": {
+        "taps": 4,
+        "steps": [
+          "tab Brief",
+          "Use a sample job posting",
+          "Try with demo resume",
+          "submit"
+        ]
+      }
+    },
+    "aboveFold": {
+      "interactiveInFirstViewport": [
+        "1 Fit",
+        "2 Tailor",
+        "3 Brief",
+        "Track",
+        "About Job Description",
+        "Use a sample job posting",
+        "Paste Text",
+        "Upload Image",
+        "Upload File"
+      ],
+      "submitTop": 1554,
+      "viewportHeight": 900
+    },
+    "consoleErrors": []
+  },
+  "1440": {
+    "states": {
+      "landing": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [
+          "textarea#jd-text 14px",
+          "input#company-optional 14px",
+          "input#job-title 14px",
+          "textarea#resume-text 14px"
+        ],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 1821
+      },
+      "result-Fit": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 2662
+      },
+      "result-Tailor": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 4517
+      },
+      "result-Brief": {
+        "overflow": 0,
+        "small": [],
+        "smallInputs": [],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 4410
+      },
+      "tracker": {
+        "overflow": 0,
+        "small": [
+          "select \"Researching Applied Interview Scheduled \" 146x26"
+        ],
+        "smallInputs": [
+          "select#? 12px"
+        ],
+        "minFont": 12,
+        "tinyText": {},
+        "wideElements": [],
+        "pageHeight": 1106
+      }
+    },
+    "tapsToFirstResult": {
+      "Fit": {
+        "taps": 3,
+        "steps": [
+          "Use a sample job posting",
+          "Try with demo resume",
+          "submit"
+        ]
+      },
+      "Tailor": {
+        "taps": 4,
+        "steps": [
+          "tab Tailor",
+          "Use a sample job posting",
+          "Try with demo resume",
+          "submit"
+        ]
+      },
+      "Brief": {
+        "taps": 4,
+        "steps": [
+          "tab Brief",
+          "Use a sample job posting",
+          "Try with demo resume",
+          "submit"
+        ]
+      }
+    },
+    "aboveFold": {
+      "interactiveInFirstViewport": [
+        "1 Fit Score How well you match",
+        "2 Tailor to Apply Align your language",
+        "3 Prep Brief Full interview prep",
+        "Tracker Your applications",
+        "About Job Description",
+        "Use a sample job posting",
+        "Paste Text",
+        "Upload Image",
+        "Upload File"
+      ],
+      "submitTop": 1459,
+      "viewportHeight": 900
+    },
+    "consoleErrors": []
+  }
+}

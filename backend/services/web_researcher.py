@@ -3,10 +3,15 @@ import json
 import logging
 import time
 from datetime import date, datetime
+from urllib.parse import urlparse
 
 import anthropic
 
+from services import llm
+
 logger = logging.getLogger(__name__)
+
+RESEARCH_MODEL = "claude-haiku-4-5-20251001"
 
 _CACHE: dict = {}
 _CACHE_TTL_SECONDS = 24 * 60 * 60
@@ -48,16 +53,21 @@ Return only valid JSON. No markdown fences, no extra text."""
 
 
 def _extract_json(text: str) -> dict:
+    """Parse the research JSON, tolerating a sentence before it or an unclosed code fence."""
     text = text.strip()
-    if "```json" in text:
-        start = text.index("```json") + 7
-        end = text.index("```", start)
-        text = text[start:end].strip()
-    elif "```" in text:
+    if "```" in text:
         start = text.index("```") + 3
-        end = text.index("```", start)
-        text = text[start:end].strip()
-    return json.loads(text)
+        if text[start:start + 4] == "json":
+            start += 4
+        end = text.find("```", start)
+        text = text[start:end if end != -1 else len(text)].strip()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        first, last = text.find("{"), text.rfind("}")
+        if first != -1 and last > first:
+            return json.loads(text[first:last + 1])
+        raise
 
 
 def _fallback_result(company_name: str, company_location: str) -> dict:
@@ -70,19 +80,41 @@ def _fallback_result(company_name: str, company_location: str) -> dict:
     }
 
 
+# Reserved for examples and tests (RFC 2606/6761): never a real company, so never search the web for them.
+_RESERVED_TLDS = (".example", ".test", ".invalid", ".localhost")
+
+
+def is_made_up_company(company_url: str) -> bool:
+    host = urlparse(company_url if "://" in (company_url or "") else f"https://{company_url}").hostname or ""
+    return host.endswith(_RESERVED_TLDS) or host in ("example.com", "example.org", "example.net")
+
+
+def made_up_company_result(company_name: str) -> dict:
+    return {
+        "what_they_do": f"{company_name} is a made-up company used for this sample, so there is nothing real to "
+                        "research. Use only what the job post says about it.",
+        "stage_and_size": "Only what the job post says (it is a made-up company).",
+        "recent_news": "None: this is a made-up company.",
+        "culture_signals": "Only what the job post says (it is a made-up company).",
+        "news_recency": "background",
+    }
+
+
 def research_company(company_name: str, company_location: str, company_url: str) -> dict:
+    if is_made_up_company(company_url):
+        return made_up_company_result(company_name)
     key = _cache_key(company_name, company_location)
     cached = _CACHE.get(key)
     if cached and (datetime.utcnow() - cached["ts"]).total_seconds() < _CACHE_TTL_SECONDS:
         logger.info("Returning cached research for: %s", company_name)
         return cached["result"]
 
-    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+    today = date.today().isoformat()
     prompt = RESEARCH_PROMPT.format(
         company_name=company_name,
         company_location=company_location,
         company_url=company_url,
-        today=date.today().isoformat(),
+        today=today,
     )
 
     logger.info("Starting web research for company: %s", company_name)
@@ -92,12 +124,19 @@ def research_company(company_name: str, company_location: str, company_url: str)
 
     for iteration in range(6):
         try:
-            response = client.messages.create(
-                model="claude-haiku-4-5-20251001",
-                max_tokens=2048,
-                tools=[{"type": "web_search_20250305", "name": "web_search"}],
-                messages=messages,
+            response = llm.create_message(
+                "research",
+                {
+                    "model": RESEARCH_MODEL,
+                    "max_tokens": 2048,
+                    "tools": [{"type": "web_search_20250305", "name": "web_search"}],
+                    "messages": messages,
+                },
+                # the date changes daily; keep replay/eval cache hits stable across days
+                redact=[today],
             )
+        except llm.LLMControlFlow:
+            raise
         except anthropic.RateLimitError as exc:
             if rate_limit_retries < 3:
                 rate_limit_retries += 1
@@ -131,7 +170,7 @@ def research_company(company_name: str, company_location: str, company_url: str)
             return _fallback_result(company_name, company_location)
 
         if tool_use_blocks:
-            messages.append({"role": "assistant", "content": response.content})
+            messages.append({"role": "assistant", "content": [b.model_dump(mode="json", exclude_none=True) for b in response.content]})
             tool_results = [
                 {
                     "type": "tool_result",

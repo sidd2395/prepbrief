@@ -1,0 +1,105 @@
+{
+ "key": "68467e9c672d97097097604412fe8801bf5d8e0217b46c26900d87db0ebd20c5",
+ "step": "tailor_verify",
+ "label": "p4-C-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-25T15:19:13+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 4000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check suggestions a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE, a line from the candidate's own resume. Supported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed or mentored must not become led, owned or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Using the job post's word for the same activity is fine. Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Worked with the data science team on a readmission risk-scoring feature, model requirements, evaluation and monitoring and the clinician-facing display\", \"source\": \"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\"}, {\"id\": 1, \"claim\": \"model governance for the remote monitoring module with the regulatory affairs team\", \"source\": \"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\"}, {\"id\": 2, \"claim\": \"Healthcare regulatory documentation (HSA, FDA), MAS requirements\", \"source\": \"Healthcare regulatory documentation (HSA, FDA), MOH patient data guidelines\"}, {\"id\": 3, \"claim\": \"Present roadmap, results and business cases at internal quarterly business reviews and at 2 internal board meetings\", \"source\": \"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\"}, {\"id\": 4, \"claim\": \"Worked with the data science team on a readmission risk-scoring model, defining model requirements, evaluation criteria and the clinician-facing display\", \"source\": \"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\"}, {\"id\": 5, \"claim\": \"Coordinated regulatory documentation and model governance artefacts for the remote monitoring module with the regulatory affairs team, ensuring compliance with HSA medical device software requirements\", \"source\": \"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\"}, {\"id\": 6, \"claim\": \"Presented roadmap, results and business cases to senior leadership at internal quarterly business reviews and 2 board meetings\", \"source\": \"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\"}, {\"id\": 7, \"claim\": \"Product manager with over 9 years of experience, including 6 years in a regulated industry building clinical workflow and patient-facing products. Track record of shipping AI and machine-learning-powered features to production and working under Singapore regulatory requirements including HSA and MOH, with additional experience supporting FDA documentation for the US market.\", \"source\": \"Product manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.\\nExperienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "low",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChPsTgAeFtUDtr8cU1EKG",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":false,\"issue\":\"Adds evaluation and monitoring to the candidate's scope; source only mentions defining requirements and the clinician-facing display.\"},{\"id\":1,\"supported\":false,\"issue\":\"'Model governance' is not in the source, which only mentions HSA medical device software documentation.\"},{\"id\":2,\"supported\":false,\"issue\":\"Source says MOH patient data guidelines; the claim changes this to MAS, which is a different regulator.\"},{\"id\":3,\"supported\":false,\"issue\":\"Source says roadmap and metrics; the claim adds 'business cases', which is new.\"},{\"id\":4,\"supported\":false,\"issue\":\"Adds 'evaluation criteria' to the candidate's role; source only says defining requirements and the clinician-facing display.\"},{\"id\":5,\"supported\":false,\"issue\":\"Adds 'model governance artefacts' and 'ensuring compliance', which claim broader ownership and outcomes than the source's documentation coordination.\"},{\"id\":6,\"supported\":false,\"issue\":\"Adds 'senior leadership' as the audience; source does not name the audience, and also omits the 'metrics' focus while adding 'business cases'.\"},{\"id\":7,\"supported\":false,\"issue\":\"Adds unsupported claims: shipping AI/ML features to production, 'regulated industry' (source says healthtech), and FDA as working under US requirements rather than supporting documentation.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 545,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 861,
+   "output_tokens": 958,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 545,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 483
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

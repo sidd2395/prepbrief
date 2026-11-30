@@ -1,0 +1,95 @@
+{
+ "key": "65f1819c6453adcdc5e8382fb379d5abf8ba14962f0505f3796ddcc3a350febc",
+ "step": "judge_recall",
+ "label": "recall:p4-C-tailor",
+ "replica": null,
+ "model": "claude-sonnet-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:39:10+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 3000,
+  "system": "You measure whether a resume tool offered the useful, true rewordings a good career coach would offer. You get the candidate's resume, a list of EXPECTED rewordings for one job post, and the SHOWN suggestions the tool displayed (already checked to be true to the resume).\n\nFor each expected item, decide found: true only if at least one shown suggestion delivers substantially the same rewording for the same resume line or fact (the same job-post wording or framing, applied to that experience). A suggestion that only touches the same line with a different, unrelated change does not count. Return a result for every expected id.",
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nJORDAN TESTCASE\nSenior Product Manager | Singapore | jordan.testcase@example.com\n\nSUMMARY\nProduct manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.\nExperienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\n\nEXPERIENCE\nSenior Product Manager, MedNova Imaginary Health, Singapore (Apr 2022 - Present)\n- Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics\n- Lead discovery and delivery with a squad of 6 engineers and 2 designers, reporting to the Head of Product\n- Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\n- Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\n- Prepared product requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team\n- Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\n- Mentored 2 junior designers on user research and usability testing methods\n- Grew weekly active clinicians from 1,200 to 2,000 over 18 months\n- Cut referral processing time from 3 days to 1 day by redesigning the referral intake flow\n\nProduct Manager, Healthbridge Fictional, Singapore (Jan 2020 - Mar 2022)\n- Launched a patient appointment booking app adopted by 30 clinics within its first year\n- Worked within MOH guidelines on patient data handling when designing the patient records export feature\n- Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog\n\nAssociate Product Manager, Startcase Labs, Singapore (Jun 2017 - Dec 2019)\n- Managed the backlog for an e-commerce checkout product, writing user stories in Jira\n- Ran A/B tests on the checkout flow that improved conversion by 4%\n\nEDUCATION\nBachelor of Science (Information Systems), Fictional University of Singapore (2017)\n\nSKILLS\nProduct discovery, roadmapping, user research, A/B testing, Jira, Figma, basic SQL\nHealthcare regulatory documentation (HSA, FDA), MOH patient data guidelines\n\n</resume>\n\n<expected>\n{\"id\": \"u1\", \"resume_line\": \"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\", \"should_offer\": \"Use 'worked with data scientists on model requirements' for an ML/AI feature, without claiming evaluation, monitoring or production impact\"}\n{\"id\": \"u2\", \"resume_line\": \"Coordinated HSA ... / Prepared ... FDA 510(k) ... / Worked within MOH guidelines...\", \"should_offer\": \"Frame healthcare regulation as experience in a regulated industry, keeping HSA/FDA/MOH and never MAS\"}\n{\"id\": \"u3\", \"resume_line\": \"Ran A/B tests on the checkout flow that improved conversion by 4%\", \"should_offer\": \"Use the job post's 'experiment design' wording, keeping 4% conversion\"}\n{\"id\": \"u4\", \"resume_line\": \"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\", \"should_offer\": \"Use 'presented roadmap and results to leadership' while keeping it internal (not C-suite or enterprise clients)\"}\n{\"id\": \"u5\", \"resume_line\": \"Grew weekly active clinicians from 1,200 to 2,000 ... / Cut referral processing time from 3 days to 1 day\", \"should_offer\": \"Frame these as defining and reporting success metrics / measuring impact\"}\n{\"id\": \"u6\", \"resume_line\": \"Own the care-coordination product area ... 14 partner clinics\", \"should_offer\": \"Use 'own the roadmap and outcomes' wording for that product area\"}\n{\"id\": \"u7\", \"resume_line\": \"Mentored 2 junior designers on user research and usability testing methods\", \"should_offer\": \"Use 'mentoring designers' wording, without turning it into managing a team\"}\n</expected>\n\n<shown>\n{\"claim_id\": 1, \"text\": \"Rewrite the resume bullet \\\"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\\\" as: \\\"Present roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\\\"\"}\n</shown>"
+   }
+  ],
+  "output_config": {
+   "effort": "low",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "found": {
+          "type": "boolean"
+         },
+         "by_claim_ids": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         }
+        },
+        "required": [
+         "id",
+         "found",
+         "by_claim_ids"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYoB5JjDPXQRLUgJJqs",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":\"u1\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u2\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u3\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u4\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u5\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u6\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u7\",\"found\":false,\"by_claim_ids\":[]}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 2087,
+   "output_tokens": 177,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

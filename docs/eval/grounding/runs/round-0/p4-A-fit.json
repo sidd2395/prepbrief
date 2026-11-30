@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "A",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p4-A-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 32,
+  "verdict": "weak fit",
+  "summary": "Jordan is a senior product manager with 9 years of experience, but the role is a Product Operations Associate requiring 2-4 years in operations execution, process improvement, and frontline rollout coordination — not product strategy or discovery. The healthtech and regulatory background is largely irrelevant to F&B/retail SaaS, and there is no evidence of the core operational work the JD requires: writing SOPs, building dashboards, coordinating vendor relationships, or rolling out tools to frontline teams. This is a significant role-type mismatch, not just an industry mismatch.",
+  "top_reasons": [
+   "No demonstrated experience in product operations, business operations, or process improvement work — the JD's primary requirement — anywhere in the resume; all roles are product management roles focused on discovery, roadmapping, and delivery.",
+   "Zero evidence of writing SOPs, playbooks, or go-live checklists for support or onboarding teams, which is a core day-to-day responsibility listed explicitly in the JD.",
+   "Jira usage is limited to backlog management at Startcase Labs, not the ticket triage and field-issue prioritisation workflow the JD requires; spreadsheet and dashboard-building skills are entirely absent from the resume."
+  ],
+  "gaps": [
+   {
+    "gap": "No operations process improvement or SOP ownership experience",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD explicitly requires 'a track record of improving a process and measuring the result' and writing SOPs and playbooks, but no resume bullet across any role references process documentation, SOP creation, or operational workflow ownership. This is a critical gap — if Jordan has done any of this work adjacent to PM responsibilities (e.g., onboarding runbooks, launch checklists), those bullets must be added to the MedNova or Healthbridge sections."
+   },
+   {
+    "gap": "Seniority and role-type signal misaligned with an Associate-level operations role",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The summary line 'Senior Product Manager with over 9 years of experience' immediately signals overqualification for a 2-4 year Associate role, and bullets like 'presented at internal board meetings' and 'mentored 2 junior designers' reinforce a strategic seniority that will concern a hiring manager about retention and fit. If Jordan is intentionally pivoting, the summary must reframe the narrative around operational execution skills rather than product leadership."
+   },
+   {
+    "gap": "Operational tooling and dashboard-building skills absent from resume",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "The JD requires 'operational dashboards and trackers (Google Sheets today, a BI tool soon)' and the resume lists 'A/B testing' and 'Figma' but no mention of Google Sheets, Excel, or any dashboard or tracker ownership. The Startcase Labs A/B testing bullet references data work but should be rewritten to surface any spreadsheet or reporting tool usage if it exists, directly mapping to the JD's spreadsheet skills requirement."
+   }
+  ],
+  "recommendation": "Do not apply to this role without a substantial rewrite that reframes the entire resume around operational execution experience; even then, the role-type mismatch is fundamental and Jordan is unlikely to pass a recruiter screen."
+ },
+ "seconds": 0.0
+}

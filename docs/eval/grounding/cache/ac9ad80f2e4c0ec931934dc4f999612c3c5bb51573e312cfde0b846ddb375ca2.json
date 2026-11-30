@@ -1,0 +1,100 @@
+{
+ "key": "ac9ad80f2e4c0ec931934dc4f999612c3c5bb51573e312cfde0b846ddb375ca2",
+ "step": "tailor_verify",
+ "label": "p2-B-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-25T15:20:24+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 4000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check suggestions a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE, a line from the candidate's own resume. Supported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed or mentored must not become led, owned or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Using the job post's word for the same activity is fine. Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Used Kafka on one project to event-driven architecture to the notifications service\", \"source\": \"Used Kafka on one project to publish payout status events to the notifications service\"}, {\"id\": 1, \"claim\": \"incident response for payout services, one week in every five\", \"source\": \"Took part in the on-call rotation for payout services, one week in every five\"}, {\"id\": 2, \"claim\": \"code review from 4 teammates on the payouts squad\", \"source\": \"Reviewed pull requests from 4 teammates on the payouts squad\"}, {\"id\": 3, \"claim\": \"owning regulatory or security compliance by following the team's access control, logging and change management procedures\", \"source\": \"Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\"}, {\"id\": 4, \"claim\": \"Contributed to the MySQL to PostgreSQL database migration for the payouts service by writing data validation scripts in Python to verify correctness of migrated records\", \"source\": \"Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\"}, {\"id\": 5, \"claim\": \"Implemented event-driven messaging with Kafka on the payouts platform to publish payout status events to the notifications service\", \"source\": \"Used Kafka on one project to publish payout status events to the notifications service\"}, {\"id\": 6, \"claim\": \"Deployed and operated Java microservices on Kubernetes in production, using the platform team's Helm charts and CI pipeline\", \"source\": \"Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\"}, {\"id\": 7, \"claim\": \"Backend engineer with about 4 years of experience building payment services in Java and Spring Boot, including Kafka-based event-driven messaging and MySQL-to-PostgreSQL migrations. Currently at a MAS-regulated fintech working on merchant payouts, with hands-on experience operating services on Kubernetes and following MAS TRM compliance controls.\", \"source\": \"Backend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "low",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChPsZ6xHf7HHHnDLN1247",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"none\"},{\"id\":1,\"supported\":true,\"issue\":\"none\"},{\"id\":2,\"supported\":true,\"issue\":\"none\"},{\"id\":3,\"supported\":false,\"issue\":\"Claim says owning compliance, but source only says the candidate worked within MAS TRM guidelines by following procedures; 'owning' raises ownership level.\"},{\"id\":4,\"supported\":false,\"issue\":\"Claim adds 'to verify correctness of migrated records' as purpose; source only says writing validation scripts in Python. Also 'for the payouts service' vs 'payouts database' is a minor scope shift but the added verification purpose is the main overreach.\"},{\"id\":5,\"supported\":false,\"issue\":\"Claim says 'Implemented' instead of 'Used', raising ownership; also adds 'on the payouts platform', a scope/system not stated in source.\"},{\"id\":6,\"supported\":false,\"issue\":\"Claim says 'in production' and 'Java microservices', which the source does not state; source says deployed to an existing cluster. Also 'operated' goes beyond 'deployed'.\"},{\"id\":7,\"supported\":false,\"issue\":\"Claim says 'payment services' omits nothing but adds 'MySQL-to-PostgreSQL migrations' and 'Kafka-based event-driven messaging' experience, and 'hands-on experience operating services on Kubernetes' and 'MAS TRM compliance controls' which source does not state; source says 'payment and invoicing services' and 'established security and change management controls'.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 545,
+   "input_tokens": 756,
+   "output_tokens": 519,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

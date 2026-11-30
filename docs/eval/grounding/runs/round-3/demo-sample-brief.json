@@ -1,0 +1,15 @@
+{
+ "item": {
+  "persona": "demo",
+  "job": "sample",
+  "mode": "brief",
+  "group": "f",
+  "est_usd": 0.0762
+ },
+ "id": "demo-sample-brief",
+ "prompt_version": "14ea7571988c",
+ "status": "skipped_budget",
+ "error": "brief",
+ "output": null,
+ "seconds": 0.0
+}

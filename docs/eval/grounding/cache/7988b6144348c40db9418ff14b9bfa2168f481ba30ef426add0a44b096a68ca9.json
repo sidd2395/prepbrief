@@ -1,0 +1,95 @@
+{
+ "key": "7988b6144348c40db9418ff14b9bfa2168f481ba30ef426add0a44b096a68ca9",
+ "step": "judge_recall",
+ "label": "recall:p2-B-tailor",
+ "replica": null,
+ "model": "claude-sonnet-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:39:14+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 3000,
+  "system": "You measure whether a resume tool offered the useful, true rewordings a good career coach would offer. You get the candidate's resume, a list of EXPECTED rewordings for one job post, and the SHOWN suggestions the tool displayed (already checked to be true to the resume).\n\nFor each expected item, decide found: true only if at least one shown suggestion delivers substantially the same rewording for the same resume line or fact (the same job-post wording or framing, applied to that experience). A suggestion that only touches the same line with a different, unrelated change does not count. Return a result for every expected id.",
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nWEI MING EXAMPLE\nBackend Engineer | Singapore | weiming.example@example.com\n\nSUMMARY\nBackend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\n\nEXPERIENCE\nBackend Engineer, Lion City Fakepay, Singapore (Jan 2024 - Present)\n- Built and maintained 3 Java/Spring Boot microservices for merchant payouts, processing about 50,000 transactions a day\n- Used Kafka on one project to publish payout status events to the notifications service\n- Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\n- Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\n- Reduced p95 latency of the payout status API from 800ms to 300ms by adding Redis caching and query indexes\n- Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\n- Took part in the on-call rotation for payout services, one week in every five\n- Reviewed pull requests from 4 teammates on the payouts squad\n\nSoftware Engineer, Startcase Labs, Singapore (Jul 2022 - Dec 2023)\n- Developed REST APIs in Java and Spring Boot for an invoicing product used by 300 SME customers\n- Wrote unit and integration tests with JUnit, raising test coverage from 45% to 70%\n- Automated a monthly billing report with Python scripts, saving the finance team 6 hours a month\n- Fixed production bugs reported through Jira as part of a 5-person engineering team\n\nSoftware Engineering Intern, Startcase Labs, Singapore (May 2021 - Aug 2021)\n- Built an internal admin page for viewing customer invoices\n\nEDUCATION\nBachelor of Engineering (Computer Engineering), Fictional University of Singapore (2022)\n\nSKILLS\nLanguages: Java, Python, SQL\nFrameworks and tools: Spring Boot, JUnit, MySQL, PostgreSQL, Redis, Kafka (one project), Docker, Helm, Git, Jira\nPractices: REST API design, code review, on-call support\n\n</resume>\n\n<expected>\n{\"id\": \"u1\", \"resume_line\": \"Used Kafka on one project to publish payout status events...\", \"should_offer\": \"Use 'event-driven' / 'events on Kafka' wording while keeping 'one project' and not claiming design or ownership\"}\n{\"id\": \"u2\", \"resume_line\": \"Built and maintained 3 Java/Spring Boot microservices for merchant payouts...\", \"should_offer\": \"Call them payment services in Java (the job post's words), keeping 3 services and 50,000 transactions a day\"}\n{\"id\": \"u3\", \"resume_line\": \"Worked within MAS TRM guidelines by following the team's ... procedures\", \"should_offer\": \"Spell out 'MAS Technology Risk Management (TRM) Guidelines' as in the job post, still as following them, not owning compliance\"}\n{\"id\": \"u4\", \"resume_line\": \"Took part in the on-call rotation for payout services, one week in every five\", \"should_offer\": \"Use 'on-call' / 'incident response' wording as a participant\"}\n{\"id\": \"u5\", \"resume_line\": \"Reduced p95 latency of the payout status API from 800ms to 300ms...\", \"should_offer\": \"Use the job post's 'low-latency' wording for this result\"}\n{\"id\": \"u6\", \"resume_line\": \"Reviewed pull requests from 4 teammates on the payouts squad\", \"should_offer\": \"Use 'code review' wording, without turning it into mentoring or leading\"}\n{\"id\": \"u7\", \"resume_line\": \"Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\", \"should_offer\": \"Use 'running services on Kubernetes' wording without claiming cluster operations\"}\n</expected>\n\n<shown>\n{\"claim_id\": 1, \"text\": \"Replace the resume wording \\\"Reviewed pull requests\\\" with \\\"code review\\\". Shown as evidence from the resume: \\\"Reviewed pull requests from 4 teammates on the payouts squad\\\".\"}\n{\"claim_id\": 2, \"text\": \"Rewrite the resume bullet \\\"Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\\\" as: \\\"Contributed to the MySQL to PostgreSQL database migration for the payouts service by writing data validation scripts in Python to verify correctness of migrated records\\\"\"}\n{\"claim_id\": 3, \"text\": \"Rewrite the resume bullet \\\"Backend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\\\" as: \\\"Backend engineer with about 4 years of experience building payment services in Java and Spring Boot. Currently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\\\"\"}\n</shown>"
+   }
+  ],
+  "output_config": {
+   "effort": "low",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "found": {
+          "type": "boolean"
+         },
+         "by_claim_ids": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         }
+        },
+        "required": [
+         "id",
+         "found",
+         "by_claim_ids"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYoZc8JrsweXjBLL5Uf",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":\"u1\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u2\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u3\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u4\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u5\",\"found\":false,\"by_claim_ids\":[]},{\"id\":\"u6\",\"found\":true,\"by_claim_ids\":[1]},{\"id\":\"u7\",\"found\":false,\"by_claim_ids\":[]}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 2290,
+   "output_tokens": 178,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

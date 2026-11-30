@@ -1,0 +1,87 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "C",
+  "mode": "tailor",
+  "group": "calibrate"
+ },
+ "id": "p4-C-tailor",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "swaps": {
+   "skills": [],
+   "tools": [],
+   "responsibilities": [],
+   "seniority_signals": []
+  },
+  "resume_rewrites": [
+   {
+    "original_bullet": "Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings",
+    "rewritten_bullet": "Present roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings",
+    "reason": "Toned down to match what this line says. The original suggestion claimed more than your resume shows.",
+    "adjusted": true
+   }
+  ],
+  "removed": [
+   {
+    "resume_line": "Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display",
+    "reason": "Adds 'evaluation and monitoring' scope; the source only says defining requirements and the clinician-facing display. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   },
+   {
+    "resume_line": "Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team",
+    "reason": "'Model governance' is an ownership-implying upgrade; the source only says the candidate coordinated HSA documentation. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   },
+   {
+    "resume_line": "Healthcare regulatory documentation (HSA, FDA), MOH patient data guidelines",
+    "reason": "MAS is a new regulator not in the source, which names MOH patient data guidelines. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   },
+   {
+    "resume_line": "Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display",
+    "reason": "Adds 'evaluation criteria', which the source does not mention; the source says defining requirements. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   },
+   {
+    "resume_line": "Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team",
+    "reason": "Adds 'model governance artefacts' and 'ensuring compliance', which are ownership and outcome upgrades not in the source. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   },
+   {
+    "resume_line": "Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings",
+    "reason": "'Senior leadership' is a more senior audience than the source's internal meetings, 'business cases' is not in the source, and dropping 'internal' from the board meetings widens the claim. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   },
+   {
+    "resume_line": "Product manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.\nExperienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.",
+    "reason": "Claims AI/ML features shipped to production, which the source does not state, and recasts 'healthtech' as a 'regulated industry' with a merged sentence. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   }
+  ],
+  "important_note": "Every suggestion is checked against a line in your resume. 1 suggestion was toned down to match what your resume says, and 7 were removed because they went beyond it. Still read each one: only use wording that is true for you.",
+  "grounding": {
+   "checked": 8,
+   "shown": 1,
+   "adjusted": 1,
+   "removed_unsourced": 0,
+   "removed_unsupported": 7
+  }
+ },
+ "seconds": 13.2,
+ "claims": [
+  {
+   "where": "tailor rewrite",
+   "text": "Rewrite the resume bullet \"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\" as: \"Present roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\"",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The rewrite only changes the tense of the original bullet and keeps the internal QBR and 2 internal board meetings audience unchanged."
+   },
+   "regex_hint": []
+  }
+ ],
+ "useful": {
+  "expected": 7,
+  "shown_supported": 1,
+  "found": []
+ }
+}

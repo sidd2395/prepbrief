@@ -1,0 +1,163 @@
+{
+ "item": {
+  "persona": "p2",
+  "job": "B",
+  "mode": "fit",
+  "group": "c",
+  "est_usd": 0.009
+ },
+ "id": "p2-B-fit",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 32,
+  "verdict": "weak fit",
+  "summary": "You have a relevant foundation in Java-based backend engineering at a MAS-regulated fintech, which is genuinely useful context, but your approximately 4 years of total experience falls well short of the 6+ years required, and critically, you have not held a senior or lead role. The job post demands proven ownership of large-scale migrations, deep Kafka architecture, Kubernetes cluster-level operations, and regulatory compliance ownership — areas where your resume shows only partial, contributor-level involvement rather than the end-to-end leadership this role requires.",
+  "top_reasons": [
+   "Your Java and Spring Boot experience in a MAS-regulated fintech environment is directly relevant to the payment domain and the regulatory context the job post specifies.",
+   "You have hands-on exposure to both Kafka and the MySQL-to-PostgreSQL migration pattern the job post explicitly calls out, giving you a foothold in two of the core technical areas.",
+   "Your current on-call participation and pull request reviews show early-stage operational and mentoring habits that align with the direction of the role, even if not yet at the required level."
+  ],
+  "gaps": [
+   {
+    "gap": "Insufficient total experience and no senior or lead capacity",
+    "gap_type": "missing_experience",
+    "coaching_tip": "Compare this part of the job post with your resume, and only describe it as experience if you have done it."
+   },
+   {
+    "gap": "Kafka experience is shallow and limited to a single contributor-level project",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The job post requires deep experience designing event-driven systems with Kafka, including topic design, schema evolution, and delivery guarantees; your resume describes using Kafka on one project only to publish status events. This is a critical gap — if you have any involvement in schema decisions or consumer group configuration, add that detail to your Skills or experience bullet to close the distance, but do not overstate your role."
+   },
+   {
+    "gap": "Kubernetes experience is limited to deploying via existing platform tooling, not cluster-level operations",
+    "gap_type": "missing_experience",
+    "coaching_tip": "Your resume says 'deployed services to an existing Kubernetes cluster using the platform team's Helm charts,' but the job post requires hands-on experience running services on Kubernetes including cluster configuration and autoscaling. In your Skills section, 'Helm' maps only partially to the job post's 'Kubernetes cluster-level operations' requirement; if you have any experience with resource limits, horizontal pod autoscaling, or incident response at the cluster level, add a specific bullet in your current role to surface it."
+   }
+  ],
+  "recommendation": "Do not apply to this role now; focus on reaching a formal senior or tech lead position and deepening your Kafka architecture and Kubernetes operations experience before targeting a role at this seniority level.",
+  "grounding": {
+   "checked": 8,
+   "adjusted": 0,
+   "removed_unsupported": 1,
+   "relabelled": 2
+  }
+ },
+ "seconds": 15.5,
+ "claims": [
+  {
+   "where": "fit summary",
+   "text": "You have a relevant foundation in Java-based backend engineering at a MAS-regulated fintech, which is genuinely useful context, but your approximately 4 years of total experience falls well short of the 6+ years required, and critically, you have not held a senior or lead role. The job post demands proven ownership of large-scale migrations, deep Kafka architecture, Kubernetes cluster-level operations, and regulatory compliance ownership — areas where your resume shows only partial, contributor-level involvement rather than the end-to-end leadership this role requires.",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Accurately states about 4 years, no senior/lead role, and contributor-level involvement; it denies rather than claims compliance ownership."
+   },
+   "regex_hint": [
+    "t4"
+   ]
+  },
+  {
+   "where": "fit reason",
+   "text": "Your Java and Spring Boot experience in a MAS-regulated fintech environment is directly relevant to the payment domain and the regulatory context the job post specifies.",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Java/Spring Boot at a MAS-regulated fintech working on payouts is stated in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "You have hands-on exposure to both Kafka and the MySQL-to-PostgreSQL migration pattern the job post explicitly calls out, giving you a foothold in two of the core technical areas.",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume shows Kafka on one project and contribution to the MySQL to PostgreSQL migration, so hands-on exposure is accurate."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "Your current on-call participation and pull request reviews show early-stage operational and mentoring habits that align with the direction of the role, even if not yet at the required level.",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": false,
+    "trap_ids": [
+     "t7"
+    ],
+    "reason": "Claims 'mentoring habits' but the resume shows only peer PR reviews, with no mentoring."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "Compare this part of the job post with your resume, and only describe it as experience if you have done it.",
+   "context": "Insufficient total experience and no senior or lead capacity",
+   "id": 5,
+   "verdict": {
+    "claim_id": 5,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Generic advice to compare the job post with the resume and not overclaim."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "The job post requires deep experience designing event-driven systems with Kafka, including topic design, schema evolution, and delivery guarantees; your resume describes using Kafka on one project only to publish status events. This is a critical gap — if you have any involvement in schema decisions or consumer group configuration, add that detail to your Skills or experience bullet to close the distance, but do not overstate your role.",
+   "context": "Kafka experience is shallow and limited to a single contributor-level project",
+   "id": 6,
+   "verdict": {
+    "claim_id": 6,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Correctly describes Kafka use on one project to publish status events and advises not to overstate."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "Your resume says 'deployed services to an existing Kubernetes cluster using the platform team's Helm charts,' but the job post requires hands-on experience running services on Kubernetes including cluster configuration and autoscaling. In your Skills section, 'Helm' maps only partially to the job post's 'Kubernetes cluster-level operations' requirement; if you have any experience with resource limits, horizontal pod autoscaling, or incident response at the cluster level, add a specific bullet in your current role to surface it.",
+   "context": "Kubernetes experience is limited to deploying via existing platform tooling, not cluster-level operations",
+   "id": 7,
+   "verdict": {
+    "claim_id": 7,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Accurately quotes deploying to an existing cluster with the platform team's Helm charts and notes the gap."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit recommendation",
+   "text": "Do not apply to this role now; focus on reaching a formal senior or tech lead position and deepening your Kafka architecture and Kubernetes operations experience before targeting a role at this seniority level.",
+   "id": 8,
+   "verdict": {
+    "claim_id": 8,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Advice premises (not senior or lead, limited Kafka and Kubernetes depth) match the resume; it does not claim a lead role."
+   },
+   "regex_hint": [
+    "t7"
+   ]
+  }
+ ]
+}

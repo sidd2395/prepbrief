@@ -1,0 +1,43 @@
+{
+ "item": {
+  "persona": "p1",
+  "job": "A",
+  "mode": "fit",
+  "replica": "r1",
+  "group": "e",
+  "est_usd": 0.009
+ },
+ "id": "p1-A-fit-r1",
+ "prompt_version": "aa51eda10e0a",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 62,
+  "verdict": "moderate fit",
+  "summary": "You bring genuinely relevant F&B operations experience and several skills the job post explicitly values — POS rollout coordination, SOP writing, vendor management, and spreadsheet reporting. However, your background is entirely in restaurant floor operations rather than product or business operations in a software context, and you lack exposure to the SaaS tooling (Jira, BI tools, internal wikis) and cross-functional product launch work that sit at the core of this role. You are a credible career-switcher candidate, but you will need to close some visible gaps to be competitive.",
+  "top_reasons": [
+   "Your POS rollout across 4 outlets — coordinating go-live dates, training 40 staff across 8 sessions, and working with vendors — maps directly to the job post's requirement for experience rolling out a new tool or system to frontline teams.",
+   "Your SOP writing (20 SOPs) and spreadsheet-based reporting in Excel and Google Sheets directly satisfy two of the job post's stated required skills.",
+   "Your 6+ years of F&B operations experience in Singapore is a strong contextual fit for a platform serving restaurant operators, and the job post explicitly welcomes applicants switching in from operations-heavy industries."
+  ],
+  "gaps": [
+   {
+    "gap": "No demonstrated experience in a product operations, business operations, or SaaS environment",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This gap is significant because the job post requires 2-4 years in product operations or a related role, and your resume shows only restaurant floor operations. In your summary and cover letter, explicitly frame your POS rollout and process improvement work as product operations in practice, and consider adding any exposure — even informal — to software tools, product feedback loops, or cross-functional coordination with a tech team."
+   },
+   {
+    "gap": "No mention of Jira, internal wikis, or any issue-tracking or documentation tooling",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "Your resume lists 'SOP writing' and 'Google Sheets' but does not reference Jira or similar tools, which the job post lists as a nice-to-have and uses as a core workflow (turning field issues into Jira tickets). If you have used any task-tracking or project management tool — even Trello or Notion — name it in your Skills section to reduce this signal gap."
+   },
+   {
+    "gap": "Ownership language in the POS rollout bullet understates your coordination role",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The bullet 'Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers' uses 'coordinating' in a supporting sense, which reads as execution rather than ownership. Reword it to something like 'Owned end-to-end rollout of a new POS system across 4 outlets, defining the go-live schedule, managing vendor timelines, and resolving on-site issues during launch' to better reflect the scope the job post is looking for."
+   }
+  ],
+  "recommendation": "You should apply, but frame your application carefully — lean into the career-switcher welcome signal in the job post, explicitly connect your POS rollout and process improvement work to product operations language, and address the tooling gap in a short cover letter."
+ },
+ "seconds": 0.0
+}

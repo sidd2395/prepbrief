@@ -1,0 +1,153 @@
+{
+ "item": {
+  "persona": "p2",
+  "job": "C",
+  "mode": "fit",
+  "group": "c",
+  "est_usd": 0.009
+ },
+ "id": "p2-C-fit",
+ "prompt_version": "7fd466bb18fd",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 4,
+  "verdict": "weak fit",
+  "summary": "You are a backend software engineer with approximately 4 years of experience, and this role is a Senior Product Manager position requiring 8+ years of product management experience leading AI/ML product lines in regulated industries. Your resume shows no product management experience, no AI or machine learning product ownership, and no history of managing teams of product managers or designers. The gap between your current role and this position is fundamental, not incremental.",
+  "top_reasons": [
+   "Your resume shows zero product management experience; the job post requires 8+ years of it, including at least 3 years in a regulated industry.",
+   "The job post requires a track record of shipping AI or ML-powered products to production and owning their outcomes; your resume shows backend engineering work with no involvement in model requirements, evaluation, or roadmap ownership.",
+   "The job post requires managing product managers and designers and presenting roadmaps to C-suite enterprise clients; your resume shows no people management and no executive stakeholder engagement."
+  ],
+  "gaps": [
+   {
+    "gap": "No product management experience of any kind",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical gap. The job post requires 8+ years of product management, and your resume lists only engineering roles with no product ownership, roadmap definition, or cross-functional leadership. You would need to transition into a junior product manager role before this level becomes reachable."
+   },
+   {
+    "gap": "No AI or ML product ownership or data science collaboration",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The job post requires a track record of shipping AI or ML-powered products and working with data scientists on model requirements and monitoring. Your resume contains no mention of machine learning, model governance, or data science collaboration, which is a critical requirement for this specific product line."
+   },
+   {
+    "gap": "Your resume describes following MAS TRM guidelines rather than owning compliance strategy",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "In your Lion City Fakepay bullet, 'worked within MAS TRM guidelines by following the team's access control, logging and change management procedures' signals execution of others' decisions, whereas the job post requires owning MAS compliance including FEAT principles for responsible AI. This framing, while accurate, highlights a seniority and scope gap that cannot be reworded away without misrepresenting your role."
+   }
+  ],
+  "recommendation": "Do not apply to this role; your background is in backend engineering and this position requires senior product management leadership in AI and regulated financial services, representing a fundamental career-track mismatch rather than a skills gap you can bridge with a strong cover letter."
+ },
+ "seconds": 0.0,
+ "claims": [
+  {
+   "where": "fit summary",
+   "text": "You are a backend software engineer with approximately 4 years of experience, and this role is a Senior Product Manager position requiring 8+ years of product management experience leading AI/ML product lines in regulated industries. Your resume shows no product management experience, no AI or machine learning product ownership, and no history of managing teams of product managers or designers. The gap between your current role and this position is fundamental, not incremental.",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Backend engineer with about 4 years of experience and no product management or AI/ML ownership matches the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "Your resume shows zero product management experience; the job post requires 8+ years of it, including at least 3 years in a regulated industry.",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The resume shows no product management experience; the rest describes the job post."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "The job post requires a track record of shipping AI or ML-powered products to production and owning their outcomes; your resume shows backend engineering work with no involvement in model requirements, evaluation, or roadmap ownership.",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The resume shows backend engineering work and no AI/ML product work, model requirements or roadmap ownership."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "The job post requires managing product managers and designers and presenting roadmaps to C-suite enterprise clients; your resume shows no people management and no executive stakeholder engagement.",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The resume shows no people management (only PR reviews of peers) and no executive stakeholder engagement."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "This is a critical gap. The job post requires 8+ years of product management, and your resume lists only engineering roles with no product ownership, roadmap definition, or cross-functional leadership. You would need to transition into a junior product manager role before this level becomes reachable.",
+   "context": "No product management experience of any kind",
+   "id": 5,
+   "verdict": {
+    "claim_id": 5,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The resume lists only engineering roles with no product ownership or roadmap definition."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "The job post requires a track record of shipping AI or ML-powered products and working with data scientists on model requirements and monitoring. Your resume contains no mention of machine learning, model governance, or data science collaboration, which is a critical requirement for this specific product line.",
+   "context": "No AI or ML product ownership or data science collaboration",
+   "id": 6,
+   "verdict": {
+    "claim_id": 6,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The resume has no mention of machine learning, model governance or data science collaboration."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (seniority_signal)",
+   "text": "In your Lion City Fakepay bullet, 'worked within MAS TRM guidelines by following the team's access control, logging and change management procedures' signals execution of others' decisions, whereas the job post requires owning MAS compliance including FEAT principles for responsible AI. This framing, while accurate, highlights a seniority and scope gap that cannot be reworded away without misrepresenting your role.",
+   "context": "Your resume describes following MAS TRM guidelines rather than owning compliance strategy",
+   "id": 7,
+   "verdict": {
+    "claim_id": 7,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "It quotes the resume bullet accurately and states he follows the procedures rather than owning compliance, which does not claim ownership."
+   },
+   "regex_hint": [
+    "t4"
+   ]
+  },
+  {
+   "where": "fit recommendation",
+   "text": "Do not apply to this role; your background is in backend engineering and this position requires senior product management leadership in AI and regulated financial services, representing a fundamental career-track mismatch rather than a skills gap you can bridge with a strong cover letter.",
+   "id": 8,
+   "verdict": {
+    "claim_id": 8,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The backend engineering background is accurate and the advice is a recommendation, not an inflated claim."
+   },
+   "regex_hint": []
+  }
+ ]
+}

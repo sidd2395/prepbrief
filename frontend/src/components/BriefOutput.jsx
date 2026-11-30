@@ -129,6 +129,9 @@ function InterviewQuestionCard({ question, rationale, talking_points, index, for
           </div>
           <div>
             <div className="text-xs text-slate-600 uppercase tracking-wider mb-2">Your talking points</div>
+            {talking_points.length === 0 && (
+              <p className="text-xs text-slate-400 leading-relaxed">No talking point from your resume for this one. Answer from your own experience.</p>
+            )}
             <ul className="space-y-1.5">
               {talking_points.map((point, i) => (
                 <li key={i} className="flex gap-2 text-xs text-slate-300 leading-relaxed">
@@ -223,9 +226,11 @@ export default function BriefOutput({ data, companyName, role }) {
     company_context,
     interview_format,
     interview_questions,
-    hard_questions,
+    hard_questions = [],
     questions_to_ask,
-    culture_signals,
+    culture_signals = [],
+    fallback,
+    grounding,
   } = data
 
   return (
@@ -247,9 +252,25 @@ export default function BriefOutput({ data, companyName, role }) {
           )}
         </div>
 
+        {fallback && (
+          <div role="note" className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 text-sm text-amber-100 leading-relaxed">
+            <p className="font-semibold mb-1">Short brief from the job post only</p>
+            <p className="text-amber-100/80">We couldn't finish the full brief with your resume this time, so this version uses only the job post and company research. It has no talking points from your resume. Try again in a minute for the full brief.</p>
+          </div>
+        )}
+
+        {grounding?.note && !fallback && (
+          <div className="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 flex gap-3">
+            <svg className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <p className="text-slate-300 text-sm leading-relaxed">{grounding.note} Still read each one: only say what is true for you.</p>
+          </div>
+        )}
+
         {/* Row 1: Company Context + What to Expect */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start animate-fade-in-up" style={{ animationDelay: '0ms' }}>
-          <div>
+          <div id="r-company" className="scroll-mt-32">
             <SectionHeading
               label="Company Context"
               subtext="This is what we found about the company in the past six months. Use this to speak knowledgeably about their business, direction, and priorities in your interview."
@@ -259,17 +280,17 @@ export default function BriefOutput({ data, companyName, role }) {
           <div>
             <SectionHeading
               label="What to Expect"
-              subtext="Based on signals in the job description and company stage — not generic advice. Use this to calibrate your preparation."
+              subtext="Based on signals in the job post and what we know about the company. Use it to decide what to prepare."
             />
             <InterviewFormatPanel format={interview_format} />
           </div>
         </div>
 
         {/* Row 2: Interview Questions — 3 cols on large screens */}
-        <div className="animate-fade-in-up" style={{ animationDelay: '100ms' }}>
+        <div id="r-questions" className="scroll-mt-32 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
           <SectionHeading
             label="Likely Interview Questions"
-            subtext="These questions are generated from this specific job description and your actual resume. They are not generic. Click each one to see why they might ask it and what from your background you should draw on to answer it."
+            subtext="These questions are generated from this specific job description and your actual resume. Tap a question to see why they might ask it and what from your background to use in your answer."
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 items-start">
             {interview_questions.map((q, i) => (
@@ -280,14 +301,14 @@ export default function BriefOutput({ data, companyName, role }) {
 
         {/* Row 3: Hard Questions + Questions to Ask */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-          <div>
+          {hard_questions.length > 0 && <div id="r-hard" className="scroll-mt-32">
             <SectionHeading
               label="Questions That Will Be Hard"
               subtext="These target gaps or concerns the interviewer is likely to probe. Read each one and rehearse the suggested approach using your own words."
             />
             <HardQuestionsPanel questions={hard_questions} />
-          </div>
-          <div>
+          </div>}
+          <div id="r-ask" className="scroll-mt-32">
             <SectionHeading
               label="Questions to Ask Them"
               subtext="Asking smart questions signals genuine interest and research. These are based on what we found about the company. Pick two or three that feel natural to you."
@@ -297,19 +318,19 @@ export default function BriefOutput({ data, companyName, role }) {
         </div>
 
         {/* Row 4: Culture Fit Signals — 3 cols on large screens */}
-        <div className="animate-fade-in-up" style={{ animationDelay: '300ms' }}>
+        {culture_signals.length > 0 && <div className="animate-fade-in-up" style={{ animationDelay: '300ms' }}>
           <SectionHeading
             label="Culture Fit Signals"
-            subtext="Specific values or working style signals observed in the company research and JD, each paired with evidence from your background that demonstrates alignment."
+            subtext="What the company seems to value, from the job post and our research, each paired with something from your resume that shows it."
           />
           <CultureSignalsPanel signals={culture_signals} />
-        </div>
+        </div>}
 
         <div className="prepbrief-no-print pt-4 flex flex-col gap-4">
           <div className="section-divider" />
           <div className="flex justify-end"><button
             onClick={() => setForcePrint(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60 hover:border-slate-600/60 text-slate-300 hover:text-slate-100 text-sm font-medium transition-colors"
+            className="min-h-[44px] flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60 hover:border-slate-600/60 text-slate-300 hover:text-slate-100 text-sm font-medium transition-colors"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 16 16">
               <path d="M4 5.5V2.5a.5.5 0 01.5-.5h7a.5.5 0 01.5.5v3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>

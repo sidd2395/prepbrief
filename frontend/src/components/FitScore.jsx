@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import InfoTip from './InfoTip'
 
 function scoreConfig(score) {
   if (score >= 70) {
@@ -35,6 +36,52 @@ const GAP_TYPE_PILL = {
   missing_experience: 'bg-rose-500/15 text-rose-300 border border-rose-500/25',
   keyword_mismatch:   'bg-sky-500/15 text-sky-300 border border-sky-500/25',
   seniority_signal:   'bg-violet-500/15 text-violet-300 border border-violet-500/25',
+}
+
+const GAP_TYPE_HELP = {
+  missing_experience: {
+    label: 'Missing experience',
+    help: 'The job asks for something your resume does not show. If you have it, add it. If you do not, be ready to address it.',
+  },
+  keyword_mismatch: {
+    label: 'Different wording',
+    help: 'Your resume shows this, but in different words from the job post. Tailor suggests the job post\'s wording.',
+  },
+  seniority_signal: {
+    label: 'Sounds less senior',
+    help: 'Your resume describes this work in smaller words than the line itself shows. Reword it to match what you actually did, never more.',
+  },
+}
+
+const BANDS = [
+  { min: 70, max: 100, label: 'Strong', meaning: 'You show most of what the job asks for. Apply.', dot: 'bg-emerald-400' },
+  { min: 40, max: 69, label: 'Moderate', meaning: 'Worth applying if you can close the gaps below.', dot: 'bg-amber-400' },
+  { min: 0, max: 39, label: 'Weak', meaning: 'A long shot as your resume stands today.', dot: 'bg-rose-400' },
+]
+
+function ScoreBands({ score }) {
+  return (
+    <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2" aria-label="What the score means">
+      {BANDS.map((b) => {
+        const active = score >= b.min && score <= b.max
+        return (
+          <li
+            key={b.label}
+            className={`flex gap-2.5 px-3.5 py-2.5 rounded-lg border text-sm ${
+              active ? 'border-white/20 bg-slate-800/60' : 'border-white/5 opacity-60'
+            }`}
+          >
+            <span className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${b.dot}`} aria-hidden="true" />
+            <span>
+              <span className="font-semibold text-slate-100">{b.min}–{b.max} {b.label}</span>
+              {active && <span className="sr-only"> (your score)</span>}
+              <span className="block text-slate-400 text-xs leading-relaxed mt-0.5">{b.meaning}</span>
+            </span>
+          </li>
+        )
+      })}
+    </ul>
+  )
 }
 
 function CircularProgress({ score, cfg }) {
@@ -83,19 +130,18 @@ function CircularProgress({ score, cfg }) {
 }
 
 export default function FitScore({ data }) {
-  const { fit_score, verdict, summary, top_reasons, gaps, recommendation } = data
+  const { fit_score, verdict, summary, top_reasons, gaps, recommendation, grounding } = data
   const cfg = scoreConfig(fit_score)
 
   return (
     <div className="space-y-6 animate-fade-in-up">
-      <p className="text-xs text-slate-500">Your overall match for this role based on your resume versus the job requirements.</p>
+      <p className="text-sm text-slate-400">How well your resume matches what this job post asks for, with the must-haves weighted most.</p>
 
       {/* Score hero card */}
-      <div className={`rounded-2xl border ${cfg.ring} bg-gradient-to-br ${cfg.glow} p-8 sm:p-10`}>
+      <div id="r-score" className={`scroll-mt-32 rounded-2xl border ${cfg.ring} bg-gradient-to-br ${cfg.glow} p-8 sm:p-10`}>
         <div className="flex flex-col sm:flex-row items-center gap-8">
           <div className="flex flex-col items-center gap-2 shrink-0">
             <CircularProgress score={fit_score} cfg={cfg} />
-            <p className="text-xs text-slate-500 text-center max-w-[160px] leading-snug">This score reflects how a recruiter screening your resume would rate your match for this specific role.</p>
           </div>
           <div className="flex flex-col items-center sm:items-start gap-3 flex-1">
             <span className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border uppercase tracking-widest ${cfg.badge}`}>
@@ -106,11 +152,14 @@ export default function FitScore({ data }) {
             </p>
           </div>
         </div>
+        <div className="mt-8">
+          <ScoreBands score={fit_score} />
+        </div>
       </div>
 
       {/* Reasons + Gaps two-col */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div>
+        <div id="r-why" className="scroll-mt-32">
           <h3 className="font-heading font-semibold text-white text-base pl-4 border-l-[3px] border-amber-500/50 mb-2">
             Why this score
           </h3>
@@ -132,11 +181,11 @@ export default function FitScore({ data }) {
         </div>
 
         {gaps && gaps.length > 0 && (
-          <div>
+          <div id="r-gaps" className="scroll-mt-32">
             <h3 className="font-heading font-semibold text-white text-base pl-4 border-l-[3px] border-amber-500/50 mb-2">
               Gaps to address
             </h3>
-            <p className="text-xs text-slate-400 mb-4 pl-4">These are the areas where your resume falls short of what this role requires. Each gap includes a specific tip on whether to address it, how to address it, and what that means for your application decision.</p>
+            <p className="text-xs text-slate-400 mb-4 pl-4">Where your resume falls short of what this job asks for, each with a tip on what to do about it. Tap the ⓘ next to a tag to see what it means.</p>
             <div className="space-y-3">
               {gaps.map((g, i) => (
                 <div
@@ -148,12 +197,19 @@ export default function FitScore({ data }) {
                     <span className="text-rose-400/60 shrink-0 mt-1 text-xs leading-none">—</span>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm text-slate-200 leading-relaxed mb-2">{g.gap}</p>
-                      <span className={`inline-block text-xs px-2 py-0.5 rounded-full font-medium ${GAP_TYPE_PILL[g.gap_type] || 'bg-slate-800 text-slate-400 border border-slate-700'}`}>
-                        {g.gap_type.replace(/_/g, ' ')}
+                      <span className="inline-flex items-center gap-2">
+                        <span className={`inline-block text-xs px-2 py-0.5 rounded-full font-medium ${GAP_TYPE_PILL[g.gap_type] || 'bg-slate-800 text-slate-400 border border-slate-700'}`}>
+                          {GAP_TYPE_HELP[g.gap_type]?.label || g.gap_type.replace(/_/g, ' ')}
+                        </span>
+                        {GAP_TYPE_HELP[g.gap_type] && (
+                          <InfoTip label={`What "${GAP_TYPE_HELP[g.gap_type].label}" means`}>
+                            {GAP_TYPE_HELP[g.gap_type].help}
+                          </InfoTip>
+                        )}
                       </span>
                     </div>
                   </div>
-                  <p className="text-xs text-slate-400 leading-relaxed pl-4 border-l border-slate-700/60">{g.coaching_tip}</p>
+                  <p className="text-sm text-slate-300 leading-relaxed pl-4 border-l border-slate-700/60">{g.coaching_tip}</p>
                 </div>
               ))}
             </div>
@@ -167,10 +223,26 @@ export default function FitScore({ data }) {
           <path d="M8 2L8 10M8 13v.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
         </svg>
         <div>
-          <div className="text-xs uppercase tracking-widest text-slate-500 mb-1.5 font-medium">Recommendation</div>
+          <div className="text-xs uppercase tracking-widest text-slate-400 mb-1.5 font-medium">Our recommendation</div>
           <p className="text-slate-100 text-sm leading-relaxed">{recommendation}</p>
         </div>
       </div>
+
+      {grounding && (
+        <p className="text-sm text-slate-400 leading-relaxed">
+          {fitCheckNote(grounding)}
+        </p>
+      )}
     </div>
   )
+}
+
+function fitCheckNote(g) {
+  const parts = []
+  if (g.adjusted) parts.push(`${g.adjusted} ${g.adjusted === 1 ? 'was' : 'were'} toned down to match it`)
+  if (g.removed_unsupported) parts.push(`${g.removed_unsupported} replaced with plainer wording`)
+  if (g.relabelled) parts.push(`${g.relabelled} gap ${g.relabelled === 1 ? 'label was' : 'labels were'} corrected to "Missing experience"`)
+  return 'The reasons, tips and recommendation above were checked against your resume' +
+    (parts.length ? `: ${parts.join('; ')}.` : ', and nothing went beyond it.') +
+    ' Still read them before you use any wording.'
 }

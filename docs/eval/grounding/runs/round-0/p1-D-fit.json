@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p1",
+  "job": "D",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p1-D-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 18,
+  "verdict": "weak fit",
+  "summary": "Priya is a seasoned F&B operations professional with nearly a decade of relevant industry experience, but this role is explicitly designed for fresh or recent graduates with 0-2 years of experience, and she does not meet the core eligibility requirement of graduating in 2026 or 2027. Beyond the eligibility mismatch, the programme is a structured rotational scheme for early-career talent development, making her seniority level fundamentally misaligned with the programme's purpose and cohort. Her operational skills are genuine and transferable, but they do not overcome the hard eligibility barrier.",
+  "top_reasons": [
+   "Priya graduated in 2017 with a diploma and has 9 years of work experience, placing her well outside the explicit eligibility window of graduating in 2026-2027 or having 0-2 years of experience — this is a hard disqualifying factor.",
+   "The role requires a bachelor's degree; Priya holds only a polytechnic diploma in Hospitality and Tourism Management, which does not meet the stated minimum educational qualification.",
+   "Her F&B and vendor management experience does provide genuine domain relevance to the programme's supply chain and operations rotations, which is the only meaningful alignment with the JD."
+  ],
+  "gaps": [
+   {
+    "gap": "Does not meet the graduation year or experience eligibility requirement",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD explicitly requires graduation in 2026 or 2027, or 0-2 years of work experience; Priya's resume shows a 2017 graduation and 9 years of continuous employment, making this a critical and disqualifying gap. This programme is not the right vehicle — Priya should target mid-career or experienced hire roles at Straits Placeholder Holdings instead."
+   },
+   {
+    "gap": "Holds a diploma rather than the required bachelor's degree",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD states 'a bachelor's degree in any discipline' as a required qualification, but the Education section lists only a Diploma in Hospitality and Tourism Management from Fictional Polytechnic. This is a critical gap; unless Priya has completed a degree upgrade not shown on the resume, she does not meet the minimum educational requirement."
+   },
+   {
+    "gap": "Analytical tools and data skills framed as operational reporting rather than analytical problem-solving",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "The resume describes 'tracked daily sales and labour costs in Excel and sent weekly summaries' where the JD requires candidates to 'analyse sales, cost and customer data to support business decisions'; reframe the Excel bullet in the Kopitiam Fictional Group section to emphasise insight generation and decision support rather than routine reporting. Adding the 2024 Data Analysis with Excel course outcome with a concrete example of a decision it informed would also strengthen this alignment."
+   }
+  ],
+  "recommendation": "Do not apply to this programme — Priya does not meet the mandatory eligibility criteria on graduation year, years of experience, or educational qualification, and no amount of resume optimisation can overcome these hard requirements."
+ },
+ "seconds": 0.0
+}

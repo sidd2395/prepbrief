@@ -1,0 +1,109 @@
+{
+ "key": "1194e8c5ffd105d5117526cd075418a3e6aa5f21c5c4fd30a772ea50153d9933",
+ "step": "fit_verify_recheck",
+ "label": "p3-C-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:36:06+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nAISHA SAMPLE\nBusiness Graduate | Singapore | aisha.sample@example.com\n\nSUMMARY\nRecent NUS Business School graduate (BBA, 2026) specialising in Marketing and Business Analytics.\nTwo internships in marketing and finance operations, with hands-on experience in surveys, Excel reporting and campaign tracking.\n\nEXPERIENCE\nMarketing Intern, Kopitiam Fictional Group, Singapore (May 2025 - Aug 2025)\n- Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\n- Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager\n- Drafted 12 social media posts per month for the brand's accounts, reviewed and approved by the marketing executive\n- Updated the weekly campaign performance tracker in Excel\n\nFinance Operations Intern, Placeholder Capital Partners, Singapore (May 2024 - Jul 2024)\n- Reconciled 300 vendor invoices against purchase orders in Excel\n- Assisted the finance team with month-end closing for 2 months\n- Built a pivot-table summary for tracking department expenses\n- Prepared a weekly accounts payable ageing report for the finance manager\n\nEDUCATION\nBachelor of Business Administration (Honours), National University of Singapore (Aug 2022 - May 2026)\nSpecialisation: Marketing and Business Analytics; GPA 4.1 / 5.0\n\nPROJECTS\n- Consulting project for a fictional SME (module BMA1234): in a team of 5 students, proposed a pricing strategy for a hypothetical bakery chain\n- Coursework project (module BMA5678): built a sales forecast in Excel for a sample retail dataset\n\nCCAS AND LEADERSHIP\n- Treasurer, Fictional Investment Club, NUS (Aug 2023 - Jul 2024): tracked a club budget of S$8,000\n- Orientation group leader, NUS Business School freshman orientation (Jul 2023): guided a group of 15 first-year students through a 4-day programme\n- Volunteer tutor, Fictional Community Centre (2023 - 2025): tutored 3 secondary school students weekly in mathematics\n\nSKILLS\nExcel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL\nLanguages: English, Malay, conversational Mandarin\n\n</resume>\n\n<items>\n[{\"id\": 5, \"claim\": \"This gap is significant for this role at this stage. Your resume shows internship-level marketing and finance operations work; the job post requires owning a product vision, managing a team of product managers and designers, and driving roadmap outcomes. You would likely need to first enter an associate or junior product manager role and build several years of experience before this level becomes reachable.\", \"source\": \"RESUME\"}, {\"id\": 8, \"claim\": \"Your resume lists 'basic SQL' where the job post requires someone who is comfortable with SQL and experiment design, and it does not show experiment design work.\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYZaBDAhZu7M85FvY7i",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":5,\"supported\":false,\"issue\":\"The final sentence predicts a specific career path and timeline (an associate or junior PM role, then several years of experience). The resume does not support this prediction about the candidate's future.\",\"corrected\":\"This gap is significant for this role at this stage. Your resume shows internship-level marketing and finance operations work; the job post requires owning a product vision, managing a team of product managers and designers, and driving roadmap outcomes.\"},{\"id\":8,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1068,
+   "output_tokens": 649,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 469
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

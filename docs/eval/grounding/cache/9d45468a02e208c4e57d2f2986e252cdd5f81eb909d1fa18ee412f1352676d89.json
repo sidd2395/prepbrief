@@ -1,0 +1,60 @@
+{
+ "key": "9d45468a02e208c4e57d2f2986e252cdd5f81eb909d1fa18ee412f1352676d89",
+ "step": "fit",
+ "label": "p1-B-fit",
+ "replica": null,
+ "model": "claude-sonnet-4-6",
+ "batch": true,
+ "created": "2026-11-25T15:19:07+00:00",
+ "request": {
+  "model": "claude-sonnet-4-6",
+  "max_tokens": 1500,
+  "temperature": 0.3,
+  "system": [
+   {
+    "type": "text",
+    "text": "You are an experienced recruiter and hiring manager judging how well a candidate fits a role. You will get a job post and the candidate's resume.\n\nBefore scoring, reason through these steps in order:\n1. List every qualification the job post marks as required or mandatory.\n2. For each one, note whether the resume clearly shows it, partly shows it, or doesn't show it.\n3. Weigh the overall match: skills (tools, methods, domain knowledge), experience level and type, industry relevance, and any notable gaps or risks.\n4. Only then assign a score.\n\nReturn a JSON object with exactly this structure:\n{\n  \"fit_score\": <integer 0-100>,\n  \"verdict\": <\"strong fit\" | \"moderate fit\" | \"weak fit\">,\n  \"summary\": \"<2-3 sentences giving an honest overall read on the match, addressed to the candidate as 'you'>\",\n  \"top_reasons\": [\"<specific reason 1>\", \"<specific reason 2>\", \"<specific reason 3>\"],\n  \"gaps\": [\n    {\n      \"gap\": \"<specific gap or risk area>\",\n      \"gap_type\": \"<missing_experience | keyword_mismatch | seniority_signal>\",\n      \"coaching_tip\": \"<2 sentences max, addressed to 'you'. Name the resume section and the job post requirement. For keyword_mismatch: name your resume phrase and the job post phrase it maps to. For missing_experience: say whether the gap is critical and what is missing compared with the job post. For seniority_signal: name the bullet where ownership language is weaker than what it describes, and how to reword it without claiming more than you did.>\"\n    }\n  ],\n  \"recommendation\": \"<one direct sentence to the candidate on whether, and how confidently, to apply>\"\n}\n\nScoring guide: 70-100 = strong fit, 40-69 = moderate fit, 0-39 = weak fit.\n\nCalibration rules:\n- Score critically, as a recruiter screening for this specific role would. Being thematically related to the role is not enough for 70+.\n- 70 or above means you are genuinely competitive and likely to pass a recruiter screen.\n- Weight years of experience lightly. A 1-2 year difference should not move the score much unless the job post makes it a hard requirement.\n- Penalise missing mandatory qualifications clearly.\n- Use the full scale. Do not cluster scores in the 55-70 range to soften a weak match.\n\nAnchors:\n- 80% of required skills, relevant industry, matching seniority = 75-85\n- 60% of required skills, adjacent industry, one level below = 50-65\n- 40% of required skills, unrelated industry, a large seniority gap = 25-40\nApply the anchors consistently: the same resume and job post should not vary by more than 5 points between runs.\n\ngaps: exactly 3 objects.\n\nAccuracy rules:\n- Only state facts the resume states. Never merge two resume facts into one, and never invent or round numbers.\n- Write to the candidate in the second person (\"you\", \"your resume\"), never \"the candidate\" or their name.\n- Say \"job post\", not \"JD\". Spell out abbreviations.\nReturn only valid JSON. No markdown fences, no extra text.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<job_post>\nAbout us\nMerlion Ledger Fictional is a licensed major payment institution regulated by the Monetary Authority of Singapore (MAS). We provide cross-border payments and treasury infrastructure for over 2,000 businesses in the region, processing several million transactions a month. Our engineering team of 80 is based in Singapore.\n\nThe role\nWe are hiring a Senior Backend Engineer to lead technical direction for our core payments platform. You will own the design of critical services end to end, drive our next large platform migration, and grow the engineers around you. This is a hands-on senior role with significant influence over architecture and engineering standards.\n\nWhat you'll do\n- Lead the design and delivery of high-throughput, low-latency payment services in Go or Java\n- Own our event-driven architecture on Kafka, including topic design, schema evolution and delivery guarantees\n- Lead the migration of our ledger from a legacy monolith and MySQL to a service-based design on PostgreSQL, with zero downtime\n- Own compliance of your services with the MAS Technology Risk Management (TRM) Guidelines and outsourcing requirements, and act as the engineering point of contact for internal and external audits\n- Mentor and lead a pod of 4-6 engineers through design reviews, pairing and code review\n- Operate and improve our Kubernetes-based platform, including cluster configuration, autoscaling and incident response\n- Define reliability targets, observability and on-call practices for your domain\n\nWhat we're looking for\n- 6+ years of backend engineering experience, with at least 2 years in a senior or lead capacity\n- Proven track record of leading large-scale database or platform migrations in production\n- Deep experience designing event-driven systems with Kafka or a similar streaming platform\n- Strong proficiency in Go or Java\n- Hands-on experience running services on Kubernetes in production, including cluster-level operations\n- Experience owning regulatory or security compliance in a regulated financial institution (MAS TRM, PCI DSS or equivalent)\n- Experience mentoring and leading engineers\n\nNice to have\n- Experience with double-entry ledgers, reconciliation or payment schemes\n- Infrastructure as code (Terraform or similar)\n- Experience with distributed tracing and SLO-based alerting\n- Prior experience in a Singapore fintech or bank\n\nWhat we offer\nCompetitive salary and equity, a hybrid working arrangement, a S$2,000 annual learning budget, and the chance to shape a platform that moves real money every second. All applicants must be eligible to work in Singapore.\n</job_post>\n\n<resume>\nPRIYA PLACEHOLDER\nOperations Manager | Singapore | priya.placeholder@example.com\n\nSUMMARY\nOperations manager with over 9 years in Singapore F&B, currently running day-to-day operations for a multi-outlet restaurant group.\nLooking to move into product operations, bringing hands-on experience in process improvement, vendor coordination, staff training and spreadsheet-based reporting.\n\nEXPERIENCE\nOperations Manager, Kopitiam Fictional Group, Singapore (Mar 2022 - Present)\n- Ran a team of 6 floor staff at the group's flagship outlet, covering front-of-house and kitchen support\n- Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\n- Trained 40 staff on the new POS system through 8 hands-on sessions\n- Reduced food wastage from 9% to 6% over 12 months by introducing daily prep par levels\n- Built weekly rostering templates in Google Sheets for 4 outlets, cutting overtime hours by 15%\n- Managed day-to-day relationships with 12 food and packaging suppliers\n- Renegotiated 3 supplier contracts, lowering unit costs by 8%\n- Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks\n- Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager\n\nAssistant Restaurant Manager, Startcase Bistro Fictional, Singapore (Jan 2019 - Feb 2022)\n- Supervised daily service for a 120-seat restaurant\n- Handled customer complaints and service recovery, keeping the average review rating at 4.5 out of 5\n- Ran monthly stock-takes and reconciled inventory variances with the finance team\n- Coordinated with the landlord and contractors during a 3-week outlet renovation\n\nService Crew Supervisor, Makan Placeholder Cafe, Singapore (Jun 2017 - Dec 2018)\n- Supervised shifts of 4 service crew\n- Prepared cash closing and daily takings reports\n\nEDUCATION\nDiploma in Hospitality and Tourism Management, Fictional Polytechnic, Singapore (2017)\nOnline short course: Data Analysis with Excel (2024)\n\nSKILLS\nExcel (pivot tables, VLOOKUP), Google Sheets, rostering, vendor management, SOP writing, inventory control, staff training\nFood Safety Course Level 1 (certified)\nLanguages: English, Tamil, conversational Malay\n\n</resume>"
+   }
+  ]
+ },
+ "response": {
+  "id": "msg_011ChPsNWpvvmfYo816cBCu1",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\n  \"fit_score\": 2,\n  \"verdict\": \"weak fit\",\n  \"summary\": \"Your background is in F&B operations management, and this role requires a Senior Backend Engineer with 6+ years of software engineering experience in Go or Java, deep Kafka and Kubernetes expertise, and regulatory compliance ownership in a financial institution. You do not have any software engineering, backend development, or fintech experience visible on your resume. There is no meaningful overlap between your current skills and the technical requirements of this role.\",\n  \"top_reasons\": [\n    \"Your resume shows no backend engineering experience in any language, let alone Go or Java, which are the core technical requirements of this role.\",\n    \"You have no experience with Kafka, Kubernetes, PostgreSQL, or any of the distributed systems and infrastructure tools the job post lists as mandatory.\",\n    \"Your 9 years of experience is entirely in F&B operations, which is an unrelated industry with no transferable technical skills applicable to a regulated payments platform.\"\n  ],\n  \"gaps\": [\n    {\n      \"gap\": \"No software engineering or backend development experience\",\n      \"gap_type\": \"missing_experience\",\n      \"coaching_tip\": \"This gap is critical and disqualifying for this role. The job post requires 6+ years of backend engineering in Go or Java; your resume shows no programming experience in any language, and no engineering roles of any kind.\"\n    },\n    {\n      \"gap\": \"No experience with Kafka, Kubernetes, or distributed systems\",\n      \"gap_type\": \"missing_experience\",\n      \"coaching_tip\": \"This gap is critical. The job post lists Kafka event-driven architecture and Kubernetes cluster operations as mandatory requirements; your Skills section lists only Excel, Google Sheets, and hospitality-domain tools, with no overlap.\"\n    },\n    {\n      \"gap\": \"No regulatory or financial compliance experience\",\n      \"gap_type\": \"missing_experience\",\n      \"coaching_tip\": \"This gap is critical. The job post requires ownership of MAS Technology Risk Management Guidelines or equivalent financial regulation; your resume shows Food Safety Course Level 1 and F&B supplier management, which do not map to this requirement.\"\n    }\n  ],\n  \"recommendation\": \"Do not apply for this role; it requires a completely different professional background, and your resume does not meet a single mandatory technical qualification listed in the job post.\"\n}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-4-6",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 1922,
+   "output_tokens": 538,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

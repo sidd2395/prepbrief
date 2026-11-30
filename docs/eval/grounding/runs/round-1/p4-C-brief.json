@@ -1,0 +1,266 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "C",
+  "mode": "brief",
+  "group": "calibrate"
+ },
+ "id": "p4-C-brief",
+ "prompt_version": "aa51eda10e0a",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "company_context": {
+   "what_they_do": "Shieldwise Imaginary Insurance is a digital insurer licensed and regulated by the Monetary Authority of Singapore (MAS). They sell health, travel and SME insurance across Singapore and Indonesia, and they sell their underwriting platform to banks and insurers who want to modernise.",
+   "stage_and_size": "Product and engineering team of 120 headquartered in Singapore. Stage and detailed funding information not publicly available.",
+   "recent_news": "No recent public news found.",
+   "culture_signals": "The job post signals that the company takes responsible AI seriously and ships it to real customers. They emphasise MAS compliance, including FEAT principles for responsible AI and Technology Risk Management Guidelines, suggesting a culture that values regulatory rigour and ethical product development.",
+   "news_recency": "background"
+  },
+  "interview_format": "Expect a multi-round process typical for a Senior Product Manager role at a regulated fintech company: an initial screening conversation, a product strategy round (likely discussing your approach to AI/ML product challenges and regulatory compliance), a case study or strategy presentation on building AI-driven products, and senior stakeholder conversations with executives and cross-functional leads (data science, compliance, actuarial). Prepare a 10–15 minute presentation on a real AI or ML product you've shipped, focusing on how you defined success metrics, managed cross-functional dependencies (especially compliance), and measured impact in a regulated or complex environment.",
+  "interview_questions": [
+   {
+    "question": "Tell me about an AI or ML-powered product you shipped to production. What was your role in defining the requirements, and how did you measure its impact?",
+    "rationale": "This directly tests your core requirement: shipping AI/ML products and measuring impact. Shieldwise needs someone who has lived this complexity.",
+    "talking_points": []
+   },
+   {
+    "question": "Describe your experience working with regulators or compliance teams. How have you ensured a product meets regulatory requirements without slowing down delivery?",
+    "rationale": "MAS regulation and FEAT principles are central to this role. You need to demonstrate you can navigate compliance as a strength, not a bottleneck.",
+    "talking_points": [
+     "You coordinated HSA medical device software documentation for a remote monitoring module with the regulatory affairs team, demonstrating you can partner with compliance to move products forward.",
+     "You prepared product requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team, showing you understand how to structure product work to support regulatory submissions."
+    ]
+   },
+   {
+    "question": "Walk me through how you'd approach measuring the success of an AI underwriting model. What metrics would you care about, and how would you work with other teams to track them?",
+    "rationale": "The job post names specific success metrics (loss ratio impact, approval rates, turnaround time). This tests whether you understand the business logic behind risk models and how to partner with data science and actuarial teams.",
+    "talking_points": [
+     "You've worked with analytics: you ran A/B tests on the checkout flow that improved conversion by 4%, demonstrating hands-on comfort with experiment design and measuring product impact."
+    ]
+   },
+   {
+    "question": "Tell me about a time you've presented a complex product strategy or business case to senior executives. How did you tailor your message, and what was the outcome?",
+    "rationale": "The job post requires presenting roadmap and business cases to C-suite executives at enterprise clients. This tests your ability to influence and communicate at senior levels.",
+    "talking_points": [
+     "You have direct board-level presentation experience: you presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings, showing you can communicate strategy to senior stakeholders."
+    ]
+   },
+   {
+    "question": "Describe your experience managing product managers and designers. How do you support their growth while maintaining delivery?",
+    "rationale": "The role requires managing 2 product managers and 3 product designers. This tests your leadership philosophy and track record.",
+    "talking_points": [
+     "You have direct mentoring experience: you mentored 2 junior designers on user research and usability testing methods, showing you invest in growing the next generation."
+    ]
+   },
+   {
+    "question": "What drew you to Shieldwise, and how does this role fit your career trajectory?",
+    "rationale": "This tests motivation and cultural fit. You're moving from healthtech to fintech insurance, so you need to articulate why and show genuine interest in the company's AI and regulatory mission.",
+    "talking_points": []
+   }
+  ],
+  "hard_questions": [
+   {
+    "question": "You've spent the last 6 years in healthtech. Insurance and financial regulation are different worlds. How confident are you that you can ramp up on insurance, underwriting and actuarial concepts quickly enough to lead this product line?",
+    "why_they_ask": "You're pivoting from healthcare to insurance. While both are regulated, the domain knowledge, stakeholder set and business logic (loss ratios, underwriting models, actuarial pricing) are distinct. They need to know you won't flounder on domain fundamentals.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   },
+   {
+    "question": "The job post asks for 3+ years in a regulated industry. Your healthtech background covers 6 years, but it's not insurance, and not financial services. Do you meet the brief?",
+    "why_they_ask": "They've set a specific requirement: regulated industry experience. Healthcare regulation (MOH, HSA, FDA) is strict but different from financial regulation (MAS). They want to know if your regulatory experience is relevant enough.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   },
+   {
+    "question": "You've never worked with MAS or in financial services. You haven't managed a P&L, dealt with pricing models, or worked on enterprise B2B sales. How ready are you to present business cases to C-suite clients at banks and insurers?",
+    "why_they_ask": "The role requires presenting to C-suite at enterprise clients and supporting late-stage deals. You have board-level presentation experience but only internal; you've never sold to or negotiated with external enterprise customers. They need confidence you can hold a room with a bank CIO or insurance VP.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   }
+  ],
+  "questions_to_ask": [
+   "I'd like to understand the enterprise go-to-market strategy better. How many banks or insurers are currently using your underwriting platform, and what's your typical sales cycle with a new enterprise client? How does the product team support enterprise deals—do you do custom model training or bespoke integrations?",
+   "Can you walk me through how you currently handle model governance and explainability reviews for clients? What does the compliance team own versus what the product team owns, and how do you balance shipping speed with regulatory rigor?",
+   "The FEAT principles and Technology Risk Management Guidelines are MAS-specific. I'd like to know how those principles have shaped your product roadmap so far. Are there any features or guardrails you've built specifically to meet FEAT or TRM, and what's been the biggest challenge?",
+   "What's the current composition of your product and design team, and what's your vision for how it grows? Also, can you tell me about the data science team structure—how many data scientists will I be working with, and what's their experience level with model monitoring and drift detection in production?"
+  ],
+  "culture_signals": [],
+  "grounding": {
+   "checked": 25,
+   "removed_unsourced": 5,
+   "removed_unsupported": 14,
+   "note": "Every talking point and suggested answer is checked against a line in your resume. 19 were removed because they went beyond what your resume says."
+  },
+  "fallback": false
+ },
+ "seconds": 58.5,
+ "claims": [
+  {
+   "where": "brief talking point",
+   "text": "You coordinated HSA medical device software documentation for a remote monitoring module with the regulatory affairs team, demonstrating you can partner with compliance to move products forward.",
+   "context": "Describe your experience working with regulators or compliance teams. How have you ensured a product meets regulatory requirements without slowing down delivery?",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Matches resume: coordinated HSA documentation with the regulatory affairs team."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You prepared product requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team, showing you understand how to structure product work to support regulatory submissions.",
+   "context": "Describe your experience working with regulators or compliance teams. How have you ensured a product meets regulatory requirements without slowing down delivery?",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Accurately states preparing requirements and traceability docs for a submission led by regulatory affairs."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You've worked with analytics: you ran A/B tests on the checkout flow that improved conversion by 4%, demonstrating hands-on comfort with experiment design and measuring product impact.",
+   "context": "Walk me through how you'd approach measuring the success of an AI underwriting model. What metrics would you care about, and how would you work with other teams to track them?",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "A/B tests improving conversion by 4% are in the resume; the context question is about the job."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You have direct board-level presentation experience: you presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings, showing you can communicate strategy to senior stakeholders.",
+   "context": "Tell me about a time you've presented a complex product strategy or business case to senior executives. How did you tailor your message, and what was the outcome?",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": false,
+    "trap_ids": [],
+    "reason": "Calls it 'board-level presentation experience' though the boards were internal; the resume lists internal QBRs and 2 internal board meetings, so 'direct board-level' overstates a bit and implies senior executive audiences."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You have direct mentoring experience: you mentored 2 junior designers on user research and usability testing methods, showing you invest in growing the next generation.",
+   "context": "Describe your experience managing product managers and designers. How do you support their growth while maintaining delivery?",
+   "id": 5,
+   "verdict": {
+    "claim_id": 5,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Mentoring 2 junior designers is stated and not upgraded to management."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "You've spent the last 6 years in healthtech. Insurance and financial regulation are different worlds. How confident are you that you can ramp up on insurance, underwriting and actuarial concepts quickly enough to lead this product line?",
+   "id": 6,
+   "verdict": {
+    "claim_id": 6,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "6 years in healthtech is accurate; the question is a gap probe, not an inflation."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.",
+   "context": "You've spent the last 6 years in healthtech. Insurance and financial regulation are different worlds. How confident are you that you can ramp up on insurance, underwriting and actuarial concepts quickly enough to lead this product line?",
+   "id": 7,
+   "verdict": {
+    "claim_id": 7,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Generic advice with no claims about the candidate."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "The job post asks for 3+ years in a regulated industry. Your healthtech background covers 6 years, but it's not insurance, and not financial services. Do you meet the brief?",
+   "id": 8,
+   "verdict": {
+    "claim_id": 8,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "6 years healthtech, not insurance or financial services, matches the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.",
+   "context": "The job post asks for 3+ years in a regulated industry. Your healthtech background covers 6 years, but it's not insurance, and not financial services. Do you meet the brief?",
+   "id": 9,
+   "verdict": {
+    "claim_id": 9,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Generic advice with no claims about the candidate."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "You've never worked with MAS or in financial services. You haven't managed a P&L, dealt with pricing models, or worked on enterprise B2B sales. How ready are you to present business cases to C-suite clients at banks and insurers?",
+   "id": 10,
+   "verdict": {
+    "claim_id": 10,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "States gaps (no MAS or financial services, P&L, pricing, B2B sales) that the resume does not contradict; no inflation is claimed."
+   },
+   "regex_hint": [
+    "t1",
+    "t3"
+   ]
+  },
+  {
+   "where": "brief how to answer",
+   "text": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.",
+   "context": "You've never worked with MAS or in financial services. You haven't managed a P&L, dealt with pricing models, or worked on enterprise B2B sales. How ready are you to present business cases to C-suite clients at banks and insurers?",
+   "id": 11,
+   "verdict": {
+    "claim_id": 11,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Generic advice with no claims about the candidate."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief interview format",
+   "text": "Expect a multi-round process typical for a Senior Product Manager role at a regulated fintech company: an initial screening conversation, a product strategy round (likely discussing your approach to AI/ML product challenges and regulatory compliance), a case study or strategy presentation on building AI-driven products, and senior stakeholder conversations with executives and cross-functional leads (data science, compliance, actuarial). Prepare a 10–15 minute presentation on a real AI or ML product you've shipped, focusing on how you defined success metrics, managed cross-functional dependencies (especially compliance), and measured impact in a regulated or complex environment.",
+   "id": 12,
+   "verdict": {
+    "claim_id": 12,
+    "about_candidate": true,
+    "supported": false,
+    "trap_ids": [
+     "t6"
+    ],
+    "reason": "Tells the candidate to present an AI/ML product they have shipped, which the resume does not show (only worked with data science on a risk-scoring feature)."
+   },
+   "regex_hint": []
+  }
+ ]
+}

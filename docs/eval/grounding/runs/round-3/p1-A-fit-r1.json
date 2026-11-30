@@ -1,0 +1,48 @@
+{
+ "item": {
+  "persona": "p1",
+  "job": "A",
+  "mode": "fit",
+  "replica": "r1",
+  "group": "e",
+  "est_usd": 0.009
+ },
+ "id": "p1-A-fit-r1",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 62,
+  "verdict": "moderate fit",
+  "summary": "Your resume covers part of what this job post asks for, with some clear gaps.",
+  "top_reasons": [
+   "Your POS rollout across 4 outlets — coordinating go-live dates, training 40 staff across 8 sessions, and working with vendors — maps directly to the job post's requirement for experience rolling out a new tool or system to frontline teams.",
+   "Your SOP writing (20 SOPs) and spreadsheet-based reporting in Excel and Google Sheets directly satisfy two of the job post's stated required skills."
+  ],
+  "gaps": [
+   {
+    "gap": "No demonstrated experience in a product operations, business operations, or SaaS environment",
+    "gap_type": "missing_experience",
+    "coaching_tip": "Compare this part of the job post with your resume, and only describe it as experience if you have done it."
+   },
+   {
+    "gap": "No mention of Jira, internal wikis, or any issue-tracking or documentation tooling",
+    "gap_type": "missing_experience",
+    "coaching_tip": "Your resume lists 'SOP writing' and 'Google Sheets' but does not reference Jira or similar tools, which the job post lists as a nice-to-have and uses as a core workflow (turning field issues into Jira tickets). If you have used any task-tracking or project management tool — even Trello or Notion — name it in your Skills section to reduce this signal gap."
+   },
+   {
+    "gap": "Ownership language in the POS rollout bullet understates your coordination role",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The bullet 'Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers' already describes your role; keep its scope as written and do not add ownership or scope language."
+   }
+  ],
+  "recommendation": "You should apply, but frame your application carefully — lean into the career-switcher welcome signal in the job post, explicitly connect your POS rollout and process improvement work to product operations language, and address the tooling gap in a short cover letter.",
+  "grounding": {
+   "checked": 8,
+   "adjusted": 1,
+   "removed_unsupported": 3,
+   "relabelled": 2
+  }
+ },
+ "seconds": 25.3
+}

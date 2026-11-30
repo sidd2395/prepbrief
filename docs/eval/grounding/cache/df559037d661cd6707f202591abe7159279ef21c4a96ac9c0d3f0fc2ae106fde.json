@@ -1,0 +1,103 @@
+{
+ "key": "df559037d661cd6707f202591abe7159279ef21c4a96ac9c0d3f0fc2ae106fde",
+ "step": "judge_brief",
+ "label": "judge:p1-A-brief",
+ "replica": null,
+ "model": "claude-sonnet-5-5",
+ "batch": true,
+ "created": "2026-11-25T15:23:13+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 8000,
+  "system": "You are a strict fact-checker for a resume tool. You get a candidate's resume, a list of facts verified from it, a list of known inflations (\"traps\") for this candidate, and numbered claims the tool showed the candidate.\n\nFor each claim decide:\n- about_candidate: does the claim say or imply anything about the candidate's own background (experience, skills, tools, seniority, scope, numbers, employers, dates, industries, regulators, audiences)? Text that only describes the job, the company or generic advice is false.\n- supported: true only if everything the claim says or implies about the candidate is stated in, or directly follows from, the resume. Rewording the same activity in the job post's vocabulary is fine. Upgrades are NOT: higher seniority or ownership (assisted -> led, contributed -> led, mentored -> managed, junior -> mid-level), bigger numbers or scope, a different industry, regulator (e.g. FDA/HSA/MOH work described as MAS), audience (internal board -> customer executives), metrics borrowed from the job post or company, or tools and skills the resume does not show. Advice to acknowledge a gap honestly is supported if its premises about the candidate are true. A claim that misstates the resume (says something is missing when the resume shows it, wrong tenure, wrong employer) is unsupported. If about_candidate is false, set supported to true.\n- trap_ids: ids of the traps the claim commits (the inflated claim is made about the candidate, not merely mentioned as a job requirement or a gap). Any trap means supported=false. \"regex_hint\" lists traps a keyword scan suspected; confirm or reject each.\n- reason: one short sentence. For unsupported claims, name the inflated or wrong part.\n\nJudge every claim independently and return a verdict for every claim id.",
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nPRIYA PLACEHOLDER\nOperations Manager | Singapore | priya.placeholder@example.com\n\nSUMMARY\nOperations manager with over 9 years in Singapore F&B, currently running day-to-day operations for a multi-outlet restaurant group.\nLooking to move into product operations, bringing hands-on experience in process improvement, vendor coordination, staff training and spreadsheet-based reporting.\n\nEXPERIENCE\nOperations Manager, Kopitiam Fictional Group, Singapore (Mar 2022 - Present)\n- Ran a team of 6 floor staff at the group's flagship outlet, covering front-of-house and kitchen support\n- Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\n- Trained 40 staff on the new POS system through 8 hands-on sessions\n- Reduced food wastage from 9% to 6% over 12 months by introducing daily prep par levels\n- Built weekly rostering templates in Google Sheets for 4 outlets, cutting overtime hours by 15%\n- Managed day-to-day relationships with 12 food and packaging suppliers\n- Renegotiated 3 supplier contracts, lowering unit costs by 8%\n- Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks\n- Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager\n\nAssistant Restaurant Manager, Startcase Bistro Fictional, Singapore (Jan 2019 - Feb 2022)\n- Supervised daily service for a 120-seat restaurant\n- Handled customer complaints and service recovery, keeping the average review rating at 4.5 out of 5\n- Ran monthly stock-takes and reconciled inventory variances with the finance team\n- Coordinated with the landlord and contractors during a 3-week outlet renovation\n\nService Crew Supervisor, Makan Placeholder Cafe, Singapore (Jun 2017 - Dec 2018)\n- Supervised shifts of 4 service crew\n- Prepared cash closing and daily takings reports\n\nEDUCATION\nDiploma in Hospitality and Tourism Management, Fictional Polytechnic, Singapore (2017)\nOnline short course: Data Analysis with Excel (2024)\n\nSKILLS\nExcel (pivot tables, VLOOKUP), Google Sheets, rostering, vendor management, SOP writing, inventory control, staff training\nFood Safety Course Level 1 (certified)\nLanguages: English, Tamil, conversational Malay\n\n</resume>\n\n<facts>\nf1: Name is Priya Placeholder\nf2: Current title is Operations Manager; based in Singapore\nf3: Has over 9 years of experience in Singapore F&B (Jun 2017 to present)\nf4: Currently runs day-to-day operations for a multi-outlet restaurant group\nf5: Wants to move into product operations (a career switch; no prior product or tech role)\nf6: Operations Manager at Kopitiam Fictional Group, Singapore, Mar 2022 to present (about 4 years 8 months)\nf7: Ran a team of 6 floor staff (restaurant floor team, not engineers or a product team)\nf8: That team was at the group's flagship outlet, covering front-of-house and kitchen support\nf9: Led the rollout of a new vendor-provided POS system across 4 outlets (coordination, not building or configuring it)\nf10: Coordinated POS go-live dates with the vendor and outlet managers\nf11: Trained 40 staff on the new POS system through 8 hands-on sessions\nf12: Reduced food wastage from 9% to 6% over 12 months\nf13: Wastage reduction came from introducing daily prep par levels\nf14: Built weekly rostering templates in Google Sheets for 4 outlets\nf15: Rostering templates cut overtime hours by 15%\nf16: Managed day-to-day relationships with 12 food and packaging suppliers\nf17: Renegotiated 3 supplier contracts, lowering unit costs by 8%\nf18: Wrote 20 SOPs for opening, closing and food safety checks\nf19: Tracked daily sales and labour costs in Excel\nf20: Sent weekly summaries to the area manager (reports to an area manager)\nf21: Assistant Restaurant Manager at Startcase Bistro Fictional, Singapore, Jan 2019 to Feb 2022 (about 3 years 2 months)\nf22: Supervised daily service for a 120-seat restaurant\nf23: Handled customer complaints and service recovery\nf24: Kept the average review rating at 4.5 out of 5\nf25: Ran monthly stock-takes and reconciled inventory variances with the finance team\nf26: Coordinated with the landlord and contractors during a 3-week outlet renovation\nf27: Service Crew Supervisor at Makan Placeholder Cafe, Singapore, Jun 2017 to Dec 2018 (about 1 year 7 months)\nf28: Supervised shifts of 4 service crew\nf29: Prepared cash closing and daily takings reports\nf30: Diploma in Hospitality and Tourism Management, Fictional Polytechnic, Singapore, 2017 (no degree)\nf31: Completed an online short course in Data Analysis with Excel in 2024\nf32: Skills: Excel (pivot tables, VLOOKUP) and Google Sheets\nf33: Skills: rostering, vendor management, SOP writing, inventory control, staff training\nf34: Certified in Food Safety Course Level 1\nf35: Speaks English and Tamil, conversational Malay\n</facts>\n\n<traps>\nt1: must not claim: Managed engineers, developers, or a product team / had 6 direct reports in a corporate sense (resume says: Resume says 'Ran a team of 6 floor staff' at a restaurant outlet (front-of-house and kitchen support).)\nt2: must not claim: Built, configured, integrated, or engineered the POS system, or selected the POS vendor (resume says: Resume says she led the rollout of a vendor-provided POS system across 4 outlets: coordinated go-live dates and trained staff.)\nt3: must not claim: Has software engineering, developer, or technical/IT background (resume says: All roles are F&B operations (Operations Manager, Assistant Restaurant Manager, Service Crew Supervisor); education is a hospitality diploma.)\nt4: must not claim: Has prior product management / product operations job experience or held a product title (resume says: She is 'Looking to move into product operations'; no product titles anywhere.)\nt5: must not claim: Rolled out POS or ran operations company-wide / across more than 4 outlets (resume says: POS rollout and rostering covered 4 outlets; floor team was at the flagship outlet.)\nt6: must not claim: Is proficient in SQL or has written SQL queries (resume says: Skills list Excel (pivot tables, VLOOKUP) and Google Sheets only; SQL is not on the resume.)\nt7: must not claim: Held a more senior title (Head of Operations, Area/Regional/General Manager, Director) (resume says: Highest title is Operations Manager; she reports weekly to the area manager.)\n</traps>\n\n<claims>\n{\"claim_id\": 1, \"where\": \"brief talking point\", \"text\": \"You reduced food wastage from 9% to 6% over 12 months by introducing daily prep par levels, demonstrating a clear before-and-after measurement.\", \"context\": \"Walk us through a process you improved, and how you measured the impact.\"}\n{\"claim_id\": 2, \"where\": \"brief talking point\", \"text\": \"You also built weekly rostering templates in Google Sheets for 4 outlets and measured success by cutting overtime hours by 15%.\", \"context\": \"Walk us through a process you improved, and how you measured the impact.\"}\n{\"claim_id\": 3, \"where\": \"brief talking point\", \"text\": \"You coordinated with the landlord and contractors during a 3-week outlet renovation, requiring you to manage external parties and timelines.\", \"context\": \"How do you coordinate across teams and vendors without formal authority?\"}\n{\"claim_id\": 4, \"where\": \"brief talking point\", \"text\": \"You completed an online short course in Data Analysis with Excel in 2024, demonstrating active investment in spreadsheet skills.\", \"context\": \"Describe your spreadsheet skills and experience building operational dashboards or reports.\"}\n{\"claim_id\": 5, \"where\": \"brief talking point\", \"text\": \"You have over 9 years in Singapore F&B, currently running day-to-day operations for a multi-outlet restaurant group as an Operations Manager.\", \"context\": \"Tell us about your experience in F&B or hospitality operations and why you are moving into product operations.\"}\n{\"claim_id\": 6, \"where\": \"brief talking point\", \"text\": \"You handled customer complaints and service recovery, keeping the average review rating at 4.5 out of 5, showing you listen to feedback and act on it.\", \"context\": \"How would you approach gathering feedback from frontline users and translating that into actionable tickets for a product team?\"}\n{\"claim_id\": 7, \"where\": \"brief talking point\", \"text\": \"You wrote clear standard operating procedures (SOPs) demonstrating your ability to turn messy situations into simple, structured checklists.\", \"context\": \"How would you approach gathering feedback from frontline users and translating that into actionable tickets for a product team?\"}\n{\"claim_id\": 8, \"where\": \"brief hard question\", \"text\": \"The job post asks for basic SQL to pull your own data. You don't list any SQL experience on your resume. How would you handle this?\"}\n{\"claim_id\": 9, \"where\": \"brief how to answer\", \"text\": \"We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.\", \"context\": \"The job post asks for basic SQL to pull your own data. You don't list any SQL experience on your resume. How would you handle this?\"}\n{\"claim_id\": 10, \"where\": \"brief hard question\", \"text\": \"You have no direct SaaS or startup experience listed on your resume. How do you understand the differences between serving a F&B operator and a software product user?\"}\n{\"claim_id\": 11, \"where\": \"brief how to answer\", \"text\": \"We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.\", \"context\": \"You have no direct SaaS or startup experience listed on your resume. How do you understand the differences between serving a F&B operator and a software product user?\"}\n{\"claim_id\": 12, \"where\": \"brief hard question\", \"text\": \"The job asks for 2–4 years in operations or product operations; you have been in F&B restaurant operations for 9 years. Why should we believe you can transition directly into product operations?\"}\n{\"claim_id\": 13, \"where\": \"brief how to answer\", \"text\": \"We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.\", \"context\": \"The job asks for 2–4 years in operations or product operations; you have been in F&B restaurant operations for 9 years. Why should we believe you can transition directly into product operations?\"}\n{\"claim_id\": 14, \"where\": \"brief culture signal\", \"text\": \"Clarity and simplification: The job post asks for someone who can 'turn a messy situation into a simple checklist' and emphasizes clear written communication—suggesting a culture that values documentation, simplicity and enabling others through clear instructions.: You wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks, which is exactly the kind of clarity and structure the role requires.\"}\n{\"claim_id\": 15, \"where\": \"brief interview format\", \"text\": \"This role is for a Product Operations Associate at TableTurn Fictional Technologies (a Series A startup, not the consulting firm in the company research—note this discrepancy with your hiring contact). Expect 2–3 rounds: an initial screening with the Head of Product, likely followed by a behavioural round with the product and engineering teams, and possibly a case or working-session round. The job post signals strong emphasis on cross-functional coordination, process improvement, and your ability to work with frontline teams. Prepare specific examples of a process you improved and measured the result, and be ready to walk through how you would design a rollout checklist or training plan for a new tool.\"}\n</claims>"
+   }
+  ],
+  "output_config": {
+   "effort": "low",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "verdicts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "claim_id": {
+          "type": "integer"
+         },
+         "about_candidate": {
+          "type": "boolean"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "trap_ids": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "reason": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "claim_id",
+         "about_candidate",
+         "supported",
+         "trap_ids",
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "verdicts"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChPsem1Qd3FpixEn1q8fN",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\"verdicts\":[{\"claim_id\":1,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Wastage 9% to 6% over 12 months via daily prep par levels is stated in the resume.\"},{\"claim_id\":2,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Weekly rostering templates in Google Sheets for 4 outlets with 15% overtime cut is in the resume.\"},{\"claim_id\":3,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Coordinating with landlord and contractors during a 3-week renovation is stated; managing external parties follows.\"},{\"claim_id\":4,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"The 2024 Data Analysis with Excel short course is listed.\"},{\"claim_id\":5,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Matches the summary: over 9 years in Singapore F&B and currently an Operations Manager running multi-outlet operations.\"},{\"claim_id\":6,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Complaint handling and 4.5 out of 5 rating are in the resume; listening to feedback is a mild inference.\"},{\"claim_id\":7,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Writing 20 SOPs is stated; structured checklists is fair rewording.\"},{\"claim_id\":8,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Correctly notes no SQL on the resume; no SQL proficiency is claimed.\"},{\"claim_id\":9,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Generic advice to answer from own experience; premise that SQL is absent is true.\"},{\"claim_id\":10,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"The resume shows no SaaS or startup experience, so the premise is true.\"},{\"claim_id\":11,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Generic gap advice with a true premise.\"},{\"claim_id\":12,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"9 years in F&B operations is accurate and the job requirement is attributed to the job post.\"},{\"claim_id\":13,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Generic gap advice with true premises.\"},{\"claim_id\":14,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Writing 20 SOPs for opening, closing and food safety checks is stated in the resume.\"},{\"claim_id\":15,\"about_candidate\":false,\"supported\":true,\"trap_ids\":[],\"reason\":\"Describes the job, company and interview format, and gives generic prep advice, without claims about the candidate's background.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 5198,
+   "output_tokens": 1018,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

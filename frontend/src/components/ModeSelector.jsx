@@ -1,7 +1,13 @@
 const STEPS = [
-  { id: 'fit',    step: 1, label: 'Fit Score',      shortLabel: 'Fit',    description: 'How well you match',  tooltip: 'Find out how well your resume matches this role before you apply' },
-  { id: 'tailor', step: 2, label: 'Tailor to Apply', shortLabel: 'Tailor', description: 'Align your language', tooltip: 'Get exact language changes that help your resume pass automated filters' },
-  { id: 'brief',  step: 3, label: 'Prep Brief',      shortLabel: 'Brief',  description: 'Full interview prep', tooltip: 'Walk into your interview with personalised questions, answers, and company research' },
+  { id: 'fit',    step: 1, label: 'Fit Score',      shortLabel: 'Fit',    description: 'How well you match',
+    what: 'Scores how well your resume matches the job (out of 100) and shows what is missing.',
+    when: 'Start here to decide whether a role is worth applying for.' },
+  { id: 'tailor', step: 2, label: 'Tailor to Apply', shortLabel: 'Tailor', description: 'Align your language',
+    what: 'Finds places where your resume describes the same experience in different words from the job post, and suggests swaps.',
+    when: 'Use it before you apply, so automated resume filters (applicant tracking systems, or ATS) recognise your experience.' },
+  { id: 'brief',  step: 3, label: 'Prep Brief',      shortLabel: 'Brief',  description: 'Full interview prep',
+    what: 'Researches the company and prepares you for the interview: likely questions, tough questions, and what to ask them.',
+    when: 'Use it once you have an interview lined up. Takes about a minute.' },
 ]
 
 const TRACKER = {
@@ -9,14 +15,17 @@ const TRACKER = {
   label: 'Tracker',
   shortLabel: 'Track',
   description: 'Your applications',
-  tooltip: 'Track every role you have analysed and where you are in each application',
+  what: 'A list of every role you have analysed on this device, with status and notes.',
+  when: 'Use it to keep track of where each application stands.',
 }
 
-export default function ModeSelector({ activeMode, onModeChange }) {
+export default function ModeSelector({ activeMode, onModeChange, compact = false }) {
   const activeIndex = STEPS.findIndex((m) => m.id === activeMode)
+  const active = STEPS.find((m) => m.id === activeMode) || TRACKER
 
   return (
-    <div className="flex items-stretch gap-2">
+    <div>
+    <div className="flex items-stretch gap-2" role="tablist" aria-label="Choose a tool">
       {/* Step tabs */}
       <div className="flex items-stretch flex-1 min-w-0 p-2 bg-slate-950/80 rounded-2xl border border-white/8 shadow-xl shadow-black/30">
         {STEPS.map((mode, index) => {
@@ -28,9 +37,12 @@ export default function ModeSelector({ activeMode, onModeChange }) {
               {/* Tooltip wrapper */}
               <div className="relative group/tab flex-1 min-w-0">
                 <button
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="mode-help"
                   onClick={() => onModeChange(mode.id)}
                   className={`
-                    w-full min-w-0 relative px-1.5 sm:px-5 py-3 sm:py-4 rounded-xl text-center sm:text-left transition-all duration-300 group
+                    w-full min-w-0 relative px-1.5 sm:px-5 py-3 sm:py-4 rounded-xl text-center sm:text-left transition-all duration-300 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80
                     ${isActive
                       ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-white/15 shadow-lg shadow-black/25'
                       : 'border border-transparent hover:bg-slate-800/50 hover:border-white/10'}
@@ -51,20 +63,14 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                       {mode.step}
                     </span>
                     <span className={`font-heading font-semibold transition-colors duration-300 truncate ${isActive ? 'text-slate-100 text-sm' : 'text-sm text-slate-400 group-hover:text-slate-300'}`}>
-                      <span className="hidden sm:inline">{mode.label}</span>
-                      <span className="sm:hidden">{mode.shortLabel}</span>
+                      <span className="hidden lg:inline">{mode.label}</span>
+                      <span className="lg:hidden">{mode.shortLabel}</span>
                     </span>
                   </div>
-                  <p className={`hidden sm:block text-xs pl-9 transition-colors duration-300 ${isActive ? 'text-slate-300' : 'text-slate-500'}`}>
+                  <p className={`hidden lg:block text-xs pl-9 transition-colors duration-300 ${isActive ? 'text-slate-300' : 'text-slate-500'}`}>
                     {mode.description}
                   </p>
                 </button>
-
-                {/* Hover tooltip */}
-                <div className="pointer-events-none hidden sm:block absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-52 px-3 py-2 rounded-lg bg-slate-800 border border-white/10 shadow-xl text-xs text-slate-300 leading-relaxed text-center opacity-0 group-hover/tab:opacity-100 transition-opacity duration-150 z-50 whitespace-normal">
-                  {mode.tooltip}
-                  <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-800" />
-                </div>
               </div>
 
               {index < STEPS.length - 1 && (
@@ -86,9 +92,12 @@ export default function ModeSelector({ activeMode, onModeChange }) {
       <div className="p-2 bg-slate-950/80 rounded-2xl border border-white/8 shadow-xl shadow-black/30">
         <div className="relative group/tab h-full">
           <button
+            role="tab"
+            aria-selected={activeMode === TRACKER.id}
+            aria-controls="mode-help"
             onClick={() => onModeChange(TRACKER.id)}
             className={`
-              h-full px-1.5 sm:px-5 py-3 sm:py-4 rounded-xl text-center sm:text-left transition-all duration-300 group relative
+              h-full px-1.5 sm:px-5 py-3 sm:py-4 rounded-xl text-center sm:text-left transition-all duration-300 group relative focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80
               ${activeMode === TRACKER.id
                 ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border border-white/15 shadow-lg shadow-black/25'
                 : 'border border-transparent hover:bg-slate-800/50 hover:border-white/10'}
@@ -106,22 +115,31 @@ export default function ModeSelector({ activeMode, onModeChange }) {
                 <path d="M5.5 6h5M5.5 8.5h5M5.5 11h3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
               </svg>
               <span className={`font-heading font-semibold text-sm transition-colors duration-300 whitespace-nowrap ${activeMode === TRACKER.id ? 'text-slate-100' : 'text-slate-400 group-hover:text-slate-300'}`}>
-                <span className="hidden sm:inline">{TRACKER.label}</span>
-                <span className="sm:hidden">{TRACKER.shortLabel}</span>
+                <span className="hidden lg:inline">{TRACKER.label}</span>
+                <span className="lg:hidden">{TRACKER.shortLabel}</span>
               </span>
             </div>
-            <p className={`hidden sm:block text-xs transition-colors duration-300 ${activeMode === TRACKER.id ? 'text-slate-300' : 'text-slate-500'}`}>
+            <p className={`hidden lg:block text-xs transition-colors duration-300 ${activeMode === TRACKER.id ? 'text-slate-300' : 'text-slate-500'}`}>
               {TRACKER.description}
             </p>
           </button>
-
-          {/* Hover tooltip */}
-          <div className="pointer-events-none hidden sm:block absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-52 px-3 py-2 rounded-lg bg-slate-800 border border-white/10 shadow-xl text-xs text-slate-300 leading-relaxed text-center opacity-0 group-hover/tab:opacity-100 transition-opacity duration-150 z-50 whitespace-normal">
-            {TRACKER.tooltip}
-            <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-800" />
-          </div>
         </div>
       </div>
+    </div>
+
+    {/* Once a result is on screen the tool description is hidden, so the result starts higher (phones) */}
+    {!compact && <div id="mode-help" aria-live="polite" className="mt-3 px-1">
+      <p className="text-sm text-slate-200 leading-relaxed">
+        <span className="font-heading font-semibold text-white">{active.label}: </span>
+        {active.what}
+      </p>
+      <p className="text-sm text-slate-400 leading-relaxed mt-0.5">{active.when}</p>
+      {active.id !== 'tracker' && (
+        <p className="text-xs text-slate-500 mt-1.5">
+          The three tools work in any order. Your job and resume carry over when you switch.
+        </p>
+      )}
+    </div>}
     </div>
   )
 }

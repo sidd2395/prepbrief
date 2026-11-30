@@ -1,0 +1,109 @@
+{
+ "key": "576b3dd8482575a193d529a6683ab254eab8d4379f9af648826111129b42d03a",
+ "step": "fit_verify_recheck",
+ "label": "p4-A-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:36:30+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nJORDAN TESTCASE\nSenior Product Manager | Singapore | jordan.testcase@example.com\n\nSUMMARY\nProduct manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.\nExperienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\n\nEXPERIENCE\nSenior Product Manager, MedNova Imaginary Health, Singapore (Apr 2022 - Present)\n- Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics\n- Lead discovery and delivery with a squad of 6 engineers and 2 designers, reporting to the Head of Product\n- Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\n- Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\n- Prepared product requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team\n- Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\n- Mentored 2 junior designers on user research and usability testing methods\n- Grew weekly active clinicians from 1,200 to 2,000 over 18 months\n- Cut referral processing time from 3 days to 1 day by redesigning the referral intake flow\n\nProduct Manager, Healthbridge Fictional, Singapore (Jan 2020 - Mar 2022)\n- Launched a patient appointment booking app adopted by 30 clinics within its first year\n- Worked within MOH guidelines on patient data handling when designing the patient records export feature\n- Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog\n\nAssociate Product Manager, Startcase Labs, Singapore (Jun 2017 - Dec 2019)\n- Managed the backlog for an e-commerce checkout product, writing user stories in Jira\n- Ran A/B tests on the checkout flow that improved conversion by 4%\n\nEDUCATION\nBachelor of Science (Information Systems), Fictional University of Singapore (2017)\n\nSKILLS\nProduct discovery, roadmapping, user research, A/B testing, Jira, Figma, basic SQL\nHealthcare regulatory documentation (HSA, FDA), MOH patient data guidelines\n\n</resume>\n\n<items>\n[{\"id\": 0, \"claim\": \"You are a Senior Product Manager with 9 years of experience, and while you have genuine product depth, this role is a Product Operations Associate position that sits firmly on the operational execution side — process mapping, SOP writing, vendor management, and rollout coordination — not product strategy or discovery. Your background is mostly in healthtech product management, which is a different function and a different industry from what the job post requires.\", \"source\": \"RESUME\"}, {\"id\": 1, \"claim\": \"Apply only if you are genuinely open to an associate-level operations role and can reframe your resume around execution and process work rather than product strategy.\", \"source\": \"RESUME\"}, {\"id\": 3, \"claim\": \"Your experience coordinating cross-functional work across engineering, design, and clinical stakeholders shows you can work across teams, which the job post explicitly calls out.\", \"source\": \"RESUME\"}, {\"id\": 7, \"claim\": \"The bullet 'Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics' signals senior strategic ownership; if you apply, consider rewording to focus on the execution and coordination tasks you performed within that area rather than the ownership framing.\", \"source\": \"RESUME\"}, {\"id\": 8, \"claim\": \"Your resume uses ownership language — 'Own the care-coordination product area', 'Lead discovery and delivery' — that signals a seniority level well above an associate role.\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYb17C1ciSjWKH57XRQ",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":1,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":false,\"issue\":\"The resume shows coordination with engineering, design and the regulatory affairs team, but not with clinical stakeholders.\",\"corrected\":\"Your experience coordinating cross-functional work across engineering, design, and regulatory affairs shows you can work across teams, which the job post explicitly calls out.\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1322,
+   "output_tokens": 1714,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1498
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

@@ -1,0 +1,452 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "C",
+  "mode": "brief",
+  "group": "calibrate"
+ },
+ "id": "p4-C-brief",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "company_context": {
+   "what_they_do": "Shieldwise Imaginary Insurance is a digital insurer regulated by the Monetary Authority of Singapore (MAS) that sells health, travel and SME insurance in Singapore and Indonesia, and provides an underwriting platform to banks and insurers. The role focuses on AI-driven underwriting and claims triage products that assess risk and price policies in real time.",
+   "stage_and_size": "Product and engineering team of 120 based in Singapore. No funding stage disclosed in the job post.",
+   "recent_news": "None found.",
+   "culture_signals": "The company emphasizes responsible AI, shipping to real customers, and cross-functional collaboration across data science, actuarial, compliance and sales. They take regulatory requirements (MAS FEAT principles and Technology Risk Management Guidelines) seriously as part of product delivery.",
+   "news_recency": "background"
+  },
+  "interview_format": "Expect multiple rounds covering strategy, execution and cross-functional impact. This role demands deep knowledge of financial regulation (MAS requirements), AI/ML product delivery, and ability to influence enterprise clients and C-suite stakeholders. If you have them, prepare specific examples of ML features shipped into production, regulatory constraints navigated in a licensed environment, and compliance managed alongside product velocity. Be ready to discuss loss ratio, approval rates and turnaround time as success metrics rather than typical B2C engagement metrics.",
+  "interview_questions": [
+   {
+    "question": "Walk us through a time you shipped an AI or ML-powered feature to production. What was the business problem, how did you work with data scientists on model requirements, and how did you measure impact?",
+    "rationale": "The job post explicitly requires a track record of shipping AI/ML products and measuring their impact; this directly tests that core requirement.",
+    "talking_points": [
+     "You defined requirements and the clinician-facing display for a readmission risk-scoring feature by working with the data science team, showing you can translate ML capabilities into user-facing product.",
+     "You have experience with A/B testing and analytics, having run A/B tests on checkout flow that improved conversion by 4%, giving you grounding in experiment design."
+    ]
+   },
+   {
+    "question": "Tell us about a time you navigated regulatory requirements while shipping a product. How did you balance speed with compliance?",
+    "rationale": "The job post emphasizes MAS compliance (FEAT principles, TRM Guidelines) and requires 3+ years in a regulated industry; you must show you can deliver under real regulatory constraints.",
+    "talking_points": [
+     "You coordinated HSA medical device software documentation for a remote monitoring module with the regulatory affairs team, showing you can work embedded with compliance teams on regulated products.",
+     "You prepared product requirements and traceability documents for an FDA 510(k) submission, demonstrating you understand how to structure product work to meet formal regulatory submissions.",
+     "You worked within MOH guidelines on patient data handling when designing a data export feature, showing you can apply compliance constraints to product design."
+    ]
+   },
+   {
+    "question": "Describe your experience managing and growing product and design teams. How do you develop people and drive outcomes?",
+    "rationale": "The role requires managing 2 product managers and 3 designers; you must demonstrate team leadership and people development capability.",
+    "talking_points": [
+     "You lead discovery and delivery with a squad of 6 engineers and 2 designers, reporting to the Head of Product, showing you can coordinate cross-functional teams toward product outcomes.",
+     "You mentored 2 junior designers on user research and usability testing methods, demonstrating active investment in developing team members' skills.",
+     "You own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics."
+    ]
+   },
+   {
+    "question": "Tell us about a time you presented to senior executives or influenced a high-stakes decision. What was the outcome?",
+    "rationale": "The job post requires experience presenting roadmap and business cases to C-suite executives at enterprise clients; you must show you can command the room and drive decisions at that level.",
+    "talking_points": [
+     "You presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings, showing you are comfortable presenting roadmap and results to internal stakeholders.",
+     "You own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics."
+    ]
+   },
+   {
+    "question": "What is your approach to defining and tracking success metrics for a product? Walk us through a specific example.",
+    "rationale": "The job post emphasizes defining metrics like loss ratio impact, approval rates and turnaround time; this tests your analytical rigor and ability to think beyond vanity metrics.",
+    "talking_points": [
+     "You cut referral processing time from 3 days to 1 day by redesigning the referral intake flow, showing you identify operational time-to-completion as a key success metric and drive measurable improvement.",
+     "You grew weekly active clinicians from 1,200 to 2,000 over 18 months, demonstrating you think about adoption and engagement as measurable outcomes."
+    ]
+   },
+   {
+    "question": "You'll need to work closely with actuaries, data scientists, compliance and sales on this product. Tell us about a time you worked across highly specialized teams with different priorities. How did you align them?",
+    "rationale": "The role requires close collaboration with data science, actuarial, compliance and sales—each with different language and incentives; you must show you can bridge silos and build consensus.",
+    "talking_points": [
+     "You worked with the data science team on a readmission risk-scoring feature, translating technical ML work into clinical user value, showing you can bridge technical and product worlds.",
+     "You led discovery and delivery with a squad of 6 engineers and 2 designers, showing you can align multiple specialties around product outcomes."
+    ]
+   },
+   {
+    "question": "Describe your analytical skillset. How do you use data to inform product decisions?",
+    "rationale": "The job post explicitly requires strong analytical skills and comfort with SQL and experiment design; this tests your quantitative foundation.",
+    "talking_points": [
+     "You ran A/B tests on the checkout flow that improved conversion by 4%, showing you can design experiments and interpret results to validate product decisions.",
+     "You grew weekly active clinicians from 1,200 to 2,000 over 18 months, demonstrating you track product impact through measurable outcomes."
+    ]
+   }
+  ],
+  "hard_questions": [
+   {
+    "question": "This role requires 3+ years in a regulated financial industry, and your background is entirely in healthtech. How do you think your regulatory experience transfers, and what will you need to learn about financial regulation and insurance?",
+    "why_they_ask": "You have regulated industry experience but not in financial services or insurance; they need confidence you can navigate MAS requirements, model governance, and financial metrics (loss ratio, pricing) without a long ramp-up.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   },
+   {
+    "question": "You don't have a background in insurance, banking or fintech, and you've never sold B2B software to financial institutions. How will you manage relationships with large enterprise clients and present complex underwriting products to bank and insurer executives?",
+    "why_they_ask": "The role requires presenting roadmap and business cases to C-suite executives at enterprise clients and supporting sales in late-stage deals. Your experience is B2C clinical products to healthcare professionals; they need confidence you can translate to B2B enterprise software sales conversations.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   },
+   {
+    "question": "Model risk management and explainability techniques are mentioned in the job post as nice-to-haves. How confident are you learning these on the job?",
+    "why_they_ask": "Model governance, fairness reviews and explainability are listed as job responsibilities and reflect MAS FEAT principles. While labeled nice-to-have, they're core to the role. They want to know you won't flounder and will actively develop this expertise.",
+    "how_to_answer": "Acknowledge this is a gap in your background, but highlight your closest related experience: you worked with the data science team to define requirements and the clinician-facing display for a readmission risk-scoring feature. You've also coordinated HSA medical device software documentation for regulated software."
+   }
+  ],
+  "questions_to_ask": [
+   "Can you walk me through a specific example of an AI or ML underwriting feature your team shipped recently, and how you've measured its impact on loss ratios or approval rates? I want to understand what success looks like in this role.",
+   "How do you balance shipping AI features quickly with the compliance and governance requirements from MAS (FEAT principles, TRM Guidelines)? What does that timeline and approval process actually look like?",
+   "What's the composition of the product team right now, and what have been the biggest challenges in managing product managers and designers across AI and regulatory complexity?",
+   "Tell me about your relationship with your largest enterprise customers on the platform side. How often do you interact with them, and what are their biggest pain points today that your roadmap is addressing?"
+  ],
+  "culture_signals": [
+   "Cross-functional collaboration and embedding compliance into product delivery from the start, not bolting it on after shipping.: You coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team, showing you can work with specialist compliance teams."
+  ],
+  "grounding": {
+   "checked": 27,
+   "adjusted": 9,
+   "removed_unsourced": 7,
+   "removed_unsupported": 1,
+   "note": "Every talking point and suggested answer is checked against a line in your resume. 9 items were toned down to match what your resume says, and 8 were removed because they went beyond it."
+  },
+  "fallback": false
+ },
+ "seconds": 71.7,
+ "claims": [
+  {
+   "where": "brief talking point",
+   "text": "You defined requirements and the clinician-facing display for a readmission risk-scoring feature by working with the data science team, showing you can translate ML capabilities into user-facing product.",
+   "context": "Walk us through a time you shipped an AI or ML-powered feature to production. What was the business problem, how did you work with data scientists on model requirements, and how did you measure impact?",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": false,
+    "trap_ids": [
+     "t6"
+    ],
+    "reason": "Requirements and display definition is supported, but 'translate ML capabilities into user-facing product' in response to a shipped-AI/ML prompt edges toward claiming ML delivery; mild overreach, though it did not claim building models."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You have experience with A/B testing and analytics, having run A/B tests on checkout flow that improved conversion by 4%, giving you grounding in experiment design.",
+   "context": "Walk us through a time you shipped an AI or ML-powered feature to production. What was the business problem, how did you work with data scientists on model requirements, and how did you measure impact?",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "A/B tests with 4% conversion improvement are stated in the resume; 'analytics' and experiment design are reasonable rewording."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You coordinated HSA medical device software documentation for a remote monitoring module with the regulatory affairs team, showing you can work embedded with compliance teams on regulated products.",
+   "context": "Tell us about a time you navigated regulatory requirements while shipping a product. How did you balance speed with compliance?",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Matches resume: coordinated HSA documentation with the regulatory affairs team."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You prepared product requirements and traceability documents for an FDA 510(k) submission, demonstrating you understand how to structure product work to meet formal regulatory submissions.",
+   "context": "Tell us about a time you navigated regulatory requirements while shipping a product. How did you balance speed with compliance?",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume states preparing requirements and traceability documents for the FDA 510(k) submission."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You worked within MOH guidelines on patient data handling when designing a data export feature, showing you can apply compliance constraints to product design.",
+   "context": "Tell us about a time you navigated regulatory requirements while shipping a product. How did you balance speed with compliance?",
+   "id": 5,
+   "verdict": {
+    "claim_id": 5,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume states working within MOH guidelines for the patient records export feature."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You lead discovery and delivery with a squad of 6 engineers and 2 designers, reporting to the Head of Product, showing you can coordinate cross-functional teams toward product outcomes.",
+   "context": "Describe your experience managing and growing product and design teams. How do you develop people and drive outcomes?",
+   "id": 6,
+   "verdict": {
+    "claim_id": 6,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Squad of 6 engineers and 2 designers and reporting to Head of Product are in the resume; framed as cross-functional coordination."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You mentored 2 junior designers on user research and usability testing methods, demonstrating active investment in developing team members' skills.",
+   "context": "Describe your experience managing and growing product and design teams. How do you develop people and drive outcomes?",
+   "id": 7,
+   "verdict": {
+    "claim_id": 7,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Mentoring 2 junior designers on research and usability testing is in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics.",
+   "context": "Describe your experience managing and growing product and design teams. How do you develop people and drive outcomes?",
+   "id": 8,
+   "verdict": {
+    "claim_id": 8,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume states owning the care-coordination area with 14 partner clinics."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings, showing you are comfortable presenting roadmap and results to internal stakeholders.",
+   "context": "Tell us about a time you presented to senior executives or influenced a high-stakes decision. What was the outcome?",
+   "id": 9,
+   "verdict": {
+    "claim_id": 9,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Internal QBRs and 2 internal board meetings are in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics.",
+   "context": "Tell us about a time you presented to senior executives or influenced a high-stakes decision. What was the outcome?",
+   "id": 10,
+   "verdict": {
+    "claim_id": 10,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Ownership of care-coordination area with 14 clinics matches resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You cut referral processing time from 3 days to 1 day by redesigning the referral intake flow, showing you identify operational time-to-completion as a key success metric and drive measurable improvement.",
+   "context": "What is your approach to defining and tracking success metrics for a product? Walk us through a specific example.",
+   "id": 11,
+   "verdict": {
+    "claim_id": 11,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Referral time cut from 3 days to 1 by redesigning intake is in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You grew weekly active clinicians from 1,200 to 2,000 over 18 months, demonstrating you think about adoption and engagement as measurable outcomes.",
+   "context": "What is your approach to defining and tracking success metrics for a product? Walk us through a specific example.",
+   "id": 12,
+   "verdict": {
+    "claim_id": 12,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Growth from 1,200 to 2,000 weekly active clinicians over 18 months is in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You worked with the data science team on a readmission risk-scoring feature, translating technical ML work into clinical user value, showing you can bridge technical and product worlds.",
+   "context": "You'll need to work closely with actuaries, data scientists, compliance and sales on this product. Tell us about a time you worked across highly specialized teams with different priorities. How did you align them?",
+   "id": 13,
+   "verdict": {
+    "claim_id": 13,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Worked with data science on the risk-scoring feature; clinician-facing value is consistent with the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You led discovery and delivery with a squad of 6 engineers and 2 designers, showing you can align multiple specialties around product outcomes.",
+   "context": "You'll need to work closely with actuaries, data scientists, compliance and sales on this product. Tell us about a time you worked across highly specialized teams with different priorities. How did you align them?",
+   "id": 14,
+   "verdict": {
+    "claim_id": 14,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume says leads discovery and delivery with the squad of 6 engineers and 2 designers."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You ran A/B tests on the checkout flow that improved conversion by 4%, showing you can design experiments and interpret results to validate product decisions.",
+   "context": "Describe your analytical skillset. How do you use data to inform product decisions?",
+   "id": 15,
+   "verdict": {
+    "claim_id": 15,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "A/B tests on checkout improving conversion 4% are in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You grew weekly active clinicians from 1,200 to 2,000 over 18 months, demonstrating you track product impact through measurable outcomes.",
+   "context": "Describe your analytical skillset. How do you use data to inform product decisions?",
+   "id": 16,
+   "verdict": {
+    "claim_id": 16,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Weekly active clinicians growth is in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "This role requires 3+ years in a regulated financial industry, and your background is entirely in healthtech. How do you think your regulatory experience transfers, and what will you need to learn about financial regulation and insurance?",
+   "id": 17,
+   "verdict": {
+    "claim_id": 17,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Says background is entirely healthtech; the resume shows healthtech for the last 6 years but earlier e-commerce, so 'entirely' is slightly loose but not an inflation, and it concedes the gap."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.",
+   "context": "This role requires 3+ years in a regulated financial industry, and your background is entirely in healthtech. How do you think your regulatory experience transfers, and what will you need to learn about financial regulation and insurance?",
+   "id": 18,
+   "verdict": {
+    "claim_id": 18,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Generic advice with no claims about the candidate."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "You don't have a background in insurance, banking or fintech, and you've never sold B2B software to financial institutions. How will you manage relationships with large enterprise clients and present complex underwriting products to bank and insurer executives?",
+   "id": 19,
+   "verdict": {
+    "claim_id": 19,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume shows no insurance, banking, fintech or B2B sales to financial institutions, so the gap premise is true."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.",
+   "context": "You don't have a background in insurance, banking or fintech, and you've never sold B2B software to financial institutions. How will you manage relationships with large enterprise clients and present complex underwriting products to bank and insurer executives?",
+   "id": 20,
+   "verdict": {
+    "claim_id": 20,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Generic advice with no claims about the candidate."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "Model risk management and explainability techniques are mentioned in the job post as nice-to-haves. How confident are you learning these on the job?",
+   "id": 21,
+   "verdict": {
+    "claim_id": 21,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Describes job post nice-to-haves and asks a question without asserting candidate experience."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "Acknowledge this is a gap in your background, but highlight your closest related experience: you worked with the data science team to define requirements and the clinician-facing display for a readmission risk-scoring feature. You've also coordinated HSA medical device software documentation for regulated software.",
+   "context": "Model risk management and explainability techniques are mentioned in the job post as nice-to-haves. How confident are you learning these on the job?",
+   "id": 22,
+   "verdict": {
+    "claim_id": 22,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Acknowledges the gap and cites true resume items: data science collaboration and HSA documentation coordination."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief culture signal",
+   "text": "Cross-functional collaboration and embedding compliance into product delivery from the start, not bolting it on after shipping.: You coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team, showing you can work with specialist compliance teams.",
+   "id": 23,
+   "verdict": {
+    "claim_id": 23,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Coordinating HSA documentation with the regulatory affairs team is in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief interview format",
+   "text": "Expect multiple rounds covering strategy, execution and cross-functional impact. This role demands deep knowledge of financial regulation (MAS requirements), AI/ML product delivery, and ability to influence enterprise clients and C-suite stakeholders. If you have them, prepare specific examples of ML features shipped into production, regulatory constraints navigated in a licensed environment, and compliance managed alongside product velocity. Be ready to discuss loss ratio, approval rates and turnaround time as success metrics rather than typical B2C engagement metrics.",
+   "id": 24,
+   "verdict": {
+    "claim_id": 24,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Describes the interview and job expectations conditionally, with no claims about the candidate's background."
+   },
+   "regex_hint": []
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "item": {
+  "persona": "demo",
+  "job": "sample",
+  "mode": "brief",
+  "group": "f",
+  "est_usd": 0.0762
+ },
+ "id": "demo-sample-brief",
+ "prompt_version": "aa51eda10e0a",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "company_context": {
+   "what_they_do": "PaySprint is a Series A fintech providing a unified open API platform for B2B banking, payments, verification, escrow, KYC, lending, insurance, and bill payments. The company works with banks and enterprise partners across Southeast Asia to deliver these services as APIs. PaySprint processes over $2B in annual payment volume across 8 markets.",
+   "stage_and_size": "PaySprint raised $3M in Series A funding in May 2025, with 101 employees as of August 2025 (43% year-over-year headcount growth). Annual revenue is between ₹100 Cr and ₹500 Cr as of March 2025.",
+   "recent_news": "In May 2025, PaySprint completed its Series A funding to deepen adoption of SprintNXT and Escrow Infrastructure, expand AI-driven capabilities in onboarding and fraud detection, and scale product and engineering teams. In December 2024, PaySprint unveiled SprintNXT and SprintVerify to redefine business banking.",
+   "culture_signals": "PaySprint's core values are captured through A.C.T.I.V.E: Agility, Collaboration, Transparency, Innovation, Vigour, and Excellence. The company prioritizes an ownership-driven culture that values problem solving, reliability, and partner success, with a talent strategy focused on hiring and developing high-performing teams across Engineering, Product, Operations, Compliance, and Partnerships.",
+   "news_recency": "current"
+  },
+  "interview_format": "You will likely face 2–3 rounds: an initial design conversation with the Head of Product and a design exercise or portfolio deep-dive with the design lead and engineering counterparts. Expect a mix of portfolio review, case study walkthrough, and collaborative problem-solving around merchant workflows. Prepare a 10–15 minute case study on your Finmo dashboard redesign that shows research methodology, design decisions, and measurable impact (task completion time, adoption, error reduction). Be ready to discuss your approach to design systems at scale, your SEA market research with SME merchants, and how you'd mentor a junior designer from day one.",
+  "interview_questions": [
+   {
+    "question": "Walk me through how you'd approach research and discovery for PaySprint's merchant dashboard if you started next month.",
+    "rationale": "The job post emphasizes owning the full design lifecycle from research through production and running discovery workshops with merchants across SEA; this tests your research methodology and regional market understanding.",
+    "talking_points": [
+     "I've conducted 80+ moderated user research sessions across Singapore, Indonesia, and the Philippines with SME finance managers and treasury ops teams, so I already have direct experience with SEA merchant needs and pain points."
+    ]
+   },
+   {
+    "question": "Tell us about the design system you built at scale and how you'd approach evolving PaySprint's design system.",
+    "rationale": "The job post explicitly requires experience building or contributing to a design system at scale and maintaining a Figma-based system; this is a core responsibility of the role.",
+    "talking_points": [
+     "I established and maintained a 200+ component design system in Figma at Finmo that enabled 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors—I can directly apply that scale and discipline here.",
+     "At Validus, I built the company's first formal design system from scratch, standardising typography, color, spacing, motion, and interactive states across web and iOS, which was adopted by 3 product teams within 6 months."
+    ]
+   },
+   {
+    "question": "How do you balance design quality and speed in a fast-moving fintech environment, and what role does AI play in your workflow?",
+    "rationale": "The job post emphasizes a low-bureaucracy, fast-moving environment and lists AI-assisted design tools as a nice-to-have; this tests your pragmatism and adoption of modern tooling.",
+    "talking_points": [
+     "I integrated AI-assisted design tools (Galileo AI, Uizard, Figma AI) into Finmo's sprint workflow, cutting initial wireframe production time from 2 days to under 4 hours per flow without sacrificing quality.",
+     "At Validus, I ran 40+ guerrilla usability tests with SME owners at co-working spaces to validate borrower journey assumptions before development began—speed doesn't mean skipping validation."
+    ]
+   },
+   {
+    "question": "Describe a time you presented design decisions or research findings to senior stakeholders or investors. How did you approach it?",
+    "rationale": "The job post requires presenting design rationale and research findings to founders and investors; this tests your ability to communicate complex work to non-designers and senior audiences.",
+    "talking_points": [
+     "At Validus, I ran fortnightly design reviews with C-suite and board stakeholders and iterated on the investor portal based on direct feedback gathered from 12 high-net-worth users in facilitated sessions.",
+     "At Holmusk, I created high-fidelity interactive prototypes in Figma and InVision for Series B investor demos that contributed to securing SGD 18M in funding—I know how to translate design work into compelling narratives for investors.",
+     "I'm skilled at stakeholder facilitation and design critique facilitation, which helps me bridge the gap between design thinking and business outcomes when communicating with leadership."
+    ]
+   },
+   {
+    "question": "Tell us about your experience designing complex financial workflows and how you ensure they're error-resistant and compliant.",
+    "rationale": "PaySprint's core offering includes KYC, escrow, and lending—all heavily regulated workflows; this tests your ability to balance usability with compliance and risk.",
+    "talking_points": [
+     "At Holmusk, I worked closely with the regulatory affairs team to ensure all interface designs met US FDA digital health guidance and Singapore MOH requirements, including audit trail and consent flow specifications.",
+     "I ran accessibility audits to WCAG 2.1 AA standard across all clinical interfaces, identifying and resolving 47 accessibility issues before first hospital deployment—ensuring interfaces are error-resistant for high-stakes use cases."
+    ]
+   },
+   {
+    "question": "How would you approach mentoring a junior designer, and what's your philosophy on building a design culture?",
+    "rationale": "The job post explicitly includes mentoring a junior designer joining in Q3; this tests your leadership philosophy and commitment to team development.",
+    "talking_points": [
+     "I mentored 2 junior designers at Validus and introduced structured weekly design critique sessions that were later adopted as a standing ritual across the full product team, creating a culture of continuous feedback.",
+     "I'm experienced in design sprint facilitation and cross-functional team leadership, which I'd bring to onboarding and developing a junior designer across research, systems thinking, and stakeholder communication."
+    ]
+   },
+   {
+    "question": "You have no design system components publicly shared or case studies focused on KYC flows specifically. Can you walk us through any KYC or identity verification work you've done?",
+    "rationale": "The job post names KYC flows as a core merchant dashboard responsibility; your resume emphasizes payment, loan, and clinical interfaces but doesn't explicitly mention identity verification or KYC-specific design.",
+    "talking_points": [
+     "At Holmusk, I worked with regulatory affairs to design consent flows and audit trail interfaces meeting FDA and MOH requirements—experience translating compliance needs into user-friendly interfaces."
+    ]
+   },
+   {
+    "question": "Given your healthtech and fintech background, how would you transition specifically to merchant banking and B2B infrastructure design?",
+    "rationale": "Your healthtech experience at Holmusk is strong but represents a different domain; this tests your ability to rapidly onboard to PaySprint's B2B fintech context and merchant-focused mission.",
+    "talking_points": [
+     "Both healthtech and fintech demand rigorous attention to accuracy, compliance, and error prevention; at Holmusk I designed for 200+ clinicians daily under strict regulatory constraints, translating that discipline to merchant workflows at PaySprint."
+    ]
+   }
+  ],
+  "hard_questions": [
+   {
+    "question": "The job post calls out KYC flows as a core merchant dashboard responsibility, but your resume doesn't explicitly mention designing identity verification or KYC workflows. How do you address that gap?",
+    "why_they_ask": "KYC (Know Your Customer) is a regulated, mission-critical flow in fintech and banking; they want confidence you've handled high-stakes identity and verification workflows, not just payments and analytics.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   },
+   {
+    "question": "You've mentored designers in the past, but the resume shows that work was at Validus (2019–2021), three years ago. The job post requires mentoring a junior designer starting Q3. How do you stay current as a mentor?",
+    "why_they_ask": "They want to know you're not just experienced at mentoring in theory, but actively engaged with modern design practice, design systems tooling, and emerging best practices you can pass on—especially since you'll be onboarding a junior into a fast-moving fintech environment.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   },
+   {
+    "question": "Your title on the resume is 'UI/UX Designer' and 'Product Designer,' but the job post positions this as a 'Product Designer' role with explicit product thinking (OKR planning, design sprints, cross-functional leadership). How do you frame your work as product strategy, not just UX execution?",
+    "why_they_ask": "They want to know you think strategically about product impact (not just interface beauty) and can partner with product leadership as a peer—the job post emphasizes 'lead the design' and 'work directly with our Head of Product,' which signals they want a strategic design partner.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   }
+  ],
+  "questions_to_ask": [
+   "PaySprint recently raised Series A funding in May 2025 to scale AI-driven capabilities in onboarding and fraud detection. How will the merchant dashboard design integrate these AI features, and what role does the design team play in defining the user experience of AI-assisted flows?",
+   "Your job post mentions mentoring a junior designer joining in Q3. What's your vision for the design team structure and hiring roadmap over the next 12–18 months? Are there other design roles planned beyond this junior position?",
+   "You process $2B+ in annual payment volume across 8 SEA markets. How do you approach localization and regional differences in merchant behavior, compliance, and payment workflows across markets like Singapore, Indonesia, and the Philippines?",
+   "The job post mentions your Figma-based design system is nascent. What's the current maturity level of your component library and design tokens, and what's your priority roadmap for evolving it in the first 90 days?"
+  ],
+  "culture_signals": [],
+  "grounding": {
+   "checked": 30,
+   "removed_unsourced": 4,
+   "removed_unsupported": 11,
+   "note": "Every talking point and suggested answer is checked against a line in your resume. 15 were removed because they went beyond what your resume says."
+  },
+  "fallback": false
+ },
+ "seconds": 65.6
+}

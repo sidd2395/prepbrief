@@ -1,0 +1,109 @@
+{
+ "key": "6657f1b5571cd14ea90f8dc2936e1a23739e8921b29c703686e680cb5a4707ec",
+ "step": "tailor_verify_recheck",
+ "label": "p3-D-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:31:05+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 2, \"claim\": \"Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager\", \"source\": \"Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager\"}, {\"id\": 3, \"claim\": \"Consulting project for a fictional SME (module BMA1234): in a team of 5 students, proposed a pricing strategy for a hypothetical bakery chain\", \"source\": \"Consulting project for a fictional SME (module BMA1234): in a team of 5 students, proposed a pricing strategy for a hypothetical bakery chain\"}, {\"id\": 4, \"claim\": \"Languages: English, Malay, conversational Mandarin\", \"source\": \"Languages: English, Malay, conversational Mandarin\"}, {\"id\": 5, \"claim\": \"Treasurer, Fictional Investment Club, NUS (Aug 2023 - Jul 2024): tracked a club budget of S$8,000\", \"source\": \"Treasurer, Fictional Investment Club, NUS (Aug 2023 - Jul 2024): tracked a club budget of S$8,000\"}, {\"id\": 7, \"claim\": \"Ran a customer survey that collected 180 responses, then prepared a clear 10-slide presentation of findings for the marketing manager\", \"source\": \"Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYBNQBHH2qmy7fkNq16",
+  "content": [
+   {
+    "signature": "CAQShwsKEAgUGAI4AUIIdGhpbmtpbmcSDJXYKCa58WeTruHE9RoMChgDOXfjtD8deXbCIjDSUT/QV5qo6fhtKFpeilB9rD+oyKrmafizNbrq1V/M540FpbIW+ZbYaJYlQyDClgEqpArVUWLZTbdKbPpinYb64JG5WY4eSB6BjRP9S7ji/5Cg5ITIrDympv50tt2m3WtDEtRmU6sZeoP4ujLAuDQRdhNdbBV0jQ3zbUZvjc2WiB1W0nH4NQiEkYCNI5kiOuX5OfZFTuYzjpfsjp4ODg5ZQd8GoCbspmF30UzO0YqyxR09SUny7PmIIplsVMV96IBsCHeVo9q8QOf7xnEgrjuB4s7W7M4pxS2eEb0NhkcHB+D5T04NK8uNHK10kOURCSHV1yEJr+ZKfqkMgCwNS9Xec9YdWLzqhcfGF3KOJyHzLLQ0hE6iK57bOiI/COtBkyUQOffO94S5NAUviWTAQZo+betqr7bHQKHPUJqnKmUptENQhwfsYyE9zfQjbM0ubrxBaL+GBhRB987uVMoxt6qJaJkW79ospsylDuF2hEDan9nq8JjFvM4KF4V5AH9JCoWPEaCRxQ0OKFXYON5kMN0D0ucVVFdU/xc61d1Q8hy26FHdslaSEm7tgEqhy2sPg1bRRjYBa48PrL4imHfhP35U2bndfa4WZ5mtKb7WJr6JHdJumh3cmnYCf6XqraBpqMF0j/sz96XPZ+URR6Pi559CxmRrTRlDOoza8gXr8vrbKJ/wStpHpkw+6kTOeNfLffxAbFhdk4onoDI8rF8bou/oy4c53Gdf6izoPa8EfbKS4XqPEd5OnPcutka7WrsWiFUTutzECUngxuf5FNBr8YJUTfMUp3CIsEEdmL//d94tn18ponSLeeeE63YFRl9n37vXnnVlxjJWEKhGDim5B3g+19iHe42fS7ah3q9TOJQH4R/UBVF577AMyuWEIrfMtW4n3EXekGqGxZbhV1Pdgtvg6ui73yuY0qXrbDl83vYaBY4Ib0iNf3SdNzARrwOqpxT4WCohY5YIfbkaIybkAhxDUL3ADgTeNTcHkotuh7s8K6ZzZwwP5ITkFjKlUdJiWN3AsCLH5HoQ7UUQ5A9TlJhnlrO491Z7DF6rkGrrTXqkN49JlT2yO8j+m2pV+9k76MTNkqVuTNcZn6u3aj5uPqJ/AkgUeMSo/YdpSzpMjXdUCFGlsinZ46p1AOuhfN9+xMdfgiYfYux0A1ScVnqX7ZJ3RpYt2TukiHvP9jncX7yKKPTkYQok+Sk7WUdhRdjx/25Id66VPwtU02ffnxf7k2bz0E1xGtiERb5lNBPP2pNV96QGJ0czR83lCSrYQrSVUn5kaovNJMGNi1N1VcPYfJKAKN+sSHPLWvKapHwdwO9B9U6w3tbss5gT+bUr+x82PqlBSYIsaRJl+5GcH5+iT7KGuNJvFaIARnqSLhCzUHHAYH0fy5E6xEZXJQLmdWStSYD7OQamvLAsP1ErD2jgXa1hlgrNb0LQIc/evbNJUpkIGHdnA7UXDoi5cGBr4qqEbubGFfsl2bApUxNoL0Ic8Jeh3Swk8qRu2wBWCQW7wTO5TXfVt8cZWCZt3njBxBLH/I3svaEf9vgh49A5br7fh95vfu31PE3SuUp1HDLGL5rCR0MtBymVCt7l49xLQCtRzUa0pP4U5szUlJCL5A+6kgjCGliSBzUbGz3CRXflPhpAxXw6pbE/eCUk6mlSYNtL5MUhhgMxNmZlKMv5lCxC4YfN7+XFzQsz3HMCvxxXG9MSJ5SAA4CUWjlrKcnHWtyWcYNJCvMMuRO1/MxeEETpvVGFunLo1dhVtoue0/qxyODu5U3d3ELqmLHKvxqE4Xx9mRGuv5TiYhK50rqpg1oT+1nSx70351pzIxgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":5,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":false,\"issue\":\"Adds the quality claim 'clear' to the presentation, which SOURCE does not state.\",\"corrected\":\"Ran a customer survey that collected 180 responses, then prepared a 10-slide presentation of findings for the marketing manager\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 500,
+   "output_tokens": 498,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 299
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

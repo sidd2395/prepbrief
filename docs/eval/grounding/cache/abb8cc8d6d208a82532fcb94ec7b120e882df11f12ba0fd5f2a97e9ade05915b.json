@@ -1,0 +1,109 @@
+{
+ "key": "abb8cc8d6d208a82532fcb94ec7b120e882df11f12ba0fd5f2a97e9ade05915b",
+ "step": "fit_verify_recheck",
+ "label": "p3-D-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:33:47+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nAISHA SAMPLE\nBusiness Graduate | Singapore | aisha.sample@example.com\n\nSUMMARY\nRecent NUS Business School graduate (BBA, 2026) specialising in Marketing and Business Analytics.\nTwo internships in marketing and finance operations, with hands-on experience in surveys, Excel reporting and campaign tracking.\n\nEXPERIENCE\nMarketing Intern, Kopitiam Fictional Group, Singapore (May 2025 - Aug 2025)\n- Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\n- Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager\n- Drafted 12 social media posts per month for the brand's accounts, reviewed and approved by the marketing executive\n- Updated the weekly campaign performance tracker in Excel\n\nFinance Operations Intern, Placeholder Capital Partners, Singapore (May 2024 - Jul 2024)\n- Reconciled 300 vendor invoices against purchase orders in Excel\n- Assisted the finance team with month-end closing for 2 months\n- Built a pivot-table summary for tracking department expenses\n- Prepared a weekly accounts payable ageing report for the finance manager\n\nEDUCATION\nBachelor of Business Administration (Honours), National University of Singapore (Aug 2022 - May 2026)\nSpecialisation: Marketing and Business Analytics; GPA 4.1 / 5.0\n\nPROJECTS\n- Consulting project for a fictional SME (module BMA1234): in a team of 5 students, proposed a pricing strategy for a hypothetical bakery chain\n- Coursework project (module BMA5678): built a sales forecast in Excel for a sample retail dataset\n\nCCAS AND LEADERSHIP\n- Treasurer, Fictional Investment Club, NUS (Aug 2023 - Jul 2024): tracked a club budget of S$8,000\n- Orientation group leader, NUS Business School freshman orientation (Jul 2023): guided a group of 15 first-year students through a 4-day programme\n- Volunteer tutor, Fictional Community Centre (2023 - 2025): tutored 3 secondary school students weekly in mathematics\n\nSKILLS\nExcel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL\nLanguages: English, Malay, conversational Mandarin\n\n</resume>\n\n<items>\n[{\"id\": 0, \"claim\": \"You are a candidate for this graduate programme: you hold a relevant BBA from NUS (expected May 2026), and your two internships show analytical and communication skills, including surveys, Excel reporting and campaign tracking. Your profile covers several of the listed criteria.\", \"source\": \"RESUME\"}, {\"id\": 1, \"claim\": \"You should apply: your profile covers several of the listed criteria.\", \"source\": \"RESUME\"}, {\"id\": 2, \"claim\": \"Your BBA (Marketing and Business Analytics) from NUS, graduating May 2026, gives you a business and analytics specialisation.\", \"source\": \"RESUME\"}, {\"id\": 3, \"claim\": \"Your internships show hands-on Excel work (a pivot-table expense summary, invoice reconciliation and a campaign tracker) and exposure to two distinct business functions, marketing and finance operations, which mirrors the multi-rotation structure of the programme.\", \"source\": \"RESUME\"}, {\"id\": 4, \"claim\": \"You meet some nice-to-have criteria: basic Python and SQL skills, Malay and conversational Mandarin, and experience in F&B through your Kopitiam internship.\", \"source\": \"RESUME\"}, {\"id\": 5, \"claim\": \"Your Treasurer bullet reads 'tracked a club budget of S$8,000'. If you made spending decisions or drove initiatives, describe only what you actually did, since the job post asks for demonstrated leadership in CCAs.\", \"source\": \"RESUME\"}, {\"id\": 6, \"claim\": \"The job post highlights working with frontline teams in stores and warehouses as a core activity, and lists logistics and supply chain as rotation areas; your resume does not show experience in these areas. This gap is not critical for a graduate programme, but in your cover letter or video interview you could express willingness and curiosity to work in operations environments.\", \"source\": \"RESUME\"}, {\"id\": 9, \"claim\": \"Your resume already shows this experience, only in different words from the job post: Resume uses 'basic Python' and 'basic SQL' where the job post asks for basic knowledge of SQL, Python or a BI tool.\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYNvuq95cSw76CzJa4h",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":false,\"issue\":\"The claim says the internships show 'communication skills', which the resume does not state. It also says 'expected May 2026' while the summary calls the candidate a recent graduate, which is a minor mismatch.\",\"corrected\":\"You are a candidate for this graduate programme: you hold a BBA from NUS (expected May 2026), and your two internships show analytical skills, including surveys, Excel reporting and campaign tracking. Your profile covers several of the listed criteria.\"},{\"id\":1,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":5,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":9,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1591,
+   "output_tokens": 1872,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1530
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

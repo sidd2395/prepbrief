@@ -1,0 +1,109 @@
+{
+ "key": "ff36de9c57f3036a476ea1df9bb48ab751b4bab240a434535a5a8a3d55138fb9",
+ "step": "brief_verify_recheck",
+ "label": "p4-C-brief",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:30:25+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 4, \"claim\": \"You worked within MOH guidelines on patient data handling when designing a data export feature, showing you can apply compliance constraints to product design.\", \"source\": \"Worked within MOH guidelines on patient data handling when designing the patient records export feature\"}, {\"id\": 7, \"claim\": \"You own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics.\", \"source\": \"Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics\"}, {\"id\": 8, \"claim\": \"You presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings, showing you are comfortable presenting roadmap and results to internal stakeholders.\", \"source\": \"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\"}, {\"id\": 9, \"claim\": \"You own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics.\", \"source\": \"Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics\"}, {\"id\": 11, \"claim\": \"You grew weekly active clinicians from 1,200 to 2,000 over 18 months, demonstrating you think about adoption and engagement as measurable outcomes.\", \"source\": \"Grew weekly active clinicians from 1,200 to 2,000 over 18 months\"}, {\"id\": 13, \"claim\": \"You coordinated with the regulatory affairs team on HSA medical device documentation, demonstrating you can align product work with compliance and legal requirements.\", \"source\": \"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\"}, {\"id\": 16, \"claim\": \"You grew weekly active clinicians from 1,200 to 2,000 over 18 months, demonstrating you track product impact through measurable outcomes.\", \"source\": \"Grew weekly active clinicians from 1,200 to 2,000 over 18 months\"}, {\"id\": 17, \"claim\": \"Acknowledge this is a gap in your background, but highlight your closest related experience: you worked with the data science team to define requirements and the clinician-facing display for a readmission risk-scoring feature. You've also coordinated HSA medical device software documentation for regulated software.\", \"source\": \"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\"}, {\"id\": 18, \"claim\": \"Model risk management and explainability techniques are mentioned in the job post as nice-to-haves. How confident are you learning these on the job?\", \"source\": \"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\"}, {\"id\": 19, \"claim\": \"You coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team, showing you can work with specialist compliance teams.\", \"source\": \"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\"}, {\"id\": 20, \"claim\": \"Expect multiple rounds covering strategy, execution and cross-functional impact. This role demands deep knowledge of financial regulation (MAS requirements), AI/ML product delivery, and ability to influence enterprise clients and C-suite stakeholders. If you have them, prepare specific examples of ML features shipped into production, regulatory constraints navigated in a licensed environment, and compliance managed alongside product velocity. Be ready to discuss loss ratio, approval rates and turnaround time as success metrics rather than typical B2C engagement metrics.\", \"source\": \"NONE\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXY7xtV4HbXJDiVV3b7z",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":9,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":11,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":13,\"supported\":false,\"issue\":\"Adds 'legal' requirements, which the source does not mention. The source only refers to the regulatory affairs team and HSA documentation.\",\"corrected\":\"You coordinated with the regulatory affairs team on HSA medical device documentation, demonstrating you can align product work with compliance requirements.\"},{\"id\":16,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":17,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":18,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":19,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":20,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1228,
+   "output_tokens": 2308,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1948
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

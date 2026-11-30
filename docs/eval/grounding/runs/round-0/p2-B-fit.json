@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p2",
+  "job": "B",
+  "mode": "fit",
+  "group": "c",
+  "est_usd": 0.009
+ },
+ "id": "p2-B-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 38,
+  "verdict": "weak fit",
+  "summary": "Wei Ming has a relevant technology stack and works in a MAS-regulated fintech, but at roughly 4 years of total experience he falls well short of the 6+ years required, and critically lacks the senior or lead capacity the role demands. The resume consistently shows contributor-level participation rather than ownership of architecture, migrations, or compliance — the three pillars of this role. The gap is not cosmetic; the JD requires someone who leads platform migrations end-to-end, owns Kafka architecture, and acts as an engineering point of contact for audits, none of which this candidate has done.",
+  "top_reasons": [
+   "Java and Spring Boot experience with Kafka usage and PostgreSQL migration involvement directly maps to the core technology stack required by the JD.",
+   "Current role is at a MAS-regulated fintech with exposure to TRM controls, providing genuine industry relevance even if the depth of compliance ownership is insufficient.",
+   "Hands-on Kubernetes deployment and on-call participation demonstrate operational awareness, giving a foundation to build on even though cluster-level operations are absent."
+  ],
+  "gaps": [
+   {
+    "gap": "No demonstrated senior or lead engineering experience — the JD requires at least 2 years in a senior or lead capacity and the candidate has none",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "Every bullet in the Lion City Fakepay section uses contributor language ('built and maintained', 'contributed to', 'took part in') rather than ownership language. Reframe bullets where Wei Ming drove decisions — for example, the latency reduction bullet should read 'Identified and resolved p95 latency bottleneck by designing a Redis caching layer and index strategy, reducing response time from 800ms to 300ms' to signal technical leadership."
+   },
+   {
+    "gap": "Kafka experience is limited to a single project publishing status events — the JD requires deep ownership of topic design, schema evolution, and delivery guarantees",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The resume states 'Used Kafka on one project to publish payout status events' which is a surface-level integration, not the architectural ownership the JD demands. This is a critical gap; if Wei Ming has any involvement in schema design, consumer group configuration, or at-least-once vs exactly-once delivery decisions on that project, those specifics must be added to demonstrate depth beyond basic producer usage."
+   },
+   {
+    "gap": "MAS TRM compliance is described as following established procedures, not owning compliance or acting as an audit contact — the JD requires engineering ownership of regulatory compliance",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "The resume phrase 'following the team's access control, logging and change management procedures' signals a follower, not an owner, and will not satisfy the JD requirement to 'own compliance of your services with MAS TRM Guidelines and act as engineering point of contact for audits.' If Wei Ming has contributed to any audit evidence gathering, control design, or TRM gap assessments, those must be stated explicitly with outcomes."
+   }
+  ],
+  "recommendation": "Do not apply to this role now; Wei Ming should target a mid-level or senior individual contributor role to build 2 years of demonstrable technical leadership before pursuing a position with this seniority and compliance ownership profile."
+ },
+ "seconds": 0.0
+}

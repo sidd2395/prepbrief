@@ -1,0 +1,105 @@
+{
+ "key": "dd1fe25d4121d3eb7b41ac9793ab0ea400a47e56eb60737ea68743a1310f169d",
+ "step": "tailor_verify",
+ "label": "p1-A-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-25T15:20:21+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 4000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check suggestions a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE, a line from the candidate's own resume. Supported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed or mentored must not become led, owned or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Using the job post's word for the same activity is fine. Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live checklists with the vendor and outlet managers\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 1, \"claim\": \"Led the rollout of new product features and tooling across 4 outlets, coordinating go-live dates with the vendor and outlet managers\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 2, \"claim\": \"Wrote 20 SOPs and playbooks for opening, closing and food safety checks\", \"source\": \"Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks\"}, {\"id\": 3, \"claim\": \"Build and maintain operational dashboards and trackers and sent weekly summaries to the area manager\", \"source\": \"Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager\"}, {\"id\": 4, \"claim\": \"Manage relationships with a handful of third-party vendors\", \"source\": \"Managed day-to-day relationships with 12 food and packaging suppliers\"}, {\"id\": 5, \"claim\": \"Excel (pivot tables, VLOOKUP), Google Sheets, rostering, vendor management, SOP writing, inventory control, customer training\", \"source\": \"Excel (pivot tables, VLOOKUP), Google Sheets, rostering, vendor management, SOP writing, inventory control, staff training\"}, {\"id\": 6, \"claim\": \"Coordinated the rollout of a new vendor-provided point-of-sale system to 4 outlets, managing go-live checklists and aligning timelines with the vendor and outlet managers\", \"source\": \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\"}, {\"id\": 7, \"claim\": \"Built and maintained operational trackers in Excel for daily sales and labour costs, sending weekly summaries to the area manager\", \"source\": \"Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager\"}, {\"id\": 8, \"claim\": \"Wrote and maintained 20 SOPs and playbooks covering opening, closing and food safety checks\", \"source\": \"Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks\"}, {\"id\": 9, \"claim\": \"Built and maintained weekly rostering templates and trackers in Google Sheets across 4 outlets, reducing overtime hours by 15%\", \"source\": \"Built weekly rostering templates in Google Sheets for 4 outlets, cutting overtime hours by 15%\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "low",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChPsYSp7GTm7C2qTv2YRF",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":false,\"issue\":\"Adds 'go-live checklists', which the source does not mention; the source says the candidate coordinated go-live dates.\"},{\"id\":1,\"supported\":false,\"issue\":\"Changes the activity from a POS system rollout to 'new product features and tooling', which is a different and wider scope not in the source.\"},{\"id\":2,\"supported\":false,\"issue\":\"Adds 'playbooks', which the source does not mention; the source says only SOPs were written.\"},{\"id\":3,\"supported\":false,\"issue\":\"Claims the candidate built and maintains 'dashboards', which the source does not mention, and turns a tracking task into a broader ongoing responsibility.\"},{\"id\":4,\"supported\":false,\"issue\":\"Source says 12 food and packaging suppliers; 'a handful of third-party vendors' misstates the number and drops the supplier type.\"},{\"id\":5,\"supported\":false,\"issue\":\"Changes 'staff training' to 'customer training', which is a different audience not in the source.\"},{\"id\":6,\"supported\":false,\"issue\":\"Adds 'managing go-live checklists', which the source does not mention; 'Coordinated' itself is a lower-seniority verb than 'Led' and is acceptable.\"},{\"id\":7,\"supported\":false,\"issue\":\"Claims the candidate 'built and maintained' the trackers, while the source only says they tracked sales and labour costs in Excel; building and maintaining is an added responsibility.\"},{\"id\":8,\"supported\":false,\"issue\":\"Adds 'maintained', an ongoing ownership claim that the source does not state; the source only says the candidate wrote 20 SOPs.\"},{\"id\":9,\"supported\":false,\"issue\":\"Adds 'maintained' and 'trackers', neither of which appears in the source; the source only says the candidate built rostering templates in Google Sheets.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 545,
+   "input_tokens": 968,
+   "output_tokens": 1243,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 628
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

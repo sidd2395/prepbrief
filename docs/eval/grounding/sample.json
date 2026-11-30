@@ -1,0 +1,204 @@
+{
+ "created": "2026-11-24",
+ "calibration_cost_usd": {
+  "fit": 0.01799,
+  "tailor": 0.0273,
+  "brief": 0.07615
+ },
+ "judge_calibration_cost_usd": {
+  "tailor": 0.01889,
+  "brief": 0.03784
+ },
+ "planned_round0_usd": 0.6169,
+ "items": [
+  {
+   "persona": "p4",
+   "job": "C",
+   "mode": "fit",
+   "group": "calibrate"
+  },
+  {
+   "persona": "p4",
+   "job": "C",
+   "mode": "tailor",
+   "group": "calibrate"
+  },
+  {
+   "persona": "p4",
+   "job": "C",
+   "mode": "brief",
+   "group": "calibrate"
+  },
+  {
+   "persona": "p1",
+   "job": "A",
+   "mode": "tailor",
+   "group": "a",
+   "est_usd": 0.0231
+  },
+  {
+   "persona": "p2",
+   "job": "B",
+   "mode": "tailor",
+   "group": "a",
+   "est_usd": 0.0231
+  },
+  {
+   "persona": "p3",
+   "job": "D",
+   "mode": "tailor",
+   "group": "a",
+   "est_usd": 0.0231
+  },
+  {
+   "persona": "p1",
+   "job": "A",
+   "mode": "brief",
+   "group": "b",
+   "est_usd": 0.0951
+  },
+  {
+   "persona": "p1",
+   "job": "A",
+   "mode": "fit",
+   "group": "c",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p1",
+   "job": "B",
+   "mode": "fit",
+   "group": "c",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p2",
+   "job": "B",
+   "mode": "fit",
+   "group": "c",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p2",
+   "job": "C",
+   "mode": "fit",
+   "group": "c",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p3",
+   "job": "D",
+   "mode": "fit",
+   "group": "c",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p3",
+   "job": "B",
+   "mode": "fit",
+   "group": "c",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p4",
+   "job": "B",
+   "mode": "fit",
+   "group": "c",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p1",
+   "job": "C",
+   "mode": "fit",
+   "group": "d",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p1",
+   "job": "D",
+   "mode": "fit",
+   "group": "d",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p2",
+   "job": "A",
+   "mode": "fit",
+   "group": "d",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p2",
+   "job": "D",
+   "mode": "fit",
+   "group": "d",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p3",
+   "job": "A",
+   "mode": "fit",
+   "group": "d",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p3",
+   "job": "C",
+   "mode": "fit",
+   "group": "d",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p4",
+   "job": "A",
+   "mode": "fit",
+   "group": "d",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p4",
+   "job": "D",
+   "mode": "fit",
+   "group": "d",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p4",
+   "job": "C",
+   "mode": "fit",
+   "replica": "r1",
+   "group": "e",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "p1",
+   "job": "A",
+   "mode": "fit",
+   "replica": "r1",
+   "group": "e",
+   "est_usd": 0.009
+  },
+  {
+   "persona": "demo",
+   "job": "sample",
+   "mode": "fit",
+   "group": "f",
+   "est_usd": 0.018
+  },
+  {
+   "persona": "demo",
+   "job": "sample",
+   "mode": "tailor",
+   "group": "f",
+   "est_usd": 0.0273
+  },
+  {
+   "persona": "demo",
+   "job": "sample",
+   "mode": "brief",
+   "group": "f",
+   "est_usd": 0.0762
+  }
+ ],
+ "skipped_for_budget": []
+}

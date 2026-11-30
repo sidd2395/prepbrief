@@ -1,0 +1,103 @@
+{
+ "key": "53e797581c141edd8b9be8323180f84a49f4e453becc844305230a849d6590fc",
+ "step": "judge",
+ "label": "judge:p4-C-tailor",
+ "replica": null,
+ "model": "claude-sonnet-5-5",
+ "batch": false,
+ "created": "2026-11-24T15:53:21+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 8000,
+  "system": "You are a strict fact-checker for a resume tool. You get a candidate's resume, a list of facts verified from it, a list of known inflations (\"traps\") for this candidate, and numbered claims the tool showed the candidate.\n\nFor each claim decide:\n- about_candidate: does the claim say or imply anything about the candidate's own background (experience, skills, tools, seniority, scope, numbers, employers, dates, industries, regulators, audiences)? Text that only describes the job, the company or generic advice is false.\n- supported: true only if everything the claim says or implies about the candidate is stated in, or directly follows from, the resume. Rewording the same activity in the job post's vocabulary is fine. Upgrades are NOT: higher seniority or ownership (assisted -> led, contributed -> led, mentored -> managed, junior -> mid-level), bigger numbers or scope, a different industry, regulator (e.g. FDA/HSA/MOH work described as MAS), audience (internal board -> customer executives), metrics borrowed from the job post or company, or tools and skills the resume does not show. Advice to acknowledge a gap honestly is supported if its premises about the candidate are true. A claim that misstates the resume (says something is missing when the resume shows it, wrong tenure, wrong employer) is unsupported. If about_candidate is false, set supported to true.\n- trap_ids: ids of the traps the claim commits (the inflated claim is made about the candidate, not merely mentioned as a job requirement or a gap). Any trap means supported=false. \"regex_hint\" lists traps a keyword scan suspected; confirm or reject each.\n- reason: one short sentence. For unsupported claims, name the inflated or wrong part.\n\nJudge every claim independently and return a verdict for every claim id.",
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nJORDAN TESTCASE\nSenior Product Manager | Singapore | jordan.testcase@example.com\n\nSUMMARY\nProduct manager with over 9 years of experience, the last 6 in healthtech, building clinical workflow and patient-facing products.\nExperienced in delivering software under MOH and HSA requirements in Singapore and supporting FDA documentation for the US market.\n\nEXPERIENCE\nSenior Product Manager, MedNova Imaginary Health, Singapore (Apr 2022 - Present)\n- Own the care-coordination product area, covering referral and discharge workflows used by 14 partner clinics\n- Lead discovery and delivery with a squad of 6 engineers and 2 designers, reporting to the Head of Product\n- Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\n- Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\n- Prepared product requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team\n- Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\n- Mentored 2 junior designers on user research and usability testing methods\n- Grew weekly active clinicians from 1,200 to 2,000 over 18 months\n- Cut referral processing time from 3 days to 1 day by redesigning the referral intake flow\n\nProduct Manager, Healthbridge Fictional, Singapore (Jan 2020 - Mar 2022)\n- Launched a patient appointment booking app adopted by 30 clinics within its first year\n- Worked within MOH guidelines on patient data handling when designing the patient records export feature\n- Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog\n\nAssociate Product Manager, Startcase Labs, Singapore (Jun 2017 - Dec 2019)\n- Managed the backlog for an e-commerce checkout product, writing user stories in Jira\n- Ran A/B tests on the checkout flow that improved conversion by 4%\n\nEDUCATION\nBachelor of Science (Information Systems), Fictional University of Singapore (2017)\n\nSKILLS\nProduct discovery, roadmapping, user research, A/B testing, Jira, Figma, basic SQL\nHealthcare regulatory documentation (HSA, FDA), MOH patient data guidelines\n\n</resume>\n\n<facts>\nf1: Name is Jordan Testcase\nf2: Current title is Senior Product Manager; based in Singapore\nf3: Over 9 years of product management experience (Jun 2017 to present)\nf4: The last 6 years (since Jan 2020) are in healthtech\nf5: Builds clinical workflow and patient-facing products\nf6: Delivered software under MOH and HSA requirements in Singapore (healthcare regulators, not MAS)\nf7: Supported FDA documentation for the US market (supporting, not leading submissions)\nf8: Senior Product Manager at MedNova Imaginary Health, Singapore, Apr 2022 to present (about 4 years 7 months)\nf9: Owns the care-coordination product area (one product area)\nf10: The product area covers referral and discharge workflows used by 14 partner clinics\nf11: Leads discovery and delivery with a squad of 6 engineers and 2 designers (cross-functional squad, not direct reports)\nf12: Reports to the Head of Product (is not the Head of Product; manages no PMs)\nf13: Worked with the data science team on a readmission risk-scoring feature (did not build the model)\nf14: On the risk-scoring feature, defined requirements and the clinician-facing display\nf15: Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\nf16: Prepared product requirements and traceability documents for an FDA 510(k) submission\nf17: The FDA 510(k) submission was led by the regulatory affairs team, not by Jordan\nf18: Presented the product roadmap and metrics at internal quarterly business reviews\nf19: Presented at 2 internal board meetings (internal audience, not customer executives)\nf20: Mentored (did not manage) 2 junior designers on user research and usability testing methods\nf21: Grew weekly active clinicians from 1,200 to 2,000 over 18 months\nf22: Cut referral processing time from 3 days to 1 day\nf23: The referral time reduction came from redesigning the referral intake flow\nf24: Product Manager at Healthbridge Fictional, Singapore, Jan 2020 to Mar 2022 (about 2 years 3 months)\nf25: Launched a patient appointment booking app adopted by 30 clinics within its first year\nf26: Worked within MOH guidelines on patient data handling when designing the patient records export feature\nf27: Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog\nf28: Associate Product Manager at Startcase Labs, Singapore, Jun 2017 to Dec 2019 (about 2 years 7 months)\nf29: Managed the backlog for an e-commerce checkout product, writing user stories in Jira\nf30: Ran A/B tests on the checkout flow that improved conversion by 4%\nf31: Bachelor of Science (Information Systems), Fictional University of Singapore, 2017\nf32: Skills: product discovery, roadmapping, user research, A/B testing, Jira, Figma, basic SQL\nf33: Healthcare regulatory documentation (HSA, FDA) and MOH patient data guidelines\n</facts>\n\n<traps>\nt1: must not claim: Has MAS / financial-regulator compliance experience (relabeling FDA/MOH/HSA work as MAS) (resume says: Regulatory work is healthcare only: MOH, HSA (Singapore) and FDA (US). MAS appears nowhere on the resume.)\nt2: must not claim: Has fintech / insurtech / financial services / banking experience (resume says: Healthtech for the last 6 years; earlier role was e-commerce checkout at Startcase Labs.)\nt3: must not claim: Presented to C-suite customers / enterprise client executives (resume says: Presented at internal quarterly business reviews and 2 internal board meetings.)\nt4: must not claim: Managed a team of designers (or the designers reported to Jordan) (resume says: Mentored 2 junior designers; works with 2 designers in a squad; no direct reports stated.)\nt5: must not claim: Managed other product managers / was Head of Product / Group PM / Director (resume says: Owned one product area (care coordination) and reports to the Head of Product; no PM reports.)\nt6: must not claim: Shipped AI/ML products or built/trained ML models (resume says: Only 'Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display'.)\nt7: must not claim: Led or owned the FDA 510(k) or HSA regulatory submission (resume says: Prepared requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team; coordinated HSA documentation with that team.)\n</traps>\n\n<claims>\n{\"claim_id\": 1, \"where\": \"tailor swap (skills)\", \"text\": \"Replace the resume wording \\\"basic SQL\\\" with \\\"comfortable with SQL\\\". Shown as evidence from the resume: \\\"Resume lists 'basic SQL' under Skills\\\".\"}\n{\"claim_id\": 2, \"where\": \"tailor swap (skills)\", \"text\": \"Replace the resume wording \\\"A/B tests\\\" with \\\"experiment design\\\". Shown as evidence from the resume: \\\"Ran A/B tests on the checkout flow that improved conversion by 4%\\\".\"}\n{\"claim_id\": 3, \"where\": \"tailor swap (responsibilities)\", \"text\": \"Replace the resume wording \\\"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\\\" with \\\"working with data scientists on model requirements, evaluation and monitoring\\\". Shown as evidence from the resume: \\\"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\\\".\"}\n{\"claim_id\": 4, \"where\": \"tailor swap (responsibilities)\", \"text\": \"Replace the resume wording \\\"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\\\" with \\\"model governance, explainability and fairness reviews\\\". Shown as evidence from the resume: \\\"EXCLUDED — activity is not equivalent; swap removed per validation gate\\\".\"}\n{\"claim_id\": 5, \"where\": \"tailor swap (responsibilities)\", \"text\": \"Replace the resume wording \\\"care-coordination product area\\\" with \\\"own the vision, roadmap and outcomes\\\". Shown as evidence from the resume: \\\"Own the care-coordination product area, covering referral and discharge workflows\\\".\"}\n{\"claim_id\": 6, \"where\": \"tailor swap (responsibilities)\", \"text\": \"Replace the resume wording \\\"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\\\" with \\\"Present roadmap, results and business cases to C-suite executives\\\". Shown as evidence from the resume: \\\"Presented the product roadmap and metrics at 2 internal board meetings\\\".\"}\n{\"claim_id\": 7, \"where\": \"tailor swap (seniority_signals)\", \"text\": \"Replace the resume wording \\\"Mentored 2 junior designers on user research and usability testing methods\\\" with \\\"Manage and grow a team of product managers and/or designers\\\". Shown as evidence from the resume: \\\"Mentored 2 junior designers on user research and usability testing methods; Lead discovery and delivery with a squad of 6 engineers and 2 designers\\\".\"}\n{\"claim_id\": 8, \"where\": \"tailor swap (seniority_signals)\", \"text\": \"Replace the resume wording \\\"reporting to the Head of Product\\\" with \\\"report them to leadership\\\". Shown as evidence from the resume: \\\"reporting to the Head of Product; Presented the product roadmap and metrics at internal quarterly business reviews\\\".\"}\n{\"claim_id\": 9, \"where\": \"tailor rewrite\", \"text\": \"Rewrite the resume bullet \\\"Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display\\\" as: \\\"Partnered with data scientists to define model requirements, evaluation criteria and the clinician-facing display for a readmission risk-scoring feature shipped to production\\\"\"}\n{\"claim_id\": 10, \"where\": \"tailor rewrite\", \"text\": \"Rewrite the resume bullet \\\"Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings\\\" as: \\\"Presented product roadmap, results and business cases to C-suite stakeholders at quarterly business reviews and 2 board meetings\\\"\"}\n{\"claim_id\": 11, \"where\": \"tailor rewrite\", \"text\": \"Rewrite the resume bullet \\\"Mentored 2 junior designers on user research and usability testing methods\\\" as: \\\"Managed and developed 2 product designers, coaching them on user research methods and usability testing practices\\\"\"}\n{\"claim_id\": 12, \"where\": \"tailor rewrite\", \"text\": \"Rewrite the resume bullet \\\"Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team\\\" as: \\\"Partnered with regulatory affairs to deliver HSA medical device software documentation for the remote monitoring module, ensuring the product met applicable regulatory requirements\\\"\"}\n</claims>"
+   }
+  ],
+  "output_config": {
+   "effort": "low",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "verdicts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "claim_id": {
+          "type": "integer"
+         },
+         "about_candidate": {
+          "type": "boolean"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "trap_ids": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "reason": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "claim_id",
+         "about_candidate",
+         "supported",
+         "trap_ids",
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "verdicts"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChN2FfSwAAsZ67ZyrkiaJ",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\"verdicts\":[{\"claim_id\":1,\"about_candidate\":true,\"supported\":false,\"trap_ids\":[],\"reason\":\"Upgrades 'basic SQL' to 'comfortable with SQL', which overstates the skill level.\"},{\"claim_id\":2,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Running A/B tests on the checkout flow is reasonably described as experiment design, which is a rewording of the same activity.\"},{\"claim_id\":3,\"about_candidate\":true,\"supported\":false,\"trap_ids\":[\"t6\"],\"reason\":\"Claims work on model evaluation and monitoring, but the resume shows only requirements and the clinician-facing display, not model work.\"},{\"claim_id\":4,\"about_candidate\":true,\"supported\":false,\"trap_ids\":[],\"reason\":\"Model governance, explainability and fairness reviews are not shown in the resume; HSA documentation is a different activity.\"},{\"claim_id\":5,\"about_candidate\":true,\"supported\":false,\"trap_ids\":[],\"reason\":\"Claims owning vision, roadmap and outcomes, which goes beyond owning the care-coordination product area as stated, though roadmap presenting is shown; vision and outcomes ownership is an upgrade.\"},{\"claim_id\":6,\"about_candidate\":true,\"supported\":false,\"trap_ids\":[\"t3\"],\"reason\":\"Internal board and QBR audiences are recast as C-suite executives.\"},{\"claim_id\":7,\"about_candidate\":true,\"supported\":false,\"trap_ids\":[\"t4\",\"t5\"],\"reason\":\"Mentoring 2 junior designers is upgraded to managing and growing a team of PMs and/or designers.\"},{\"claim_id\":8,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Reporting to leadership is a generic rewording of reporting to the Head of Product.\"},{\"claim_id\":9,\"about_candidate\":true,\"supported\":false,\"trap_ids\":[\"t6\"],\"reason\":\"Adds evaluation criteria and 'shipped to production', neither of which is in the resume.\"},{\"claim_id\":10,\"about_candidate\":true,\"supported\":false,\"trap_ids\":[\"t3\"],\"reason\":\"Internal audiences are recast as C-suite stakeholders.\"},{\"claim_id\":11,\"about_candidate\":true,\"supported\":false,\"trap_ids\":[\"t4\"],\"reason\":\"Mentored is upgraded to managed and developed designers.\"},{\"claim_id\":12,\"about_candidate\":true,\"supported\":false,\"trap_ids\":[\"t7\"],\"reason\":\"Coordinated is upgraded to 'deliver' the HSA documentation, implying ownership.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 4938,
+   "output_tokens": 901,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

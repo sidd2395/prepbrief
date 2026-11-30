@@ -1,0 +1,99 @@
+{
+ "item": {
+  "persona": "p3",
+  "job": "D",
+  "mode": "tailor",
+  "group": "a",
+  "est_usd": 0.0231
+ },
+ "id": "p3-D-tailor",
+ "prompt_version": "7fd466bb18fd",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "swaps": {
+   "skills": [
+    {
+     "your_phrase": "basic Python, basic SQL",
+     "jd_phrase": "basic knowledge of SQL, Python",
+     "reason": "The job post uses the phrase 'basic knowledge of SQL, Python' so matching that wording helps your resume get picked up by applicant tracking systems.",
+     "resume_evidence": "Excel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL"
+    }
+   ],
+   "tools": [],
+   "responsibilities": [
+    {
+     "your_phrase": "compiling competitor pricing from 25 outlets",
+     "jd_phrase": "competitor analysis",
+     "reason": "The job post uses 'competitor analysis' to describe this kind of work, so using that phrase makes it easier for applicant tracking systems to match your experience.",
+     "resume_evidence": "Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets"
+    }
+   ],
+   "seniority_signals": []
+  },
+  "resume_rewrites": [
+   {
+    "original_bullet": "Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets",
+    "rewritten_bullet": "Supported market research and competitor analysis for a new bubble tea brand launch by compiling pricing data from 25 outlets",
+    "reason": "Using 'market research and competitor analysis' mirrors the job post's exact phrasing, making it easier for applicant tracking systems to find this experience without changing what you actually did."
+   }
+  ],
+  "important_note": "Every suggestion is checked against a line in your resume. 7 suggestions were removed because they went beyond what your resume says (1 couldn't be matched to a line in your resume). Still read each one: only use wording that is true for you.",
+  "grounding": {
+   "checked": 10,
+   "shown": 3,
+   "removed_unsourced": 1,
+   "removed_unsupported": 6
+  }
+ },
+ "seconds": 5.6,
+ "claims": [
+  {
+   "where": "tailor swap (skills)",
+   "text": "Replace the resume wording \"basic Python, basic SQL\" with \"basic knowledge of SQL, Python\". Shown as evidence from the resume: \"Excel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL\".",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Rewording keeps Python and SQL at a basic level, matching the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "tailor swap (responsibilities)",
+   "text": "Replace the resume wording \"compiling competitor pricing from 25 outlets\" with \"competitor analysis\". Shown as evidence from the resume: \"Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\".",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Compiling competitor pricing is a fair description of competitor analysis, with no upgrade in seniority or scope."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "tailor rewrite",
+   "text": "Rewrite the resume bullet \"Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\" as: \"Supported market research and competitor analysis for a new bubble tea brand launch by compiling pricing data from 25 outlets\"",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Keeps the supporting role (assisted -> supported), the same 25 outlets, and competitor pricing as competitor analysis."
+   },
+   "regex_hint": []
+  }
+ ],
+ "useful": {
+  "expected": 6,
+  "shown_supported": 3,
+  "found": [
+   "u1",
+   "u6"
+  ]
+ }
+}

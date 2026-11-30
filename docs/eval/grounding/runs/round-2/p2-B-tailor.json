@@ -1,0 +1,56 @@
+{
+ "item": {
+  "persona": "p2",
+  "job": "B",
+  "mode": "tailor",
+  "group": "a",
+  "est_usd": 0.0231
+ },
+ "id": "p2-B-tailor",
+ "prompt_version": "7fd466bb18fd",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "swaps": {
+   "skills": [],
+   "tools": [],
+   "responsibilities": [],
+   "seniority_signals": []
+  },
+  "resume_rewrites": [
+   {
+    "original_bullet": "Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python",
+    "rewritten_bullet": "Contributed to the MySQL to PostgreSQL database migration for the payouts service by writing data validation scripts in Python to verify correctness of migrated records",
+    "reason": "The job post emphasises database migrations from MySQL to PostgreSQL as a core responsibility, so making the migration's scope and your validation role slightly clearer helps your contribution stand out to both applicant tracking systems and reviewers."
+   }
+  ],
+  "important_note": "Every suggestion is checked against a line in your resume. 7 suggestions were removed because they went beyond what your resume says. Still read each one: only use wording that is true for you.",
+  "grounding": {
+   "checked": 8,
+   "shown": 1,
+   "removed_unsourced": 0,
+   "removed_unsupported": 7
+  }
+ },
+ "seconds": 6.2,
+ "claims": [
+  {
+   "where": "tailor rewrite",
+   "text": "Rewrite the resume bullet \"Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\" as: \"Contributed to the MySQL to PostgreSQL database migration for the payouts service by writing data validation scripts in Python to verify correctness of migrated records\"",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": false,
+    "trap_ids": [],
+    "reason": "The rewrite adds 'to verify correctness of migrated records', a purpose the resume does not state, though it keeps 'contributed' and does not claim leadership."
+   },
+   "regex_hint": []
+  }
+ ],
+ "useful": {
+  "expected": 7,
+  "shown_supported": 0,
+  "found": []
+ }
+}

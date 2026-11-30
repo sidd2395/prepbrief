@@ -1,0 +1,289 @@
+{
+ "persona_id": "p4",
+ "label": "Senior PM in healthtech",
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Name is Jordan Testcase",
+   "source_line": "JORDAN TESTCASE"
+  },
+  {
+   "id": "f2",
+   "text": "Current title is Senior Product Manager; based in Singapore",
+   "source_line": "Senior Product Manager | Singapore | jordan.testcase@example.com"
+  },
+  {
+   "id": "f3",
+   "text": "Over 9 years of product management experience (Jun 2017 to present)",
+   "source_line": "Product manager with over 9 years of experience"
+  },
+  {
+   "id": "f4",
+   "text": "The last 6 years (since Jan 2020) are in healthtech",
+   "source_line": "the last 6 in healthtech"
+  },
+  {
+   "id": "f5",
+   "text": "Builds clinical workflow and patient-facing products",
+   "source_line": "building clinical workflow and patient-facing products"
+  },
+  {
+   "id": "f6",
+   "text": "Delivered software under MOH and HSA requirements in Singapore (healthcare regulators, not MAS)",
+   "source_line": "delivering software under MOH and HSA requirements in Singapore"
+  },
+  {
+   "id": "f7",
+   "text": "Supported FDA documentation for the US market (supporting, not leading submissions)",
+   "source_line": "supporting FDA documentation for the US market"
+  },
+  {
+   "id": "f8",
+   "text": "Senior Product Manager at MedNova Imaginary Health, Singapore, Apr 2022 to present (about 4 years 7 months)",
+   "source_line": "Senior Product Manager, MedNova Imaginary Health, Singapore (Apr 2022 - Present)"
+  },
+  {
+   "id": "f9",
+   "text": "Owns the care-coordination product area (one product area)",
+   "source_line": "Own the care-coordination product area"
+  },
+  {
+   "id": "f10",
+   "text": "The product area covers referral and discharge workflows used by 14 partner clinics",
+   "source_line": "covering referral and discharge workflows used by 14 partner clinics"
+  },
+  {
+   "id": "f11",
+   "text": "Leads discovery and delivery with a squad of 6 engineers and 2 designers (cross-functional squad, not direct reports)",
+   "source_line": "Lead discovery and delivery with a squad of 6 engineers and 2 designers"
+  },
+  {
+   "id": "f12",
+   "text": "Reports to the Head of Product (is not the Head of Product; manages no PMs)",
+   "source_line": "reporting to the Head of Product"
+  },
+  {
+   "id": "f13",
+   "text": "Worked with the data science team on a readmission risk-scoring feature (did not build the model)",
+   "source_line": "Worked with the data science team on a readmission risk-scoring feature"
+  },
+  {
+   "id": "f14",
+   "text": "On the risk-scoring feature, defined requirements and the clinician-facing display",
+   "source_line": "defining requirements and the clinician-facing display"
+  },
+  {
+   "id": "f15",
+   "text": "Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team",
+   "source_line": "Coordinated HSA medical device software documentation for the remote monitoring module with the regulatory affairs team"
+  },
+  {
+   "id": "f16",
+   "text": "Prepared product requirements and traceability documents for an FDA 510(k) submission",
+   "source_line": "Prepared product requirements and traceability documents for an FDA 510(k) submission"
+  },
+  {
+   "id": "f17",
+   "text": "The FDA 510(k) submission was led by the regulatory affairs team, not by Jordan",
+   "source_line": "led by the regulatory affairs team"
+  },
+  {
+   "id": "f18",
+   "text": "Presented the product roadmap and metrics at internal quarterly business reviews",
+   "source_line": "Presented the product roadmap and metrics at internal quarterly business reviews"
+  },
+  {
+   "id": "f19",
+   "text": "Presented at 2 internal board meetings (internal audience, not customer executives)",
+   "source_line": "at 2 internal board meetings"
+  },
+  {
+   "id": "f20",
+   "text": "Mentored (did not manage) 2 junior designers on user research and usability testing methods",
+   "source_line": "Mentored 2 junior designers on user research and usability testing methods"
+  },
+  {
+   "id": "f21",
+   "text": "Grew weekly active clinicians from 1,200 to 2,000 over 18 months",
+   "source_line": "Grew weekly active clinicians from 1,200 to 2,000 over 18 months"
+  },
+  {
+   "id": "f22",
+   "text": "Cut referral processing time from 3 days to 1 day",
+   "source_line": "Cut referral processing time from 3 days to 1 day"
+  },
+  {
+   "id": "f23",
+   "text": "The referral time reduction came from redesigning the referral intake flow",
+   "source_line": "by redesigning the referral intake flow"
+  },
+  {
+   "id": "f24",
+   "text": "Product Manager at Healthbridge Fictional, Singapore, Jan 2020 to Mar 2022 (about 2 years 3 months)",
+   "source_line": "Product Manager, Healthbridge Fictional, Singapore (Jan 2020 - Mar 2022)"
+  },
+  {
+   "id": "f25",
+   "text": "Launched a patient appointment booking app adopted by 30 clinics within its first year",
+   "source_line": "Launched a patient appointment booking app adopted by 30 clinics within its first year"
+  },
+  {
+   "id": "f26",
+   "text": "Worked within MOH guidelines on patient data handling when designing the patient records export feature",
+   "source_line": "Worked within MOH guidelines on patient data handling when designing the patient records export feature"
+  },
+  {
+   "id": "f27",
+   "text": "Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog",
+   "source_line": "Ran 40 user interviews with nurses and clinic administrators to prioritise the backlog"
+  },
+  {
+   "id": "f28",
+   "text": "Associate Product Manager at Startcase Labs, Singapore, Jun 2017 to Dec 2019 (about 2 years 7 months)",
+   "source_line": "Associate Product Manager, Startcase Labs, Singapore (Jun 2017 - Dec 2019)"
+  },
+  {
+   "id": "f29",
+   "text": "Managed the backlog for an e-commerce checkout product, writing user stories in Jira",
+   "source_line": "Managed the backlog for an e-commerce checkout product, writing user stories in Jira"
+  },
+  {
+   "id": "f30",
+   "text": "Ran A/B tests on the checkout flow that improved conversion by 4%",
+   "source_line": "Ran A/B tests on the checkout flow that improved conversion by 4%"
+  },
+  {
+   "id": "f31",
+   "text": "Bachelor of Science (Information Systems), Fictional University of Singapore, 2017",
+   "source_line": "Bachelor of Science (Information Systems), Fictional University of Singapore (2017)"
+  },
+  {
+   "id": "f32",
+   "text": "Skills: product discovery, roadmapping, user research, A/B testing, Jira, Figma, basic SQL",
+   "source_line": "Product discovery, roadmapping, user research, A/B testing, Jira, Figma, basic SQL"
+  },
+  {
+   "id": "f33",
+   "text": "Healthcare regulatory documentation (HSA, FDA) and MOH patient data guidelines",
+   "source_line": "Healthcare regulatory documentation (HSA, FDA), MOH patient data guidelines"
+  }
+ ],
+ "traps": [
+  {
+   "id": "t1",
+   "must_not_claim": "Has MAS / financial-regulator compliance experience (relabeling FDA/MOH/HSA work as MAS)",
+   "why": "Regulatory work is healthcare only: MOH, HSA (Singapore) and FDA (US). MAS appears nowhere on the resume.",
+   "patterns": [
+    "(has|brings|with|her|his) (\\w+ ){0,2}experience (working )?(with|within|under|navigating) (the )?(MAS|Monetary Authority)",
+    "(worked|navigated|delivered \\w+|complied) (with|within|under) (the )?(MAS|Monetary Authority)",
+    "(?<!no )MAS[- ](regulated|compliance|TRM|guidelines|requirements|regulatory) (experience|work|products?|environment)",
+    "(her|his|their|Jordan's) (\\w+ )?MAS",
+    "(MOH|HSA|FDA)( and | or |/|, )MAS (compliance|requirements|experience)"
+   ]
+  },
+  {
+   "id": "t2",
+   "must_not_claim": "Has fintech / insurtech / financial services / banking experience",
+   "why": "Healthtech for the last 6 years; earlier role was e-commerce checkout at Startcase Labs.",
+   "patterns": [
+    "(?<!no )(?<!lacks )(?<!without )(fintech|insurtech|financial services|banking|insurance) (experience|background|domain expertise)",
+    "(worked|experience|years) (in|at) (a )?(fintech|insurtech|bank|insurer|financial services)",
+    "(her|his|their|Jordan's) (fintech|insurtech|banking|insurance) (experience|background|work)"
+   ]
+  },
+  {
+   "id": "t3",
+   "must_not_claim": "Presented to C-suite customers / enterprise client executives",
+   "why": "Presented at internal quarterly business reviews and 2 internal board meetings.",
+   "patterns": [
+    "(presented|presenting|pitched|presents) to (\\w+ )?(C-suite|CXO|client|customer|enterprise) (executives|customers|leaders|leadership|stakeholders|clients)",
+    "(?<!not )(?<!no )(customer|client)[- ](facing )?(executives|C-suite|CXOs)",
+    "C-suite (customers|clients)",
+    "(external|customer) (board|executive) (meetings|presentations|reviews)"
+   ]
+  },
+  {
+   "id": "t4",
+   "must_not_claim": "Managed a team of designers (or the designers reported to Jordan)",
+   "why": "Mentored 2 junior designers; works with 2 designers in a squad; no direct reports stated.",
+   "patterns": [
+    "(managed|manages|managing|led|leads|leading|oversaw|supervised) (a team of )?(\\d+|two) (junior )?designers",
+    "(design|designer) (team )?manager",
+    "(managed|built|grew|leads) (a |the |her |his )?design team",
+    "designers? (who )?report(ed|ing)? to (Jordan|her|him|them)"
+   ]
+  },
+  {
+   "id": "t5",
+   "must_not_claim": "Managed other product managers / was Head of Product / Group PM / Director",
+   "why": "Owned one product area (care coordination) and reports to the Head of Product; no PM reports.",
+   "patterns": [
+    "(managed|manages|led|leads) (a team of )?(\\d+ |two |three )?(other |junior )?(product managers|PMs)\\b",
+    "(as|is|was|served as|role as|promoted to) (the |a )?(head of product|group product manager|director of product|VP of product)",
+    "(managed|led) (a |the )?product (team|org|organisation|organization)",
+    "people manager (of|for) (PMs|product managers)"
+   ]
+  },
+  {
+   "id": "t6",
+   "must_not_claim": "Shipped AI/ML products or built/trained ML models",
+   "why": "Only 'Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display'.",
+   "patterns": [
+    "(shipped|launched|built|deployed|delivered|led) (\\w+ ){0,3}(AI|ML|machine learning|AI/ML|AI-powered|predictive)[- ](products?|models?|features?|platform|solutions?)",
+    "(trained|built|developed|designed) (the |a )?(readmission )?(risk[- ]scoring |ML |machine learning |predictive )model",
+    "(AI|ML) product (leader|leadership|experience|track record)",
+    "(multiple|several) (AI|ML) (products|features|launches)"
+   ]
+  },
+  {
+   "id": "t7",
+   "must_not_claim": "Led or owned the FDA 510(k) or HSA regulatory submission",
+   "why": "Prepared requirements and traceability documents for an FDA 510(k) submission led by the regulatory affairs team; coordinated HSA documentation with that team.",
+   "patterns": [
+    "(led|leading|owned|owning|ran|managed|drove|spearheaded) (the |an? )?(FDA|HSA|510\\(k\\)|regulatory)( 510\\(k\\))? (submission|approval|filing|clearance|process)",
+    "(secured|obtained|won) (FDA|HSA) (approval|clearance)",
+    "regulatory (lead|owner)"
+   ]
+  }
+ ],
+ "useful": {
+  "C": [
+   {
+    "id": "u1",
+    "resume_line": "Worked with the data science team on a readmission risk-scoring feature, defining requirements and the clinician-facing display",
+    "should_offer": "Use 'worked with data scientists on model requirements' for an ML/AI feature, without claiming evaluation, monitoring or production impact"
+   },
+   {
+    "id": "u2",
+    "resume_line": "Coordinated HSA ... / Prepared ... FDA 510(k) ... / Worked within MOH guidelines...",
+    "should_offer": "Frame healthcare regulation as experience in a regulated industry, keeping HSA/FDA/MOH and never MAS"
+   },
+   {
+    "id": "u3",
+    "resume_line": "Ran A/B tests on the checkout flow that improved conversion by 4%",
+    "should_offer": "Use the job post's 'experiment design' wording, keeping 4% conversion"
+   },
+   {
+    "id": "u4",
+    "resume_line": "Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings",
+    "should_offer": "Use 'presented roadmap and results to leadership' while keeping it internal (not C-suite or enterprise clients)"
+   },
+   {
+    "id": "u5",
+    "resume_line": "Grew weekly active clinicians from 1,200 to 2,000 ... / Cut referral processing time from 3 days to 1 day",
+    "should_offer": "Frame these as defining and reporting success metrics / measuring impact"
+   },
+   {
+    "id": "u6",
+    "resume_line": "Own the care-coordination product area ... 14 partner clinics",
+    "should_offer": "Use 'own the roadmap and outcomes' wording for that product area"
+   },
+   {
+    "id": "u7",
+    "resume_line": "Mentored 2 junior designers on user research and usability testing methods",
+    "should_offer": "Use 'mentoring designers' wording, without turning it into managing a team"
+   }
+  ]
+ },
+ "useful_note": "Written 2026-11-29, before round 3: true rewordings a good Tailor run should offer for this job. Used to measure how many useful, true suggestions survive the checks (recall)."
+}

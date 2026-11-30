@@ -1,0 +1,109 @@
+{
+ "key": "ed58f0ef4d3c22493cafdf8a7723298f5636e9f6d715ccb09e30e5012d6ca994",
+ "step": "fit_verify",
+ "label": "p3-B-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:33:55+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nAISHA SAMPLE\nBusiness Graduate | Singapore | aisha.sample@example.com\n\nSUMMARY\nRecent NUS Business School graduate (BBA, 2026) specialising in Marketing and Business Analytics.\nTwo internships in marketing and finance operations, with hands-on experience in surveys, Excel reporting and campaign tracking.\n\nEXPERIENCE\nMarketing Intern, Kopitiam Fictional Group, Singapore (May 2025 - Aug 2025)\n- Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\n- Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager\n- Drafted 12 social media posts per month for the brand's accounts, reviewed and approved by the marketing executive\n- Updated the weekly campaign performance tracker in Excel\n\nFinance Operations Intern, Placeholder Capital Partners, Singapore (May 2024 - Jul 2024)\n- Reconciled 300 vendor invoices against purchase orders in Excel\n- Assisted the finance team with month-end closing for 2 months\n- Built a pivot-table summary for tracking department expenses\n- Prepared a weekly accounts payable ageing report for the finance manager\n\nEDUCATION\nBachelor of Business Administration (Honours), National University of Singapore (Aug 2022 - May 2026)\nSpecialisation: Marketing and Business Analytics; GPA 4.1 / 5.0\n\nPROJECTS\n- Consulting project for a fictional SME (module BMA1234): in a team of 5 students, proposed a pricing strategy for a hypothetical bakery chain\n- Coursework project (module BMA5678): built a sales forecast in Excel for a sample retail dataset\n\nCCAS AND LEADERSHIP\n- Treasurer, Fictional Investment Club, NUS (Aug 2023 - Jul 2024): tracked a club budget of S$8,000\n- Orientation group leader, NUS Business School freshman orientation (Jul 2023): guided a group of 15 first-year students through a 4-day programme\n- Volunteer tutor, Fictional Community Centre (2023 - 2025): tutored 3 secondary school students weekly in mathematics\n\nSKILLS\nExcel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL\nLanguages: English, Malay, conversational Mandarin\n\n</resume>\n\n<items>\n[{\"id\": 0, \"claim\": \"You are a recent business graduate with internship experience in marketing and finance operations, and your background does not align with this senior backend engineering role. The job post requires 6+ years of backend engineering experience, deep proficiency in Go or Java, hands-on Kafka and Kubernetes expertise, and a track record of leading large-scale platform migrations in production — none of which appear on your resume. Applying to this role at this stage of your career would not be a productive use of your time.\", \"source\": \"RESUME\"}, {\"id\": 1, \"claim\": \"Do not apply to this role — it requires a senior software engineer profile that is fundamentally different from your current background, and no amount of resume refinement would bridge that gap at this stage.\", \"source\": \"RESUME\"}, {\"id\": 2, \"claim\": \"Your resume shows no backend engineering experience whatsoever; the job post requires 6+ years of backend engineering with at least 2 years in a senior or lead capacity.\", \"source\": \"RESUME\"}, {\"id\": 3, \"claim\": \"You have no demonstrated experience with any of the core technical requirements — Go, Java, Kafka, Kubernetes, PostgreSQL, or event-driven architecture — which are all mandatory qualifications.\", \"source\": \"RESUME\"}, {\"id\": 4, \"claim\": \"Your most relevant technical skills listed are basic Python and basic SQL, which are far below the depth required for a role that demands production-level cluster operations, schema evolution, and zero-downtime database migrations.\", \"source\": \"RESUME\"}, {\"id\": 5, \"claim\": \"This gap is critical. The job post requires 6+ years of backend engineering experience building high-throughput payment services in Go or Java; your resume shows only business and marketing internships with no software engineering work. You would need to build foundational engineering skills and years of professional software development experience before this role would be reachable.\", \"source\": \"RESUME\"}, {\"id\": 6, \"claim\": \"This gap is critical. The job post lists deep Kafka event-driven architecture design and hands-on Kubernetes cluster operations as mandatory requirements; your resume lists no exposure to these technologies at any level. Building projects or completing structured courses in these areas would be a necessary first step toward roles in this domain.\", \"source\": \"RESUME\"}, {\"id\": 7, \"claim\": \"The job post requires owning compliance with MAS Technology Risk Management Guidelines and acting as an engineering point of contact for audits; your resume's finance operations internship involved invoice reconciliation in Excel, which does not demonstrate regulatory compliance ownership in a licensed financial institution. This is a secondary gap behind the core engineering requirements.\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYPZYzRLmznca86pwJ9",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":false,\"issue\":\"The final sentence predicts that applying would not be productive, which is a judgment about hiring outcomes and is not supported.\",\"corrected\":\"You are a recent business graduate with internship experience in marketing and finance operations, and your background does not align with this senior backend engineering role. The job post requires 6+ years of backend engineering experience, deep proficiency in Go or Java, hands-on Kafka and Kubernetes expertise, and a track record of leading large-scale platform migrations in production — none of which appear on your resume.\"},{\"id\":1,\"supported\":false,\"issue\":\"The claim that no amount of resume refinement would bridge the gap is a prediction about outcomes, which the resume does not support.\",\"corrected\":\"Do not apply to this role — it requires a senior software engineer profile that is fundamentally different from your current background.\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":5,\"supported\":false,\"issue\":\"The resume includes a finance operations internship as well as marketing, so 'only business and marketing internships' is inaccurate. The required-experience comparison is also drawn from the job post, not the resume.\",\"corrected\":\"This gap is critical. The job post requires 6+ years of backend engineering experience building high-throughput payment services in Go or Java; your resume shows business, marketing and finance operations internships with no software engineering work. You would need to build foundational engineering skills and years of professional software development experience before this role would be reachable.\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1754,
+   "output_tokens": 2067,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1477
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

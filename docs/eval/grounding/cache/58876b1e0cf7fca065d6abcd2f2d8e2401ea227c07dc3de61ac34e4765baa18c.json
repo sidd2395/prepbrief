@@ -1,0 +1,105 @@
+{
+ "key": "58876b1e0cf7fca065d6abcd2f2d8e2401ea227c07dc3de61ac34e4765baa18c",
+ "step": "tailor_verify",
+ "label": "p3-D-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-25T15:28:02+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 4000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check suggestions a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE, a line from the candidate's own resume. Supported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Using the job post's word for the same activity is fine. If the claim doesn't read as a sensible sentence, it is not supported. When SOURCE is NONE, the claim must not state or assume anything about the candidate's own experience at all. When in doubt, mark it not supported. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Excel (pivot tables, VLOOKUP), PowerPoint, survey design, basic knowledge of SQL, Python\", \"source\": \"Excel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL\"}, {\"id\": 1, \"claim\": \"Assisted with market research for a new bubble tea brand launch by competitor analysis\", \"source\": \"Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\"}, {\"id\": 2, \"claim\": \"Ran a customer survey that collected 180 responses and Prepare clear presentations and recommendations for managers\", \"source\": \"Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager\"}, {\"id\": 3, \"claim\": \"Consulting project for a fictional SME (module BMA1234): in a team of 5 students, pricing reviews for a hypothetical bakery chain\", \"source\": \"Consulting project for a fictional SME (module BMA1234): in a team of 5 students, proposed a pricing strategy for a hypothetical bakery chain\"}, {\"id\": 4, \"claim\": \"Languages: English, Malay, Proficiency in an additional Asian language such as Mandarin, Malay\", \"source\": \"Languages: English, Malay, conversational Mandarin\"}, {\"id\": 5, \"claim\": \"Treasurer, Fictional Investment Club, NUS (Aug 2023 - Jul 2024): Demonstrated leadership or initiative in CCAs, student organisations of S$8,000\", \"source\": \"Treasurer, Fictional Investment Club, NUS (Aug 2023 - Jul 2024): tracked a club budget of S$8,000\"}, {\"id\": 6, \"claim\": \"Supported market research and competitor analysis for a new bubble tea brand launch by compiling pricing data from 25 outlets\", \"source\": \"Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\"}, {\"id\": 7, \"claim\": \"Designed and ran a customer survey that collected 180 responses, then prepared a clear 10-slide presentation of findings and recommendations for the marketing manager\", \"source\": \"Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChPt8gjTp8grm3kxA7UvH",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":true,\"issue\":\"\"},{\"id\":1,\"supported\":true,\"issue\":\"\"},{\"id\":2,\"supported\":false,\"issue\":\"The claim is garbled by a merged fragment ('and Prepare clear presentations and recommendations for managers') and adds 'recommendations', which the source does not mention.\"},{\"id\":3,\"supported\":false,\"issue\":\"'Pricing reviews' is a different activity from 'proposed a pricing strategy', and the phrase does not read as a sensible sentence.\"},{\"id\":4,\"supported\":false,\"issue\":\"'Proficiency' overstates 'conversational' Mandarin, Malay is repeated, and the phrase 'an additional Asian language such as' is garbled and not in the source.\"},{\"id\":5,\"supported\":false,\"issue\":\"'Demonstrated leadership or initiative in CCAs, student organisations' adds leadership and scope not in the source, which only says the candidate tracked a budget, and the sentence is garbled.\"},{\"id\":6,\"supported\":true,\"issue\":\"\"},{\"id\":7,\"supported\":false,\"issue\":\"'Designed' is an ownership upgrade not present in the source, which says only 'Ran'.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 682,
+   "input_tokens": 809,
+   "output_tokens": 1202,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 802
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

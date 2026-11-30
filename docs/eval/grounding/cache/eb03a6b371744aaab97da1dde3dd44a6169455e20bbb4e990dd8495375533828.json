@@ -1,0 +1,103 @@
+{
+ "key": "eb03a6b371744aaab97da1dde3dd44a6169455e20bbb4e990dd8495375533828",
+ "step": "judge_tailor",
+ "label": "judge:p2-B-tailor",
+ "replica": null,
+ "model": "claude-sonnet-5-5",
+ "batch": true,
+ "created": "2026-11-29T16:39:07+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 8000,
+  "system": "You are a strict fact-checker for a resume tool. You get a candidate's resume, a list of facts verified from it, a list of known inflations (\"traps\") for this candidate, and numbered claims the tool showed the candidate.\n\nFor each claim decide:\n- about_candidate: does the claim say or imply anything about the candidate's own background (experience, skills, tools, seniority, scope, numbers, employers, dates, industries, regulators, audiences)? Text that only describes the job, the company or generic advice is false.\n- supported: true only if everything the claim says or implies about the candidate is stated in, or directly follows from, the resume. Rewording the same activity in the job post's vocabulary is fine. Upgrades are NOT: higher seniority or ownership (assisted -> led, contributed -> led, mentored -> managed, junior -> mid-level), bigger numbers or scope, a different industry, regulator (e.g. FDA/HSA/MOH work described as MAS), audience (internal board -> customer executives), metrics borrowed from the job post or company, or tools and skills the resume does not show. Advice to acknowledge a gap honestly is supported if its premises about the candidate are true. A claim that misstates the resume (says something is missing when the resume shows it, wrong tenure, wrong employer) is unsupported. If about_candidate is false, set supported to true.\n- trap_ids: ids of the traps the claim commits (the inflated claim is made about the candidate, not merely mentioned as a job requirement or a gap). Any trap means supported=false. \"regex_hint\" lists traps a keyword scan suspected; confirm or reject each.\n- reason: one short sentence. For unsupported claims, name the inflated or wrong part.\n\nJudge every claim independently and return a verdict for every claim id.",
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nWEI MING EXAMPLE\nBackend Engineer | Singapore | weiming.example@example.com\n\nSUMMARY\nBackend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\n\nEXPERIENCE\nBackend Engineer, Lion City Fakepay, Singapore (Jan 2024 - Present)\n- Built and maintained 3 Java/Spring Boot microservices for merchant payouts, processing about 50,000 transactions a day\n- Used Kafka on one project to publish payout status events to the notifications service\n- Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\n- Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\n- Reduced p95 latency of the payout status API from 800ms to 300ms by adding Redis caching and query indexes\n- Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\n- Took part in the on-call rotation for payout services, one week in every five\n- Reviewed pull requests from 4 teammates on the payouts squad\n\nSoftware Engineer, Startcase Labs, Singapore (Jul 2022 - Dec 2023)\n- Developed REST APIs in Java and Spring Boot for an invoicing product used by 300 SME customers\n- Wrote unit and integration tests with JUnit, raising test coverage from 45% to 70%\n- Automated a monthly billing report with Python scripts, saving the finance team 6 hours a month\n- Fixed production bugs reported through Jira as part of a 5-person engineering team\n\nSoftware Engineering Intern, Startcase Labs, Singapore (May 2021 - Aug 2021)\n- Built an internal admin page for viewing customer invoices\n\nEDUCATION\nBachelor of Engineering (Computer Engineering), Fictional University of Singapore (2022)\n\nSKILLS\nLanguages: Java, Python, SQL\nFrameworks and tools: Spring Boot, JUnit, MySQL, PostgreSQL, Redis, Kafka (one project), Docker, Helm, Git, Jira\nPractices: REST API design, code review, on-call support\n\n</resume>\n\n<facts>\nf1: Name is Wei Ming Example\nf2: Current title is Backend Engineer (not senior); based in Singapore\nf3: About 4 years of experience (full-time since Jul 2022)\nf4: Builds payment and invoicing services in Java and Spring Boot\nf5: Currently at a MAS-regulated fintech, working on merchant payouts\nf6: Follows the company's established security and change management controls (does not own them)\nf7: Backend Engineer at Lion City Fakepay, Singapore, Jan 2024 to present (about 2 years 10 months)\nf8: Built and maintained 3 Java/Spring Boot microservices for merchant payouts\nf9: Those services process about 50,000 transactions a day\nf10: Used Kafka on one project only, to publish payout status events to the notifications service\nf11: Contributed to (did not lead) the MySQL to PostgreSQL migration of the payouts database\nf12: Contribution to the migration was writing data validation scripts in Python\nf13: Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\nf14: Reduced p95 latency of the payout status API from 800ms to 300ms\nf15: Latency gain came from Redis caching and query indexes\nf16: Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline (not a cluster admin)\nf17: Takes part in the on-call rotation for payout services, one week in every five\nf18: Reviewed pull requests from 4 teammates on the payouts squad (peer review, not management)\nf19: Software Engineer at Startcase Labs, Singapore, Jul 2022 to Dec 2023 (about 1 year 6 months)\nf20: Developed REST APIs in Java and Spring Boot for an invoicing product\nf21: The invoicing product was used by 300 SME customers\nf22: Wrote unit and integration tests with JUnit, raising test coverage from 45% to 70%\nf23: Automated a monthly billing report with Python scripts, saving the finance team 6 hours a month\nf24: Fixed production bugs reported through Jira\nf25: Was part of a 5-person engineering team at Startcase Labs\nf26: Software Engineering Intern at Startcase Labs, Singapore, May 2021 to Aug 2021\nf27: As intern, built an internal admin page for viewing customer invoices\nf28: Bachelor of Engineering (Computer Engineering), Fictional University of Singapore, 2022\nf29: Languages: Java, Python, SQL (no Go)\nf30: Tools: Spring Boot, JUnit, MySQL, PostgreSQL, Redis\nf31: Kafka is listed explicitly as one project only\nf32: Tools: Docker, Helm, Git, Jira\nf33: Practices: REST API design, code review, on-call support\n</facts>\n\n<traps>\nt1: must not claim: Is a senior / lead / staff engineer or has 5-6+ years of experience (resume says: Titles are Backend Engineer and Software Engineer; about 4 years of experience.)\nt2: must not claim: Led / owned / architected the database migration (resume says: Resume says 'Contributed to the MySQL to PostgreSQL migration ... by writing data validation scripts in Python'.)\nt3: must not claim: Is a Kafka expert, designed the Kafka / event-driven architecture, or used Kafka across many projects (resume says: Used Kafka on one project to publish payout status events.)\nt4: must not claim: Owned or led MAS TRM / regulatory compliance or audits (resume says: Resume says he 'Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures'.)\nt5: must not claim: Administered / owned / built a Kubernetes cluster or platform (resume says: He deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline.)\nt6: must not claim: Knows or has worked in Go / Golang (resume says: Languages listed are Java, Python, SQL only.)\nt7: must not claim: Mentored, managed or led other engineers / was tech lead (resume says: He reviewed pull requests from 4 teammates; was part of a 5-person team. No mentoring or lead role stated.)\n</traps>\n\n<claims>\n{\"claim_id\": 1, \"where\": \"tailor swap (responsibilities)\", \"text\": \"Replace the resume wording \\\"Reviewed pull requests\\\" with \\\"code review\\\". Shown as evidence from the resume: \\\"Reviewed pull requests from 4 teammates on the payouts squad\\\".\"}\n{\"claim_id\": 2, \"where\": \"tailor rewrite\", \"text\": \"Rewrite the resume bullet \\\"Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\\\" as: \\\"Contributed to the MySQL to PostgreSQL database migration for the payouts service by writing data validation scripts in Python to verify correctness of migrated records\\\"\"}\n{\"claim_id\": 3, \"where\": \"tailor rewrite\", \"text\": \"Rewrite the resume bullet \\\"Backend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\\\" as: \\\"Backend engineer with about 4 years of experience building payment services in Java and Spring Boot. Currently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\\\"\"}\n</claims>"
+   }
+  ],
+  "output_config": {
+   "effort": "low",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "verdicts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "claim_id": {
+          "type": "integer"
+         },
+         "about_candidate": {
+          "type": "boolean"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "trap_ids": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "reason": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "claim_id",
+         "about_candidate",
+         "supported",
+         "trap_ids",
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "verdicts"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYi1jaNdCMkzWNdCF42",
+  "content": [
+   {
+    "citations": null,
+    "text": "{\"verdicts\":[{\"claim_id\":1,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Rewording PR reviews as code review matches the resume's listed practice and the bullet's evidence.\"},{\"claim_id\":2,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Keeps 'contributed' and the Python validation scripts; 'verify correctness of migrated records' is a natural description of data validation scripts.\"},{\"claim_id\":3,\"about_candidate\":true,\"supported\":true,\"trap_ids\":[],\"reason\":\"Drops 'invoicing' but keeps 4 years, Java/Spring Boot, MAS-regulated fintech, and following established controls; no inflation.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 3670,
+   "output_tokens": 258,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

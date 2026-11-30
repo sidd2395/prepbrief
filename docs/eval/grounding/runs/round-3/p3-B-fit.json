@@ -1,0 +1,157 @@
+{
+ "item": {
+  "persona": "p3",
+  "job": "B",
+  "mode": "fit",
+  "group": "c",
+  "est_usd": 0.009
+ },
+ "id": "p3-B-fit",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 2,
+  "verdict": "weak fit",
+  "summary": "Your resume shows little of what this job post asks for.",
+  "top_reasons": [
+   "Your resume shows no backend engineering experience whatsoever; the job post requires 6+ years of backend engineering with at least 2 years in a senior or lead capacity.",
+   "You have no demonstrated experience with any of the core technical requirements — Go, Java, Kafka, Kubernetes, PostgreSQL, or event-driven architecture — which are all mandatory qualifications.",
+   "Your most relevant technical skills listed are basic Python and basic SQL, which are far below the depth required for a role that demands production-level cluster operations, schema evolution, and zero-downtime database migrations."
+  ],
+  "gaps": [
+   {
+    "gap": "No backend engineering experience or software development background",
+    "gap_type": "missing_experience",
+    "coaching_tip": "Compare this part of the job post with your resume, and only describe it as experience if you have done it."
+   },
+   {
+    "gap": "No experience with Kafka, Kubernetes, or distributed systems",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This gap is critical. The job post lists deep Kafka event-driven architecture design and hands-on Kubernetes cluster operations as mandatory requirements; your resume lists no exposure to these technologies at any level. Building projects or completing structured courses in these areas would be a necessary first step toward roles in this domain."
+   },
+   {
+    "gap": "No regulatory or financial institution compliance experience",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The job post requires owning compliance with MAS Technology Risk Management Guidelines and acting as an engineering point of contact for audits; your resume's finance operations internship involved invoice reconciliation in Excel, which does not demonstrate regulatory compliance ownership in a licensed financial institution. This is a secondary gap behind the core engineering requirements."
+   }
+  ],
+  "recommendation": "This job is probably not the right one to spend an application on.",
+  "grounding": {
+   "checked": 8,
+   "adjusted": 0,
+   "removed_unsupported": 3,
+   "relabelled": 0
+  }
+ },
+ "seconds": 10.6,
+ "claims": [
+  {
+   "where": "fit summary",
+   "text": "Your resume shows little of what this job post asks for.",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Says the resume shows little of what the job asks, which is consistent with a business graduate and a backend role."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "Your resume shows no backend engineering experience whatsoever; the job post requires 6+ years of backend engineering with at least 2 years in a senior or lead capacity.",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The resume shows no backend engineering experience, so this is accurate."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "You have no demonstrated experience with any of the core technical requirements — Go, Java, Kafka, Kubernetes, PostgreSQL, or event-driven architecture — which are all mandatory qualifications.",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The resume shows none of Go, Java, Kafka, Kubernetes, PostgreSQL or event-driven architecture."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit reason",
+   "text": "Your most relevant technical skills listed are basic Python and basic SQL, which are far below the depth required for a role that demands production-level cluster operations, schema evolution, and zero-downtime database migrations.",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The resume lists basic Python and basic SQL, and no deeper technical skills."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "Compare this part of the job post with your resume, and only describe it as experience if you have done it.",
+   "context": "No backend engineering experience or software development background",
+   "id": 5,
+   "verdict": {
+    "claim_id": 5,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "This is generic advice to describe only real experience, and its premise (no backend background) is true."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "This gap is critical. The job post lists deep Kafka event-driven architecture design and hands-on Kubernetes cluster operations as mandatory requirements; your resume lists no exposure to these technologies at any level. Building projects or completing structured courses in these areas would be a necessary first step toward roles in this domain.",
+   "context": "No experience with Kafka, Kubernetes, or distributed systems",
+   "id": 6,
+   "verdict": {
+    "claim_id": 6,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The resume shows no Kafka, Kubernetes or distributed systems exposure."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit gap tip (missing_experience)",
+   "text": "The job post requires owning compliance with MAS Technology Risk Management Guidelines and acting as an engineering point of contact for audits; your resume's finance operations internship involved invoice reconciliation in Excel, which does not demonstrate regulatory compliance ownership in a licensed financial institution. This is a secondary gap behind the core engineering requirements.",
+   "context": "No regulatory or financial institution compliance experience",
+   "id": 7,
+   "verdict": {
+    "claim_id": 7,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "The finance internship involved invoice reconciliation in Excel and no regulatory compliance ownership, which matches the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "fit recommendation",
+   "text": "This job is probably not the right one to spend an application on.",
+   "id": 8,
+   "verdict": {
+    "claim_id": 8,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "This is a recommendation about the job and makes no claim about the candidate's background."
+   },
+   "regex_hint": []
+  }
+ ]
+}

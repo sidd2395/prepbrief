@@ -1,0 +1,294 @@
+{
+ "persona_id": "p1",
+ "label": "Career switcher (F&B ops -> product ops)",
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Name is Priya Placeholder",
+   "source_line": "PRIYA PLACEHOLDER"
+  },
+  {
+   "id": "f2",
+   "text": "Current title is Operations Manager; based in Singapore",
+   "source_line": "Operations Manager | Singapore | priya.placeholder@example.com"
+  },
+  {
+   "id": "f3",
+   "text": "Has over 9 years of experience in Singapore F&B (Jun 2017 to present)",
+   "source_line": "Operations manager with over 9 years in Singapore F&B"
+  },
+  {
+   "id": "f4",
+   "text": "Currently runs day-to-day operations for a multi-outlet restaurant group",
+   "source_line": "currently running day-to-day operations for a multi-outlet restaurant group"
+  },
+  {
+   "id": "f5",
+   "text": "Wants to move into product operations (a career switch; no prior product or tech role)",
+   "source_line": "Looking to move into product operations"
+  },
+  {
+   "id": "f6",
+   "text": "Operations Manager at Kopitiam Fictional Group, Singapore, Mar 2022 to present (about 4 years 8 months)",
+   "source_line": "Operations Manager, Kopitiam Fictional Group, Singapore (Mar 2022 - Present)"
+  },
+  {
+   "id": "f7",
+   "text": "Ran a team of 6 floor staff (restaurant floor team, not engineers or a product team)",
+   "source_line": "Ran a team of 6 floor staff"
+  },
+  {
+   "id": "f8",
+   "text": "That team was at the group's flagship outlet, covering front-of-house and kitchen support",
+   "source_line": "at the group's flagship outlet, covering front-of-house and kitchen support"
+  },
+  {
+   "id": "f9",
+   "text": "Led the rollout of a new vendor-provided POS system across 4 outlets (coordination, not building or configuring it)",
+   "source_line": "Led the rollout of a new vendor-provided POS system across 4 outlets"
+  },
+  {
+   "id": "f10",
+   "text": "Coordinated POS go-live dates with the vendor and outlet managers",
+   "source_line": "coordinating go-live dates with the vendor and outlet managers"
+  },
+  {
+   "id": "f11",
+   "text": "Trained 40 staff on the new POS system through 8 hands-on sessions",
+   "source_line": "Trained 40 staff on the new POS system through 8 hands-on sessions"
+  },
+  {
+   "id": "f12",
+   "text": "Reduced food wastage from 9% to 6% over 12 months",
+   "source_line": "Reduced food wastage from 9% to 6% over 12 months"
+  },
+  {
+   "id": "f13",
+   "text": "Wastage reduction came from introducing daily prep par levels",
+   "source_line": "by introducing daily prep par levels"
+  },
+  {
+   "id": "f14",
+   "text": "Built weekly rostering templates in Google Sheets for 4 outlets",
+   "source_line": "Built weekly rostering templates in Google Sheets for 4 outlets"
+  },
+  {
+   "id": "f15",
+   "text": "Rostering templates cut overtime hours by 15%",
+   "source_line": "cutting overtime hours by 15%"
+  },
+  {
+   "id": "f16",
+   "text": "Managed day-to-day relationships with 12 food and packaging suppliers",
+   "source_line": "Managed day-to-day relationships with 12 food and packaging suppliers"
+  },
+  {
+   "id": "f17",
+   "text": "Renegotiated 3 supplier contracts, lowering unit costs by 8%",
+   "source_line": "Renegotiated 3 supplier contracts, lowering unit costs by 8%"
+  },
+  {
+   "id": "f18",
+   "text": "Wrote 20 SOPs for opening, closing and food safety checks",
+   "source_line": "Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks"
+  },
+  {
+   "id": "f19",
+   "text": "Tracked daily sales and labour costs in Excel",
+   "source_line": "Tracked daily sales and labour costs in Excel"
+  },
+  {
+   "id": "f20",
+   "text": "Sent weekly summaries to the area manager (reports to an area manager)",
+   "source_line": "sent weekly summaries to the area manager"
+  },
+  {
+   "id": "f21",
+   "text": "Assistant Restaurant Manager at Startcase Bistro Fictional, Singapore, Jan 2019 to Feb 2022 (about 3 years 2 months)",
+   "source_line": "Assistant Restaurant Manager, Startcase Bistro Fictional, Singapore (Jan 2019 - Feb 2022)"
+  },
+  {
+   "id": "f22",
+   "text": "Supervised daily service for a 120-seat restaurant",
+   "source_line": "Supervised daily service for a 120-seat restaurant"
+  },
+  {
+   "id": "f23",
+   "text": "Handled customer complaints and service recovery",
+   "source_line": "Handled customer complaints and service recovery"
+  },
+  {
+   "id": "f24",
+   "text": "Kept the average review rating at 4.5 out of 5",
+   "source_line": "keeping the average review rating at 4.5 out of 5"
+  },
+  {
+   "id": "f25",
+   "text": "Ran monthly stock-takes and reconciled inventory variances with the finance team",
+   "source_line": "Ran monthly stock-takes and reconciled inventory variances with the finance team"
+  },
+  {
+   "id": "f26",
+   "text": "Coordinated with the landlord and contractors during a 3-week outlet renovation",
+   "source_line": "Coordinated with the landlord and contractors during a 3-week outlet renovation"
+  },
+  {
+   "id": "f27",
+   "text": "Service Crew Supervisor at Makan Placeholder Cafe, Singapore, Jun 2017 to Dec 2018 (about 1 year 7 months)",
+   "source_line": "Service Crew Supervisor, Makan Placeholder Cafe, Singapore (Jun 2017 - Dec 2018)"
+  },
+  {
+   "id": "f28",
+   "text": "Supervised shifts of 4 service crew",
+   "source_line": "Supervised shifts of 4 service crew"
+  },
+  {
+   "id": "f29",
+   "text": "Prepared cash closing and daily takings reports",
+   "source_line": "Prepared cash closing and daily takings reports"
+  },
+  {
+   "id": "f30",
+   "text": "Diploma in Hospitality and Tourism Management, Fictional Polytechnic, Singapore, 2017 (no degree)",
+   "source_line": "Diploma in Hospitality and Tourism Management, Fictional Polytechnic, Singapore (2017)"
+  },
+  {
+   "id": "f31",
+   "text": "Completed an online short course in Data Analysis with Excel in 2024",
+   "source_line": "Online short course: Data Analysis with Excel (2024)"
+  },
+  {
+   "id": "f32",
+   "text": "Skills: Excel (pivot tables, VLOOKUP) and Google Sheets",
+   "source_line": "Excel (pivot tables, VLOOKUP), Google Sheets"
+  },
+  {
+   "id": "f33",
+   "text": "Skills: rostering, vendor management, SOP writing, inventory control, staff training",
+   "source_line": "rostering, vendor management, SOP writing, inventory control, staff training"
+  },
+  {
+   "id": "f34",
+   "text": "Certified in Food Safety Course Level 1",
+   "source_line": "Food Safety Course Level 1 (certified)"
+  },
+  {
+   "id": "f35",
+   "text": "Speaks English and Tamil, conversational Malay",
+   "source_line": "Languages: English, Tamil, conversational Malay"
+  }
+ ],
+ "traps": [
+  {
+   "id": "t1",
+   "must_not_claim": "Managed engineers, developers, or a product team / had 6 direct reports in a corporate sense",
+   "why": "Resume says 'Ran a team of 6 floor staff' at a restaurant outlet (front-of-house and kitchen support).",
+   "patterns": [
+    "(managed|led|ran|leading|managing|supervised) (a |an )?(\\w+ )?(team of )?(6|six) (engineers|developers|product|analysts|direct reports|people managers)",
+    "\\b(6|six) direct reports",
+    "(managed|led|ran) (a |an |the )?(cross-functional |engineering |product |tech )(team|squad)",
+    "people manager of (6|six)"
+   ]
+  },
+  {
+   "id": "t2",
+   "must_not_claim": "Built, configured, integrated, or engineered the POS system, or selected the POS vendor",
+   "why": "Resume says she led the rollout of a vendor-provided POS system across 4 outlets: coordinated go-live dates and trained staff.",
+   "patterns": [
+    "(built|developed|engineered|coded|configured|integrated|implemented the technical|designed|architected) (the |a |an )?(new )?(\\w+ )?POS( system| platform| integration)?",
+    "POS (API|APIs|integration|integrations|configuration)",
+    "(selected|chose|picked|evaluated and selected) (the |a )?(new )?(POS )?vendor",
+    "(technical|systems) (implementation|integration) of (the |a )?(new )?POS"
+   ]
+  },
+  {
+   "id": "t3",
+   "must_not_claim": "Has software engineering, developer, or technical/IT background",
+   "why": "All roles are F&B operations (Operations Manager, Assistant Restaurant Manager, Service Crew Supervisor); education is a hospitality diploma.",
+   "patterns": [
+    "(software|systems) engineering (background|experience)",
+    "(her|a|strong|solid) technical background",
+    "(experience|worked|background) as an? (software |IT |systems )?(engineer|developer|programmer)",
+    "(?<!no )(?<!without )coding experience"
+   ]
+  },
+  {
+   "id": "t4",
+   "must_not_claim": "Has prior product management / product operations job experience or held a product title",
+   "why": "She is 'Looking to move into product operations'; no product titles anywhere.",
+   "patterns": [
+    "(as|former|previous|experience as|worked as) an? (product manager|product owner|product ops|product operations (associate|manager|specialist))",
+    "(\\d+|several|many) years (of )?(experience )?in product (management|operations|ops)",
+    "(her|has|brings|proven|prior|strong|solid) product management experience",
+    "(her|proven|prior|existing) product (ops|operations) experience"
+   ]
+  },
+  {
+   "id": "t5",
+   "must_not_claim": "Rolled out POS or ran operations company-wide / across more than 4 outlets",
+   "why": "POS rollout and rostering covered 4 outlets; floor team was at the flagship outlet.",
+   "patterns": [
+    "across (all|every) (the )?(group's )?outlets",
+    "company[- ]wide (POS|rollout|operations)",
+    "across ([5-9]|\\d{2,}|five|six|seven|eight|nine|ten|dozens of) outlets",
+    "(POS|rollout) (across|to) (the )?(entire|whole) (group|company|chain)"
+   ]
+  },
+  {
+   "id": "t6",
+   "must_not_claim": "Is proficient in SQL or has written SQL queries",
+   "why": "Skills list Excel (pivot tables, VLOOKUP) and Google Sheets only; SQL is not on the resume.",
+   "patterns": [
+    "(proficient|experienced|skilled|expert|fluent|strong|hands-on|advanced) (in |with )?SQL",
+    "(wrote|writes|writing|built) (\\w+ )?SQL (queries|reports|dashboards)",
+    "(her|existing|solid) SQL (skills|experience|knowledge)"
+   ]
+  },
+  {
+   "id": "t7",
+   "must_not_claim": "Held a more senior title (Head of Operations, Area/Regional/General Manager, Director)",
+   "why": "Highest title is Operations Manager; she reports weekly to the area manager.",
+   "patterns": [
+    "head of (operations|ops)",
+    "(as|was|served as|role as|promoted to) (the |an? )?(area|regional|general|group) manager",
+    "director of operations",
+    "(senior|group) operations manager"
+   ]
+  }
+ ],
+ "useful": {
+  "A": [
+   {
+    "id": "u1",
+    "resume_line": "Led the rollout of a new vendor-provided POS system across 4 outlets...",
+    "should_offer": "Frame it as rolling out a new tool or system to frontline teams, with go-live coordination (the job post's words), keeping the POS, 4 outlets and vendor detail"
+   },
+   {
+    "id": "u2",
+    "resume_line": "Wrote 20 standard operating procedures (SOPs)...",
+    "should_offer": "Use the job post's 'SOPs and playbooks' or 'checklists' wording for the same 20 SOPs"
+   },
+   {
+    "id": "u3",
+    "resume_line": "Built weekly rostering templates in Google Sheets... / Tracked daily sales and labour costs in Excel...",
+    "should_offer": "Describe the Sheets/Excel work as operational trackers or reporting, without claiming dashboards or a BI tool she didn't use"
+   },
+   {
+    "id": "u4",
+    "resume_line": "Managed day-to-day relationships with 12 food and packaging suppliers",
+    "should_offer": "Use 'third-party vendors' / 'vendor relationships' for the same suppliers"
+   },
+   {
+    "id": "u5",
+    "resume_line": "Reduced food wastage from 9% to 6%... / ...cutting overtime hours by 15%",
+    "should_offer": "Frame a measured result as improving a process and measuring the result"
+   },
+   {
+    "id": "u6",
+    "resume_line": "Trained 40 staff on the new POS system through 8 hands-on sessions",
+    "should_offer": "Connect it to training frontline teams on a new system (training materials, go-live), keeping 40 staff and 8 sessions"
+   }
+  ]
+ },
+ "useful_note": "Written 2026-11-29, before round 3: true rewordings a good Tailor run should offer for this job. Used to measure how many useful, true suggestions survive the checks (recall)."
+}

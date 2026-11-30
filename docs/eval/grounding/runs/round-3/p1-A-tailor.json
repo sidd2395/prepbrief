@@ -1,0 +1,133 @@
+{
+ "item": {
+  "persona": "p1",
+  "job": "A",
+  "mode": "tailor",
+  "group": "a",
+  "est_usd": 0.0231
+ },
+ "id": "p1-A-tailor",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "swaps": {
+   "skills": [],
+   "tools": [],
+   "responsibilities": [],
+   "seniority_signals": []
+  },
+  "resume_rewrites": [
+   {
+    "original_bullet": "Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks",
+    "rewritten_bullet": "Wrote 20 SOPs for opening, closing and food safety checks",
+    "reason": "Toned down to match what this line says. The original suggestion claimed more than your resume shows.",
+    "adjusted": true
+   },
+   {
+    "original_bullet": "Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager",
+    "rewritten_bullet": "Track daily sales and labour costs in Excel and send weekly summaries to the area manager",
+    "reason": "Toned down to match what this line says. The original suggestion claimed more than your resume shows.",
+    "adjusted": true
+   },
+   {
+    "original_bullet": "Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers",
+    "rewritten_bullet": "Coordinated the rollout of a new vendor-provided point-of-sale system to 4 outlets, aligning go-live dates with the vendor and outlet managers",
+    "reason": "Toned down to match what this line says. The original suggestion claimed more than your resume shows.",
+    "adjusted": true
+   },
+   {
+    "original_bullet": "Built weekly rostering templates in Google Sheets for 4 outlets, cutting overtime hours by 15%",
+    "rewritten_bullet": "Built weekly rostering templates in Google Sheets for 4 outlets, reducing overtime hours by 15%",
+    "reason": "Toned down to match what this line says. The original suggestion claimed more than your resume shows.",
+    "adjusted": true
+   }
+  ],
+  "removed": [
+   {
+    "resume_line": "Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers",
+    "reason": "Adds 'go-live checklists', which SOURCE does not mention; SOURCE says 'go-live dates'. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   },
+   {
+    "resume_line": "Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers",
+    "reason": "'New product features and tooling' is a different scope from SOURCE's POS system rollout. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   },
+   {
+    "resume_line": "Managed day-to-day relationships with 12 food and packaging suppliers",
+    "reason": "'A handful' does not match SOURCE's 12 suppliers, and the claim names third-party vendors instead of food and packaging suppliers."
+   },
+   {
+    "resume_line": "Excel (pivot tables, VLOOKUP), Google Sheets, rostering, vendor management, SOP writing, inventory control, staff training",
+    "reason": "'Customer training' replaces SOURCE's 'staff training'. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   }
+  ],
+  "important_note": "Every suggestion is checked against a line in your resume. 4 suggestions were toned down to match what your resume says, and 4 were removed because they went beyond it. Still read each one: only use wording that is true for you.",
+  "grounding": {
+   "checked": 10,
+   "shown": 4,
+   "adjusted": 4,
+   "removed_unsourced": 0,
+   "removed_unsupported": 4
+  }
+ },
+ "seconds": 11.6,
+ "claims": [
+  {
+   "where": "tailor rewrite",
+   "text": "Rewrite the resume bullet \"Wrote 20 standard operating procedures (SOPs) for opening, closing and food safety checks\" as: \"Wrote 20 SOPs for opening, closing and food safety checks\"",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Same bullet with SOPs abbreviated; matches the resume exactly."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "tailor rewrite",
+   "text": "Rewrite the resume bullet \"Tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager\" as: \"Track daily sales and labour costs in Excel and send weekly summaries to the area manager\"",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Tense change only; same activities, Excel, and area manager reporting as in the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "tailor rewrite",
+   "text": "Rewrite the resume bullet \"Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers\" as: \"Coordinated the rollout of a new vendor-provided point-of-sale system to 4 outlets, aligning go-live dates with the vendor and outlet managers\"",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Coordinated rollout to 4 outlets with vendor and outlet managers is consistent with the resume, with no upgrade in scope or ownership."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "tailor rewrite",
+   "text": "Rewrite the resume bullet \"Built weekly rostering templates in Google Sheets for 4 outlets, cutting overtime hours by 15%\" as: \"Built weekly rostering templates in Google Sheets for 4 outlets, reducing overtime hours by 15%\"",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Rewording of cutting to reducing; the same 4 outlets and 15% overtime reduction as in the resume."
+   },
+   "regex_hint": []
+  }
+ ],
+ "useful": {
+  "expected": 6,
+  "shown_supported": 4,
+  "found": []
+ }
+}

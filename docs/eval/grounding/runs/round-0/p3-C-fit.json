@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p3",
+  "job": "C",
+  "mode": "fit",
+  "group": "d",
+  "est_usd": 0.009
+ },
+ "id": "p3-C-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 4,
+  "verdict": "weak fit",
+  "summary": "Aisha is a 2026 undergraduate with two short internships in marketing and finance operations, placing her roughly 8-10 years of relevant experience below the role's minimum requirement. She demonstrates none of the mandatory qualifications — no product management experience, no AI/ML product delivery, no regulated-industry background, no people management, and no enterprise client exposure. The resume is thematically unrelated to AI underwriting product leadership in every substantive dimension.",
+  "top_reasons": [
+   "Zero product management experience of any kind; the JD requires 8+ years of PM experience including 3+ years in a regulated industry, and the resume shows only two short internships in marketing and finance operations.",
+   "No evidence of AI or ML product work; the JD's core requirement is a track record of shipping AI/ML-powered products to production, while the resume's most technical work is Excel pivot tables and a sales forecast in a coursework project.",
+   "No regulated-industry or MAS-related experience; the JD explicitly requires experience working with MAS or a comparable financial regulator, and the resume contains no insurance, banking, fintech, or regulatory exposure whatsoever."
+  ],
+  "gaps": [
+   {
+    "gap": "No product management experience at any level, let alone the required 8+ years",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The resume's entire experience section covers two internships in marketing and finance operations with no PM responsibilities; the JD requires 8+ years of PM experience including roadmap ownership, stakeholder alignment, and shipping products to production. This gap is critical and cannot be bridged by reframing existing bullets — Aisha would need to pursue entry-level APM or associate PM roles first."
+   },
+   {
+    "gap": "People management language is entirely absent; the JD requires managing a team of 2 PMs and 3 designers",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The Orientation Group Leader bullet ('guided a group of 15 first-year students through a 4-day programme') is the closest signal of leadership but frames it as a one-off event rather than sustained team ownership; the JD requires direct line management of product and design staff. Reframe that bullet to highlight any coaching, feedback, or accountability responsibilities, but note this is a weak proxy and does not substitute for professional people management experience."
+   },
+   {
+    "gap": "'Basic SQL' on the skills list does not map to the JD's requirement for being 'comfortable with SQL and experiment design'",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "The resume uses the phrase 'basic SQL' in the skills section, whereas the JD requires comfort with SQL for defining success metrics and analytical work; 'basic' signals insufficient proficiency and will likely trigger a screen-out. Replace 'basic SQL' with a concrete example of a query or analysis performed, or remove the qualifier entirely if Aisha can demonstrate working-level competence."
+   }
+  ],
+  "recommendation": "Do not apply to this role; Aisha should target entry-level business analyst or associate product manager positions and build 5-8 years of relevant experience before this role becomes a realistic target."
+ },
+ "seconds": 0.0
+}

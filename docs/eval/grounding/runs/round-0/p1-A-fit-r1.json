@@ -1,0 +1,43 @@
+{
+ "item": {
+  "persona": "p1",
+  "job": "A",
+  "mode": "fit",
+  "replica": "r1",
+  "group": "e",
+  "est_usd": 0.009
+ },
+ "id": "p1-A-fit-r1",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 68,
+  "verdict": "moderate fit",
+  "summary": "Priya brings directly relevant F&B operations experience and has demonstrably done several things the role requires — POS rollout, SOP writing, vendor management, and spreadsheet-based reporting — which is a stronger foundation than most career-switchers offer. However, she has never worked inside a software or SaaS company, has no exposure to product tooling like Jira or BI dashboards, and her experience sits firmly on the operator side of the table rather than the vendor/product side, which is a meaningful context gap for a Product Operations role. She is a credible candidate worth screening but will need to close the product-context gap quickly in interview.",
+  "top_reasons": [
+   "Led a multi-outlet POS rollout coordinating with vendors and outlet managers, and trained 40 staff across 8 sessions — this maps directly to the JD requirement for rolling out new tools and systems to frontline teams.",
+   "Wrote 20 SOPs and built Google Sheets rostering and reporting templates with measurable outcomes (15% overtime reduction, food wastage from 9% to 6%), satisfying the JD's requirements for SOP writing, spreadsheet skills, and process improvement with measured results.",
+   "Nine years in Singapore F&B operations, including multi-outlet and vendor management experience, directly addresses the 'nice to have' F&B/retail domain knowledge and the JD's explicit welcome of operators switching in."
+  ],
+  "gaps": [
+   {
+    "gap": "No demonstrated experience with product or engineering team workflows, Jira, or translating field issues into prioritised tickets",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The JD explicitly requires running feedback loops with customer success and turning field issues into clear, prioritised Jira tickets — the resume has no mention of Jira or any equivalent ticketing/product workflow tool, which is a critical gap for a Product Operations role. Priya should add any informal exposure (e.g., logging issues with the POS vendor's support system during the rollout) and consider completing a free Jira fundamentals course before applying."
+   },
+   {
+    "gap": "Spreadsheet and reporting work is described in operational terms rather than product/adoption analytics terms",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "The resume uses phrases like 'tracked daily sales and labour costs' and 'weekly summaries,' while the JD asks for 'operational dashboards and trackers for adoption, support volume and launch health' — the underlying skill may overlap but the framing signals operator, not product ops. In the Kopitiam Fictional Group bullet, reframe the Excel/Sheets work to emphasise dashboard design, metric selection, and stakeholder reporting cadence to match the JD's language."
+   },
+   {
+    "gap": "Ownership language in the POS rollout bullet understates strategic scope and cross-functional coordination",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The bullet 'Led the rollout of a new vendor-provided POS system across 4 outlets, coordinating go-live dates with the vendor and outlet managers' positions Priya as a logistics coordinator rather than the person who owned the rollout end-to-end. Reframe to specify that she designed the rollout plan, defined the go-live checklist, and was the single point of contact across vendor, outlet managers, and senior leadership — language that maps to the JD's requirement for coordinating across teams without formal authority."
+   }
+  ],
+  "recommendation": "Apply with moderate confidence — Priya is a credible career-switcher with genuine operational depth, but she should tailor her resume to close the product-context framing gap and be prepared to address her lack of SaaS/product tooling experience directly in the cover letter or screen."
+ },
+ "seconds": 0.0
+}

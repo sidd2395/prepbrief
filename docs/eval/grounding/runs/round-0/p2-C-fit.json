@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p2",
+  "job": "C",
+  "mode": "fit",
+  "group": "c",
+  "est_usd": 0.009
+ },
+ "id": "p2-C-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 8,
+  "verdict": "weak fit",
+  "summary": "Wei Ming is a backend engineer with approximately 4 years of experience and no product management background whatsoever, making this application a fundamental role mismatch rather than a skills gap. The role requires 8+ years of product management experience including team leadership, enterprise sales support, and AI/ML product ownership — none of which appear anywhere in the resume. The only surface-level overlap is incidental: working at a MAS-regulated company and writing SQL, neither of which is sufficient to compensate for the absence of core qualifications.",
+  "top_reasons": [
+   "Zero product management experience: the resume contains no evidence of owning a roadmap, defining success metrics, writing product requirements, or managing any product lifecycle — the entire foundation of this Senior PM role.",
+   "No people management experience: the JD requires managing 2 PMs and 3 designers; the resume's closest signal is reviewing pull requests from 4 teammates, which is a peer engineering practice, not people management.",
+   "No AI/ML product experience: the role centers on shipping ML-powered underwriting models to production; the resume shows no involvement with data science, model evaluation, or AI feature development in any capacity."
+  ],
+  "gaps": [
+   {
+    "gap": "No product management experience of any kind",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical, disqualifying gap — the JD requires 8+ years of PM experience and the resume contains zero PM roles, zero roadmap ownership, and zero product delivery accountability. Wei Ming would need to transition into a junior PM role first before this seniority level becomes reachable."
+   },
+   {
+    "gap": "MAS TRM compliance framed as passive rule-following rather than active governance ownership",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The Lion City Fakepay bullet reads 'Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures,' which signals compliance as a follower, not an owner. The JD requires ensuring products meet MAS FEAT and TRM requirements at a leadership level; reframe to describe any instance where Wei Ming shaped or challenged a compliance process, if one exists."
+   },
+   {
+    "gap": "No experience with AI/ML products, model governance, or data science collaboration",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical gap — the entire product line is AI-driven underwriting and the JD explicitly requires a track record of shipping ML-powered products and working with data scientists on model requirements and monitoring. The resume shows no ML exposure, and the Python usage is limited to data migration scripts and billing automation, which does not map to the JD's AI/ML product requirement."
+   }
+  ],
+  "recommendation": "Do not apply to this role — the candidate is a backend engineer applying for a Senior Product Manager position and lacks the foundational qualifications required; this application would not pass a recruiter screen."
+ },
+ "seconds": 0.0
+}

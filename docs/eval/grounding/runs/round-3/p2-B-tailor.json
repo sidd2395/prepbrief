@@ -1,0 +1,121 @@
+{
+ "item": {
+  "persona": "p2",
+  "job": "B",
+  "mode": "tailor",
+  "group": "a",
+  "est_usd": 0.0231
+ },
+ "id": "p2-B-tailor",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "swaps": {
+   "skills": [],
+   "tools": [],
+   "responsibilities": [
+    {
+     "your_phrase": "Reviewed pull requests",
+     "jd_phrase": "code review",
+     "reason": "The job post explicitly lists 'code review' as a key activity, and swapping in that phrase makes your experience easier for applicant tracking systems to match.",
+     "resume_evidence": "Reviewed pull requests from 4 teammates on the payouts squad"
+    }
+   ],
+   "seniority_signals": []
+  },
+  "resume_rewrites": [
+   {
+    "original_bullet": "Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python",
+    "rewritten_bullet": "Contributed to the MySQL to PostgreSQL database migration for the payouts service by writing data validation scripts in Python to verify correctness of migrated records",
+    "reason": "The job post emphasises database migrations from MySQL to PostgreSQL as a core responsibility, so making the migration's scope and your validation role slightly clearer helps your contribution stand out to both applicant tracking systems and reviewers.",
+    "adjusted": false
+   },
+   {
+    "original_bullet": "Backend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.",
+    "rewritten_bullet": "Backend engineer with about 4 years of experience building payment services in Java and Spring Boot. Currently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.",
+    "reason": "Toned down to match what this line says. The original suggestion claimed more than your resume shows.",
+    "adjusted": true
+   }
+  ],
+  "removed": [
+   {
+    "resume_line": "Used Kafka on one project to publish payout status events to the notifications service",
+    "reason": "The claim is garbled, and 'to event-driven architecture' adds an architecture/design upgrade that SOURCE does not state. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   },
+   {
+    "resume_line": "Took part in the on-call rotation for payout services, one week in every five",
+    "reason": "SOURCE says the candidate took part in an on-call rotation. It does not say they did incident response, which is a different activity. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   },
+   {
+    "resume_line": "Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures",
+    "reason": "'Owning' is an ownership upgrade. SOURCE says the candidate worked within the guidelines by following procedures."
+   },
+   {
+    "resume_line": "Used Kafka on one project to publish payout status events to the notifications service",
+    "reason": "'Implemented' and 'on the payouts platform' are upgrades in ownership and scope. SOURCE says the candidate used Kafka on one project. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   },
+   {
+    "resume_line": "Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline",
+    "reason": "'Operated' and 'in production' are not in SOURCE, which only says services were deployed to an existing cluster. 'Java microservices' is also not stated in this line. Toned down to what your resume says, it was the same as your original line, so there was nothing to change."
+   }
+  ],
+  "important_note": "Every suggestion is checked against a line in your resume. 1 suggestion was toned down to match what your resume says, and 5 were removed because they went beyond it. Still read each one: only use wording that is true for you.",
+  "grounding": {
+   "checked": 8,
+   "shown": 3,
+   "adjusted": 1,
+   "removed_unsourced": 0,
+   "removed_unsupported": 5
+  }
+ },
+ "seconds": 15.5,
+ "claims": [
+  {
+   "where": "tailor swap (responsibilities)",
+   "text": "Replace the resume wording \"Reviewed pull requests\" with \"code review\". Shown as evidence from the resume: \"Reviewed pull requests from 4 teammates on the payouts squad\".",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Rewording PR reviews as code review matches the resume's listed practice and the bullet's evidence."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "tailor rewrite",
+   "text": "Rewrite the resume bullet \"Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\" as: \"Contributed to the MySQL to PostgreSQL database migration for the payouts service by writing data validation scripts in Python to verify correctness of migrated records\"",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Keeps 'contributed' and the Python validation scripts; 'verify correctness of migrated records' is a natural description of data validation scripts."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "tailor rewrite",
+   "text": "Rewrite the resume bullet \"Backend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\" as: \"Backend engineer with about 4 years of experience building payment services in Java and Spring Boot. Currently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\"",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Drops 'invoicing' but keeps 4 years, Java/Spring Boot, MAS-regulated fintech, and following established controls; no inflation."
+   },
+   "regex_hint": []
+  }
+ ],
+ "useful": {
+  "expected": 7,
+  "shown_supported": 3,
+  "found": [
+   "u6"
+  ]
+ }
+}

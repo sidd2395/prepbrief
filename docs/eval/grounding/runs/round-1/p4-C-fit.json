@@ -1,0 +1,41 @@
+{
+ "item": {
+  "persona": "p4",
+  "job": "C",
+  "mode": "fit",
+  "group": "calibrate"
+ },
+ "id": "p4-C-fit",
+ "prompt_version": "aa51eda10e0a",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 52,
+  "verdict": "moderate fit",
+  "summary": "You bring strong healthtech product experience and a genuine track record in regulated environments, which gives you a credible foundation for this role. However, your resume shows limited direct exposure to MAS regulations, financial services, or insurance, and your AI/ML product experience is narrow — one readmission risk-scoring feature — compared to the job post's requirement for a track record of shipping AI/ML products to production. The people management gap (no PM reports) and the absence of enterprise B2B sales support experience are also meaningful mismatches.",
+  "top_reasons": [
+   "Your 9+ years of product management experience, with 6 years in a regulated healthtech environment, satisfies the seniority requirement and demonstrates comfort operating under regulatory constraints, which is directly relevant to the job post's emphasis on compliance and governance.",
+   "Your work with the data science team on a readmission risk-scoring feature — defining requirements and the clinician-facing display — shows at least partial alignment with the job post's requirement for shipping AI/ML-powered products, particularly given the job post's 'nice to have' for healthcare experience.",
+   "Your experience coordinating HSA and FDA regulatory documentation demonstrates you can navigate complex compliance processes, which maps to the job post's model governance, explainability, and fairness review responsibilities."
+  ],
+  "gaps": [
+   {
+    "gap": "No demonstrated experience with MAS regulations, FEAT principles, or Technology Risk Management Guidelines",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This is a critical gap: the job post lists MAS regulatory experience as a required qualification, not a nice-to-have. In your Skills or Experience sections, explicitly call out any transferable regulatory frameworks (e.g., HSA's AI in Medical Devices guidance or FDA's Software as a Medical Device principles) and draw a direct parallel to MAS's responsible AI requirements in your cover letter."
+   },
+   {
+    "gap": "Your resume describes mentoring designers but shows no experience managing product managers, which the job post requires",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The job post requires managing a team of product managers and designers, but your resume only mentions mentoring 2 junior designers. If you have informally guided or coordinated the work of other PMs, add a bullet in your MedNova role that describes that scope — even informal PM coordination — to reduce this signal gap."
+   },
+   {
+    "gap": "Your resume describes presenting at internal reviews and board meetings, while the job post requires presenting to and influencing C-suite executives at external enterprise clients",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The bullet 'Presented the product roadmap and metrics at internal quarterly business reviews and at 2 internal board meetings' understates external influence compared to what the job post requires. If you have presented to external clinic partners, health system executives, or enterprise customers at any point, reword that bullet to name the external audience and the outcome of the presentation."
+   }
+  ],
+  "recommendation": "You can apply, but you should do so with a targeted cover letter that directly addresses the MAS regulatory gap and reframes your AI/ML and enterprise-facing experience as strongly as the evidence allows — without those adjustments, your resume is unlikely to clear an initial recruiter screen for this specific role."
+ },
+ "seconds": 0.0
+}

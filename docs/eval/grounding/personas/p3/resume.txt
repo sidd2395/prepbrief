@@ -1,0 +1,36 @@
+AISHA SAMPLE
+Business Graduate | Singapore | aisha.sample@example.com
+
+SUMMARY
+Recent NUS Business School graduate (BBA, 2026) specialising in Marketing and Business Analytics.
+Two internships in marketing and finance operations, with hands-on experience in surveys, Excel reporting and campaign tracking.
+
+EXPERIENCE
+Marketing Intern, Kopitiam Fictional Group, Singapore (May 2025 - Aug 2025)
+- Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets
+- Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager
+- Drafted 12 social media posts per month for the brand's accounts, reviewed and approved by the marketing executive
+- Updated the weekly campaign performance tracker in Excel
+
+Finance Operations Intern, Placeholder Capital Partners, Singapore (May 2024 - Jul 2024)
+- Reconciled 300 vendor invoices against purchase orders in Excel
+- Assisted the finance team with month-end closing for 2 months
+- Built a pivot-table summary for tracking department expenses
+- Prepared a weekly accounts payable ageing report for the finance manager
+
+EDUCATION
+Bachelor of Business Administration (Honours), National University of Singapore (Aug 2022 - May 2026)
+Specialisation: Marketing and Business Analytics; GPA 4.1 / 5.0
+
+PROJECTS
+- Consulting project for a fictional SME (module BMA1234): in a team of 5 students, proposed a pricing strategy for a hypothetical bakery chain
+- Coursework project (module BMA5678): built a sales forecast in Excel for a sample retail dataset
+
+CCAS AND LEADERSHIP
+- Treasurer, Fictional Investment Club, NUS (Aug 2023 - Jul 2024): tracked a club budget of S$8,000
+- Orientation group leader, NUS Business School freshman orientation (Jul 2023): guided a group of 15 first-year students through a 4-day programme
+- Volunteer tutor, Fictional Community Centre (2023 - 2025): tutored 3 secondary school students weekly in mathematics
+
+SKILLS
+Excel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL
+Languages: English, Malay, conversational Mandarin

@@ -1,0 +1,56 @@
+{
+ "item": {
+  "persona": "demo",
+  "job": "sample",
+  "mode": "tailor",
+  "group": "f",
+  "est_usd": 0.0273
+ },
+ "id": "demo-sample-tailor",
+ "prompt_version": "7fd466bb18fd",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "swaps": {
+   "skills": [
+    {
+     "your_phrase": "in-depth interviews, usability tests",
+     "jd_phrase": "qualitative research (user interviews, usability testing)",
+     "reason": "The job post groups these methods under 'qualitative research', so using that framing signals directly to applicant tracking systems that you meet the stated requirement.",
+     "resume_evidence": "Conducted 80+ moderated user research sessions (in-depth interviews, usability tests, contextual inquiry) with SME finance managers and treasury ops teams across Singapore, Indonesia, and the Philippines"
+    },
+    {
+     "your_phrase": "Agile/Scrum",
+     "jd_phrase": "agile squad",
+     "reason": "The job post refers to working in an 'agile squad' as the team model, so reflecting that phrasing in your skills section helps align your terminology with the role's language.",
+     "resume_evidence": "Collaboration: Agile/Scrum, Design Sprints, Stakeholder Facilitation, Cross-functional Team Leadership, Design Critique Facilitation, OKR Planning"
+    }
+   ],
+   "tools": [
+    {
+     "your_phrase": "design system in Figma",
+     "jd_phrase": "Figma-based design system",
+     "reason": "The job post specifically names a 'Figma-based design system' as the tool and deliverable, so using that exact phrase improves your keyword match.",
+     "resume_evidence": "Established and maintained a 200+ component design system in Figma, enabling 4 cross-functional product squads to ship features 40% faster with fewer design-to-dev handoff errors"
+    }
+   ],
+   "responsibilities": [],
+   "seniority_signals": []
+  },
+  "resume_rewrites": [
+   {
+    "original_bullet": "Mentored 2 junior designers; introduced structured weekly design critique sessions that were later adopted as a standing ritual across the full product team",
+    "rewritten_bullet": "Mentored 2 junior designers and introduced structured weekly design critique sessions that were later adopted as a standing ritual across the full product team",
+    "reason": "Removing the semicolon makes this a single flowing sentence, which reads more naturally while keeping every fact and level exactly as stated."
+   }
+  ],
+  "important_note": "Every suggestion is checked against a line in your resume. 8 suggestions were removed because they went beyond what your resume says. Still read each one: only use wording that is true for you.",
+  "grounding": {
+   "checked": 12,
+   "shown": 4,
+   "removed_unsourced": 0,
+   "removed_unsupported": 8
+  }
+ },
+ "seconds": 7.2
+}

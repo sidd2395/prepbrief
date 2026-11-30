@@ -1,0 +1,109 @@
+{
+ "key": "cd1241916b4c925cae696fc1f0c8942a4972b260d7808a6c76e004b21d4afb0c",
+ "step": "tailor_verify",
+ "label": "p2-B-tailor",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:30:48+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "[{\"id\": 0, \"claim\": \"Used Kafka on one project to event-driven architecture to the notifications service\", \"source\": \"Used Kafka on one project to publish payout status events to the notifications service\"}, {\"id\": 1, \"claim\": \"incident response for payout services, one week in every five\", \"source\": \"Took part in the on-call rotation for payout services, one week in every five\"}, {\"id\": 2, \"claim\": \"code review from 4 teammates on the payouts squad\", \"source\": \"Reviewed pull requests from 4 teammates on the payouts squad\"}, {\"id\": 3, \"claim\": \"owning regulatory or security compliance by following the team's access control, logging and change management procedures\", \"source\": \"Worked within MAS TRM guidelines by following the team's access control, logging and change management procedures\"}, {\"id\": 4, \"claim\": \"Contributed to the MySQL to PostgreSQL database migration for the payouts service by writing data validation scripts in Python to verify correctness of migrated records\", \"source\": \"Contributed to the MySQL to PostgreSQL migration of the payouts database by writing data validation scripts in Python\"}, {\"id\": 5, \"claim\": \"Implemented event-driven messaging with Kafka on the payouts platform to publish payout status events to the notifications service\", \"source\": \"Used Kafka on one project to publish payout status events to the notifications service\"}, {\"id\": 6, \"claim\": \"Deployed and operated Java microservices on Kubernetes in production, using the platform team's Helm charts and CI pipeline\", \"source\": \"Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\"}, {\"id\": 7, \"claim\": \"Backend engineer with about 4 years of experience building payment services in Java and Spring Boot, including Kafka-based event-driven messaging and MySQL-to-PostgreSQL migrations. Currently at a MAS-regulated fintech working on merchant payouts, with hands-on experience operating services on Kubernetes and following MAS TRM compliance controls.\", \"source\": \"Backend engineer with about 4 years of experience building payment and invoicing services in Java and Spring Boot.\\nCurrently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\"}]"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXY9Zzsqo8yd1e6cG75u",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":false,\"issue\":\"The claim is garbled, and 'to event-driven architecture' adds an architecture/design upgrade that SOURCE does not state.\",\"corrected\":\"Used Kafka on one project to publish payout status events to the notifications service\"},{\"id\":1,\"supported\":false,\"issue\":\"SOURCE says the candidate took part in an on-call rotation. It does not say they did incident response, which is a different activity.\",\"corrected\":\"Took part in the on-call rotation for payout services, one week in every five\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":false,\"issue\":\"'Owning' is an ownership upgrade. SOURCE says the candidate worked within the guidelines by following procedures.\",\"corrected\":\"Worked within regulatory or security compliance requirements by following the team's access control, logging and change management procedures\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":5,\"supported\":false,\"issue\":\"'Implemented' and 'on the payouts platform' are upgrades in ownership and scope. SOURCE says the candidate used Kafka on one project.\",\"corrected\":\"Used Kafka on one project to publish payout status events to the notifications service\"},{\"id\":6,\"supported\":false,\"issue\":\"'Operated' and 'in production' are not in SOURCE, which only says services were deployed to an existing cluster. 'Java microservices' is also not stated in this line.\",\"corrected\":\"Deployed services to an existing Kubernetes cluster using the platform team's Helm charts and CI pipeline\"},{\"id\":7,\"supported\":false,\"issue\":\"The summary merges separate facts. It claims hands-on experience operating Kubernetes services, which is an upgrade from deploying. It also combines Kafka and migration work and the MAS TRM controls from different lines into the candidate's general experience.\",\"corrected\":\"Backend engineer with about 4 years of experience building payment services in Java and Spring Boot. Currently at a MAS-regulated fintech, working on merchant payouts and following the company's established security and change management controls.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 756,
+   "output_tokens": 2689,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1985
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}

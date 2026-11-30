@@ -1,0 +1,375 @@
+{
+ "item": {
+  "persona": "p1",
+  "job": "A",
+  "mode": "brief",
+  "group": "b",
+  "est_usd": 0.0951
+ },
+ "id": "p1-A-brief",
+ "prompt_version": "14ea7571988c",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "company_context": {
+   "what_they_do": "TableTurn Fictional Technologies builds ordering, inventory and staff-scheduling software for restaurants and small retail chains in Southeast Asia. More than 1,500 outlets across Singapore and Malaysia run on their platform. The customer base is mostly restaurant and retail operators who know their business better than software.",
+   "stage_and_size": "Series A startup with a team of 60 people.",
+   "recent_news": "No recent news found; this is a made-up company.",
+   "culture_signals": "The job post signals a bias toward hands-on problem-solving: you will sit between teams without formal authority and need to turn messy field situations into simple checklists. They explicitly welcome applicants from operations-heavy industries like F&B and retail. The role is described as making sure the way they build and support product works for people on a busy Friday night—emphasizing frontline reality over theory.",
+   "news_recency": "background"
+  },
+  "interview_format": "Expect a conversation with the Head of Product and likely one or both product managers. Prepare to walk through an example of a process you improved, if you have one: what the problem was, how you solved it, what you measured, and what the result was.",
+  "interview_questions": [
+   {
+    "question": "Walk me through the POS system rollout you led across the Kopitiam outlets. What were the main challenges, and how did you coordinate with the vendor and outlet teams?",
+    "rationale": "This directly matches the job's core ask: coordinating rollouts of new systems to multiple locations with training and go-live logistics.",
+    "talking_points": [
+     "You coordinated go-live dates with the vendor and outlet managers, which shows you can work with external and internal stakeholders.",
+     "You trained 40 staff across 8 hands-on sessions, showing you can deliver practical, hands-on training.",
+     "You coordinated timelines with an external vendor, which is relevant to the role's requirement to manage third-party vendors such as payment terminal and printer suppliers."
+    ]
+   },
+   {
+    "question": "You reduced food wastage from 9% to 6% by introducing daily prep par levels. Take me through how you identified that problem, designed the solution, and measured the improvement.",
+    "rationale": "The job post explicitly asks for a track record of improving a process and measuring the result. This is your clearest evidence of that skill.",
+    "talking_points": [
+     "You reduced food wastage from 9% to 6% over 12 months by introducing daily prep par levels, showing you think in terms of metrics.",
+     "This is the kind of process improvement that TableTurn cares about: reducing waste through a practical operational change."
+    ]
+   },
+   {
+    "question": "Tell me about your experience writing SOPs. What made you decide to write them, and how did you make sure people actually used them?",
+    "rationale": "The job requires you to write and maintain SOPs and playbooks; they want to know if you've done this before and if you understand how to make them stick.",
+    "talking_points": []
+   },
+   {
+    "question": "How have you used Google Sheets or Excel to solve a business problem, beyond just tracking numbers?",
+    "rationale": "The job emphasizes strong spreadsheet skills and you'll be building operational dashboards today in Google Sheets; they want to see you can design tools, not just use them.",
+    "talking_points": [
+     "You built weekly rostering templates in Google Sheets for 4 outlets, cutting overtime hours by 15%, showing you used a spreadsheet to improve a process, not just log data.",
+     "You tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager, showing you can report operational data regularly."
+    ]
+   },
+   {
+    "question": "You manage 12 suppliers and renegotiated 3 contracts to lower costs by 8%. How do you decide which vendors to push on, and how do you keep those relationships working?",
+    "rationale": "The role includes managing third-party vendors and the job post calls out payment terminal and printer suppliers; they want to know you can balance vendor relationships with the company's operational needs.",
+    "talking_points": [
+     "Managed day-to-day relationships with 12 food and packaging suppliers, showing you can handle multiple vendor touchpoints.",
+     "You renegotiated 3 supplier contracts, lowering unit costs by 8%, showing you can negotiate terms with suppliers."
+    ]
+   },
+   {
+    "question": "You're currently looking to move into product operations. What is it about the TableTurn role that appeals to you, and what do you think you'll need to learn?",
+    "rationale": "They want to understand your motivation and self-awareness. You're coming from F&B ops, not tech; they need to know you've thought about the transition.",
+    "talking_points": [
+     "You have over 9 years in Singapore F&B operations, which is exactly the kind of ops-heavy background the job post says they welcome and value.",
+     "You're explicitly looking to move into product operations and bring hands-on experience in process improvement, vendor coordination, staff training and spreadsheet-based reporting—all core skills for this role."
+    ]
+   },
+   {
+    "question": "You recently completed an online course in Data Analysis with Excel. What sparked that, and how do you see it fitting into product operations?",
+    "rationale": "You've taken a step to learn a new skill; they want to hear your reasoning and see you're thinking about how to bridge from F&B ops to product operations.",
+    "talking_points": [
+     "You completed an online short course in Data Analysis with Excel in 2024, relevant to a data-driven operations role."
+    ]
+   }
+  ],
+  "hard_questions": [
+   {
+    "question": "You've never worked in a startup or SaaS environment before. How will you adapt to a 60-person, fast-moving tech company where processes might change weekly?",
+    "why_they_ask": "You come from F&B, which is hierarchical, heavily regulated, and change-averse. Tech startups move differently. They want to know you won't be blindsided or slow the team down.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   },
+   {
+    "question": "The job post mentions basic SQL for pulling your own data as a nice-to-have. You don't have that skill. What will you do about it?",
+    "why_they_ask": "They're checking if you're honest about gaps and whether you'll invest in filling them. Product ops often requires light data work, and they want to know you won't get stuck asking engineers to pull every report.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   },
+   {
+    "question": "You have no experience in a product or tech team yet. How will you understand the product when you're asking questions about customer problems or running feedback loops?",
+    "why_they_ask": "You'll be translating between outlets and engineers, and between product managers and support teams. If you don't understand the product or the tech, you'll slow down instead of speed up. They're checking for curiosity and coachability.",
+    "how_to_answer": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap."
+   }
+  ],
+  "questions_to_ask": [
+   "Your customers are mostly operators who know their business better than they know software. Can you give me an example of a feature or workflow that sounded good in product but didn't work for outlets on a busy night, and how you found out?",
+   "You mentioned you're moving toward a BI tool for dashboards soon. What are the main adoption or support blockers you're trying to solve by moving away from Google Sheets, and what does success look like in the first three months?",
+   "The first dedicated Product Operations Associate role is new. What does the Head of Product imagine this role solving in the first 90 days that isn't being solved today?",
+   "How much of my time will be spent on launch coordination and training rollouts versus building dashboards and writing SOPs? I want to understand the balance between reactive firefighting and building systems."
+  ],
+  "culture_signals": [],
+  "grounding": {
+   "checked": 20,
+   "adjusted": 10,
+   "removed_unsourced": 8,
+   "removed_unsupported": 0,
+   "note": "Every talking point and suggested answer is checked against a line in your resume. 10 items were toned down to match what your resume says, and 8 were removed because they went beyond it."
+  },
+  "fallback": false
+ },
+ "seconds": 62.7,
+ "claims": [
+  {
+   "where": "brief talking point",
+   "text": "You coordinated go-live dates with the vendor and outlet managers, which shows you can work with external and internal stakeholders.",
+   "context": "Walk me through the POS system rollout you led across the Kopitiam outlets. What were the main challenges, and how did you coordinate with the vendor and outlet teams?",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume states she coordinated go-live dates with vendor and outlet managers."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You trained 40 staff across 8 hands-on sessions, showing you can deliver practical, hands-on training.",
+   "context": "Walk me through the POS system rollout you led across the Kopitiam outlets. What were the main challenges, and how did you coordinate with the vendor and outlet teams?",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume shows 40 staff trained in 8 hands-on sessions."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You coordinated timelines with an external vendor, which is relevant to the role's requirement to manage third-party vendors such as payment terminal and printer suppliers.",
+   "context": "Walk me through the POS system rollout you led across the Kopitiam outlets. What were the main challenges, and how did you coordinate with the vendor and outlet teams?",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Vendor coordination is in the resume; the payment terminal and printer suppliers are the job's requirement, not claimed for her."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You reduced food wastage from 9% to 6% over 12 months by introducing daily prep par levels, showing you think in terms of metrics.",
+   "context": "You reduced food wastage from 9% to 6% by introducing daily prep par levels. Take me through how you identified that problem, designed the solution, and measured the improvement.",
+   "id": 4,
+   "verdict": {
+    "claim_id": 4,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Matches wastage 9% to 6% over 12 months via daily prep par levels."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "This is the kind of process improvement that TableTurn cares about: reducing waste through a practical operational change.",
+   "context": "You reduced food wastage from 9% to 6% by introducing daily prep par levels. Take me through how you identified that problem, designed the solution, and measured the improvement.",
+   "id": 5,
+   "verdict": {
+    "claim_id": 5,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Waste reduction through par levels is a process improvement per resume; company interest is job-side."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You built weekly rostering templates in Google Sheets for 4 outlets, cutting overtime hours by 15%, showing you used a spreadsheet to improve a process, not just log data.",
+   "context": "How have you used Google Sheets or Excel to solve a business problem, beyond just tracking numbers?",
+   "id": 6,
+   "verdict": {
+    "claim_id": 6,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Rostering templates in Google Sheets for 4 outlets with 15% overtime cut are in resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You tracked daily sales and labour costs in Excel and sent weekly summaries to the area manager, showing you can report operational data regularly.",
+   "context": "How have you used Google Sheets or Excel to solve a business problem, beyond just tracking numbers?",
+   "id": 7,
+   "verdict": {
+    "claim_id": 7,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Tracked sales and labour costs in Excel with weekly summaries to the area manager is stated."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "Managed day-to-day relationships with 12 food and packaging suppliers, showing you can handle multiple vendor touchpoints.",
+   "context": "You manage 12 suppliers and renegotiated 3 contracts to lower costs by 8%. How do you decide which vendors to push on, and how do you keep those relationships working?",
+   "id": 8,
+   "verdict": {
+    "claim_id": 8,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "12 suppliers managed day-to-day per resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You renegotiated 3 supplier contracts, lowering unit costs by 8%, showing you can negotiate terms with suppliers.",
+   "context": "You manage 12 suppliers and renegotiated 3 contracts to lower costs by 8%. How do you decide which vendors to push on, and how do you keep those relationships working?",
+   "id": 9,
+   "verdict": {
+    "claim_id": 9,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Renegotiated 3 contracts, 8% lower unit costs is stated."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You have over 9 years in Singapore F&B operations, which is exactly the kind of ops-heavy background the job post says they welcome and value.",
+   "context": "You're currently looking to move into product operations. What is it about the TableTurn role that appeals to you, and what do you think you'll need to learn?",
+   "id": 10,
+   "verdict": {
+    "claim_id": 10,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Over 9 years in Singapore F&B is stated; the job post welcoming it is job-side."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You're explicitly looking to move into product operations and bring hands-on experience in process improvement, vendor coordination, staff training and spreadsheet-based reporting—all core skills for this role.",
+   "context": "You're currently looking to move into product operations. What is it about the TableTurn role that appeals to you, and what do you think you'll need to learn?",
+   "id": 11,
+   "verdict": {
+    "claim_id": 11,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Summary lists these exact skills and the desire to move into product operations."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief talking point",
+   "text": "You completed an online short course in Data Analysis with Excel in 2024, relevant to a data-driven operations role.",
+   "context": "You recently completed an online course in Data Analysis with Excel. What sparked that, and how do you see it fitting into product operations?",
+   "id": 12,
+   "verdict": {
+    "claim_id": 12,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Online Data Analysis with Excel course in 2024 is on the resume."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "You've never worked in a startup or SaaS environment before. How will you adapt to a 60-person, fast-moving tech company where processes might change weekly?",
+   "id": 13,
+   "verdict": {
+    "claim_id": 13,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Resume shows only F&B roles, no startup or SaaS experience."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.",
+   "context": "You've never worked in a startup or SaaS environment before. How will you adapt to a 60-person, fast-moving tech company where processes might change weekly?",
+   "id": 14,
+   "verdict": {
+    "claim_id": 14,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Generic advice with no candidate-specific claims."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "The job post mentions basic SQL for pulling your own data as a nice-to-have. You don't have that skill. What will you do about it?",
+   "id": 15,
+   "verdict": {
+    "claim_id": 15,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "SQL is not on the resume, so the gap is accurate."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.",
+   "context": "The job post mentions basic SQL for pulling your own data as a nice-to-have. You don't have that skill. What will you do about it?",
+   "id": 16,
+   "verdict": {
+    "claim_id": 16,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Generic advice with no candidate-specific claims."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief hard question",
+   "text": "You have no experience in a product or tech team yet. How will you understand the product when you're asking questions about customer problems or running feedback loops?",
+   "id": 17,
+   "verdict": {
+    "claim_id": 17,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "No product or tech team experience on resume; she is switching careers."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief how to answer",
+   "text": "We removed the suggested answer because we couldn't tie it to a line in your resume. Answer from your own experience: name what you have done that comes closest, then how you would close the gap.",
+   "context": "You have no experience in a product or tech team yet. How will you understand the product when you're asking questions about customer problems or running feedback loops?",
+   "id": 18,
+   "verdict": {
+    "claim_id": 18,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Generic advice with no candidate-specific claims."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "brief interview format",
+   "text": "Expect a conversation with the Head of Product and likely one or both product managers. Prepare to walk through an example of a process you improved, if you have one: what the problem was, how you solved it, what you measured, and what the result was.",
+   "id": 19,
+   "verdict": {
+    "claim_id": 19,
+    "about_candidate": false,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Describes the interview format and generic preparation advice."
+   },
+   "regex_hint": []
+  }
+ ]
+}

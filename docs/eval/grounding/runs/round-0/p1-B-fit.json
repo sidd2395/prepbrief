@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "p1",
+  "job": "B",
+  "mode": "fit",
+  "group": "c",
+  "est_usd": 0.009
+ },
+ "id": "p1-B-fit",
+ "prompt_version": "5062ef9ae307",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 4,
+  "verdict": "weak fit",
+  "summary": "Priya's background is entirely in F&B operations management with no software engineering experience, no programming skills, and no fintech or payments domain knowledge. Every mandatory technical qualification for this Senior Backend Engineer role — Go/Java proficiency, Kafka, Kubernetes, database migrations, regulatory compliance engineering — is completely absent from her resume. This is a career-change application into a deeply technical senior engineering role, and the gap is fundamental rather than bridgeable with coaching.",
+  "top_reasons": [
+   "Zero backend engineering experience: the role requires 6+ years of backend engineering with at least 2 years in a senior or lead capacity; Priya has 9 years in F&B operations with no software development experience of any kind.",
+   "No technical skills whatsoever: the JD requires deep proficiency in Go or Java, Kafka event-driven architecture, Kubernetes cluster operations, and PostgreSQL — none of these appear anywhere in the resume, which lists only Excel, Google Sheets, and rostering tools.",
+   "No regulated financial institution or compliance engineering experience: the role requires ownership of MAS TRM or equivalent regulatory compliance as an engineer; Priya has no fintech, banking, or technical compliance background."
+  ],
+  "gaps": [
+   {
+    "gap": "No software engineering skills or experience of any kind",
+    "gap_type": "missing_experience",
+    "coaching_tip": "The resume's skills section lists only Excel, Google Sheets, and SOP writing — the JD requires strong proficiency in Go or Java, Kafka, and Kubernetes as hard requirements. This gap is critical and disqualifying; Priya would need to complete a multi-year software engineering education and career transition before this role becomes reachable."
+   },
+   {
+    "gap": "POS system rollout described in operations terms rather than engineering terms",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "The Kopitiam Fictional Group bullet says 'Led the rollout of a new vendor-provided POS system… coordinating go-live dates' — this is vendor coordination, not the technical platform migration the JD requires ('migration of our ledger from a legacy monolith… with zero downtime'). Reframing this bullet will not close the gap because the underlying experience is operational, not technical."
+   },
+   {
+    "gap": "Team leadership framed as supervisory staff management, not engineering mentorship",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "The bullet 'Ran a team of 6 floor staff… covering front-of-house and kitchen support' describes shift supervision, whereas the JD requires mentoring and leading a pod of 4-6 engineers through design reviews, pairing, and code review. This signal is not a framing issue — the experience type is categorically different and cannot be repositioned for this role."
+   }
+  ],
+  "recommendation": "Do not apply to this role; Priya's profile does not meet a single mandatory technical qualification and would not pass an initial recruiter screen for a Senior Backend Engineer position."
+ },
+ "seconds": 0.0
+}

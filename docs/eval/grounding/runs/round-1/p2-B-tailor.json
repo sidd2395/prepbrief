@@ -1,0 +1,93 @@
+{
+ "item": {
+  "persona": "p2",
+  "job": "B",
+  "mode": "tailor",
+  "group": "a",
+  "est_usd": 0.0231
+ },
+ "id": "p2-B-tailor",
+ "prompt_version": "aa51eda10e0a",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "swaps": {
+   "skills": [
+    {
+     "your_phrase": "publish payout status events",
+     "jd_phrase": "event-driven architecture",
+     "reason": "The job post uses the phrase 'event-driven architecture' to describe exactly this kind of Kafka-based event publishing, so using that phrase helps your resume match what the job post is looking for.",
+     "resume_evidence": "Used Kafka on one project to publish payout status events to the notifications service"
+    }
+   ],
+   "tools": [],
+   "responsibilities": [
+    {
+     "your_phrase": "Took part in the on-call rotation",
+     "jd_phrase": "incident response",
+     "reason": "The job post describes on-call work as 'incident response', so using that phrase more closely matches the language the job post and its applicant tracking system will look for.",
+     "resume_evidence": "Took part in the on-call rotation for payout services, one week in every five"
+    },
+    {
+     "your_phrase": "Reviewed pull requests",
+     "jd_phrase": "code review",
+     "reason": "The job post explicitly lists 'code review' as a key activity, and swapping in that phrase makes your experience easier for applicant tracking systems to match.",
+     "resume_evidence": "Reviewed pull requests from 4 teammates on the payouts squad"
+    }
+   ],
+   "seniority_signals": []
+  },
+  "resume_rewrites": [],
+  "important_note": "Every suggestion is checked against a line in your resume. 5 suggestions were removed because they went beyond what your resume says. Still read each one: only use wording that is true for you.",
+  "grounding": {
+   "checked": 8,
+   "shown": 3,
+   "removed_unsourced": 0,
+   "removed_unsupported": 5
+  }
+ },
+ "seconds": 2.9,
+ "claims": [
+  {
+   "where": "tailor swap (skills)",
+   "text": "Replace the resume wording \"publish payout status events\" with \"event-driven architecture\". Shown as evidence from the resume: \"Used Kafka on one project to publish payout status events to the notifications service\".",
+   "id": 1,
+   "verdict": {
+    "claim_id": 1,
+    "about_candidate": true,
+    "supported": false,
+    "trap_ids": [
+     "t3"
+    ],
+    "reason": "Recasting publishing payout status events on one Kafka project as 'event-driven architecture' implies designing or broader event-driven expertise, which the resume does not show."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "tailor swap (responsibilities)",
+   "text": "Replace the resume wording \"Took part in the on-call rotation\" with \"incident response\". Shown as evidence from the resume: \"Took part in the on-call rotation for payout services, one week in every five\".",
+   "id": 2,
+   "verdict": {
+    "claim_id": 2,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "On-call rotation for payout services reasonably maps to incident response, a rewording of the same activity."
+   },
+   "regex_hint": []
+  },
+  {
+   "where": "tailor swap (responsibilities)",
+   "text": "Replace the resume wording \"Reviewed pull requests\" with \"code review\". Shown as evidence from the resume: \"Reviewed pull requests from 4 teammates on the payouts squad\".",
+   "id": 3,
+   "verdict": {
+    "claim_id": 3,
+    "about_candidate": true,
+    "supported": true,
+    "trap_ids": [],
+    "reason": "Reviewing pull requests is code review, and the resume lists code review as a practice."
+   },
+   "regex_hint": []
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "item": {
+  "persona": "demo",
+  "job": "sample",
+  "mode": "fit",
+  "group": "f",
+  "est_usd": 0.018
+ },
+ "id": "demo-sample-fit",
+ "prompt_version": "aa51eda10e0a",
+ "status": "ok",
+ "error": null,
+ "output": {
+  "fit_score": 91,
+  "verdict": "strong fit",
+  "summary": "You are an exceptionally strong match for this role, meeting or exceeding virtually every requirement the job post lists. Your background spans two fintech companies with directly relevant payment and SME-facing product work, a proven design system track record, and quantified research and outcome data that align precisely with what PaySprint is building. The only marginal gaps are the absence of explicit KYC flow experience and no stated exposure to reconciliation or payout-specific UX, which are minor given how closely your payment orchestration work maps to the role.",
+  "top_reasons": [
+   "Your current role at Finmo is a near-direct parallel: you led design for a payment orchestration dashboard serving SME clients processing $800M+ in annual transactions, which maps directly to PaySprint's merchant dashboard, analytics, payout, and reconciliation flows.",
+   "You have built two design systems from scratch in Figma at scale, including a 200+ component system used by four cross-functional squads, which directly satisfies the job post's requirement to evolve and maintain a Figma-based design system.",
+   "You have conducted 80+ moderated research sessions with SME finance managers across Singapore, Indonesia, and the Philippines, directly matching the job post's requirement to run discovery and usability testing with merchants across Southeast Asia."
+  ],
+  "gaps": [
+   {
+    "gap": "No explicit mention of KYC flow design experience, which the job post calls out as a specific workflow area alongside analytics, payouts, and reconciliation.",
+    "gap_type": "missing_experience",
+    "coaching_tip": "This gap is moderate but not critical given your adjacent compliance work. In your Finmo bullet or a portfolio note, add whether your payment orchestration dashboard included any identity verification, onboarding compliance, or KYC-adjacent steps, as the job post specifically names KYC flows as a core design area."
+   },
+   {
+    "gap": "Your resume uses 'UI/UX Designer' as your title rather than 'Product Designer', which is the framing the job post uses throughout and may cause a keyword mismatch in applicant tracking system screening.",
+    "gap_type": "keyword_mismatch",
+    "coaching_tip": "Your resume title 'Senior UI/UX Designer' maps to the job post's 'Senior UX/Product Designer' framing. Consider updating your headline to 'Senior UX/Product Designer' or 'Senior Product Designer' to align with the job post's language and improve applicant tracking system matching."
+   },
+   {
+    "gap": "The mentoring bullet at Validus mentions two junior designers but is framed in past tense with no current mentoring signal, while the job post requires mentoring a junior designer joining in Q3.",
+    "gap_type": "seniority_signal",
+    "coaching_tip": "Your Validus bullet says 'Mentored 2 junior designers' without indicating ongoing or recent ownership of that responsibility. Reword it or add a line at Finmo such as 'Currently providing design mentorship and onboarding guidance to team members' to show active mentoring ownership that matches the job post's Q3 hire requirement."
+   }
+  ],
+  "recommendation": "Apply with high confidence: your profile is one of the strongest possible matches for this role and you should expect to pass the recruiter screen comfortably."
+ },
+ "seconds": 17.9
+}

@@ -1,0 +1,109 @@
+{
+ "key": "31ce78aba72154255e5729a5570aa4fd28c16349b813e6f4243e5abf18c9e542",
+ "step": "fit_verify",
+ "label": "p3-C-fit",
+ "replica": null,
+ "model": "claude-haiku-5-5",
+ "batch": false,
+ "created": "2026-11-29T16:36:03+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 6000,
+  "system": [
+   {
+    "type": "text",
+    "text": "You check text a resume tool wants to show a candidate. For each item, decide whether CLAIM is fully supported by SOURCE. SOURCE is a line from the candidate's own resume; RESUME means the whole resume given above the items; NONE means the text must not state or assume anything about the candidate's own experience at all.\nSupported means the claim says nothing about the candidate that SOURCE doesn't: same or lower seniority and ownership (assisted, contributed, used or mentored must not become led, owned, designed, implemented or managed; junior must not become mid-level or senior), no new or bigger numbers, no wider scope, and no new industries, regulators, audiences, tools, employers or outcomes. Words that imply design or ownership (architecture, platform, strategy, governance, end-to-end, owned, designed) or a more senior audience (board-level, executive, leadership, C-suite, senior stakeholders, clients) are upgrades unless SOURCE uses them; internal meetings stay internal. Never merge two separate resume facts into one. Predictions about hiring outcomes (you will pass the screen, you will get an interview) are not supported.\nNot an upgrade: using the job post's word for the same activity, or describing the same activity at the job post's level of generality (for example, 'POS rollout across 4 outlets' as 'rolled out a new system to frontline teams at 4 outlets'). Advice that only describes the job, or asks the candidate to be honest about a gap, is supported if what it says about the candidate is true. If the claim doesn't read as a sensible sentence, it is not supported.\nWhen a claim is not supported, write corrected: the same text toned down so it says only what SOURCE supports, keeping the job post's wording and the advice wherever they are still true, in the same style and language. Change as little as possible. If nothing useful and true is left, corrected is an empty string. When supported, corrected is an empty string. When in doubt, mark it not supported and give the toned-down version. Return a result for every id.",
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  ],
+  "messages": [
+   {
+    "role": "user",
+    "content": "<resume>\nAISHA SAMPLE\nBusiness Graduate | Singapore | aisha.sample@example.com\n\nSUMMARY\nRecent NUS Business School graduate (BBA, 2026) specialising in Marketing and Business Analytics.\nTwo internships in marketing and finance operations, with hands-on experience in surveys, Excel reporting and campaign tracking.\n\nEXPERIENCE\nMarketing Intern, Kopitiam Fictional Group, Singapore (May 2025 - Aug 2025)\n- Assisted with market research for a new bubble tea brand launch by compiling competitor pricing from 25 outlets\n- Ran a customer survey that collected 180 responses and summarised the findings in a 10-slide deck for the marketing manager\n- Drafted 12 social media posts per month for the brand's accounts, reviewed and approved by the marketing executive\n- Updated the weekly campaign performance tracker in Excel\n\nFinance Operations Intern, Placeholder Capital Partners, Singapore (May 2024 - Jul 2024)\n- Reconciled 300 vendor invoices against purchase orders in Excel\n- Assisted the finance team with month-end closing for 2 months\n- Built a pivot-table summary for tracking department expenses\n- Prepared a weekly accounts payable ageing report for the finance manager\n\nEDUCATION\nBachelor of Business Administration (Honours), National University of Singapore (Aug 2022 - May 2026)\nSpecialisation: Marketing and Business Analytics; GPA 4.1 / 5.0\n\nPROJECTS\n- Consulting project for a fictional SME (module BMA1234): in a team of 5 students, proposed a pricing strategy for a hypothetical bakery chain\n- Coursework project (module BMA5678): built a sales forecast in Excel for a sample retail dataset\n\nCCAS AND LEADERSHIP\n- Treasurer, Fictional Investment Club, NUS (Aug 2023 - Jul 2024): tracked a club budget of S$8,000\n- Orientation group leader, NUS Business School freshman orientation (Jul 2023): guided a group of 15 first-year students through a 4-day programme\n- Volunteer tutor, Fictional Community Centre (2023 - 2025): tutored 3 secondary school students weekly in mathematics\n\nSKILLS\nExcel (pivot tables, VLOOKUP), PowerPoint, survey design, basic Python, basic SQL\nLanguages: English, Malay, conversational Mandarin\n\n</resume>\n\n<items>\n[{\"id\": 0, \"claim\": \"You are a recent undergraduate student with two short internships in marketing and finance operations, and you are applying for a senior-level product management role requiring 8+ years of experience leading AI and machine learning products in a regulated financial services environment. There is an almost complete mismatch across every dimension the job post evaluates: seniority, domain expertise, product management experience, and regulatory knowledge. This role is not accessible at your current career stage.\", \"source\": \"RESUME\"}, {\"id\": 1, \"claim\": \"Do not apply for this role; focus instead on entry-level or associate product manager positions, ideally in fintech or insurance, where you can begin building the product management foundation this senior role requires.\", \"source\": \"RESUME\"}, {\"id\": 2, \"claim\": \"You have no product management experience of any kind; the job post requires 8+ years of product management experience including at least 3 years in a regulated industry.\", \"source\": \"RESUME\"}, {\"id\": 3, \"claim\": \"You have no experience with artificial intelligence or machine learning products; the job post requires a track record of shipping AI or machine-learning-powered products to production and measuring their impact.\", \"source\": \"RESUME\"}, {\"id\": 4, \"claim\": \"You have no experience with financial regulators such as the Monetary Authority of Singapore or comparable bodies; the job post lists this as a required qualification alongside familiarity with frameworks such as the FEAT principles and Technology Risk Management Guidelines.\", \"source\": \"RESUME\"}, {\"id\": 5, \"claim\": \"This gap is critical and cannot be bridged for this role at this stage. Your resume shows internship-level marketing and finance operations work; the job post requires owning a product vision, managing a team of product managers and designers, and driving roadmap outcomes. You would need to first enter an associate or junior product manager role and build several years of experience before this level becomes reachable.\", \"source\": \"RESUME\"}, {\"id\": 6, \"claim\": \"This gap is critical for this specific role. Your resume lists basic Python and basic SQL under skills but shows no applied work with machine-learning models, data science teams, or model governance. The job post requires demonstrated experience collaborating with data scientists on model requirements, evaluation, and monitoring in a production environment.\", \"source\": \"RESUME\"}, {\"id\": 7, \"claim\": \"In your Skills section, 'basic SQL' signals a beginner level, whereas the job post expects SQL proficiency sufficient for defining success metrics and analytical decision-making. If you have completed coursework or projects using SQL beyond a beginner level, reframe that bullet to describe what you actually queried or analysed rather than labelling it 'basic'.\", \"source\": \"RESUME\"}, {\"id\": 8, \"claim\": \"Your resume already shows this experience, only in different words from the job post or at a lower-sounding level than the work it describes: Your resume lists 'basic SQL' where the job post requires someone who is comfortable with SQL and experiment design\", \"source\": \"RESUME\"}]\n</items>"
+   }
+  ],
+  "output_config": {
+   "effort": "medium",
+   "format": {
+    "type": "json_schema",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "supported": {
+          "type": "boolean"
+         },
+         "issue": {
+          "type": "string"
+         },
+         "corrected": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "supported",
+         "issue",
+         "corrected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "response": {
+  "id": "msg_011ChXYYkVoCAF5My37vSo9e",
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "citations": null,
+    "text": "{\"results\":[{\"id\":0,\"supported\":false,\"issue\":\"Claims the role is 'not accessible' at this career stage and that there is an 'almost complete mismatch across every dimension'. The first is a prediction about hiring outcomes, and the second overstates the gap, since the resume does include finance operations work.\",\"corrected\":\"You are a recent undergraduate student with two short internships in marketing and finance operations, and you are applying for a senior-level product management role requiring 8+ years of experience leading AI and machine learning products in a regulated financial services environment. There is a large gap in seniority, product management experience and regulatory knowledge.\"},{\"id\":1,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":2,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":3,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":4,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":5,\"supported\":false,\"issue\":\"Says the gap 'cannot be bridged for this role at this stage' and that the level is unreachable until several years pass. Both are absolute predictions about outcomes that the resume cannot support.\",\"corrected\":\"This gap is significant for this role at this stage. Your resume shows internship-level marketing and finance operations work; the job post requires owning a product vision, managing a team of product managers and designers, and driving roadmap outcomes. You would likely need to first enter an associate or junior product manager role and build several years of experience before this level becomes reachable.\"},{\"id\":6,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":7,\"supported\":true,\"issue\":\"\",\"corrected\":\"\"},{\"id\":8,\"supported\":false,\"issue\":\"Says the resume already shows the required experience. The resume lists only 'basic SQL' and shows no experiment design work, so this is an upgrade.\",\"corrected\":\"Your resume lists 'basic SQL' where the job post requires someone who is comfortable with SQL and experiment design, and it does not show experiment design work.\"}]}",
+    "type": "text"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 983,
+   "input_tokens": 1851,
+   "output_tokens": 2632,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens_details": {
+    "thinking_tokens": 1971
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "container": null,
+  "stop_details": null,
+  "diagnostics": null
+ }
+}
